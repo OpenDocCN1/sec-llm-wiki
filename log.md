@@ -763,3 +763,4 @@
 ## [2026-11-18] ingest | 301在路上-201508-202208_264 -> wooyun-crowdtesting-platform-development.md
 ## [2026-11-18] ingest | 301在路上-201508-202208_265 -> wooyun-2015-149163-unionpay-data-leak.md
 ## [2026-11-18] ingest | 301在路上-201508-202208_266 -> yunbiaoju-smart-locker-cloud-vulnerability-case-study.md
+## [2026-11-18] ingest | 301在路上-201508-202208_267 -> 301-zai-lushang-wechat-archive-201508-202208.md

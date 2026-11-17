@@ -755,3 +755,4 @@
 ## [2026-11-18] ingest | 301在路上-201508-202208_256 -> 301-zai-lushang-wechat-archive-201508-202208.md, security-career-development-guide.md, security-team-building-third-season.md
 ## [2026-11-18] ingest | 301在路上-201508-202208_257 -> 301-zai-lushang-wechat-archive-201508-202208.md, wooyun-2015-92206-kfc-address-leak.md
 ## [2026-11-18] ingest | 301在路上-201508-202208_258 -> hotel-booking-platform-vulnerability-data-leak-case.md, supply-chain-attack-fundamentals.md
+## [2026-11-18] ingest | 301在路上-201508-202208_259 -> smart-lock-vulnerability-analysis.md

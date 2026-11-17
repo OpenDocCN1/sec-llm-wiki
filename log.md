@@ -715,3 +715,4 @@
 ## [2026-11-17] ingest | 301在路上-201508-202208_216 -> 301-zai-lushang-wechat-archive-201508-202208.md, supply-chain-attack-fundamentals.md, security-industry-service-model.md
 ## [2026-11-17] ingest | 301在路上-201508-202208_217 -> 301-zai-lushang-wechat-archive-201508-202208.md
 ## [2026-11-17] ingest | 301在路上-201508-202208_218 -> china-mobile-sms-sim-swap-scam.md
+## [2026-11-17] ingest | 301在路上-201508-202208_219 -> 2015-emerging-security-tech-conference.md, threat-intelligence-capabilities-application.md, iot-device-security-myth-ghost-lab.md

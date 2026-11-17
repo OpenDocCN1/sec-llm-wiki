@@ -738,3 +738,4 @@
 ## [2026-11-17] ingest | 301在路上-201508-202208_239 -> armada-collective-ddos-extortion-group.md, 301-zai-lushang-wechat-archive-201508-202208.md
 ## [2026-11-17] ingest | 301在路上-201508-202208_240 -> 301-zai-lushang-wechat-archive-201508-202208.md, dianping-upload-logic-flaw-privilege-escalation.md
 ## [2026-11-17] ingest | 301在路上-201508-202208_241 -> (无沉淀)
+## [2026-11-17] ingest | 301在路上-201508-202208_242 -> security-industry-service-model.md, 301-zai-lushang-wechat-archive-201508-202208.md

@@ -753,3 +753,4 @@
 ## [2026-11-18] ingest | 301在路上-201508-202208_254 -> 301-zai-lushang-wechat-archive-201508-202208.md
 ## [2026-11-18] ingest | 301在路上-201508-202208_255 -> 301-zai-lushang-wechat-archive-201508-202208.md
 ## [2026-11-18] ingest | 301在路上-201508-202208_256 -> 301-zai-lushang-wechat-archive-201508-202208.md, security-career-development-guide.md, security-team-building-third-season.md
+## [2026-11-18] ingest | 301在路上-201508-202208_257 -> 301-zai-lushang-wechat-archive-201508-202208.md, wooyun-2015-92206-kfc-address-leak.md

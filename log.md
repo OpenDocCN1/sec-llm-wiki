@@ -736,3 +736,4 @@
 ## [2026-11-17] ingest | 301在路上-201508-202208_237 -> white-hat-ethics-industry-trust.md
 ## [2026-11-17] ingest | 301在路上-201508-202208_238 -> 301-zai-lushang-wechat-archive-201508-202208.md, didi-chuxing-wooyun-2015-155420-account-takeover-data-leak.md
 ## [2026-11-17] ingest | 301在路上-201508-202208_239 -> armada-collective-ddos-extortion-group.md, 301-zai-lushang-wechat-archive-201508-202208.md
+## [2026-11-17] ingest | 301在路上-201508-202208_240 -> 301-zai-lushang-wechat-archive-201508-202208.md, dianping-upload-logic-flaw-privilege-escalation.md

@@ -747,3 +747,4 @@
 ## [2026-11-18] ingest | 301在路上-201508-202208_248 -> 301-security-team-building-third-season.md
 ## [2026-11-18] ingest | 301在路上-201508-202208_249 -> 301-security-team-building-third-season.md
 ## [2026-11-18] ingest | 301在路上-201508-202208_250 -> 301-zai-lushang-wechat-archive-201508-202208.md, security-team-building-third-season.md, security-job-interview-questions.md
+## [2026-11-18] ingest | 301在路上-201508-202208_251 -> 301-zai-lushang-wechat-archive-201508-202208.md, security-career-development-guide.md

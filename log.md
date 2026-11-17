@@ -731,3 +731,4 @@
 ## [2026-11-17] ingest | 301在路上-201508-202208_232 -> woobuntu-security-distribution-guide.md
 ## [2026-11-17] ingest | 301在路上-201508-202208_233 -> 301-security-team-building-zhou-hongyi-philosophy.md
 ## [2026-11-17] ingest | 301在路上-201508-202208_234 -> security-vendor-landscape-taxonomy.md
+## [2026-11-17] ingest | 301在路上-201508-202208_235 -> childrens-smartwatch-security-vulnerabilities.md

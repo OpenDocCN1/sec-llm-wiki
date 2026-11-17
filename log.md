@@ -760,3 +760,4 @@
 ## [2026-11-18] ingest | 301在路上-201508-202208_261 -> 301-zai-lushang-wechat-archive-201508-202208.md, 301-didi-ride-hailing-safety-analysis-2015.md
 ## [2026-11-18] ingest | 301在路上-201508-202208_262 -> 301-zai-lushang-wechat-archive-201508-202208.md
 ## [2026-11-18] ingest | 301在路上-201508-202208_263 -> xen-xsa-148-cloud-vulnerability-analysis.md, alibaba-cloud-security-ecosystem.md
+## [2026-11-18] ingest | 301在路上-201508-202208_264 -> wooyun-crowdtesting-platform-development.md

@@ -742,3 +742,4 @@
 ## [2026-11-18] ingest | 301在路上-201508-202208_243 -> real-name-authentication-privacy-crisis-2015.md, 301-zai-lushang-wechat-archive-201508-202208.md
 ## [2026-11-18] ingest | 301在路上-201508-202208_244 -> internet-finance-p2p-security-risk-analysis.md, 301-zai-lushang-wechat-archive-201508-202208.md, security-industry-service-model.md
 ## [2026-11-18] ingest | 301在路上-201508-202208_245 -> 301-zai-lushang-wechat-archive-201508-202208.md
+## [2026-11-18] ingest | 301在路上-201508-202208_246 -> security-talent-salary-benchmark.md, security-career-city-choice.md

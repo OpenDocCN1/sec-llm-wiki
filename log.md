@@ -719,3 +719,4 @@
 ## [2026-11-17] ingest | 301在路上-201508-202208_220 -> 2015-leiphone-security-salon-threat-intelligence.md
 ## [2026-11-17] ingest | 301在路上-201508-202208_221 -> credential-stuffing-password-hygiene.md
 ## [2026-11-17] ingest | 301在路上-201508-202208_222 -> ecommerce-idor-pii-leakage-case-study.md
+## [2026-11-17] ingest | 301在路上-201508-202208_223 -> cloud-security-trust-model.md, alibaba-cloud-security-ecosystem.md, 301-zai-lushang-wechat-archive-201508-202208.md

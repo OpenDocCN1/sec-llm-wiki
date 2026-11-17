@@ -712,3 +712,4 @@
 ## [2026-11-17] ingest | 301在路上-201508-202208_213 -> 301-zai-lushang-wechat-archive-201508-202208.md, supply-chain-attack-fundamentals.md
 ## [2026-11-17] ingest | 301在路上-201508-202208_214 -> 301-zai-lushang-wechat-archive-201508-202208.md, security-industry-low-bid-commercial-challenges.md, security-industry-service-model.md
 ## [2026-11-17] ingest | 301在路上-201508-202208_215 -> white-hat-ethics-industry-trust.md
+## [2026-11-17] ingest | 301在路上-201508-202208_216 -> 301-zai-lushang-wechat-archive-201508-202208.md, supply-chain-attack-fundamentals.md, security-industry-service-model.md

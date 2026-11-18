@@ -768,3 +768,4 @@
 ## [2026-11-18] ingest | 301在路上-201508-202208_269 -> 301-zai-lushang-wechat-archive-201508-202208.md
 ## [2026-11-18] ingest | 301在路上-201508-202208_270 -> real-name-authentication-privacy-crisis-2015.md
 ## [2026-11-18] ingest | 301在路上-201508-202208_271 -> real-name-authentication-privacy-crisis-2015.md, 301-zai-lushang-wechat-archive-201508-202208.md
+## [2026-11-18] ingest | 301在路上-201508-202208_272 -> wooyun-founder-fang-xiaodun-120k-vulnerability.md

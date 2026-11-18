@@ -854,3 +854,4 @@
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_33 -> quake-cdn-asset-discovery-capabilities.md, 360quake-space-mapping-wechat-archive-202011-202304.md
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_34 -> 360-quake-attacker-oriented-features.md
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_35 -> 360quake-space-mapping-wechat-archive-202011-202304.md
+## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_36 -> 360quake-space-mapping-wechat-archive-202011-202304.md, 360-quake-attacker-oriented-features.md

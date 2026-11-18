@@ -825,3 +825,4 @@
 ## [2026-11-18] ingest | 360Quake空间测绘-202011-202304_04 -> 360quake-space-mapping-wechat-archive-202011-202304.md, quake-extended-threat-intelligence-application.md
 ## [2026-11-18] ingest | 360Quake空间测绘-202011-202304_05 -> 360quake-space-mapping-wechat-archive-202011-202304.md
 ## [2026-11-18] ingest | 360Quake空间测绘-202011-202304_06 -> 360quake-space-mapping-wechat-archive-202011-202304.md, llm-asset-discovery-via-network-mapping.md
+## [2026-11-18] ingest | 360Quake空间测绘-202011-202304_07 -> yso-commons-collections-cc-chain-research.md

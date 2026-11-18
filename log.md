@@ -800,3 +800,4 @@
 ## [2026-11-18] ingest | 3072-201906-202301_19 -> cve-2012-1876-ie-heap-overflow-analysis.md
 ## [2026-11-18] ingest | 3072-201906-202301_20 -> fuzzing-fundamentals.md
 ## [2026-11-18] ingest | 3072-201906-202301_21 -> hacker101-ctf-writeup.md
+## [2026-11-18] ingest | 3072-201906-202301_22 -> stack-overflow-fundamentals-tutorial.md, windows-x86-stack-overflow-shellcode-execution.md

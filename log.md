@@ -813,3 +813,4 @@
 ## [2026-11-18] ingest | 360-IoT安全-201908-202107_07 -> iot-firmware-backdoor-detection-analysis.md, cve-2019-16920-dlink-command-injection-analysis.md, firmware-component-reuse-risk-analysis.md
 ## [2026-11-18] ingest | 360-IoT安全-201908-202107_08 -> 5g-reasoner-protocol-vulnerability-analysis.md, iot-4g-5g-security-testing-checklist.md
 ## [2026-11-18] ingest | 360-IoT安全-201908-202107_09 -> satellite-communication-security-threats-analysis.md, blockstream-bitcoin-satellite-vulnerability-cve-2019-9690.md, comtech-modem-edmac-replay-attack.md
+## [2026-11-18] ingest | 360-IoT安全-201908-202107_10 -> simjacker-sat-browser-vulnerability-analysis.md

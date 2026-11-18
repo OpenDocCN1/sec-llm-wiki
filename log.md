@@ -821,3 +821,4 @@
 ## [2026-11-18] ingest | 360Quake空间测绘-202011-202304_00 -> 360quake-space-mapping-wechat-archive-202011-202304.md
 ## [2026-11-18] ingest | 360Quake空间测绘-202011-202304_01 -> 360quake-space-mapping-wechat-archive-202011-202304.md, deep-protocol-analysis-automated-vulnerability-discovery.md
 ## [2026-11-18] ingest | 360Quake空间测绘-202011-202304_02 -> 360quake-space-mapping-wechat-archive-202011-202304.md
+## [2026-11-18] ingest | 360Quake空间测绘-202011-202304_03 -> 360quake-space-mapping-wechat-archive-202011-202304.md, deep-protocol-feature-analysis.md

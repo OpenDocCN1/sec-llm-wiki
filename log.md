@@ -841,3 +841,4 @@
 ## [2026-11-18] ingest | 360Quake空间测绘-202011-202304_20 -> cve-2021-25003-wpcargo-png-compression-rce.md
 ## [2026-11-18] ingest | 360Quake空间测绘-202011-202304_21 -> quake-github-pages-domain-takeover-detection.md
 ## [2026-11-18] ingest | 360Quake空间测绘-202011-202304_22 -> 360quake-space-mapping-wechat-archive-202011-202304.md
+## [2026-11-18] ingest | 360Quake空间测绘-202011-202304_23 -> 360quake-space-mapping-wechat-archive-202011-202304.md

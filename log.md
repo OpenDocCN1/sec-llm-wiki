@@ -896,3 +896,4 @@
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_75 -> 360quake-space-mapping-wechat-archive-202011-202304.md
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_76 -> honeypot-fingerprinting-quake-scanning.md
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_78 -> solarwinds-supply-chain-quake-asset-mapping.md, 360quake-space-mapping-wechat-archive-202011-202304.md, supply-chain-attack-fundamentals.md
+## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_79 -> 360-cert-2020-annual-vulnerability-report.md

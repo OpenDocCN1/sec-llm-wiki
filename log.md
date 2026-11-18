@@ -847,3 +847,4 @@
 ## [2026-11-18] ingest | 360Quake空间测绘-202011-202304_26 -> 360quake-space-mapping-wechat-archive-202011-202304.md, quake-search-syntax-usage-tips.md, http3-quic-protocol-security-analysis.md
 ## [2026-11-18] ingest | 360Quake空间测绘-202011-202304_27 -> zimbra-attack-surface-analysis.md, zimbra-soap-api-post-exploitation.md
 ## [2026-11-18] ingest | 360Quake空间测绘-202011-202304_28 -> 360quake-space-mapping-wechat-archive-202011-202304.md, quake-search-syntax-usage-tips.md
+## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_29 -> src-asset-collection-vulnerability-hunting-workflow.md, arl-continuous-asset-monitoring-fingerprint-detection.md

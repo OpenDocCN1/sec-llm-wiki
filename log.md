@@ -864,3 +864,4 @@
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_43 -> 360quake-space-mapping-wechat-archive-202011-202304.md
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_44 -> quake-search-syntax-usage-tips.md, nps-misconfigured-socks-proxy-discovery.md, pocsuite3-vulnerability-testing-framework.md
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_45 -> 360quake-space-mapping-wechat-archive-202011-202304.md, 360-quake-attacker-oriented-features.md, quake-aggregation-analysis-enhancement.md
+## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_46 -> 360quake-space-mapping-wechat-archive-202011-202304.md

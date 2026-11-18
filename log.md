@@ -831,3 +831,4 @@
 ## [2026-11-18] ingest | 360Quake空间测绘-202011-202304_10 -> cve-2022-36537-r1soft-zk-rce.md, mysql-jdbc-driver-rce-technique.md, 360quake-space-mapping-wechat-archive-202011-202304.md
 ## [2026-11-18] ingest | 360Quake空间测绘-202011-202304_11 -> 360quake-space-mapping-wechat-archive-202011-202304.md, gitlab-version-fingerprinting-static-assets.md
 ## [2026-11-18] ingest | 360Quake空间测绘-202011-202304_12 -> 360quake-space-mapping-wechat-archive-202011-202304.md, quake-financial-anti-phishing-case-study.md
+## [2026-11-18] ingest | 360Quake空间测绘-202011-202304_13 -> quake-device-fingerprint-login-restriction.md

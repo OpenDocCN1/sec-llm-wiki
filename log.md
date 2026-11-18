@@ -808,3 +808,4 @@
 ## [2026-11-18] ingest | 360-IoT安全-201908-202107_02 -> iot-firmware-backdoor-detection-analysis.md
 ## [2026-11-18] ingest | 360-IoT安全-201908-202107_03 -> 5g-messaging-rcs-technical-overview.md, rcs-security-vulnerabilities-analysis.md
 ## [2026-11-18] ingest | 360-IoT安全-201908-202107_04 -> 360-netlab-fiber-router-zero-day-botnet-exploitation.md
+## [2026-11-18] ingest | 360-IoT安全-201908-202107_05 -> draytek-vigor-zero-day-command-injection-analysis.md, 360-iot-security-wechat-archive-201908-202107.md

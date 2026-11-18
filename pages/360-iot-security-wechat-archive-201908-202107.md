@@ -1,6 +1,7 @@
 ---
 title: 360 IoT安全微信公众号文章归档索引 (2019.08-2021.07)
-description: 360 IoT安全微信公众号2019年8月至2021年7月期间发布文章的汇总索引页面，系统梳理IoT安全、AI安全、漏洞分析、CTF竞赛、固件分析、硬件安全等核心技术方向的内容分布脉络，便于安全研究者追溯技术演进与实战案例。
+description: 360 IoT安全微信公众号2019年8月至2021年7月期间发布文章的汇总索引页面，系统梳理IoT安全、AI安全、漏洞分析、CTF竞赛、固件分析、硬件安全等核心技术方向的内容分布脉络，便于安全研究者追溯技术演进与实战案例。新增
+  DrayTek Vigor 在野 0-day 漏洞分析报告条目，补充 2020 年 2 月厂商修复固件 1.5.1 及两个攻击团伙 TTPs 的时间线索引。
 category: ai-security
 tags:
 - '360'
@@ -15,6 +16,9 @@ tags:
 - 2019年
 - 2020年
 - 2021年
+- DrayTek
+- 0day
+- 在野利用
 date: '2019-08-01'
 updated: '2026-11-18'
 ---
@@ -29,7 +33,7 @@ updated: '2026-11-18'
 
 ### IoT 设备安全与固件分析
 聚焦智能设备攻击面拓展、固件提取与逆向、协议安全分析、供应链安全等方向。
-- **典型覆盖主题**：路由器/摄像头/智能家居固件漏洞挖掘、U-Boot/启动流程安全、OTA 升级机制绕过、IoT 僵尸网络（如 Mozi、Mirai 变种）溯源分析。
+- **典型覆盖主题**：路由器/摄像头/智能家居固件漏洞挖掘、U-Boot/启动流程安全、OTA 升级机制绕过、IoT 僵尸网络（如 Mozi、Mirai 变种）溯源分析、**DrayTek Vigor 企业级 CPE 设备在野 0-day 漏洞分析（keyPath/rtick 命令注入）**、厂商修复固件 1.5.1 发布及攻击团伙 TTPs 溯源。
 - **关联知识库**：[[iot-device-security-myth-ghost-lab]]（2015 年早期 IoT 安全研究方法论沉淀）、[[ar-drone-2.0-penetration-testing]]（无人机渗透测试实战）、[[secquan-bugwarning-1071987-device-credential-leak]]（设备凭证泄露漏洞案例）。
 
 ### AI 安全与对抗机器学习
@@ -43,6 +47,7 @@ updated: '2026-11-18'
   - **Web/中间件**：Spring Boot Actuator/H2/DevTools RCE 链、WebLogic/Struts2/ThinkPHP 系列漏洞、JNDI 注入利用链（Log4j2、Fastjson、Jackson）、H2 Console JNDI RCE。
   - **二进制/内核**：Linux 内核提权（Dirty Pipe, Overlayfs, XFRM UAF）、Windows 内核/驱动漏洞、浏览器引擎（V8/ChakraCore/JSC）漏洞利用技术演进。
   - **移动端/桌面客户端**：微信 PC 版 V8 RCE 0day、Android 系统漏洞（Bad Binder, Strandhogg）、Electron 应用 XSS to RCE。
+  - **网络设备 0day**：**DrayTek Vigor 企业级路由器/交换机 keyPath 与 rtick 双命令注入 0-day 在野利用分析（2019.12-2020.02）**，厂商发布固件 1.5.1 修复，两大攻击团伙 TTPs 完整复现（流量窃听、SSH 后门、Web Session 永久后门、系统账号创建）。
 - **关联知识库**：
   - [[wechat-pc-v8-rce-0day-analysis]]（微信 PC 版 RCE 完整攻击链复现）
   - [[spring-boot-actuator配置不当rce利用]]、[[spring-boot-devtools-deserialization-rce]]、[[spring-boot-spel表达式注入]]、[[spring-cloud-config目录穿越漏洞]]（Spring 生态漏洞利用链系列）
@@ -71,7 +76,7 @@ updated: '2026-11-18'
 
 ### 威胁情报与 APT 攻防溯源
 基于 360 威胁情报中心能力，发布 APT 组织画像、攻击基础设施关联、恶意样本家族演进、在野 0day 捕获、勒索软件/挖矿蠕虫趋势报告。
-- **典型覆盖主题**：APT-C-08（蔓灵花）移动端攻击链、朝鲜 Lazarus/Kimsuky/Andariel 组织 HWP 漏洞钓鱼、供应链投毒（CCleaner、SolarWinds 关联）、勒索软件即服务（RaaS）生态追踪。
+- **典型覆盖主题**：APT-C-08（蔓灵花）移动端攻击链、朝鲜 Lazarus/Kimsuky/Andariel 组织 HWP 漏洞钓鱼、供应链投毒（CCleaner、SolarWinds 关联）、勒索软件即服务（RaaS）生态追踪、**DrayTek Vigor 在野 0-day 攻击团伙 A/B 基础设施关联与 IoC 发布（2019.12-2020.02）**。
 - **关联知识库**：
   - [[apt-c-08-mobile-attack-analysis]]（蔓灵花 APT-C-08 移动端攻击深度解析，基于 360 威胁情报）
   - [[hwp-vulnerability-exploitation-north-korea]]、[[north-korea-apt-operations-south-korea]]（朝鲜 APT 利用 HWP 漏洞攻击韩国）
@@ -94,11 +99,11 @@ updated: '2026-11-18'
 ## 📅 时间线大事记（按年度汇总）
 
 ### 年下半年 (2019.08 - 2019.12)
-- **重点方向**：IoT 僵尸网络溯源（Mozi 家族）、移动端 APT 攻击（APT-C-08）、浏览器 0day 利用技术（V8/ChakraCore）、Linux 内核漏洞利用、CTF 赛季总结（强网杯、RWCTF）。
+- **重点方向**：IoT 僵尸网络溯源（Mozi 家族）、移动端 APT 攻击（APT-C-08）、浏览器 0day 利用技术（V8/ChakraCore）、Linux 内核漏洞利用、CTF 赛季总结（强网杯、RWCTF）、**DrayTek Vigor 在野 0-day 攻击活动首次捕获（2019.12.04）**，360 Netlab 未知威胁检测系统持续监测到两个攻击团伙利用 keyPath/rtick 命令注入漏洞实施窃听、植入后门等恶意行为。
 - **关联每日安全看点归档**：[[daily-security-digest-20191120]] 至 [[daily-security-digest-20191230]]（涵盖同期 Fuzzing、CodeQL、对抗 AI、Gmail XSS、MySQL/Php 反序列化、iCloud 绕过、macOS 取证、Modlishka 钓鱼、永恒之蓝后渗透、Chrome 0day、uClibc 堆利用、Pwn2Own WebKit、AWD 经验、Frida/SSL Pinning、小米 RCE、PHP 0day、D3CTF、VMpwn、CDPSvc 提权、RealWorldCTF Safari、DroneSploit、AirDos、区块链安全、IoT 隐私、DLL Hollowing、蔓灵花 APT、zzzphp SQLi、ATT&CK/APT 归因、Google Project Zero 在野漏洞、Chrome WebSQL RCE、VMware Fusion RCE、Mozi P2P 僵尸网络、内网穿透、零知识证明、Hypervisor、机器学习测试 WAF、Django CVE-2019-19844、Empire 3.0、FLIRT/Binary Ninja 去混淆、Web API 安全、Google Cloud Shell、iOS 代码签名、SOP 绕过、Nightmare 逆向、移动端渗透、Fuzzing 艺术等高密度技术资讯）。
 
 ### 年全年 (2020.01 - 2020.12)
-- **重点方向**：疫情背景下远程办公安全、供应链攻击（Python 钓鱼包、SolarWinds 前哨）、WebLogic/ThinkPHP/Citrix/VMware 高危漏洞应急、Windows 0day (CVE-2020-0601 CurveBall, CVE-2020-0796 SMBGhost)、Tomcat AJP 漏洞、Java 反序列化新利用链、Fuzzing 平台建设 (AFL++)、Android/iOS 沙箱逃逸、云原生安全 (Docker/K8s/Serverless)、智能合约审计、硬件调试 (SWD/OpenOCD)。
+- **重点方向**：疫情背景下远程办公安全、供应链攻击（Python 钓鱼包、SolarWinds 前哨）、WebLogic/ThinkPHP/Citrix/VMware 高危漏洞应急、Windows 0day (CVE-2020-0601 CurveBall, CVE-2020-0796 SMBGhost)、Tomcat AJP 漏洞、Java 反序列化新利用链、Fuzzing 平台建设 (AFL++)、Android/iOS 沙箱逃逸、云原生安全 (Docker/K8s/Serverless)、智能合约审计、硬件调试 (SWD/OpenOCD)、**DrayTek Vigor 厂商发布安全公告并修复固件 1.5.1（2020.02.10）**，修复 keyPath 与 rtick 两处命令注入漏洞，限制 keyPath 长度 30 且仅允许十六进制字符、限制 rtick 仅允许数字字符；攻击团伙 A/B TTPs 完整复现：团伙 A 利用 keyPath 下载执行 tcpst1/mailsend.sh 脚本，通过 tcpdump 窃听 21/25/143/110 端口流量并定时上传；团伙 B 利用 rtick 在 /var/session.json 植入永不过期 Web Session 后门（updatetime=0 即 Auto-Logout: Disable）、开启 TCP/22335 与 TCP/32459 SSH 后门、创建系统账号 wuwuhanhan:caonimuqin。
 - **关联每日安全看点归档**：[[daily-security-digest-20200102]] 至 [[daily-security-digest-20200318]]（涵盖 KNN 检测恶意流量、微信 RCE、Tesla Wi-Fi 漏洞、供应链攻击、mongo-express RCE、Twitter XSS、ATT&CK 防御逃逸、Kelinci Java Fuzz、SpringBoot Actuator+H2 RCE、PHP mt_rand 预测、Radare2、IoT 逆向函数识别、Citrix CVE-2019-19781、小米路由器 RCE、钓鱼攻击、Shellcode/CSRF/浏览器利用、ThinkPHP/Weblogic RCE、CurveBall、Win7 0day、WebShell、Windows 驱动漏洞、QEMU PWN、Chrome IPC、浏览器安全/IE 0day、Hacker101、威胁情报 Top20、Linux CFI、Fuzzing 平台、免杀技术、SRC 挖掘、中间件漏洞、WAF 绕过、CVE-2019-6250 绕过、恶意软件逆向教程、Fuzzing 30 年演进、ATT&CK 渗透手册、智能合约审计、游戏漏洞、ysoserial C3P0、.NET C2 Covenant、机器学习代码相似性、x86 混淆、远程办公安全/XRed/钓鱼/DDoS、网络安全资源库、JS 原型链污染、RSA 2020、AWS Lambda Serverless、密码学课程、ML 对抗样本、Darkhotel APT 双 0day、Windows Defender 驱动、Chrome 运行原理、Docker Registry 泄露、前端加密/JSONP/Blind SSRF、Facebook BountyCon CTF、XSS 扫描器、Pwn 堆入门、Django SQLi CVE-2020-7471、移动端入侵清单、CS Shellcode 免杀、WAF 绕过 SQLi、Android 逆向 GDA、angr 自动化漏洞利用、腾讯招聘、工信部涉疫提示、Safari RCE、分布式暴力破解、钓鱼分析、开源十大漏洞、Ghidra 破解 Sketch、ARM ROP、代码相似性综述、Shodan 渗透指南、DNSSEC、云 SSRF/AWS、红队资源、PortSwigger Top10、奇安信 APT 2019 报告、WordPress 漏洞、勒索病毒报告、隐私软件清单、安全支出趋势、GitHub 敏感信息采集 GSIL、以太坊蜜罐、SQL Server SSRS RCE CVE-2020-0618、RSAC 主题演变、恶意软件分析教程、YzmCMS Getshell、Tomcat AJP CVE-2020-1938、iOS 虚拟机 UTM、免杀工具评估、网安慕课、Android 厂商漏洞披露、APT TTPs 分析、Linux SUID 提权、手机定位追踪、RSAC 2020 热门产品、Docker Hub 扫描、硬件调试 SWD/OpenOCD、Linux 文件描述符、MariaDB CVE-2020-7221、LLVM/Clang Pass、账号接管、挖矿木马应急、Linux 内核栈溢出利用、Windows Defender 驱动深度、GitHub 敏感数据泄露、Django PostgreSQL SQLi、微盟删库、sudo 历史漏洞、PHP 绕过静态查杀、高校抗疫网安赛、持续 Fuzzing、SRC 逻辑漏洞、XSS Payload、Android 混淆、ThinkPHP5 分析、CORS 检测、源码泄漏、Python 格式化字符串、Linux XFRM UAF PoC、Web 隐私测量、红队 Shellcode、Joplin XSS 任意读取、Messenger 无点击漏洞、AWS 签名绕过、CVE-2020-9546/7/8、Android 篡改检测、职业发展、默认密码、SOP 绕过、恶意程序沙箱、Nessus、CIA APT-C-39、恶意软件公开课、POC 编写、ThinkPHP 防御、DNS 数据渗漏、Android 三月补丁、AFL++ Fuzzing Vim、OpenSMTPD CVE-2020-8793、Java 白盒审计 Hades、安全工具平台 Voyager、TCL 电视 IoT PWN、长字符串 DoS 赏金、vfuzz、台湾 CTF 选手杂文、SRC 挖掘技巧、自建 IoT 实验室、逆向书籍推荐、wget CVE 分析、真实渗透案例、JSC/WebKit 架构、漏洞挖掘技巧、Linux 内核动态调试、NETGEAR RCE、终端安全运营、V8 利用入门、SSH 蠕虫、fastjson Shiro gadget、CVE-2020-0796 分析、IE ChakraCore CVE-2020-0768、苹果剪贴板隐私、VSCode RCE、Win10 Exp 合集、ATT&CK 欺骗防御、fastjson-ShiroCore 反序列化、Weblogic CVE-2020-2555、APP 手动解析、Shiro 反序列化复现）。
 
 ### 年上半年 (2021.01 - 2021.07)
@@ -140,4 +145,4 @@ updated: '2026-11-18'
 
 ## 来源
 
-- [360-IoT安全-201908-202107_00](../sources/360-IoT安全-201908-202107_00.md)
+- [360-IoT安全-201908-202107_05](../sources/360-IoT安全-201908-202107_05.md)

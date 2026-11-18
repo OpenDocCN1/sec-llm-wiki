@@ -792,3 +792,4 @@
 ## [2026-11-18] ingest | 3072-201906-202301_11 -> security-writeup-digest-curation-practices.md
 ## [2026-11-18] ingest | 3072-201906-202301_12 -> aspnet-cookieless-xss.md, http-403-bypass-trailing-slash.md, info-gathering-tools-collection.md
 ## [2026-11-18] ingest | 3072-201906-202301_13 -> tls-anti-debugging-techniques.md
+## [2026-11-18] ingest | 3072-201906-202301_14 -> windows-cryptapi-malware-shellcode-decryption.md, shellcode-analysis-techniques.md

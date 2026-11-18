@@ -882,3 +882,4 @@
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_61 -> 360quake-space-mapping-wechat-archive-202011-202304.md, quake-search-syntax-usage-tips.md, quake-intelligent-syntax-recommendation.md
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_62 -> quake-aggregation-analysis-enhancement.md, quake-search-syntax-usage-tips.md, 360-quake-attacker-oriented-features.md
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_63 -> cobalt-strike-team-server-quake-scanning.md
+## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_64 -> 360quake-space-mapping-wechat-archive-202011-202304.md, 360-quake-v5-beta-release-features.md

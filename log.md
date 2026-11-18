@@ -868,3 +868,4 @@
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_47 -> cve-2022-26134-confluence-ognl-rce-analysis.md, 360quake-space-mapping-wechat-archive-202011-202304.md
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_48 -> 360-quake-attacker-oriented-features.md
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_49 -> url-path-normalization-poc-reliability.md
+## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_50 -> 360quake-space-mapping-wechat-archive-202011-202304.md

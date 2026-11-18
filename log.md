@@ -797,3 +797,4 @@
 ## [2026-11-18] ingest | 3072-201906-202301_16 -> jumpserver-websocket-rce-vulnerability.md
 ## [2026-11-18] ingest | 3072-201906-202301_17 -> hackthebox-buff-writeup.md, port-forwarding-penetration-testing.md, xd-security-privilege-escalation-notes-day58-64.md
 ## [2026-11-18] ingest | 3072-201906-202301_18 -> cve-2017-11882-rtf-exploitation-shellcode-extraction.md, dotnettojscript-technique-loader-extraction.md, shellcode-analysis-techniques.md
+## [2026-11-18] ingest | 3072-201906-202301_19 -> cve-2012-1876-ie-heap-overflow-analysis.md

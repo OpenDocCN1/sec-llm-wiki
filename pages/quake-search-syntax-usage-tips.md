@@ -1,9 +1,9 @@
 ---
-title: 360 Quake 搜索语法实战技巧：分词功能详解与特定业务系统定向发现案例（补充 VMware Workspace ONE Access 资产测绘与
-  CVE-2022-22954 影响评估）
-description: 系统沉淀 360 Quake 空间测绘引擎的「分词」辅助功能实战用法，补充大屏/数字标牌广告叫号系统的实战搜索语法案例；新增 VMware
-  Workspace ONE Access 资产测绘语法（app:"Vmware Workspace One Access"）及全球/中国区资产分布统计数据，关联
-  CVE-2022-22954 漏洞影响面评估实战。
+title: 360 Quake 搜索语法实战技巧：分词功能、JSONP蜜罐检测语法模型与 VMware Workspace ONE Access 资产测绘
+description: 系统沉淀 360 Quake 空间测绘引擎的「分词」辅助功能实战用法，补充大屏/数字标牌广告叫号系统的实战搜索语法案例；新增 JSONP
+  蜜罐检测专用语法模型（link_script_url、body 关键词组合、排除蜜罐/去重开关）及实战溯源案例；新增 VMware Workspace ONE
+  Access 资产测绘语法（app:"Vmware Workspace One Access"）及全球/中国区资产分布统计数据，关联 CVE-2022-22954
+  漏洞影响面评估实战。
 category: program-analysis
 tags:
 - 360 Quake
@@ -19,6 +19,12 @@ tags:
 - 广告叫号系统
 - 繁体关键词
 - 台湾资产
+- JSONP
+- 蜜罐检测
+- link_script_url
+- body关键词
+- 排除蜜罐
+- 数据去重
 - VMware Workspace ONE Access
 - CVE-2022-22954
 - SSTI
@@ -30,13 +36,14 @@ updated: '2026-11-19'
 
 ## 概述
 
-本页面整合自 360 Quake 微信公众号归档文章，系统沉淀 Quake 搜索引擎的两大核心实战能力：
+本页面整合自 360 Quake 微信公众号归档文章，系统沉淀 Quake 搜索引擎的三大核心实战能力：
 
 1. **分词辅助功能** —— 通过可视化展示搜索引擎对查询关键词的分词解析结果，帮助研究者理解机器如何“读懂”输入语句，进而通过点击分词片段自动细化检索条件，实现从模糊查询到精准定位的渐进式搜索工作流。
-2. **特定业务系统定向发现** —— 以台湾地区大屏/数字标牌广告叫号系统为例，演示如何利用繁体关键词结合 `title` 字段精准定位特定业务系统的公网暴露资产。
-3. **VMware Workspace ONE Access 资产测绘与漏洞影响评估** —— 新增针对 `app:"Vmware Workspace One Access"` 的资产测绘语法、全球及中国区资产分布统计数据，并关联 CVE-2022-22954 服务端模板注入（SSTI）漏洞的复现细节与实战影响面评估。
+2. **JSONP 蜜罐检测专用语法模型** —— 基于 `link_script_url` 字段识别 JSONP 回调加载行为，结合 `body` 关键词组合（`window.open`、特定恶意路径 `jregs.html`、混淆特征 `mozRTCPeerConnection`）及 **排除蜜罐**、**数据去重** 开关，构建从广泛发现到精准溯源的蜜罐识别检索链。
+3. **特定业务系统定向发现** —— 以台湾地区大屏/数字标牌广告叫号系统为例，演示如何利用繁体关键词结合 `title` 字段精准定位特定业务系统的公网暴露资产。
+4. **VMware Workspace ONE Access 资产测绘与漏洞影响评估** —— 针对 `app:"Vmware Workspace One Access"` 的资产测绘语法、全球及中国区资产分布统计数据，并关联 CVE-2022-22954 服务端模板注入（SSTI）漏洞的复现细节与实战影响面评估。
 
-> 关联页面：[[360quake-space-mapping-wechat-archive-202011-202304]]（Quake 微信归档索引、语法速查总表）、[[quake-extended-threat-intelligence-application]]（攻击面管理中的资产发现与查询优化）、[[llm-asset-discovery-via-network-mapping]]（LLM 资产枚举中的关键词策略）、[[360-quake-naming-seismic-exploration-analogy]]（Quake 命名溯源与主动测绘技术 DNA）、[[cve-2022-22954-vmware-workspace-one-access-ssti]]（CVE-2022-22954 漏洞复现与内存马部署全链路）
+> 关联页面：[[360quake-space-mapping-wechat-archive-202011-202304]]（Quake 微信归档索引、语法速查总表）、[[quake-extended-threat-intelligence-application]]（攻击面管理中的资产发现与查询优化）、[[llm-asset-discovery-via-network-mapping]]（LLM 资产枚举中的关键词策略）、[[360-quake-naming-seismic-exploration-analogy]]（Quake 命名溯源与主动测绘技术 DNA）、[[cve-2022-22954-vmware-workspace-one-access-ssti]]（CVE-2022-22954 漏洞复现与内存马部署全链路）、[[arl-continuous-asset-monitoring-fingerprint-detection]]（ARL 持续化监控与蜜罐指纹快速匹配）、[[src-asset-collection-vulnerability-hunting-workflow]]（SRC 漏洞挖掘侦察阶段标准化方法论）
 
 ---
 
@@ -165,7 +172,97 @@ flowchart TD
 
 ---
 
-## 五、实战案例：台湾地区大屏/数字标牌广告叫号系统定向发现
+## 五、实战案例：JSONP 蜜罐检测与识别语法模型
+
+### 背景与原理
+
+JSONP（JSON with Padding）通过 `<script>` 标签跨域加载数据，服务端返回 `callback(jsonData)` 格式的 JS 代码。攻击者可构造恶意页面诱导受害者访问，劫持 JSONP 接口返回的敏感信息（JSON 劫持）。蓝队/蜜罐厂商常部署伪造的 JSONP 接口或嵌入第三方 JSONP 服务（如 IP 归属查询、Telegram 登录组件）来采集攻击者 IP、浏览器指纹、甚至植入 Beacon。
+
+Quake 通过 **`link_script_url`** 字段索引页面中 `<script src="...">` 引入的外部 JS 链接，结合 **`body`** 字段全文检索页面内联脚本特征，配合 **「排除蜜罐」** 与 **「数据去重」** 两大开关，可高效识别此类蜜罐资产。
+
+### 核心搜索语法模型
+
+#### 基础发现层：识别 JSONP 回调加载行为
+
+```bash
+link_script_url:"jsonp" 
+# 或更通用的回调参数特征
+link_script_url:"callback"
+```
+
+- **开关策略**：**开启「排除蜜罐」与「数据去重」**，过滤已知蜜罐指纹与重复 IP，聚焦未知/伪装蜜罐。
+- **原理**：绝大多数 JSONP 请求 URL 中包含 `callback=`、`jsonp=` 参数，`link_script_url` 精准匹配 script 标签 src 属性。
+
+#### 关联特征层：结合第三方 IP 归属服务特征
+
+```bash
+link_script_url:"callback" AND link_script_url:"getIP"
+```
+
+- **实战产出**：近一年约 **5,000+ 独立 IP** 存在引入 `api.ipify.org?format=jsonp&callback=getIP` 等获取访问者 IP 的行为。
+- **溯源价值**：此类第三方服务常被蜜罐用于「无感」获取攻击者真实 IP。
+
+#### 精准溯源层：Body 关键词组合定位恶意投递逻辑
+
+**案例：`jregs.html` 恶意上报蜜罐群集**
+
+```bash
+link_script_url:"callback" AND link_script_url:"getIP" AND body:"window.open" AND body:"jregs.html"
+```
+
+- **结果**：精准命中 **43 个 IP**。
+- **共性特征**：
+  - 无 `favicon`、无 `title`（典型蜜罐伪装页特征）
+  - JS 源码高度一致：通过 `window.open` 将获取的 IP 发送至 `107.172.22.132:8081/ngnix/jregs.html?idC/+ip`
+  - 微步在线标记该 C2 IP (`107.172.22.132`) 具备恶意行为。
+- **分词验证**：执行上述查询后点击「分词」，确认 `window.open`、`jregs.html` 作为独立词元被保留，未被过度切分。
+
+#### 混淆对抗层：响应体特征与 Favicon 排除识别开源蜜罐变种
+
+**案例：基于 QQ Music JSONP 列表的混淆蜜罐**
+
+```bash
+response:"mozRTCPeerConnection" AND country:"China" AND NOT favicon:"06528cc6cc68ca93264a7ca4f6fcc900"
+```
+
+- **技术细节**：
+  - `response:"mozRTCPeerConnection"`：命中蜜罐内联 JS 中用于浏览器指纹采集（WebRTC IP 泄露检测）的混淆特征字符串（解码后含 `_0x5ee3` 等特征变量）。
+  - `NOT favicon:"..."`：排除使用默认/通用 Favicon 的干扰资产（该哈希为特定蜜罐框架默认图标）。
+- **行为验证**：无框浏览器访问触发 `XHR POST / HTTP/1.1` 上报 IP 与 User-Agent，正常 Nginx 无此行为。
+
+#### 伪装服务层：识别伪造默认页面的蜜罐
+
+```bash
+server:"nginx" AND title:"Welcome to nginx!" AND link_script_url:"http"
+```
+
+- **逻辑**：正常 Nginx 默认欢迎页**不应**包含外部 script 引用（`link_script_url:"http"`）。若存在，极大概率为蜜罐植入采集代码的伪装页。
+
+#### 扩展场景：第三方登录组件滥用监测
+
+```bash
+link_script_url:"telegram.org/js/telegram-widget.js"
+```
+
+- **现状**：全网约 **1,000+ IP** 嵌入 Telegram 官方登录组件。
+- **风险**：经授权后可无感获取用户 TG 用户名等敏感信息，适合部署在存储型 XSS、后台编辑器等可渲染 JS 的位置实施定向钓鱼/凭证窃取。
+
+### JSONP 蜜罐检测语法组合速查表
+
+| 检测阶段 | 组合语法模板 | 核心字段 | 关键开关 | 典型产出 |
+|----------|--------------|----------|----------|----------|
+| **广度发现** | `link_script_url:"callback"` | `link_script_url` | 排除蜜罐 ✅、去重 ✅ | 疑似 JSONP 引入资产池 |
+| **特征聚焦** | `link_script_url:"callback" AND link_script_url:"getIP"` | `link_script_url` (多值 AND) | 排除蜜罐 ✅、去重 ✅ | 调用 IP 归属服务的资产 |
+| **行为溯源** | `link_script_url:"callback" AND body:"window.open" AND body:"<恶意路径>"` | `link_script_url` + `body` | 排除蜜罐 ✅、去重 ✅ | 明确上报 C2 的蜜罐群集 |
+| **混淆穿透** | `response:"<混淆特征串>" AND NOT favicon:"<默认图标哈希>"` | `response` + `favicon` (排除) | 去重 ✅ | 对抗混淆的高级蜜罐 |
+| **伪装穿透** | `server:"<组件>" AND title:"<默认标题>" AND link_script_url:"http"` | `server` + `title` + `link_script_url` | - | 伪造默认页的蜜罐 |
+| **组件监测** | `link_script_url:"<第三方组件JS_URL>"` | `link_script_url` | 去重 ✅ | 滥用第三方组件的定向攻击面 |
+
+> **最佳实践**：始终在蜜罐狩猎任务中**默认开启「排除蜜罐」与「数据去重」**，利用 `body` 与 `response` 字段对页面静态/动态特征进行双重验证，结合 `NOT favicon`/`NOT title` 等否定条件剔除已知干扰。
+
+---
+
+## 六、实战案例：台湾地区大屏/数字标牌广告叫号系统定向发现
 
 ### 背景与动因
 
@@ -221,7 +318,7 @@ title:"廣告叫號管理系統"
 
 ---
 
-## 六、最佳实践与避坑指南
+## 七、最佳实践与避坑指南
 
 ### 推荐习惯
 
@@ -231,6 +328,7 @@ title:"廣告叫號管理系統"
    - `product:nginx` → 分词视图中不应出现 `product` 和 `:`，仅保留 `[nginx]` 作为实体词元
 3. **利用点击细化做“探索性钻取”**：在结果集较大时，通过连续点击 2-3 个高区分度词元快速收敛，避免手工编写复杂组合语法。
 4. **跨地区业务系统搜索必用当地语言/文字**：如台湾/香港用繁体、日本用日文、韩国用韩文、中东用阿拉伯文，配合 `title:`/`header:`/`body:` 字段限定。
+5. **蜜罐狩猎必开双开关**：**「排除蜜罐」**剔除已知蜜罐指纹干扰，**「数据去重」**聚合同一 IP 多端口/多域名结果，聚焦真实攻击面。
 
 ### 常见误区
 
@@ -240,6 +338,7 @@ title:"廣告叫號管理系統"
 | 点击分词等同于 `AND 词元` | 实为**在当前结果集上做全文/字段级过滤**，若原查询已含字段限定，细化行为可能不同于简单追加 `AND` |
 | 分词功能仅用于调试语法 | 亦可作为**特征发现工具**：观察高频共现词元、引擎自动扩展的同义词，挖掘新指纹线索 |
 | 搜索外文资产直接用英文关键词 | 许多非英语地区设备的 Web 界面默认语言为本地语言，需用本地语言关键词配合字段搜索 |
+| `link_script_url` 仅匹配外部 JS | 亦匹配内联 `script` 标签的 `src` 属性，若为内联代码则不在该字段，需用 `body`/`response` 检索 |
 
 ### 权限与限制
 
@@ -249,7 +348,7 @@ title:"廣告叫號管理系統"
 
 ---
 
-## 七、关联语法与功能矩阵
+## 八、关联语法与功能矩阵
 
 | 功能/语法 | 与分词功能的协同关系 | 典型组合示例 |
 |-----------|----------------------|--------------|
@@ -260,12 +359,14 @@ title:"廣告叫號管理系統"
 | `ports:"80,443,8080"` | 多端口检索后，分词验证端口字段解析正确性 | `ports:"443,8443"` → 分词确认 `[443] [8443]` 非合并为单词元 |
 | `title:"繁体关键词"` | 跨地区业务系统定向发现，分词验证繁体长短语完整性 | `title:"廣告叫號管理系統"` → 分词确认 `[廣告叫號管理系統]` 单一词元 |
 | `app:"Vmware Workspace One Access"` | 组件指纹精准定位，分词验证产品名称识别完整性 | `app:"Vmware Workspace One Access"` → 分词确认 `[Vmware Workspace One Access]` 单一词元 |
+| `link_script_url:"callback"` | JSONP 蜜罐发现，分词验证回调参数识别 | `link_script_url:"callback"` → 分词确认 `[callback]` 词元 |
+| `body:"window.open" AND body:"jregs.html"` | 恶意行为溯源，分词验证关键 JS API 与路径 | `body:"window.open"` → 分词确认 `[window.open]` 单一词元 |
 
 > 完整语法速查表见：[[360quake-space-mapping-wechat-archive-202011-202304]]
 
 ---
 
-## 八、VMware Workspace ONE Access 资产测绘语法与全球分布统计
+## 九、VMware Workspace ONE Access 资产测绘语法与全球分布统计
 
 ### 核心搜索语法
 
@@ -339,7 +440,7 @@ app:"Vmware Workspace One Access"
 
 ---
 
-## 九、关联 CVE-2022-22954 漏洞影响面评估实战
+## 十、关联 CVE-2022-22954 漏洞影响面评估实战
 
 ### 漏洞概况
 
@@ -411,7 +512,7 @@ flowchart TD
 
 ---
 
-## 十、变更记录
+## 十一、变更记录
 
 | 日期 | 版本 | 变更说明 |
 |------|------|----------|
@@ -419,6 +520,7 @@ flowchart TD
 | 2023-12-15 | 1.5 | 新增「实战案例：台湾地区大屏/数字标牌广告叫号系统定向发现」章节，补充繁体关键词配合 title 字段的定向资产发现技巧，完善跨地区业务系统搜索方法论 |
 | 2026-11-18 | 2.0 | 补充与现有知识页面交叉引用（Quake 归档索引、攻击面管理、LLM 资产枚举、命名溯源）、完善工作流 Mermaid 图表、新增关联语法矩阵表、增加避坑指南与权限说明、整合分词功能与业务系统发现两大核心场景 |
 | 2026-11-19 | 2.1 | **重大更新**：新增「VMware Workspace ONE Access 资产测绘语法与全球分布统计」章节（`app:"Vmware Workspace One Access"` 语法、2201 独立 IP/25930 服务条目、全球 Top 6 国家分布、中国区港台/一线城市分布详情）；新增「关联 CVE-2022-22954 漏洞影响面评估实战」章节（漏洞概况、评估工作流、验证 Payload、优先级研判模型、修复建议）；交叉引用 [[cve-2022-22954-vmware-workspace-one-access-ssti]] 等核心技术页面；分类调整为 program-analysis。 |
+| 2026-11-20 | 2.2 | **重大更新**：新增「实战案例：JSONP 蜜罐检测与识别语法模型」章节（基于归档文章《对全网上一些JSONP蜜罐探索与识别》），系统沉淀 `link_script_url`、`body` 关键词组合、`response` 特征匹配、`NOT favicon` 排除等核心语法模式，详细记录 `getIP` 关联溯源、`jregs.html` C2 上报、`mozRTCPeerConnection` 混淆穿透、伪造 Nginx 默认页、Telegram 组件监测五大实战案例；补充「排除蜜罐」「数据去重」双开关实战策略；更新关联语法矩阵与最佳实践；交叉引用 [[arl-continuous-asset-monitoring-fingerprint-detection]]、[[src-asset-collection-vulnerability-hunting-workflow]] 等蜜罐识别与资产侦察相关页面。 |
 
 ---
 
@@ -427,3 +529,5 @@ flowchart TD
 ## 来源
 
 - [360Quake空间测绘-202011-202304_31](../sources/360Quake空间测绘-202011-202304_31.md)
+- [对全网上一些JSONP蜜罐探索与识别](../sources/对全网上一些JSONP蜜罐探索与识别.md)
+- [360Quake空间测绘-202011-202304_38](../sources/360Quake空间测绘-202011-202304_38.md)

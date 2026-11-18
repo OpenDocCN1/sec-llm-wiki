@@ -891,3 +891,4 @@
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_70 -> quake-asset-discovery-jeecgboot-pentest-case-study.md, 360-quake-search-syntax-usage-tips.md
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_71 -> 360quake-space-mapping-wechat-archive-202011-202304.md
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_72 -> cyberspace-coordinate-system-map-based-operations.md
+## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_73 -> 360quake-space-mapping-wechat-archive-202011-202304.md

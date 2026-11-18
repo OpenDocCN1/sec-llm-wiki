@@ -851,3 +851,4 @@
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_30 -> 360quake-space-mapping-wechat-archive-202011-202304.md, quake-search-syntax-usage-tips.md
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_31 -> cve-2022-22954-vmware-workspace-one-access-ssti.md, quake-search-syntax-usage-tips.md
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_32 -> kubernetes-penetration-testing.md
+## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_33 -> quake-cdn-asset-discovery-capabilities.md, 360quake-space-mapping-wechat-archive-202011-202304.md

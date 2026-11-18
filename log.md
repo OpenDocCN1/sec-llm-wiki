@@ -777,3 +777,4 @@
 ## [2026-11-18] ingest | 301在路上-201508-202208_278 -> wooyun-whitehat-disclosure-motivations.md, white-hat-enterprise-collaboration-guide.md
 ## [2026-11-18] ingest | 301在路上-201508-202208_279 -> wooyun-whitehat-disclosure-motivations.md
 ## [2026-11-18] ingest | 301在路上-201508-202208_280 -> wooyun-gamification-whitehat-culture.md
+## [2026-11-18] ingest | 301在路上-201508-202208_281 -> wooyun-gamification-whitehat-culture.md, 301-zai-lushang-wechat-archive-201508-202208.md

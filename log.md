@@ -803,3 +803,4 @@
 ## [2026-11-18] ingest | 3072-201906-202301_22 -> stack-overflow-fundamentals-tutorial.md, windows-x86-stack-overflow-shellcode-execution.md
 ## [2026-11-18] ingest | 3072-201906-202301_23 -> raspberry-pi-zero-w-badusb.md, badusb-hid-attack-arduino-leonardo.md, 0w1club-hardware-atlas.md
 ## [2026-11-18] ingest | 3072-201906-202301_24 -> 3072-security-team-wechat-archive-201906-202301.md
+## [2026-11-18] ingest | 360-IoT安全-201908-202107_00 -> 360-iot-security-wechat-archive-201908-202107.md

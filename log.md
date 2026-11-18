@@ -805,3 +805,4 @@
 ## [2026-11-18] ingest | 3072-201906-202301_24 -> 3072-security-team-wechat-archive-201906-202301.md
 ## [2026-11-18] ingest | 360-IoT安全-201908-202107_00 -> 360-iot-security-wechat-archive-201908-202107.md
 ## [2026-11-18] ingest | 360-IoT安全-201908-202107_01 -> 0x4d5a-wechat-archive-202103-202209.md
+## [2026-11-18] ingest | 360-IoT安全-201908-202107_02 -> iot-firmware-backdoor-detection-analysis.md

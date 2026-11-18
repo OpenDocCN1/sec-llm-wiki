@@ -862,3 +862,4 @@
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_41 -> quake-cloud-waf-bypass-techniques.md
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_42 -> quake-search-syntax-usage-tips.md
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_43 -> 360quake-space-mapping-wechat-archive-202011-202304.md
+## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_44 -> quake-search-syntax-usage-tips.md, nps-misconfigured-socks-proxy-discovery.md, pocsuite3-vulnerability-testing-framework.md

@@ -560,6 +560,8 @@
 - [[xxe-xml-dtd-fundamentals]] `XXE` `XML` `DTD` `实体引用` `外部实体` `任意文件读取` `漏洞原理` `Web安全` `Blind XXE` `带外数据外带` `UTF-16BE` `协议绕过` `XXEinjiector` `自动化扫描` — 系统梳理 XXE 漏洞利用核心基础与进阶技术：XML 语法树结构、DTD 声明类型、实体引用分类（内部/外部/参数实体）、PCDATA 与 CDATA 差异，及外部实体通过 file/http 等协议实现任意文件读取的攻击原理。深度覆盖外部 DTD 引入自定义攻击、Blind XXE 带外数据外带（日志/文件写入）、UTF-16BE 编码绕过关键字过滤、HTTP 协议禁用时的替代协议绕过、XXE 自动化扫描工具 XXEinjiector 等进阶利用链。
 - [[yso-commons-collections-cc-chain-research]] `YSO` `CommonsCollections` `CC1` `CC5` `Java反序列化` `LazyMap` `Factory` `Transformer` `利用链优化` `版本无关` — 深度研究 YSO Commons Collections CC 链（CC1/CC5），利用 LazyMap.get() 与 Factory 接口替代 Transformer 链式调用，实现版本无关的简化利用链构造
 - [[zig-cc-cross-compilation-guide]] `Zig` `Cross-Compilation` `Go` `CGO` `Build-System` `HackBrowserData` `sqlite3` `Musl` `MinGW` — 详解如何使用 zig cc 替代传统 GCC/Clang 工具链，实现无需安装多套交叉编译器即可完成 Go CGO 项目的多平台构建，以 HackBrowserData 为例演示 Linux/Windows/macOS 及多架构交叉编译全流程。
+- [[zimbra-attack-surface-analysis]] `Zimbra` `CVE-2019-9670` `CVE-2019-9621` `CVE-2022-27925` `XXE` `SSRF` `RCE` `AdminToken` `SOAP API` `LDAP` `360 Quake` `资产测绘` `后渗透` — 深度解析 Zimbra 协同办公套件三大核心漏洞利用链：CVE-2019-9670 XXE 读取配置文件、CVE-2019-9621 代理越权获取 AdminToken、CVE-2022-27925 备份接口任意文件上传 RCE，含 360 Quake 全网资产测绘数据统计分析。
+- [[zimbra-soap-api-post-exploitation]] `Zimbra` `后渗透` `SOAP API` `AdminToken` `CVE-2019-9670` `CVE-2019-9621` `CVE-2022-27925` `XXE` `GetLDAPEntriesRequest` `GetAllAccountsRequest` `密码哈希导出` `账号枚举` `身份伪造` `360 Quake` — 详细记录 Zimbra 协同办公套件后渗透实战技术：利用 CVE-2019-9670 XXE 读取 LDAP 配置、CVE-2019-9621 代理越权获取 AdminToken、CVE-2022-27925 备份接口上传 Webshell，进而通过 SOAP API（GetLDAPEntriesRequest、GetAllAccountsRequest）导出用户密码哈希、枚举全量账号、伪造身份登录读取邮件的完整攻击链。
 
 ## uncategorized
 

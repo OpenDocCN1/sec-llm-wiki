@@ -845,3 +845,4 @@
 ## [2026-11-18] ingest | 360Quake空间测绘-202011-202304_24 -> 360quake-space-mapping-wechat-archive-202011-202304.md
 ## [2026-11-18] ingest | 360Quake空间测绘-202011-202304_25 -> 360quake-space-mapping-wechat-archive-202011-202304.md, quake-search-syntax-usage-tips.md
 ## [2026-11-18] ingest | 360Quake空间测绘-202011-202304_26 -> 360quake-space-mapping-wechat-archive-202011-202304.md, quake-search-syntax-usage-tips.md, http3-quic-protocol-security-analysis.md
+## [2026-11-18] ingest | 360Quake空间测绘-202011-202304_27 -> zimbra-attack-surface-analysis.md, zimbra-soap-api-post-exploitation.md

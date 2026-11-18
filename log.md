@@ -877,3 +877,4 @@
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_56 -> 360quake-space-mapping-wechat-archive-202011-202304.md
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_57 -> 360quake-space-mapping-wechat-archive-202011-202304.md
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_58 -> 360quake-space-mapping-wechat-archive-202011-202304.md
+## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_59 -> 360quake-space-mapping-wechat-archive-202011-202304.md, quake-cdn-asset-discovery-capabilities.md, quake-search-syntax-usage-tips.md

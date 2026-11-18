@@ -787,3 +787,4 @@
 ## [2026-11-18] ingest | 3072-201906-202301_06 -> security-career-development-guide.md, cybersecurity-training-resources-guide.md
 ## [2026-11-18] ingest | 3072-201906-202301_07 -> threat-attribution-tracing-techniques.md
 ## [2026-11-18] ingest | 3072-201906-202301_08 -> shellcode-analysis-techniques.md
+## [2026-11-18] ingest | 3072-201906-202301_09 -> vulnerability-mining-recon-aiqicha-fofa.md, info-gathering-tools-collection.md, jdwp-debug-port-exploitation.md

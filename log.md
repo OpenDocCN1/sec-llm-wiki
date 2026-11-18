@@ -858,3 +858,4 @@
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_37 -> 360-quake-extended-threat-intelligence-application.md, bazarloader-conti-ransomware-technical-analysis.md
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_38 -> quake-search-syntax-usage-tips.md, jsonp-honeypot-detection.md
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_39 -> quake-city-asset-mapping-regulatory.md
+## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_40 -> quake-search-syntax-usage-tips.md

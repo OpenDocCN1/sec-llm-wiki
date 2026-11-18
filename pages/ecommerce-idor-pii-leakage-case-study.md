@@ -1,159 +1,215 @@
 ---
-title: 电商平台 IDOR 漏洞导致订单 PII 泄露引发精准诈骗攻击链复盘
-description: 复盘某电商平台因订单详情接口存在 IDOR（不安全直接对象引用）漏洞，导致用户姓名、电话、地址、发票信息等核心 PII 批量泄露，进而被黑产利用实施精准诈骗电话的完整攻击链。涵盖漏洞成因、利用验证、危害放大路径及修复对策。
+title: 电商隐藏JSON接口IDOR结合CSRF Token泄露实现任意地址修改案例
+description: 复盘某电商平台隐藏结账接口存在 IDOR（不安全直接对象引用）漏洞，攻击者通过遍历 customer_id 越权读取任意用户地址信息，并利用响应中泄露的
+  CSRF Token 绕过防护实现任意用户收货地址修改的完整攻击链。涵盖漏洞发现过程、利用链构造、CSRF Token 泄露放大危害及修复对策。
 category: program-analysis
 tags:
 - IDOR
-- PII泄露
+- CSRF Token泄露
 - 电商安全
 - 业务逻辑漏洞
-- 精准诈骗
 - 越权访问
 - 水平越权
-- 攻击链复盘
-date: '2016-01-22'
-updated: '2026-11-17'
+- JSON接口
+- 隐藏接口
+- 攻击链复现
+date: '2019-08-15'
+updated: '2026-11-18'
 ---
 ## 概述
 
-本页面记录一起真实案例：白帽子黑客（文中称"小A")在某知名企业实体店购买家电后，频繁接到来自 `+4008365365` 的精准诈骗电话。通过安全排查，发现该企业电商平台订单详情接口存在 **IDOR（不安全直接对象引用）** 漏洞，攻击者仅需遍历数字型 `omsOrderId` 参数即可批量枚举所有用户订单详情，获取姓名、联系电话、收货地址、发票信息、订单金额等完整 PII（个人可识别信息）。该漏洞属于典型的**水平越权**与**业务逻辑缺陷**，是电商、物流、金融等强业务系统中高发的信息泄露根因之一。
+本页面记录一起真实漏洞挖掘案例：某电商平台在结账流程中存在一个**隐藏的 JSON 接口**（`/checkout/adv/address/view`），该接口仅校验 Cookie 中的 `ud` 参数是否存在而不验证其内容，且完全依赖 `customer_id` 参数标识用户身份，导致攻击者可遍历 `customer_id` 实现**水平越权**读取任意用户收货地址。更严重的是，接口响应中直接返回了 **CSRF Token**，攻击者利用该 Token 绕过地址编辑接口的 CSRF 保护，实现**任意用户收货地址修改**。
 
-> **核心结论**：缺乏访问控制检查的业务标识符（订单号、用户ID、单据号）直接拼接在 URL 参数中，配合可预测的数字序列，构成最经典的 IDOR 攻击面。黑产通过自动化脚本批量采集 PII，再结合社工话术实施“精准诈骗”，形成“漏洞挖掘→数据采集→画像构建→定向欺诈”完整黑灰产链条。
+> **核心结论**：隐藏接口往往因开发疏忽缺乏完整鉴权逻辑，且敏感 Token 在读取接口中泄露，形成“IDOR 读取 → Token 泄露 → CSRF 绕过 → 任意写入”的完整利用链。此类漏洞在电商、金融等多接口协作业务场景中高发。
 
 ## 攻击链完整复现
 
-### 触发场景：实体店隐性注册与异常骚扰
+### 业务背景与接口分布
 
-- 小A 在实体店购买大电器，店员未经同意将其个人信息录入电商平台并注册账号，小A 甚至不知密码，只能通过“找回密码”重置登录。
-- 购买后 1 个多月内，小A 接到 **三波** 来自 `+4008365365` 的诈骗电话，骗子精准掌握其购买商品、金额、收货地址等私密信息。
-- 百度搜索该号码可见大量受害者投诉，疑似大规模数据泄露后的统一外呼作业。
-
-### 漏洞发现：订单详情接口无鉴权校验
-
-**正常访问路径**  
-用户登录后访问订单中心：
+该电商站点（文中代称 `redacted.com`）采用基于 Cookie 的身份认证授权机制，Cookie 包含关键字段：
 ```
-http://www.***.com/webapp/wcs/stores/servlet/MyOrder?storeId=100**&catalogId=100**&otherOrder=1
+ud=XXXXXXX; c=CUSTOMER_ID; XSSRF-TOKEN=XXXXXXXX; sessid=XXXXXXXXXX;
 ```
-点击“查看详情”跳转至详情页，包含订单时间、收货人姓名、联系电话、收货地址、支付配送方式、发票信息、订单金额等完整字段。
 
-**漏洞接口**  
-通过抓包/观察 URL 发现详情页实际请求：
-```
-http://member.***.com/emall/queryLineOrderDetail?omsOrderId=0002****31109
-```
-- `omsOrderId` 为纯数字、可枚举、无任何签名/Token/会话绑定校验。
-- 直接修改数字参数，即可越权查看**任意用户**的订单详情（水平越权）。
+用户修改收货地址的两个入口：
+1. **显性接口**：用户个人资料页面 `https://www.redacted.com/profile/address` —— 开发加固较严，未发现可利用点。
+2. **隐藏 JSON 接口**：结账最后步骤 `https://www.redacted.com/checkout/adv/address/view` —— 核心漏洞点，前端不可见，需抓包/代码审计发现。
 
-**验证样例（文中截图）**  
-| omsOrderId 样例 | 泄露字段 |
-|----------------|----------|
-| `0002****31109` | 姓名、电话、地址、发票抬头、金额 |
-| `00027***1219`  | 同上 |
-| `00027***19`    | 同上 |
-
-### 规模化利用：脚本化批量采集
-
-攻击者编写简单爬虫脚本，遍历 `omsOrderId` 数字空间（如 `000200000000` ~ `000299999999`），即可：
-- 批量下载全量订单 PII 数据库
-- 按地区、商品、金额等维度建立“精准画像库”
-- 供诈骗团伙按话术分类外呼（如“家电安装”、“售后维修”、“退换货退款”等场景）
-
-> **关联技术**：此类枚举攻击常结合 [[api-business-logic-phone-enumeration|注册校验接口手机号枚举]]、[[xd-security-logic-vulnerability-notes-day33-36|AuthCheck/IDOR 自动化检测工具链]] 实现规模化采集。
-
-### 危害放大：从数据泄露到精准诈骗
+### 漏洞利用四阶段
 
 ```mermaid
 flowchart LR
-    A[IDOR 漏洞\n遍历 omsOrderId] --> B[批量获取订单 PII\n姓名/电话/地址/发票/金额]
-    B --> C[黑产清洗/标签化\n按商品/地区/金额分层]
-    C --> D[外呼系统导入\n精准话术匹配]
-    D --> E[精准诈骗电话\n冒充售后/物流/客服]
-    E --> F[受害者信任度高\n转账/验证码/安装远控]
-    F --> G[资金损失/二次授权泄露]
+    A[发现隐藏JSON接口\n/checkout/adv/address/view] --> B[遍历customer_id\n越权读取地址信息]
+    B --> C[响应中泄露CSRF_Token]
+    C --> D[携带Token调用编辑接口\n实现任意地址修改]
 ```
 
-- **信任度构建**：骗子开口即报订单编号、商品型号、收货地址、发票抬头，极易获得受害者信任。
-- **后续利用**：诱导安装远控（TeamViewer/ToDesk）、窃取短信验证码、诱导转账至“安全账户”、甚至结合 [[sim-swap-attack-case-study-alipay-bank-theft|SIM Swap 补卡攻击]] 劫持手机号完成全链路账户接管。
+#### 1️⃣ 接口探测与鉴权缺陷确认
+
+- 正常请求携带完整 Cookie 访问 `/checkout/adv/address/view` 返回当前用户地址列表。
+- **关键发现**：省略 `sessid` 和 `XSSRF-TOKEN` 后，服务器仍视为合法请求并返回数据。
+- 仅校验 `ud` 参数**存在性**，不校验**有效性/归属性**。
+- `customer_id`（即 Cookie 中的 `c` 参数）直接作为查询标识，**无会话绑定校验**。
+
+#### 2️⃣ IDOR 越权读取（水平越权）
+
+攻击者构造请求：
+```http
+GET /checkout/adv/address/view HTTP/1.1
+Host: www.redacted.com
+Cookie: ud=anything; c=VICTIM_CUSTOMER_ID
+```
+- 将 `c` 修改为目标受害者的 `customer_id`（可通过遍历、推测、其他泄露接口获取）。
+- 服务器直接返回受害者的完整地址信息（姓名、电话、详细地址、默认标记等）。
+- **响应示例**（JSON 格式）：
+```json
+{
+  "addresses": [
+    {
+      "id": "12345",
+      "firstName": "John",
+      "lastName": "Doe",
+      "phone": "13800138000",
+      "addressLine1": "某市某区某街道123号",
+      "city": "北京",
+      "postalCode": "100000",
+      "country": "CN",
+      "isDefault": true,
+      "csrf_token": "a1b2c3d4e5f6g7h8"  // 关键泄露点
+    }
+  ]
+}
+```
+
+#### 3️⃣ CSRF Token 泄露放大危害
+
+- 地址编辑/更新功能（`/checkout/adv/address/edit` 或类似）通过 **POST 请求体携带 `csrf_token`** 进行校验，而非 Cookie。
+- 读取接口将本应仅用于写入操作的 CSRF Token 直接回显，导致攻击者获取受害者的有效 Token。
+
+#### 4️⃣ 任意地址修改（IDOR + CSRF Bypass → 写入越权）
+
+攻击者构造恶意 POST 请求：
+```http
+POST /checkout/adv/address/edit HTTP/1.1
+Host: www.redacted.com
+Cookie: ud=anything; c=VICTIM_CUSTOMER_ID
+Content-Type: application/json
+
+{
+  "addressId": "12345",
+  "firstName": "Attacker",
+  "lastName": "Controlled",
+  "phone": "13900000000",
+  "addressLine1": "恶意收货地址，用于拦截货物/诈骗",
+  "city": "上海",
+  "postalCode": "200000",
+  "country": "CN",
+  "csrf_token": "a1b2c3d4e5f6g7h8"  // 从读取接口获取
+}
+```
+- 服务器校验 `csrf_token` 通过，更新受害者地址记录。
+- **后果**：攻击者可将受害者后续订单商品重定向至自身地址，或配合社工话术实施“换货/退款/售后”精准诈骗。
 
 ## 漏洞成因深度剖析
 
 | 维度 | 说明 |
 |------|------|
-| **根因分类** | CWE-639: Authorization Bypass Through User-Controlled Key (IDOR) / 水平越权 |
-| **代码层面** | Controller 直接使用请求参数 `omsOrderId` 查询数据库，未校验 `当前登录用户ID == 订单归属用户ID` |
-| **架构层面** | 订单号采用纯数字自增/规则生成，可预测性强；缺乏全局访问控制中间件（如 Spring Security `@PreAuthorize`、Shiro 权限注解、Laravel Policy 等） |
-| **业务层面** | 实体店导购“代注册”账号，用户不知情、无法及时开启 MFA/修改密码、无法感知数据流向，扩大受害面 |
-| **检测盲区** | 业务接口常被扫描器忽略（需登录态、参数语义不明显）、WAF 规则难覆盖业务逻辑越权、日志审计缺乏“同一用户短时大量遍历订单ID”关联规则 |
+| **根因分类** | CWE-639 (IDOR) + CWE-352 (CSRF) + CWE-200 (敏感信息泄露) |
+| **代码层面** | 1. Controller 直接使用请求参数 `customer_id` 查询数据库，未校验 `当前会话用户ID == 请求customer_id`<br>2. 读取接口序列化返回领域对象时，未过滤 `csrf_token` 等内部凭证字段<br>3. 编辑接口仅校验 `csrf_token` 有效性，未二次校验资源归属 |
+| **架构层面** | 1. 隐藏接口缺乏统一权限拦截器（如 Spring `@PreAuthorize`、Laravel Policy）保护<br>2. CSRF Token 生成与校验逻辑分离，读取接口误将写入凭证暴露<br>3. 会话标识 `ud` 仅做存在性检查，未绑定用户身份 |
+| **业务层面** | 结账流程多接口协作（查看→编辑→保存），开发重功能轻鉴权，隐藏接口易成盲区 |
+| **检测盲区** | 1. 自动化扫描器难触发需登录态+特定业务流程的隐藏接口<br>2. WAF 规则难覆盖业务逻辑层面的越权+Token泄露组合<br>3. 日志缺乏“同一会话短时遍历 customer_id + 后续写入操作”关联分析 |
 
-> **同类缺陷模式**：见 [[logic-vulnerability-password-reset-audit#越权绑定修改绑定|密码重置越权绑定]]、[[xd-security-logic-vulnerability-notes-day33-36#水平越权与垂直越权|水平/垂直越权检测方法论]]、[[automotive-insurance-pii-leakage-case-study|车险报价系统仅凭车牌号查询车架号/身份证号]]。
+> **同类缺陷模式**：见 [[xd-security-logic-vulnerability-notes-day33-36#水平越权与垂直越权|水平/垂直越权检测方法论]]、[[logic-vulnerability-password-reset-audit#越权绑定修改绑定|密码重置越权绑定]]、[[api-business-logic-phone-enumeration|注册校验接口手机号枚举]]。
 
 ## 修复与防御对策
 
 ### 代码层强制访问控制（核心修复）
 
 ```java
-// 伪代码示例：Spring Boot + Spring Security
-@GetMapping("/emall/queryLineOrderDetail")
-public Result<OrderDetailVO> detail(@RequestParam String omsOrderId) {
+// 伪代码：Spring Boot 统一鉴权切面示例
+@GetMapping("/checkout/adv/address/view")
+public Result<List<AddressVO>> listAddresses(@RequestParam(required = false) Long customerId) {
+    Long currentUserId = SecurityContextHolder.getCurrentUserId(); // 从会话/Token 解析
+    // 1. 若未传 customerId 或传值非当前用户，强制纠正为当前用户
+    Long targetUserId = (customerId != null && customerId.equals(currentUserId)) ? customerId : currentUserId;
+    // 2. 服务层再次校验归属
+    List<Address> addresses = addressService.listByUserId(targetUserId);
+    // 3. 响应 DTO 转换时显式排除 csrf_token 等敏感字段
+    return Result.success(addressConverter.toVOList(addresses));
+}
+
+@PostMapping("/checkout/adv/address/edit")
+public Result<Void> editAddress(@RequestBody AddressEditDTO dto) {
     Long currentUserId = SecurityContextHolder.getCurrentUserId();
-    Order order = orderService.getByOmsOrderId(omsOrderId);
-    // 关键：归属校验
-    if (!order.getUserId().equals(currentUserId)) {
-        throw new AccessDeniedException("无权访问该订单");
+    Address address = addressService.getById(dto.getAddressId());
+    // 关键：双重校验 Token + 归属
+    if (!csrfTokenService.validate(dto.getCsrfToken(), currentUserId)) {
+        throw new InvalidCsrfTokenException();
     }
-    return Result.success(orderConverter.toVO(order));
+    if (!address.getUserId().equals(currentUserId)) {
+        throw new AccessDeniedException("无权修改该地址");
+    }
+    addressService.update(dto);
+    return Result.success();
 }
 ```
 
-- **必须**在服务端校验“资源归属主体 == 当前认证主体”，不可仅依赖前端隐藏/禁用按钮。
-- 引入**统一权限校验框架**（如 Sa-Token、Casbin、Spring Security ACL），避免分散在各 Controller 导致漏改。
+- **原则**：所有资源操作接口必须在服务端校验“资源归属主体 == 当前认证主体”，不可依赖前端隐藏参数或仅校验 Token。
+- **统一框架**：引入 Sa-Token、Casbin、Spring Security ACL 等集中式权限模型，避免分散在各 Controller 导致漏改。
 
-### 业务标识符去可预测化
+### CSRF Token 管理规范
 
-| 策略 | 适用场景 | 备注 |
-|------|----------|------|
-| UUID / Snowflake ID / NanoID | 订单号、用户ID、单据号 | 替代自增数字，消除枚举可能性 |
-| HMAC-SHA256(key, orderId) 作为外部暴露 ID | 需保持数字特性的场景 | 验证时重新计算 HMAC 校验，拒绝篡改 |
-| 引用令牌 | 短链接、分享页、邮件跳转 | 一次性/有时效/绑定会话，用完即弃 |
+| 问题 | 修正措施 |
+|------|----------|
+| 读取接口泄露写入 Token | **读取接口绝不返回 CSRF Token**；Token 仅通过专用端点（如 `/api/csrf-token`）或页面渲染时植入，且绑定会话、单次/短时效 |
+| Token 校验与归属校验分离 | **合并校验**：先验证 Token 有效性并解析出用户身份，再校验资源归属，形成原子操作 |
+| 无状态 Token 可被重放 | 引入 **SameSite=Strict/Lax Cookie**、**双重提交模式**（Header+Body）、或 **HMAC 签名绑定请求上下文**（URL、Method、Body Hash） |
 
-### 纵深防御体系
+### 业务标识符去可预测化与隐藏接口治理
 
-| 层级 | 措施 | 工具/参考 |
-|------|------|-----------|
-| **网关/WAF** | 限制单 IP/用户 分钟级访问订单详情接口频次；识别连续数字遍历模式 | ModSecurity 自定义规则、OpenResty Lua 阶段限流 |
-| **应用层** | 关键敏感接口强制二次鉴权（短信/邮件/支付密码）；审计日志记录 `userId, omsOrderId, UA, IP` | [[xd-security-incident-response-notes|应急响应日志审计规范]] |
-| **数据层** | PII 字段加密存储（AES-GCM/国密 SM4）；脱敏回显（手机中四位、身份证前六后四） | [[api-business-logic-phone-enumeration#脱敏回显|脱敏回显最佳实践]] |
-| **运营层** | 实体店代注册需用户现场扫码授权/短信验证；账号创建即推送“登录提醒/绑定 MFA”引导 | 合规参考《个保法》《网络安全法》 |
+| 策略 | 适用场景 |
+|------|----------|
+| UUID / Snowflake ID 替代自增数字 ID | 订单号、用户ID、地址ID、单据号等外部暴露标识 |
+| HMAC-SHA256(key, resourceId) 作为外部引用 ID | 需保持数字特性的场景，验证时重新计算校验 |
+| 引用令牌 | 邮件/短信跳转、分享页、第三方回调，一次性/有时效/绑定会话 |
+| **隐藏接口清单化管理** | 定期梳理所有非前端直链接口（API、AJAX、WebHook），纳入权限扫描、代码审计、红队测试范围 |
 
-### 事后溯源与应急响应
+### 纵深监测与应急响应
 
-1. **日志回溯**：检索访问日志中 `queryLineOrderDetail` 接口的高频 IP、User-Agent、Referer，定位采集脚本特征。
-2. **影响评估**：统计被遍历的 `omsOrderId` 范围，核算泄露用户数、字段敏感度，依法履行《数据安全法》通报义务。
-3. **黑产打击**：提取外呼号码 `+4008365365`、话术录音、落地页域名，配合公安/反诈中心溯源上游数据买卖链条。
-4. **整改验收**：灰度发布修复版本，运行自动化 IDOR 扫描（AuthCheck、Burp Suite Autorize 插件），红队复测验证无绕过。
-
-> **实战参考**：[[security-incident-response-webshell-case-study|Webshell 应急响应六阶段标准化流程]]、[[threat-attribution-tracing-techniques|威胁溯源技术体系]]。
+| 层级 | 措施 | 参考工具/规范 |
+|------|------|---------------|
+| **网关/WAF** | 限制单用户/IP 分钟级访问隐藏接口频次；识别连续数字遍历 `customer_id` 模式 | ModSecurity 自定义规则、OpenResty Lua 阶段限流 |
+| **应用层** | 关键写入接口强制二次鉴权（短信/支付密码/设备指纹）；审计日志记录 `userId, resourceId, operation, UA, IP, csrfTokenHash` | [[xd-security-incident-response-notes|应急响应日志审计规范]] |
+| **数据层** | PII 字段加密存储（AES-GCM/SM4）；脱敏回显（手机中四位、地址模糊化） | [[api-business-logic-phone-enumeration#脱敏回显|脱敏回显最佳实践]] |
+| **事后溯源** | 1. 检索访问日志中隐藏接口高频 IP/UA/Referer<br>2. 关联写入操作日志定位攻击会话<br>3. 统计受影响用户数、字段敏感度，依法通报<br>4. 灰度发布修复版，运行自动化 IDOR 扫描（Burp Autorize、AuthCheck）复测 | [[threat-attribution-tracing-techniques|威胁溯源技术体系]]、[[security-incident-response-webshell-case-study|Webshell 应急响应六阶段流程]] |
 
 ## 关联知识页面交叉引用
 
 | 页面 | 关联点 |
 |------|--------|
-| [[xd-security-logic-vulnerability-notes-day33-36]] | IDOR/水平越权/垂直越权核心定义、检测工具链、Burp Autorize 实战 |
+| [[xd-security-logic-vulnerability-notes-day33-36]] | IDOR/水平越权/垂直越权核心定义、Burp Autorize/AuthCheck 实战检测工具链 |
 | [[logic-vulnerability-password-reset-audit]] | 逻辑漏洞六大模式中的“越权绑定/修改绑定”、代码级成因与修复 |
-| [[automotive-insurance-pii-leakage-case-study]] | 同类“业务标识符可预测+无鉴权”导致核心 PII 批量泄露的车联网案例 |
-| [[boarding-pass-social-media-leakage-risk]] | 社交媒体晒单导致电子客票号泄露→自助值机系统越权的攻击链对比 |
-| [[api-business-logic-phone-enumeration]] | 注册/登录/找回接口配合脱敏回显的手机号枚举攻击面与修复 |
-| [[supply-chain-attack-fundamentals]] | 第三方平台/实体店代操作引入的供应链数据流转风险 |
-| [[sim-swap-attack-case-study-alipay-bank-theft]] | PII 泄露后结合 SIM Swap 实施账户接管的下游利用链 |
-| [[301-zai-lushang-wechat-archive-201508-202208]] | 文章来源归档索引，含 301在路上更多电商安全、供应链安全历史文章 |
+| [[api-business-logic-phone-enumeration]] | 注册/登录/找回接口配合脱敏回显的枚举攻击面与修复 |
+| [[cookie-security-fundamentals]] | Cookie 结构、SameSite、HttpOnly、Secure 等属性对会话劫持/CSRF 的缓解作用 |
+| [[csrf-ssrf-rce-notes-day29-30]] | CSRF 原理、Pikachu 靶场 GET/POST 型实战、社工诱导嵌入恶意表单自动提交攻击链 |
+| [[supply-chain-attack-fundamentals]] | 隐藏接口常由第三方支付/物流 SDK 引入，供应链组件权限边界模糊风险 |
+| [[ecommerce-idor-pii-leakage-case-study]] | 同类电商 IDOR 导致 PII 批量泄露进而引发精准诈骗的完整攻击链对比 |
+| [[301-zai-lushang-wechat-archive-201508-202208]] | 文章来源归档索引，含 301在路上更多电商安全、业务逻辑漏洞历史文章 |
 
 ## 结语
 
-本案例展示了**“一个可遍历的数字参数 + 缺失的归属校验”**如何在真实业务中演变为**规模化 PII 泄露 → 精准诈骗 → 资金损失**的完整攻击链。电商、物流、金融、医疗、政务等强业务系统均面临同类风险。防御的关键在于：**架构层强制统一访问控制、标识符去可预测化、纵深监测与事后溯源闭环**——而非事后修补单个接口。
+本案例揭示了**“隐藏接口鉴权缺失 + 敏感凭证误回显”**这一经典组合拳如何将低危 IDOR 放大为高危任意写入漏洞。电商、金融、物流等多接口协作业务系统中，隐藏 JSON 接口、内部 RPC 接口、WebHook 回调接口均面临同类风险。防御的关键在于：
 
-> **一句话摘要**：IDOR 不是“低危漏洞”，它是黑产低成本获取高价值 PII 的**主干道**；堵住它，需从“代码强校验、ID 去枚举化、日志可溯源、运营可合规”四个维度同时发力。
+1. **架构层**：统一权限模型守住资源访问入口，消除“开发自行判断”的随意性。
+2. **数据层**：响应 DTO 显式定义输出字段，杜绝领域对象直接序列化泄露内部凭证。
+3. **流程层**：CSRF Token 仅用于写入、绑定会话、单次使用、不出现在读取响应中。
+4. **运营层**：隐藏接口纳入资产清单，定期自动化扫描 + 红队实战复测，形成闭环。
+
+> **一句话摘要**：IDOR 不是终点，Token 泄露才是放大器；堵住“读取接口吐写入凭证”，需从“代码强校验、DTO 白名单、Token 单向流、日志可溯源”四个维度同时发力。
 
 ## 来源
 
-- [301在路上-201508-202208_222](../sources/301在路上-201508-202208_222.md)
+- 301在路上微信公众号归档文章《web漏洞挖掘tips 210813-210819》
+- 原文链接：http://mp.weixin.qq.com/s?__biz=MzU4OTk0NDMzOA==&mid=2247483870&idx=1&sn=65ae935b16df4e6e28de2fd04b2124a9
+- [3072-201906-202301_10](../sources/3072-201906-202301_10.md)

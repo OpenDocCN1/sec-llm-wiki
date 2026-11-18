@@ -901,3 +901,4 @@
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_81 -> cobalt-strike-beacon-staging-server-quake-scanning.md, 360-quake-wechat-archive-202011-202304.md
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_82 -> 360quake-space-mapping-wechat-archive-202011-202304.md, quake-city-asset-mapping-regulatory.md, 360-quake-v4.2-release-features.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_000 -> 360-cert-wechat-archive-201408-202303.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_001 -> 360-infosec-department-recruitment-2023.md

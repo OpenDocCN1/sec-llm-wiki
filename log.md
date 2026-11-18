@@ -773,3 +773,4 @@
 ## [2026-11-18] ingest | 301在路上-201508-202208_274 -> github-code-leakage-incident-response.md
 ## [2026-11-18] ingest | 301在路上-201508-202208_275 -> android-sms-trojan-analysis-case-study.md
 ## [2026-11-18] ingest | 301在路上-201508-202208_276 -> supply-chain-attack-fundamentals.md
+## [2026-11-18] ingest | 301在路上-201508-202208_277 -> wooyun-2015-p2p-security-vulnerability-report.md, internet-finance-p2p-security-risk-analysis.md, wooyun-2015-annual-security-report.md

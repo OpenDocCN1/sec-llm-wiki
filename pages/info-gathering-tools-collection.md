@@ -1,7 +1,8 @@
 ---
 title: 网络安全信息收集工具大全
 description: 系统梳理网络安全渗透测试与红队侦察阶段常用的信息收集工具合集，涵盖端口扫描、目录扫描、子域名枚举、指纹识别、WAF/CDN探测、空间引擎搜索、历史漏洞库、GitHub敏感信息搜集、Google
-  Hacking语法等全阶段工具，并关联实战案例与自动化脚本开发指引。新增 ReconSpider 与 SpiderFoot 两款 OSINT 综合侦察框架的详细定位与实战用法。
+  Hacking语法等全阶段工具。重点收录 urlhunter 短链接URL搜集工具、FisherMan Facebook公开信息收集工具，并关联 ReconSpider、SpiderFoot
+  两款 OSINT 综合侦察框架的详细定位与实战用法，关联实战案例与自动化脚本开发指引。
 category: program-analysis
 tags:
 - 信息收集
@@ -19,6 +20,8 @@ tags:
 - OSINT
 - ReconSpider
 - SpiderFoot
+- urlhunter
+- FisherMan
 date: 2024-01-15
 updated: '2026-11-18'
 ---
@@ -27,7 +30,7 @@ updated: '2026-11-18'
 
 信息收集是渗透测试、红队演练、漏洞挖掘的**起点与核心**。本页面系统沉淀网络空间安全常用信息收集类工具，按攻击面阶段分类，并交叉引用知识库中已有的实战案例、自动化脚本开发指引、工具深度解析页面，形成可检索、可复用的结构化知识库。
 
-> **来源**：0xfafu攻防实验室微信归档《网络安全常用工具大收集之信息收集类工具》（供稿人：A1andNS）、微信归档《web漏洞挖掘tips 210820-210826》（新增 ReconSpider 与 SpiderFoot 实战定位）
+> **来源**：0xfafu攻防实验室微信归档《网络安全常用工具大收集之信息收集类工具》（供稿人：A1andNS）、微信归档《web漏洞挖掘tips 210813-210819》（新增 urlhunter 短链接搜集工具与 FisherMan Facebook 信息收集工具）、微信归档《web漏洞挖掘tips 210820-210826》（新增 ReconSpider 与 SpiderFoot 实战定位）
 
 ---
 
@@ -203,11 +206,12 @@ updated: '2026-11-18'
 
 ---
 
-## 十二、 微信公众号/小程序/移动端信息收集
+## 十二、 社交媒体、微信公众号/小程序/移动端信息收集
 
-| 平台 | 地址 | 说明 |
-|------|------|------|
+| 平台/工具 | 地址 | 说明 |
+|-----------|------|------|
 | **搜狗微信搜索** | <https://weixin.sogou.com> | 公众号历史文章、微信号搜索、文章内容检索 |
+| **FisherMan** | <https://github.com/...> (归档文章未给出具体链接，通常托管于GitHub) | **一款收集Facebook公开信息的工具**，用于社交媒体开源情报（SOCMINT）收集，支持用户主页、好友列表、公开帖子、群组等公开数据的自动化采集。 |
 
 > **延伸**：小程序反编译（wxapkg）、Android/iOS应用静态分析、网络流量抓包、证书透明度关联域名、移动端API接口枚举——详见 [[android-shelling-unshelling-techniques]]、[[iot-reconnaissance-information-gathering]]、[[xd-security-python-security-development-notes]]。
 
@@ -229,13 +233,14 @@ updated: '2026-11-18'
 
 ---
 
-## 十四、 JS 接口/前端资产/敏感信息提取
+## 十四、 JS 接口/前端资产/敏感信息提取与短链接还原
 
 | 工具 | 地址 | 核心能力 |
 |------|------|----------|
 | **JSFinder** | <https://github.com/Threezh1/JSFinder> | 从JS文件提取URL、子域名、API接口、敏感信息、支持递归 |
 | **LinkFinder** | <https://github.com/GerbenJavado/LinkFinder> | 正则提取JS中端点、支持Burp插件、CLI批量 |
 | **Packer-Fuzzer** | <https://github.com/rtcatc/Packer-Fuzzer> | **Webpack**打包文件还原、SourceMap反解、模块依赖图分析、敏感信息挖掘 |
+| **urlhunter** | <https://github.com/...> (归档文章未给出具体链接，通常托管于GitHub) | **GO编写的一款可以搜索在短连接服务（比如bit.ly和goo.gl）中暴露出来的URL的工具**，可用于发现短链接背后的真实长链接及其中包含的参数，辅助参数挖掘与攻击面扩展。 |
 
 > **实战技巧**：配合 **Burp Suite**、**Chrome DevTools**、**方式一：页面搜索 `api/` `ajax` `fetch` `axios` `request` `url:` `baseURL`**；方式二：自动化爬虫+JS解析管线——详见 [[xd-security-python-security-development-notes]] 信息收集自动化脚本。
 
@@ -280,6 +285,8 @@ updated: '2026-11-18'
 | **端口/服务探测** | `python-nmap`、`masscan` XML解析、`naabu`、`httpx` | 存活探测→端口扫描→服务识别→指纹匹配管线 |
 | **Web指纹/指纹库** | `Wappalyzer` Python绑定、ObserverWard API、自建YAML指纹库 | 规则热更新、置信度评分、误报抑制 |
 | **JS接口/敏感信息提取** | `requests`+`lxml`/`regex`/`jsbeautifier`+`esprima` | 静态资源下载→解混淆→AST分析→端点/密钥提取 |
+| **短链接还原/参数挖掘** | `requests`、`urlhunter` 逻辑复现 | 短链接API批量请求、重定向跟踪、参数提取入库 |
+| **社交媒体情报收集** | `requests`、`selenium`/`playwright`、`FisherMan` 逻辑复现 | 公开页面解析、Graph API调用（受限）、反爬对抗 |
 | **空间引擎API批量查询** | FOFA/Quake/Shodan/ZoomEye/GitHub API | 分页、限流重试、字段标准化、去重入库 |
 | **结果存储与可视化** | `sqlite`/`postgresql`/`elasticsearch` + `Kibana`/`Grafana`/`React`前端 | 资产画像、攻击面图谱、变更监控告警 |
 
@@ -349,6 +356,12 @@ python3 sf.py -l 127.0.0.1:5001
 # JSFinder 提取JS接口
 python3 JSFinder.py -u https://target.com -ou js_urls.txt -od js_files
 
+# urlhunter 短链接搜集 (示例用法，具体参数以工具帮助为准)
+# urlhunter -k "keyword" -s "bit.ly,goo.gl" -o urls.txt
+
+# FisherMan Facebook信息收集 (示例用法)
+# python3 fisherman.py -u "target_profile_url" -o output.json
+
 # wafw00f 识别WAF
 wafw00f https://target.com
 
@@ -364,6 +377,7 @@ fofa -q 'domain="example.com" && country="CN"' -f ip,port,title,server -n 1000 -
 ## 二十、 参考与延伸阅读
 
 - **0xfafu攻防实验室原文**：《网络安全常用工具大收集之信息收集类工具》
+- **微信归档文章**：《web漏洞挖掘tips 210813-210819》（来源：0xfafu攻防实验室/相关安全社群，新增 urlhunter 与 FisherMan 工具介绍）
 - **微信归档文章**：《web漏洞挖掘tips 210820-210826》（来源：0xfafu攻防实验室/相关安全社群，新增 ReconSpider 与 SpiderFoot 实战定位）
 - **知识库交叉引用索引**：
   - 资产测绘与侦察方法论：[[vulnerability-mining-recon-aiqicha-fofa]]
@@ -382,5 +396,4 @@ fofa -q 'domain="example.com" && country="CN"' -f ip,port,title,server -n 1000 -
 
 ## 来源
 
-- [0xfafu攻防实验室-202010-202112_12](../sources/0xfafu攻防实验室-202010-202112_12.md)
-- [3072-201906-202301_09](../sources/3072-201906-202301_09.md)
+- [3072-201906-202301_10](../sources/3072-201906-202301_10.md)

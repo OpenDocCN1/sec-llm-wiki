@@ -791,3 +791,4 @@
 ## [2026-11-18] ingest | 3072-201906-202301_10 -> jwt漏洞原理与实战利用.md, ecommerce-idor-pii-leakage-case-study.md, info-gathering-tools-collection.md
 ## [2026-11-18] ingest | 3072-201906-202301_11 -> security-writeup-digest-curation-practices.md
 ## [2026-11-18] ingest | 3072-201906-202301_12 -> aspnet-cookieless-xss.md, http-403-bypass-trailing-slash.md, info-gathering-tools-collection.md
+## [2026-11-18] ingest | 3072-201906-202301_13 -> tls-anti-debugging-techniques.md

@@ -785,3 +785,4 @@
 ## [2026-11-18] ingest | 3072-201906-202301_04 -> windows-cryptapi-malware-shellcode-decryption.md
 ## [2026-11-18] ingest | 3072-201906-202301_05 -> cobalt-strike-powershell-stager-analysis.md
 ## [2026-11-18] ingest | 3072-201906-202301_06 -> security-career-development-guide.md, cybersecurity-training-resources-guide.md
+## [2026-11-18] ingest | 3072-201906-202301_07 -> threat-attribution-tracing-techniques.md

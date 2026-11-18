@@ -2,7 +2,7 @@
 title: 基于360 Quake的Cobalt Strike Team Server指纹识别、认证协议分析与全网扫描实战
 description: 深度解析Cobalt Strike Team Server客户端与服务端交互协议，通过认证流程逆向提取指纹特征，实现会话表提取与受控主机IP溯源，结合360
   Quake网络空间测绘引擎开展全网资产发现与威胁情报生产实战。
-category: program-analysis
+category: ai-security
 tags:
 - Cobalt Strike
 - Team Server
@@ -318,4 +318,4 @@ flowchart TB
 
 ## 来源
 
-- [360Quake空间测绘-202011-202304_63](../sources/360Quake空间测绘-202011-202304_63.md)
+- [360Quake空间测绘-202011-202304_68](../sources/360Quake空间测绘-202011-202304_68.md)

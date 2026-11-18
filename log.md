@@ -782,3 +782,4 @@
 ## [2026-11-18] ingest | 3072-201906-202301_01 -> confucius-apt-sample-analysis.md
 ## [2026-11-18] ingest | 3072-201906-202301_02 -> fuzzing-gimp-aflpp-0day-discovery.md
 ## [2026-11-18] ingest | 3072-201906-202301_03 -> fuzzing-course-sakura-training.md
+## [2026-11-18] ingest | 3072-201906-202301_04 -> windows-cryptapi-malware-shellcode-decryption.md

@@ -836,3 +836,4 @@
 ## [2026-11-18] ingest | 360Quake空间测绘-202011-202304_15 -> 360-quake-naming-seismic-exploration-analogy.md
 ## [2026-11-18] ingest | 360Quake空间测绘-202011-202304_16 -> 360quake-space-mapping-wechat-archive-202011-202304.md
 ## [2026-11-18] ingest | 360Quake空间测绘-202011-202304_17 -> 360quake-space-mapping-wechat-archive-202011-202304.md
+## [2026-11-18] ingest | 360Quake空间测绘-202011-202304_18 -> 360quake-space-mapping-wechat-archive-202011-202304.md, quake-extended-threat-intelligence-application.md, 360-quake-naming-seismic-exploration-analogy.md

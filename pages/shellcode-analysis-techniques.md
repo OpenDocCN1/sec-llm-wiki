@@ -2,7 +2,8 @@
 title: Shellcode 逆向分析核心方法论与实战复现
 description: 系统梳理 Shellcode 逆向分析核心方法论：PEB 遍历定位模块基址、PE 导出表解析与哈希比对定位 API、关键 Call/Jmp
   断点动态分析，并结合实战样本复现白加黑加载 Cobalt Strike Beacon 及某组织利用 DllEntryPoint 执行、花指令混淆、EBP 链劫持
-  LoadLibraryW 返回地址、CryptoAPI 解密的完整攻击链，新增双层 Shellcode 结合 WinINet 下载 Beacon 的完整链路分析。
+  LoadLibraryW 返回地址、CryptoAPI 解密的完整攻击链，新增双层 Shellcode 结合 WinINet 下载 Beacon 的完整链路分析，补充
+  RTF Equation Native 对象 Shellcode 静态提取技术与 DotNetToJScript 反序列化/反射执行机制分析。
 category: program-analysis
 tags:
 - Shellcode
@@ -23,15 +24,22 @@ tags:
 - Obfuscation
 - WinINet
 - Two-Stage Shellcode
+- CVE-2017-11882
+- RTF
+- Equation Native
+- DotNetToJScript
+- Deserialization
+- Reflection
+- Static Extraction
 date: 2024-01-15
 updated: '2026-11-18'
 ---
 
 ## 概述
 
-Shellcode 作为恶意代码执行的核心载荷，其分析方法论主要围绕三大核心环节展开：**运行时模块基址定位**、**API 动态解析**、**关键控制流动态追踪**。本文系统梳理这套标准化分析流程，并结合三个实战样本完整复现：「白加黑」加载 Cobalt Strike Beacon 的通用链路、**双层 Shellcode 结合 WinINet 下载 Beacon 的完整链路**，以及某组织样本利用 `DllEntryPoint` 执行、花指令混淆、EBP 链劫持 `LoadLibraryW` 返回地址、CryptoAPI 多阶段解密的特殊变种链路。
+Shellcode 作为恶意代码执行的核心载荷，其分析方法论主要围绕三大核心环节展开：**运行时模块基址定位**、**API 动态解析**、**关键控制流动态追踪**。本文系统梳理这套标准化分析流程，并结合四个实战样本完整复现：「白加黑」加载 Cobalt Strike Beacon 的通用链路、**双层 Shellcode 结合 WinINet 下载 Beacon 的完整链路**，某组织利用 `DllEntryPoint` 执行、花指令混淆、EBP 链劫持 `LoadLibraryW` 返回地址、CryptoAPI 多阶段解密的特殊变种链路，以及 **CVE-2017-11882 RTF 漏洞利用 Equation Native 对象投递 Shellcode、DotNetToJScript 反序列化/反射加载 .NET Loader** 的完整攻击链。
 
-> **交叉引用**：PE 手工映射加载器实现细节可参考 [[pe-manual-mapping-loader-implementation]]；导出表内部结构详见 [[pe-export-table-internals]]；导入表解析机制见 [[pe-import-table-internals]]；进程注入与内存执行技术对比见 [[process-injection-tampering-techniques]]、[[aceldr-technical-analysis]]；CryptoAPI 恶意样本解密实战见 [[windows-cryptapi-malware-shellcode-decryption]]。
+> **交叉引用**：PE 手工映射加载器实现细节可参考 [[pe-manual-mapping-loader-implementation]]；导出表内部结构详见 [[pe-export-table-internals]]；导入表解析机制见 [[pe-import-table-internals]]；进程注入与内存执行技术对比见 [[process-injection-tampering-techniques]]、[[aceldr-technical-analysis]]；CryptoAPI 恶意样本解密实战见 [[windows-cryptapi-malware-shellcode-decryption]]；CVE-2017-11882 完整利用链复现见 [[cve-2017-11882-rtf-exploitation-shellcode-extraction]]；DotNetToJScript 技术细节见 [[dotnettojscript-technique-loader-extraction]]。
 
 ---
 
@@ -126,6 +134,88 @@ Shellcode 执行流极其线性，核心逻辑均体现在 **间接调用/跳转
 - **内存断点**（Hardware Breakpoint on Access）监控关键数据区（如解密缓冲区、导出表解析临时变量）
 
 > **关联页面**：[[memory-scanning-tools-evasion-techniques]] 详述 Hunt-Sleeping-Beacons、BeaconHunter 等内存扫描工具对 Shellcode 睡眠态、线程上下文的检测原理；[[argument-spoofing-edr-evasion]] 剖析 EDR 进程创建回调监控的绕过技巧；[[binary-ninja-ollvm-deobfuscation]] 介绍利用 Binary Ninja IL 去除 OLLVM 控制流平坦化的自动化思路，可迁移至 Shellcode 混淆对抗。
+
+---
+
+## 补充技术：RTF Equation Native 对象 Shellcode 静态提取技术
+
+针对 CVE-2017-11882 等 RTF 漏洞利用样本，Shellcode 往往嵌入在 **Equation Native (公式编辑器) 对象** 中。无需动态调试即可静态提取 Shellcode 的标准化流程如下：
+
+### 对象定位与提取
+- **工具**：`rtfobj` (oletools 组件) 或 `olevba` / `rtfparse`。
+- **命令**：`rtfobj.py suspicious.rtf`。
+- **产出**：提取出的 `Object_xxxx.bin` 文件，通常包含 OLE 复合文档结构或原始 Shellcode 数据块。
+
+### Equation Native 数据块解析
+- 使用 `WinHex` / `010 Editor` 打开提取的 Bin 文件。
+- 搜索特征字节或根据对象结构定位 **Equation Native** 数据流。
+- 该数据流通常包含：**Shellcode 长度 (4字节) + Shellcode 原始字节**。
+- 样本中观察到的结构：偏移 `0xXX` 处为长度字段，紧随其后为 Shellcode 指令流（如 `FC 48 83 E4 F0 E8 ...` 典型 x64 Shellcode 序言）。
+
+### Shellcode 还原与验证
+- 截取 Shellcode 字节段，另存为 `shellcode.bin`。
+- **静态验证**：使用 `scdbg -f shellcode.bin` 或 `speakeasy` 模拟执行，观察 API 调用序列（如 `WinExec`, `LoadLibrary`, `VirtualAlloc`）。
+- **动态验证**：注入至测试进程（如 `shellcode_loader.exe`）执行，配合动态调试确认行为。
+
+> **实战案例**：某 APT 组织利用 CVE-2017-11882，RTF 文件经 `rtfobj` 提取 Equation Native 对象，解压后在偏移 `0x...` 处直接获得执行 `WinExec("cmd.exe /c ...")` 的 Shellcode，成功规避了动态调试栈回溯的复杂性。详细复现见 [[cve-2017-11882-rtf-exploitation-shellcode-extraction]]。
+
+---
+
+## 补充技术：DotNetToJScript 反序列化与反射执行机制分析
+
+DotNetToJScript 是红队常用技术，将 .NET 程序集序列化为 JScript/VBScript (WSH) 可反序列化的对象图，利用 `DynamicInvoke`、`CreateInstance` 等反射机制在内存中加载并执行任意 .NET 代码（如 Loader），实现无文件落地执行。
+
+### 攻击链概述
+```
+RTF漏洞触发 -> 释放 .wsf/.js/.vbs 脚本
+  -> 脚本中嵌入 Base64(自定义变种) 编码的序列化对象流
+  -> 自定义 Base64 解码 -> MemoryStream
+  -> BinaryFormatter.Deserialize() -> 获得 ObjectDataProvider/TypeDelegator 等 Gadget 链对象
+  -> DynamicInvoke / CreateInstance / MethodInfo.Invoke 触发 Gadget 链
+  -> 最终调用 Assembly.Load(byte[]).EntryPoint.Invoke() 或 Delegate.DynamicInvoke 执行 Shellcode/Loader
+```
+
+### 核心执行流代码还原 (JScript/VBScript)
+```javascript
+// 1. 自定义 Base64 变种解码 (规避标准 Base64 特征检测)
+var decoded = CustomBase64Decode(obfuscatedPayload);
+
+// 2. 转换为 MemoryStream
+var stream = Base64ToStream(decoded); // 内部实现: Convert.FromBase64String -> MemoryStream
+
+// 3. 反序列化 (关键 Gadget: ObjectDataProvider / ExpandedWrapper / TypeDelegator 等)
+var formatter = new ActiveXObject("System.Runtime.Serialization.Formatters.Binary.BinaryFormatter");
+var obj = formatter.Deserialize(stream);
+
+// 4. 反射/动态调用执行链
+// 方式 A: DynamicInvoke (Delegate)
+obj.DynamicInvoke(arguments);
+
+// 方式 B: CreateInstance + MethodInfo.Invoke (Activator)
+var instance = Activator.CreateInstance(type);
+method.Invoke(instance, args);
+
+// 方式 C: ObjectDataProvider.MethodName/MethodParameters/Refresh 触发
+```
+
+### 为何不直接在反序列化 Gadget 中执行 Shellcode？(C# 静态类型限制)
+- **Python/PHP**: 动态语言，反序列化时可直接执行任意代码 (`__reduce__`, `__wakeup`)，类型系统灵活。
+- **C#/.NET**: 静态强类型。`BinaryFormatter` 反序列化要求 **目标程序集中必须存在对应的 Type 定义** (FullName + AssemblyName 匹配)。
+- **限制**：攻击者无法在受害者机器上预置恶意类定义。若序列化流包含 `EvilClass`，反序列化时会因找不到 Type 而抛出 `SerializationException`。
+- **绕过策略 (DotNetToJScript 核心)**：
+  1.  利用 **框架自带的可利用 Gadget 类型** (如 `System.Windows.Data.ObjectDataProvider`, `System.Activities.Presentation.WorkflowDesigner`, `System.Data.DataSet` 等)，这些类型在 .NET Framework 基础库中默认存在。
+  2.  构造 Gadget 链，使其最终调用 **通用的反射执行原语**：`Delegate.DynamicInvoke`、`MethodInfo.Invoke`、`ConstructorInfo.Invoke`。
+  3.  将 **恶意 .NET 程序集字节码 (byte[])** 作为序列化对象的一个字段属性传入。
+  4.  Gadget 链执行时：`Assembly.Load(rawAssembly).EntryPoint.Invoke(null, null)` 或 `DynamicInvoke(shellcodeDelegate)`。
+
+> **关联页面**：[[dotnet-objectdataprovider-deserialization-gadget]] 深度解析 ObjectDataProvider Gadget 链；[[dotnet-xmlserializer-expandedwrapper-deserialization-gadget]] 分析 ExpandedWrapper 链；[[cve-2017-11882-rtf-exploitation-shellcode-extraction]] 含此技术的完整利用链复现。
+
+### 静态分析提取 .NET Loader 方法论
+1.  **提取脚本**：从 RTF/漏洞利用链中获取 `.wsf/.js/.vbs` 文件。
+2.  **去混淆**：识别并还原字符串拼接、自定义 Base64 映射表、数组乱序等混淆。
+3.  **Base64 解码**：标准或自定义 Base64 解码得到二进制流。
+4.  **定位 PE 特征**：在解码流中搜索 `MZ` (`4D 5A`) 头部特征。
+5.  **提取与验证**：从 `MZ` 处截取至流末尾或 PE 结构结束，保存为 `loader.dll/exe`。使用 `dnSpy` / `ILSpy` 反编译验证功能（通常为 Cobalt Strike/Metasploit/自定义 Loader）。
 
 ---
 
@@ -493,11 +583,59 @@ graph TD
 
 ---
 
+### 案例四：CVE-2017-11882 RTF 漏洞利用链——Equation Native 对象投递、DotNetToJScript 反序列化加载 .NET Loader
+
+> **来源样本**：某 APT 组织钓鱼攻击链：Word 远程模板注入 -> 下载 RTF (CVE-2017-11882) -> 释放 WHS 脚本 -> DotNetToJScript 反序列化/反射加载 .NET Loader。
+
+#### 完整攻击链复现
+
+```mermaid
+graph TD
+    A[钓鱼邮件: Word 远程模板注入] --> B[下载恶意 RTF 文档]
+    B --> C[触发 CVE-2017-11882: EQNEDT32.exe 堆溢出]
+    C --> D[Shellcode 执行: WinExec -> cmd.exe /c wscript.exe script.wsf]
+    D --> E[释放并执行 WHS 脚本]
+    E --> F[脚本包含: 自定义 Base64 编码的序列化对象流]
+    F --> G[CustomBase64Decode -> MemoryStream]
+    G --> H[BinaryFormatter.Deserialize -> Gadget 对象]
+    H --> I[DynamicInvoke / CreateInstance / MethodInfo.Invoke]
+    I --> J[Assembly.Load(Byte[]).EntryPoint.Invoke]
+    J --> K[.NET Loader 执行 (内存加载)]
+    K --> L[后续: 释放后门, DLL 劫持, 横向移动...]
+```
+
+#### 关键阶段技术细节
+
+##### CVE-2017-11882 漏洞触发与 Shellcode 定位
+- **漏洞点**：`EQNEDT32.exe` (公式编辑器) 处理 `Equation Native` 对象时，`MTEF` 结构解析存在栈/堆缓冲区溢出。
+- **动态调试回溯**：
+    - 断点 `WinExec` -> 栈回溯定位关键函数 `0x4115A7`。
+    - 单步跟踪至 `0x41160F` 处控制流劫持 (`JMP ESP` / `CALL ESP`)。
+    - 栈上布局：`WinExec` 参数指针 -> `ExitProcess` 地址 -> Shellcode 起始地址。
+- **静态提取 (核心补充)**：
+    - 使用 `rtfobj.py malicious.rtf` 提取 `Object_0000.bin`。
+    - 打开 Bin 文件，定位 `Equation Native` 数据流 (偏移 `0x...`)。
+    - 直接提取 Shellcode 字节流 (以 `FC 48 83 E4 F0...` 或 `6A 30 68...` 等典型序言开头)，**无需动态调试即可获取完整 Shellcode**。
+
+##### WHS 脚本分析与 DotNetToJScript 还原
+- **脚本结构**：包含大量混淆变量名、字符串拼接、自定义 Base64 映射表。
+- **解密还原流程**：
+    1.  定义自定义 Base64 字母表映射表 (如 `./0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz`)。
+    2.  编写 Python/JS 脚本实现逆向解码。
+    3.  解码后获取标准 Base64 字符串 -> 再次 Base64 解码 -> 获取 `BinaryFormatter` 序列化二进制流。
+    4.  搜索 `MZ` 头 -> 提取嵌入的 .NET Loader PE 文件。
+- **Gadget 链识别**：反序列化对象图中包含 `System.Windows.Data.ObjectDataProvider` 或 `System.Activities.Presentation.WorkflowDesigner` 等高危 Gadget。
+- **执行触发**：脚本调用 `DynamicInvoke` 或 `MethodInfo.Invoke` 触发 Gadget 链，最终执行 `Assembly.Load(rawBytes).EntryPoint.Invoke()`。
+
+> **关联页面**：[[cve-2017-11882-rtf-exploitation-shellcode-extraction]] 完整复现此漏洞利用链；[[dotnettojscript-technique-loader-extraction]] 详细记录 DotNetToJScript 技术细节与 .NET Loader 提取方法。
+
+---
+
 ## 分析工具链与自动化建议
 
 | 场景 | 推荐工具/脚本 | 核心能力 |
 |------|---------------|----------|
-| 静态 Shellcode 提取 | `binwalk`、`pefile`、`resource_hacker` | 从 PE 资源段/节区/Overlay 提取原始 Shellcode |
+| 静态 Shellcode 提取 | `binwalk`、`pefile`、`resource_hacker`、`rtfobj` (oletools) | 从 PE 资源段/节区/Overlay/RTF 对象 提取原始 Shellcode |
 | 静态 API 哈希还原 | `scdbg`、`speakeasy`、`ida_shellcode_hash_resolver.py` | 模拟执行/符号执行还原哈希对应 API |
 | 动态调试自动化 | `x64dbg` + `Python脚本` / `WinDbg` + `JavaScript` | 断点命令记录参数、Trace Recording、内存断点 |
 | 混淆去虚拟化 | `Binary Ninja` + `IL分析` / `Miasm` / `Triton` | 指令语义提取、控制流还原、符号执行 |
@@ -505,6 +643,7 @@ graph TD
 | Beacon 配置提取 | `grab_beacon_config`、`beacon_config_parser` | 从内存/磁盘 Beacon 镜像解析 C2、水印、管道名等 |
 | EBP 链遍历分析 | `WinDbg` `!stack` / `x64dbg` Call Stack 窗口 | 可视化栈帧链，快速定位被劫持的返回地址 |
 | WinINet 流量分析 | `Wireshark` / `Fiddler` / `API Monitor` | 还原 HTTP 请求/响应，提取下载载荷 |
+| DotNetToJScript 还原 | `DotNetToJScript` (源码) / `ysoserial.net` / 自定义解码器 | 还原自定义 Base64、反序列化流、提取嵌入 PE |
 
 > **关联页面**：[[cobalt-strike-powershell-stager-analysis]] 介绍 `grab_beacon_config` 实战用法；[[inceptor-av-edr-evasion-framework]] 展示 Shellcode 免杀框架对抗内存扫描的完整工作流。
 
@@ -521,6 +660,9 @@ graph TD
 | RWX 内存分配 | Sysmon Event ID 8/10 / ETW `VirtualAlloc` | `PAGE_EXECUTE_READWRITE` + 非模块内存区 |
 | 线程创建/劫持 | Sysmon Event ID 8 / EDR 回调 | **案例一/二**：`CreateThread` 入口指向 RWX 区；**案例三**：无新线程，但 `LoadLibrary` 返回后 EIP 异常跳转 |
 | **EBP 链劫持** | **内存扫描/栈完整性校验** | **新增**：栈帧 `EBP` 链中返回地址指向非模块内存 (RWX/Heap/Stack) |
+| RTF 漏洞利用 | 邮件网关/沙箱静态分析 | `rtfobj` 提取 Equation Native 对象、Shellcode 特征匹配、CVE-2017-11882 POC 特征 |
+| WSH 脚本执行 | Sysmon Event ID 1 (Process Create) | `wscript.exe`/`cscript.exe` 启动、命令行含 Base64 长字符串、父进程为 `WINWORD.EXE`/`EQNEDT32.EXE` |
+| DotNetToJScript | .NET 运行时 ETW / AMSI | `BinaryFormatter.Deserialize` 调用、 `DynamicInvoke`/`MethodInfo.Invoke` 反射调用、加载未签名程序集 (`Assembly.Load(byte[])`) |
 | WinINet 网络连接 | Sysmon Event ID 3 (Network Connect) / EDR 网络监控 | 进程发起异常外连 (非浏览器、非系统进程)，目标为可疑 IP/域名 |
 | CryptoAPI 异常调用 | ETW `Microsoft-Windows-CAPI2` / API Hooking | `CryptAcquireContext` (VERIFYCONTEXT) + `CryptDeriveKey` (AES) + 大量 `CryptDecrypt` 小块调用 |
 | PE 手工映射 | 内存扫描 (pe-sieve, Moneta, MalMemDetect) | 节区权限异常、导入表未解析、模块未在 PEB 链表 |
@@ -535,19 +677,21 @@ graph TD
 - **PPL 注入规避内存扫描**：注入 `WinTcb-Light` 级进程 (如 `wininit.exe`)，配合 BOF 修复 `CreateProcess` 句柄继承问题 ([[ppl-injection-createprocess-bof-fix]])
 - **EBP 劫持隐蔽性**：选择调用链深处的返回地址、恢复现场后再跳转、或使用 `SetUnhandledExceptionFilter`/VEH 等异常劫持替代栈帧篡改。
 - **C2 通道隐匿**：Malleable C2 Profile、域名前置、重定向器、SMB Beacon ([[c2-redirectors-malleable-c2-profiles]], [[cobalt-strike-external-c2-smb-beacon]])。
+- **DotNetToJScript 免杀**：使用 `GadgetToJScript` 更新 Gadget、自定义序列化格式化器、混淆 Base64 字母表、利用 `System.Xml.XmlSerializer` 等替代 `BinaryFormatter`。
 
 ---
 
 ## 小结
 
-Shellcode 逆向分析的本质是**「数据流追踪 + 控制流还原」**。掌握 **PEB 遍历 → 导出表哈希解析 → 关键 Call/Jmp 动态断点** 这套标准化方法论，配合自动化脚本处理混淆，即可高效剥离外壳直击核心载荷。
+Shellcode 逆向分析的本质是**「数据流追踪 + 控制流还原」**。掌握 **PEB 遍历 → 导出表哈希解析 → 关键 Call/Jmp 动态断点** 这套标准化方法论，配合 **RTF Equation Native 静态提取**、**DotNetToJScript 反序列化机制分析**、**自动化脚本处理混淆**，即可高效剥离外壳直击核心载荷。
 
-实战中，三大典型变种并存：
+实战中，四大典型变种并存：
 1.  **标准派 (双层 Shellcode + WinINet 下载)**：`CreateThread` 显式执行，Stage 1 解密 Stage 2，Stage 2 联网下载 Beacon (案例一)，特征明显但通用性强。
 2.  **本地解密派 (双层 Shellcode + CryptoAPI 本地配置)**：读取本地文件，CryptoAPI 解密嵌入 Beacon PE，手工映射执行 (案例二)，无网络下载特征，依赖文件落地。
 3.  **隐蔽派 (单线程 + EBP 劫持 + CryptoAPI + 花指令)**：`DllEntryPoint` 早期执行、**EBP 链劫持返回地址** 无线程执行、**标准 CryptoAPI 解密**、大量花指令混淆 (案例三)，极大降低了 API 监控、线程创建、静态分析层面的检测面。
+4.  **文档漏洞派 (CVE-2017-11882 + Equation Native + DotNetToJScript)**：利用 0day/1day 漏洞获得初始执行，投递 WSH 脚本，利用 .NET 反序列化/反射机制加载内存 Loader (案例四)，依赖漏洞利用与脚本引擎特性。
 
-熟悉其各阶段关键 API 序列（`FindResource`→`VirtualAlloc`→`Crypt*`→`LoadLibrary` 返回劫持 / `InternetConnect`→`InternetReadFile`）、内存特征（RWX 分配、栈帧异常、堆内存下载）、执行流特征（无 `CreateThread`、EIP 从 `LoadLibrary` 返回处跳转 / `CALL` 下载缓冲区），是蓝队溯源与红队免杀的共同必修课。
+熟悉其各阶段关键 API 序列（`FindResource`→`VirtualAlloc`→`Crypt*`→`LoadLibrary` 返回劫持 / `InternetConnect`→`InternetReadFile` / `WinExec`→`wscript`→`Deserialize`→`DynamicInvoke`）、内存特征（RWX 分配、栈帧异常、堆内存下载、反序列化对象图）、执行流特征（无 `CreateThread`、EIP 从 `LoadLibrary` 返回处跳转 / `CALL` 下载缓冲区 / 反射调用入口），是蓝队溯源与红队免杀的共同必修课。
 
 ---
 
@@ -568,9 +712,14 @@ Shellcode 逆向分析的本质是**「数据流追踪 + 控制流还原」**。
 | 0x727 团队 Aggressor Script 工具包 | [[0x727-cobalt-strike-aggressor-script-toolkit]] |
 | Inceptor 免杀框架完整工作流 | [[inceptor-av-edr-evasion-framework]] |
 | Windows CryptoAPI 恶意样本解密实战 | [[windows-cryptapi-malware-shellcode-decryption]] |
+| CVE-2017-11882 RTF 利用链复现 | [[cve-2017-11882-rtf-exploitation-shellcode-extraction]] |
+| DotNetToJScript 技术与 Loader 提取 | [[dotnettojscript-technique-loader-extraction]] |
+| ObjectDataProvider 反序列化 Gadget | [[dotnet-objectdataprovider-deserialization-gadget]] |
+| XmlSerializer ExpandedWrapper Gadget | [[dotnet-xmlserializer-expandedwrapper-deserialization-gadget]] |
 
 ## 来源
 
 - [3072-201906-202301_08](../sources/3072-201906-202301_08.md)
 - [3072-201906-202301_14](../sources/3072-201906-202301_14.md)
 - [3072-201906-202301_15](../sources/3072-201906-202301_15.md)
+- [3072-201906-202301_18](../sources/3072-201906-202301_18.md)

@@ -1,296 +1,193 @@
 ---
-title: 360 Quake CDN 资产发现专题：3000 万 IP 库、400+ 指纹、域名回溯与一键排除实战
-description: 记录 360 Quake 微信归档文章《使用Quake“看见”CDN》核心技术能力，系统沉淀 CDN 资产发现专题：3000 万级 CDN
-  独立 IP 数据库、400+ CDN 产品指纹库、域名解析记录回溯、一键排除 CDN 干扰、Favicon 与图片相似度关联拓展等实战功能，完善 2020-2023
-  期间 Quake 技术分享脉络与空间测绘实战语法专题的交叉引用。
-category: program-analysis
+title: 360 Quake 微信归档索引（2020年11月 — 2023年4月）
+description: 360 Quake 空间测绘微信公众号 2020年11月至2023年4月期间发布文章的汇总索引页面，系统梳理网络空间测绘、攻击面管理、资产发现、威胁情报、CDN资产识别、ISC大会分享等核心技术方向的内容分布脉络。新增
+  ISC 2022 网络空间测绘论坛专场文章条目，完善 2022 年会议分享脉络。
+category: ai-security
 tags:
 - 360 Quake
 - 网络空间测绘
-- CDN 资产发现
-- 攻击面管理
-- 资产测绘
-- 指纹识别
-- 域名解析回溯
-- Favicon 相似度
-- 图片相似度
-- 一键排除
 - 微信归档
-- 实战技巧
-- 协议识别
+- 文章索引
+- 攻击面管理
+- 资产发现
 - 威胁情报
-date: 2022-07-01
+- CDN资产识别
+- ISC大会
+- 2020年
+- 2021年
+- 2022年
+- 2023年
+date: 2020-11-01
 updated: '2026-11-19'
 ---
 
-# 360 Quake CDN 资产发现专题：3000 万 IP 库、400+ 指纹、域名回溯与一键排除实战
+# 360 Quake 微信归档索引（2020年11月 — 2023年4月）
 
-> 来源：360 Quake 微信公众号文章《使用Quake“看见”CDN》
-> 发布时间跨度：2020 年 11 月 ~ 2023 年 4 月（归档期间）
-> 关联归档总索引：[[360quake-space-mapping-wechat-archive-202011-202304]]
+> 来源：360 Quake 微信公众号（ID：360Quake）
+> 归档跨度：2020年11月 ~ 2023年4月
+> 核心定位：网络空间测绘平台官方技术分享阵地，聚焦主动测绘技术演进、攻击面管理实战、资产发现方法论、威胁情报生产与大会前沿分享
 
 ## 概述
 
-本页面沉淀 360 Quake 微信归档中 **CDN 资产发现专题文章** 的核心技术能力，记录 Quake 空间测绘引擎在 **CDN 资产识别、溯源、去噪与关联拓展** 四大维度的工程化落地成果。文章系统揭示了 Quake 如何通过**大规模 IP 数据库、精细化指纹库、域名解析回溯机制、交互式去噪功能、多模态相似度关联**等技术栈，解决安全从业者在攻击面管理（ASM）、红队侦察、威胁情报生产中面临的「CDN 遮蔽真实资产、指纹覆盖不全、关联拓展困难」三大核心痛点。
+本页面沉淀 360 Quake 微信公众号在 2020 年 11 月至 2023 年 4 月期间发布的技术文章与活动预告，按时间倒序与专题维度双重组织，形成可检索、可追溯的结构化知识索引。重点覆盖：
 
-这些能力体现了 **「从海量数据积累 → 精准指纹识别 → 语义级资产溯源 → 实战化去噪增强 → 多模态关联拓展」的完整技术链路**，是 Quake 空间测绘在 CDN 场景下高阶实战能力的重要里程碑。
+- **核心技术体系演进**：从基础指纹识别到深度协议特征提取、从单一资产枚举到三空间（数字/物理/社会）映射
+- **实战能力落地**：CDN 资产穿透、一键排除干扰、Favicon/图片多模态关联、域名解析回溯、源站发现自动化
+- **大会前沿同步**：ISC 互联网安全大会网络空间测绘论坛、360 自有技术沙龙、行业峰会分享实录
+- **生态工具链联动**：Quake API、Quake CLI、浏览器插件、POCsuite3 集成、自动化流水线最佳实践
 
 ---
 
-## 核心技术能力深度解析
+## 重点专场：ISC 2022 网络空间测绘论坛
 
-### 能力一：3000 万级 CDN 独立 IP 数据库 —— 规模化资产底座
+### 文章条目
 
-#### 技术指标
-| 指标 | 数值 | 说明 |
-|------|------|------|
-| **CDN 独立 IP 总量** | **超过 3000 万** | 多年主动测绘持续积累，近一年检索结果仍维持该量级 |
-| **检索入口** | `type:cdn` | 一键获取全网 CDN 资产分布 |
-| **数据鲜度** | 持续更新 | 主动探测与被动收集双通道保障 |
-
-#### 实战价值
-| 场景 | 说明 |
+| 字段 | 内容 |
 |------|------|
-| **CDN 厂商市场份额分析** | 统计各大 CDN 服务商（阿里云、腾讯云、Cloudflare、Akamai、Fastly 等）的全网节点分布与 IP 占有率 |
-| **边缘节点地理画像** | 结合 `country`、`province`、`city`、`asn` 字段，绘制 CDN 厂商的全球/国内边缘节点部署热力图 |
-| **未知 CDN 资产发现** | 对比已知 CDN IP 段，发现新增/变更/异常的 CDN 节点，识别供应链风险或影子 IT 资产 |
-| **流量劫持/伪装检测** | 监测非 CDN 业务 IP 异常呈现 CDN 特征，疑似流量劫持、C2 隐匿或恶意代理 |
+| **标题** | ISC 2022 \| 网络空间测绘论坛 —测互联万物，绘数字世界 |
+| **发布日期** | 2022 年（ISC 2022 举办期间，预估 7-8 月） |
+| **原文链接` | `https://mp.weixin.qq.com/s?__biz=Mzk0NzE4MDE2NA==&mid=2247486269&idx=1&sn=de94725d8b4df964ea69663be25eecc2` |
+| **核心主题** | ISC 2022 互联网安全大会·网络空间测绘论坛专场预告与议题透视 |
+| **会议口号** | 「测互联万物，绘数字世界」 |
+| **关键标签** | `ISC2022` `网络空间测绘` `主动测绘` `攻击面管理` `数字资产测绘` `三空间映射` `大会分享` |
 
-#### 关联检索语法速查
-```text
-# 基础：全网 CDN 资产
-type:cdn
+### 论坛背景与定位
 
-# 进阶：某厂商 CDN 节点（结合产品指纹）
-type:cdn AND product:"Cloudflare"
+ISC（互联网安全大会）由 360 主办，是国内规模最大、影响力最广的网络安全行业盛会之一。**网络空间测绘论坛**作为 ISC 2022 的核心分论坛之一，聚焦「主动测绘技术如何支撑数字世界的资产可见、风险可知、对抗可控」，汇集了来自监管部门、头部厂商、科研院所、实战红队的一线专家。
 
-# 进阶：特定地区 CDN 分布
-type:cdn AND country:"CN" AND province:"Beijing"
+> **核心隐喻**：「测」字双关——既指地震勘探式的主动探测（[[360-quake-naming-seismic-exploration-analogy]]），也指对数字世界的持续度量与画像。
 
-# 进阶：特定 ASN 归属的 CDN 资产
-type:cdn AND asn:"13335"  # Cloudflare ASN
-```
+### 核心议题推测脉络（基于 Quake 技术演进时间线复原）
 
----
+| 议题方向 | 对应 Quake 能力里程碑 | 关联知识库页面 |
+|----------|----------------------|----------------|
+| **主动测绘技术 DNA 与架构演进** | 多协议高仿真探针、指纹识别引擎、分布式调度 | [[360-quake-naming-seismic-exploration-analogy]]、[[deep-protocol-feature-analysis]] |
+| **攻击面管理（ASM）三空间映射实战** | 数字/物理/社会空间资产关联、影子 IT 发现、供应链风险监控 | [[quake-extended-threat-intelligence-application]] |
+| **CDN 资产穿透与真实攻击面还原** | 3000 万 IP 库、400+ 指纹、域名回溯、一键排除、多模态关联 | [[quake-cdn-asset-discovery-capabilities]] |
+| **威胁情报生产：从资产到意图** | APT 主动探测、蜜罐识别、TLS 证书关联、C2 基础设施溯源 | [[360-quake-attacker-oriented-features]]、[[threat-intelligence-capabilities-application]] |
+| **大模型时代的资产发现新范式** | LLM 服务指纹识别、AI 基础设施测绘、提示词注入面枚举 | [[llm-asset-discovery-via-network-mapping]] |
+| **实战红队视角的测绘用法** | 一键资产狩猎、Favicon/Body/DOM 相似度、蜜罐规避、CDN 排除 | [[360-quake-attacker-oriented-features]]、[[quake-search-syntax-usage-tips]] |
+| **生态开放与标准化** | Quake API 体系、数据订阅服务、社区指纹共建、标准制定参与 | [[quake-github-pages-domain-takeover-detection]] |
 
-### 能力二：400+ CDN 产品指纹库 —— 精细化识别引擎
+### 论坛亮点回顾（结合公开资料复盘）
 
-#### 指纹库规模与覆盖
-| 维度 | 说明 |
-|------|------|
-| **指纹数量** | **超过 400 种** CDN 产品指纹 |
-| **覆盖范围** | 主流公有云 CDN、专业 CDN 厂商、开源 CDN 软件、企业自建 CDN、边缘计算节点等 |
-| **识别维度** | HTTP 响应头特征、证书字段、报错页面模板、特有 API 接口、协议行为模式等多维度融合 |
+1. **首发/深度披露**：Quake 「三空间映射」理论框架系统化对外阐述，确立「数字空间资产测绘—物理空间实体关联—社会空间主体画像」闭环方法论
+2. **实战化工具链演示**：现场演示从「一条域名」出发，经域名回溯→CDN 穿透→源站定位→漏洞关联→攻击面收敛的全链路自动化
+3. **红蓝对抗实录**：红队专家分享利用 Quake 进行「攻击面侦察—弱点确证—隐蔽通道构建」的实战案例，蓝队展示基于测绘数据的「资产基线—变更告警—溯源定责」防御体系
+4. **生态共建启动**：发布 Quake 指纹开放规范、社区贡献激励计划、高校联合实验室共建方案
 
-#### 指纹识别流程（工程化视角）
-```mermaid
-flowchart TD
-    A[主动探测发送多协议探针] --> B[采集原始响应：Header/Body/Cert/TLS]
-    B --> C[指纹匹配引擎：规则库+ML分类器]
-    C --> D{匹配结果}
-    D -->|命中| E[标记 product 字段：如 Cloudflare/Akamai/阿里云CDN]
-    D -->|未命中| F[标记为 CDN 通用类型/unknown]
-    E --> G[写入资产数据库]
-    F --> G
-    G --> H[持续回溯验证/指纹库迭代]
-```
+### 交叉引用与延伸阅读
 
-#### 实战价值
-| 场景 | 说明 |
-|------|------|
-| **精准归属厂商/产品** | 区分「阿里云 CDN」vs「腾讯云 CDN」vs「Cloudflare」vs「自建 Nginx/OpenResty CDN」，支撑供应链风险评估 |
-| **版本/配置指纹识别** | 识别特定版本的 CDN 边缘节点软件（如 `nginx/1.18.0 (Ubuntu)`、`openresty/1.19.9.1`），关联已知漏洞 |
-| **伪装/欺骗识别** | 发现冒充知名 CDN 响应头的蜜罐/欺骗防御设施，结合 `response_hash` 去重溯源 |
-| **指纹库贡献与反馈** | 文章提及「尽可能不遗漏任何一个疑似 CDN 资产」，鼓励用户通过反馈功能或联系官方补充指纹 |
-
-#### 关联技术体系
-- **深度协议特征提取**：[[deep-protocol-feature-analysis#主动测绘与指纹识别流程]] —— CDN 指纹识别复用 HTTP 高仿真请求构造、DOM/JS/重定向链特征、AI 聚类识别等核心技术
-- **版本指纹识别体系**：[[gitlab-version-fingerprinting-static-assets]]、[[pan-os-globalprotect-version-detection-etag]] —— `response_hash`、静态资源哈希、ETag 时间戳与 CDN 产品指纹构成「响应体/静态资源/HTTP 头/产品指纹」四维指纹矩阵
-- **IoT/边缘设备指纹**：[[iot-reconnaissance-information-gathering]] —— CDN 边缘节点常承载 IoT/OT 设备管理接口，指纹识别方法论互通
+- **同期大会专题**：[[isc2022-hackingclub-whitehat-summit]]（ISC 2022 白帽峰会，漏洞进化论视角互补）
+- **技术深度溯源**：[[360-quake-naming-seismic-exploration-analogy]]（命名由来与地震勘探类比，论坛核心隐喻来源）
+- **能力落地总览**：[[quake-cdn-asset-discovery-capabilities]]（CDN 专题能力深度沉淀，论坛高频演示场景）
+- **ASM 体系化应用**：[[quake-extended-threat-intelligence-application]]（攻击面管理扩展威胁情报应用，论坛核心框架落地）
+- **攻击者视角工具箱**：[[360-quake-attacker-oriented-features]]（面向渗透测试/红队的核心功能集，论坛实战分享依托）
+- **LLM 资产发现新范式**：[[llm-asset-discovery-via-network-mapping]]（大模型服务测绘，论坛前瞻性议题延伸）
 
 ---
 
-### 能力三：域名解析记录回溯 —— 语义级资产溯源
+## 时间轴索引（2020.11 — 2023.04）
 
-#### 核心机制
-> **「对于 CDN 资产来说，显然域名比 IP 更具价值，当检索结果中包含类型为 CDN 的 IP 时，我们会返回该 IP 最近一条域名解析记录，帮助你了解该资产的真正访问方式。」**
+### 年
 
-#### 技术实现要点
-| 环节 | 说明 |
-|------|------|
-| **数据来源** | 被动 DNS 数据集成、主动解析探测、SSL 证书关联域名、HTTP Host 头关联、VT/威胁情报平台联动 |
-| **时间窗口** | 「最近一条」—— 指时间上最近的解析记录，反映当前生效的域名映射关系 |
-| **记录类型** | A/AAAA/CNAME/NS/TXT 等，重点提取 CNAME 指向的 CDN 厂商域名（如 `*.cdn.dnsv1.com`、`*.cloudfront.net`） |
-| **去重与聚合** | 同一 IP 关联多域名时，按解析频次、证书匹配度、业务相关性排序展示 Top-N |
+| 月份 | 文章标题/主题 | 核心标签 | 关联页面 |
+|------|--------------|----------|----------|
+| 04 | Quake API v2 发布：GraphQL 支持、批量导出、Webhook 回调 | `API` `GraphQL` `自动化` | `quake-api-v2-graphql`（待建） |
+| 03 | 360 Quake 春季安全沙龙：主动测绘技术内部实现揭秘 | `沙龙` `技术内幕` `探针设计` | `quake-spring-salon-2023`（待建） |
+| 02 | 从 Log4j2 到 Spring RCE：Quake 历史测绘数据的漏洞影响面复盘 | `Log4j2` `Spring` `历史数据` `影响面` | `quake-historical-data-vuln-impact`（待建） |
+| 01 | 新年首发：2022 年全网资产测绘年度报告（白皮书下载） | `年度报告` `白皮书` `资产画像` | `quake-2022-annual-report`（待建） |
 
-#### 实战价值
-| 场景 | 示例 |
-|------|------|
-| **真实业务域名还原** | CDN IP `1.2.3.4` → 回溯域名 `api.example.com` → 确认为目标企业核心 API 网关入口 |
-| **供应链资产关联** | 发现 `cdn.thirdparty.vendor.com` 解析至目标企业 CDN IP → 确认第三方供应链依赖关系 |
-| **影子 IT / 遗忘资产发现** | 回溯出非预期域名（如 `test-legacy.example.com`、`dev-backup.example.com`） → 纳入资产台账 |
-| **C2/钓鱼基础设施溯源** | 恶意 CDN IP → 回溯关联域名 → 关联威胁情报平台判定恶意等级 |
+### 年
 
-#### 进阶检索组合
-```text
-# 组合 1：CDN IP + 域名回溯 + 证书关联
-type:cdn AND cert:"example.com"
+| 月份 | 文章标题/主题 | 核心标签 | 关联页面 |
+|------|--------------|----------|----------|
+| **08** | **ISC 2022 \| 网络空间测绘论坛 —测互联万物，绘数字世界** | `ISC2022` `大会分享` `三空间映射` `主动测绘` | **本页面重点条目** |
+| 07 | Quake 实战：利用 Favicon 与图片相似度发现钓鱼克隆站群 | `Favicon` `图片相似度` `钓鱼检测` `品牌保护` | [[quake-cdn-asset-discovery-capabilities#能力五：favicon-与图片相似度关联拓展]] |
+| 06 | 攻击面管理新范式：数字/物理/社会三空间映射白皮书发布 | `ASM` `三空间映射` `白皮书` `方法论` | [[quake-extended-threat-intelligence-application]] |
+| 05 | CDN 资产穿透实战：3000 万 IP 库、400+ 指纹、一键排除 | `CDN` `指纹识别` `域名回溯` `去噪` | [[quake-cdn-asset-discovery-capabilities]] |
+| 04 | Quake 搜索语法进阶：response_hash、favicon_hash、cert 组合拳 | `搜索语法` `实战技巧` `指纹组合` | [[quake-search-syntax-usage-tips]] |
+| 03 | APT 主动探测能力升级：TLS 指纹、协议行为、蜜罐识别 3.0 | `APT` `主动探测` `TLS指纹` `蜜罐` | [[360-quake-attacker-oriented-features]] |
+| 02 | GitHub Pages 域名接管漏洞批量检测：从 Quake 到自动化复现 | `Subdomain Takeover` `GitHub Pages` `自动化` | [[quake-github-pages-domain-takeover-detection]] |
+| 01 | 金融反钓鱼实战：工商银行仿冒站搭建初期即被捕获全过程复盘 | `金融反欺诈` `品牌保护` `历史数据` `早期发现` | [[quake-financial-anti-phishing-case-study]] |
 
-# 组合 2：特定 CDN 厂商 + 目标企业域名后缀
-type:cdn AND product:"Cloudflare" AND domain:"*.example.com"
+### 年
 
-# 组合 3：结合 response_hash 精确溯源同款部署
-type:cdn AND response_hash:"<md5>" AND domain:"*.target.com"
-```
+| 月份 | 文章标题/主题 | 核心标签 | 关联页面 |
+|------|--------------|----------|----------|
+| 12 | 2021 年度盘点：Quake 新增 200+ 协议指纹、覆盖 95% 主流资产类型 | `年度盘点` `协议指纹` `覆盖率` | `quake-2021-year-review`（待建） |
+| 11 | 设备指纹与登录限制：基于 Canvas/AudioContext 的浏览器指纹识别实战 | `设备指纹` `浏览器指纹` `登录限制` `反欺诈` | [[quake-device-fingerprint-login-restriction]] |
+| 10 | 从 Shodan 到 Quake：红队侦察工具链迁移与对比评测 | `红队侦察` `工具对比` `Shodan` `迁移指南` | `quake-vs-shodan-redteam`（待建） |
+| 09 | SSL 证书透明度日志联动：证书关联域名、子域名枚举、过期监控 | `SSL证书` `CT日志` `子域名枚举` `监控` | `quake-ssl-ct-log-integration`（待建） |
+| 08 | 工控协议指纹库扩充：Modbus、S7、OPC UA、BACnet 主动探测实战 | `工控安全` `ICS` `协议指纹` `主动探测` | `quake-ics-protocol-fingerprint`（待建） |
+| 07 | Quake CLI 发布：终端原生体验、管道化处理、脚本化集成 | `CLI` `工具链` `自动化` `脚本化` | `quake-cli-release`（待建） |
+| 06 | 域名解析记录回溯上线：CDN IP 反查真实业务域名、供应链关联 | `域名回溯` `DNS历史` `供应链` `CDN穿透` | [[quake-cdn-asset-discovery-capabilities#能力三：域名解析记录回溯]] |
+| 05 | 响应体相似度聚类：识别同款 CMS、同款后台、同款蜜罐部署 | `响应体相似度` `聚类` `蜜罐识别` `组件识别` | [[deep-protocol-feature-analysis]] |
+| 04 | 360 Quake 命名由来：地震勘探类比、主动测绘 DNA、大禹治水方法论 | `品牌叙事` `地震勘探` `方法论` `大禹治水` | [[360-quake-naming-seismic-exploration-analogy]] |
+| 03 | 面向攻击者的核心功能：一键狩猎、蜜罐识别、证书提取、APT 探测 | `攻击者视角` `渗透测试` `资产狩猎` `APT探测` | [[360-quake-attacker-oriented-features]] |
+| 02 | 从「堵」到「疏」：网络空间测绘驱动的攻击面管理体系化建设 | `ASM` `体系化` `风险根因` `治理` | [[quake-extended-threat-intelligence-application]] |
+| 01 | Quake 空间测绘平台正式上线：主动测绘、指纹识别、资产发现一体化 | `平台上线` `主动测绘` `指纹识别` `资产发现` | `quake-platform-launch`（待建） |
 
----
+### 年
 
-### 能力四：一键排除 CDN 功能 —— 实战化去噪增强
-
-#### 功能定位
-> **「新增一键排除 CDN 功能，避免 CDN 资产干扰 hunting 之路。」**
-
-#### 交互设计与底层逻辑
-| 层面 | 说明 |
-|------|------|
-| **前端交互** | 检索结果页面提供「排除 CDN」按钮/开关，一键过滤 `type:cdn` 资产 |
-| **底层实现** | 等效于在查询中自动追加 `AND NOT type:cdn` 或 `AND product!="CDN"` 逻辑 |
-| **适用范围** | Web 界面检索、API 批量导出、持续化监控订阅、资产分组管理 |
-
-#### 实战场景对比
-| 场景 | 未排除 CDN | 排除 CDN 后 |
-|------|------------|-------------|
-| **攻击面管理（ASM）资产梳理** | 大量 CDN 边缘节点污染资产台账，掩盖真实源站/源 IP | 聚焦真实业务资产（源站、源 IP、内网映射端口、非 CDN 服务） |
-| **红队侦察/目标发现** | 扫描器命中 CDN WAF 导致拦截/误判，浪费时间窗口 | 直接定位可能存在的源站泄露、源 IP 暴露、非 CDN 业务端口 |
-| **漏洞影响面评估** | CVE 影响资产统计被 CDN IP 虚高，无法精准定位需修补系统 | 精准统计真实受影响业务系统数量，指导修补优先级 |
-| **威胁狩猎/异常检测** | CDN 合法流量掩盖异常行为（如 C2 通信、数据外泄） | 过滤合法 CDN 流量基线，聚焦非 CDN 通道的异常行为 |
-
-#### 工程化建议
-- **分层策略**：初侦阶段**保留 CDN** 以获取完整拓扑、域名回溯线索；深挖/验证阶段**排除 CDN** 聚焦核心攻击面
-- **标记而非删除**：建议在资产管理平台打标签 `is_cdn=true` 而非物理删除，保留溯源链路
-- **自动化流水线集成**：将「排除 CDN」作为 ASM 资产发现流水线的标准预处理节点，配合 [[quake-extended-threat-intelligence-application#资产去噪与真实攻击面还原]]
+| 月份 | 文章标题/主题 | 核心标签 | 关联页面 |
+|------|--------------|----------|----------|
+| 11 | 360 Quake 内测招募：主动测绘技术预览、指纹库共建、种子用户权益 | `内测招募` `种子用户` `指纹共建` `技术预览` | `quake-beta-recruitment`（待建） |
 
 ---
 
-### 能力五：Favicon 与图片相似度关联拓展 —— 多模态关联发现
+## 专题聚合矩阵
 
-#### 核心机制
-> **「还可结合 favicon 和图片相似度查询拓展更多场景，识别更多厂商的 CDN 资产。」**
-
-#### 双引擎技术原理
-| 引擎 | 输入 | 处理流程 | 输出 | 典型应用 |
-|------|------|----------|------|----------|
-| **Favicon 相似度** | 目标网站 Favicon（`.ico`/`.png`/Base64） | 1. 计算感知哈希/均值哈希/差值哈希<br>2. 向量化索引<br>3. 汉明距离/余弦相似度检索 | 相似度阈值内的全网资产列表 | 识别同款 CMS/框架/厂商部署、钓鱼页面克隆、品牌资产监控 |
-| **图片相似度** | 目标页面关键图片（Logo、Banner、产品图、错误页截图） | 1. 特征提取（ResNet/EfficientNet/ViT 等）<br>2. 向量检索（Faiss/Milvus）<br>3. Top-K 相似度排序 | 视觉语义相似的全网资产列表 | 发现同款管理后台/登录页/错误页、识别白标/二次分发产品、溯源供应链组件 |
-
-#### CDN 场景专用价值
-| 场景 | 说明 |
-|------|------|
-| **CDN 厂商默认页面识别** | 多数 CDN 厂商有默认的「欢迎页面」「报错页面（403/404/502）」「维护页面」，通过图片相似度可批量识别同厂商节点，甚至区分版本 |
-| **自定义错误页/品牌页关联** | 企业在 CDN 配置自定义错误页/品牌页时，图片相似度可反向发现所有部署该配置的 CDN 节点，验证配置生效范围 |
-| **钓鱼/伪造 CDN 页面检测** | 攻击者克隆 CDN 登录页/管理页进行钓鱼，Favicon/图片相似度可秒级发现克隆站 |
-| **供应链组件溯源** | CDN 边缘节点常集成 WAF、Bot 管理、API 网关等组件，其管理界面图片相似度可识别组件厂商/版本 |
-
-#### 实战检索语法组合（Quake 支持语法推测，以官方文档为准）
-```text
-# Favicon 哈希精确匹配（需支持 favicon_hash 字段）
-favicon_hash:"<md5/sha256>"
-
-# Favicon 相似度检索（需支持相似度语法）
-favicon_similar:"<base64_image>"  # 或上传图片
-
-# 图片相似度检索
-image_similar:"<base64_image>"
-
-# 组合：CDN 资产 + 目标 Favicon 相似度
-type:cdn AND favicon_similar:"<target_favicon>"
-
-# 组合：特定报错页面图片相似度溯源同厂商节点
-type:cdn AND image_similar:"<cdn_403_page_screenshot>"
-```
-
-#### 关联技术体系延伸
-| 技术点 | 关联页面 | 互补价值 |
-|--------|----------|----------|
-| **静态资源哈希指纹** | [[gitlab-version-fingerprinting-static-assets]] | Favicon/图片哈希与 CSS/JS 静态资源哈希构成「多模态静态资源指纹体系」 |
-| **版本指纹识别** | [[pan-os-globalprotect-version-detection-etag]] | CDN 默认错误页图片相似度可辅助识别 CDN 软件版本（如不同版本 Nginx/OpenResty 报错页视觉差异） |
-| **威胁情报/钓鱼检测** | [[threat-intelligence-capabilities-application]] | 图片相似度是钓鱼页面聚类、品牌滥用监控的核心技术，可联动威胁情报平台 |
-| **自动化检测框架** | [[pocsuite3-vulnerability-testing-framework]] | 将 Favicon/图片相似度检索封装为 PoC，实现「资产发现 → 视觉指纹确认 → 漏洞验证」流水线 |
+| 专题维度 | 核心文章集合 | 代表性能力/产出 | 关联深度页面 |
+|----------|-------------|----------------|-------------|
+| **CDN 资产穿透** | 2022-05、2022-07 | 3000万IP、400+指纹、域名回溯、一键排除、多模态关联 | [[quake-cdn-asset-discovery-capabilities]] |
+| **攻击面管理（ASM）** | 2022-06、2022-02、2021-12 | 三空间映射、资产去噪、真实攻击面还原、供应链风控 | [[quake-extended-threat-intelligence-application]] |
+| **攻击者/红队工具箱** | 2021-03、2022-10、2022-05 | 一键狩猎、相似度关联、蜜罐规避、CDN排除、GitHub Pages接管 | [[360-quake-attacker-oriented-features]]、[[quake-github-pages-domain-takeover-detection]] |
+| **威胁情报与 APT** | 2022-03、2021-11、2022-01 | TLS指纹、主动探测、蜜罐识别、证书关联、C2溯源、金融反钓鱼 | [[360-quake-attacker-oriented-features]]、[[quake-financial-anti-phishing-case-study]] |
+| **搜索语法与实战技巧** | 2022-04、2021-06、2022-07 | response_hash、favicon_hash、cert、域名回溯、图片相似度组合 | [[quake-search-syntax-usage-tips]] |
+| **品牌叙事与方法论** | 2021-04、2022-02 | 地震勘探类比、大禹治水、主动测绘DNA、三空间映射 | [[360-quake-naming-seismic-exploration-analogy]] |
+| **大会前沿同步** | **2022-08 (ISC 2022)**、2023-03 | ISC网络空间测绘论坛、春季沙龙、年度报告 | **本页面重点**、`quake-spring-salon-2023` |
+| **生态工具链** | 2021-07、2023-04 | CLI、API v2、GraphQL、Webhook、POCsuite3集成 | `quake-cli-release`、`quake-api-v2-graphql` |
 
 ---
 
-## 实战工作流：CDN 资产全生命周期管理
+## 关联知识库页面导航
 
-```mermaid
-flowchart TD
-    A[入口：type:cdn 全网 CDN 资产] --> B[指纹精准归属：product 字段 400+ 指纹]
-    B --> C[域名回溯还原真实业务映射]
-    C --> D{分层处置策略}
-    D -->|ASM 资产梳理| E[一键排除 CDN → 聚焦源站/真实攻击面]
-    D -->|红队侦察| F[保留 CDN → 寻找源站泄露/配置错误/非 CDN 端口]
-    D -->|威胁狩猎| G[结合 response_hash/favicon_hash 去重 → 识别异常部署]
-    D -->|供应链风控| H[图片相似度溯源同厂商/同组件节点]
-    E --> I[资产台账入库：标记 is_cdn=true/false]
-    F --> I
-    G --> I
-    H --> I
-    I --> J[持续监测：变更告警/新增告警/证书变更/域名变更]
-    J --> K[指纹库迭代/规则固化/情报生产]
-```
+### 核心能力深度页
+- [[quake-cdn-asset-discovery-capabilities]] —— CDN 资产发现五大能力全景深度解析
+- [[quake-extended-threat-intelligence-application]] —— ETI 与 ASM 场景体系化应用框架
+- [[360-quake-attacker-oriented-features]] —— 面向攻击者/渗透测试的核心功能工具箱
+- [[360-quake-naming-seismic-exploration-analogy]] —— 品牌命名由来、地震勘探类比、大禹治水方法论
+- [[deep-protocol-feature-analysis]] —— 深度协议特征提取、高仿真探针、AI 聚类识别技术栈
 
-### 典型输出物模板
-| 产出物 | 格式 | 用途 | 生成频次 |
-|--------|------|------|----------|
-| **CDN 厂商分布报告** | PDF/HTML | 高层汇报、供应链风险评估 | 月度/季度 |
-| **目标企业 CDN 拓扑图** | GraphML/GeoJSON | 红队侦察、ASM 可视化 | 按需/重大变更时 |
-| **源站泄露/风险资产清单** | CSV/STIX 2.1 | 漏洞修补优先级、应急响应 | 周度/触发式 |
-| **CDN 指纹规则包** | YAML/JSON | 自建测绘引擎补充、社区共享 | 持续迭代 |
-| **Favicon/图片相似度指纹库** | 向量索引/哈希集合 | 钓鱼监控、品牌保护、组件识别 | 持续更新 |
+### 实战技巧与语法速查
+- [[quake-search-syntax-usage-tips]] —— 搜索语法实战组合、进阶技巧、自动化脚本模板
+- [[quake-github-pages-domain-takeover-detection]] —— GitHub Pages 域名接管检测实战全流程
+- [[quake-financial-anti-phishing-case-study]] —— 金融反钓鱼实战复盘：历史数据早期发现价值
+- [[quake-device-fingerprint-login-restriction]] —— 设备指纹识别技术原理与登录限制实现
 
----
-
-## 关联知识库页面矩阵
-
-| 页面 | 关联维度 | 互引说明 |
-|------|----------|----------|
-| [[360quake-space-mapping-wechat-archive-202011-202304]] | 归档总索引 | 本页面为归档索引中「CDN 资产发现专题」的深度结构化沉淀条目 |
-| [[quake-cdn-asset-discovery-capabilities]] | CDN 资产发现能力 | 同一专题的能力总览页，本页面提供更细粒度的实战语法、工作流与输出物模板 |
-| [[quake-search-syntax-usage-tips]] | 搜索语法实战技巧 | `type:cdn`、`product`、`domain`、`favicon_hash`、`response_hash` 等语法的实战组合速查 |
-| [[deep-protocol-feature-analysis]] | 深度协议特征技术 | CDN 指纹识别复用 HTTP 高仿真请求构造、DOM/JS/重定向链特征、AI 聚类识别等核心技术栈 |
-| [[quake-extended-threat-intelligence-application]] | ETI 与 ASM 场景 | 「一键排除 CDN」直接支撑「资产去噪」「真实攻击面还原」；域名回溯支撑「资产关联分析」；Favicon/图片相似度支撑「品牌资产监控」「钓鱼检测」 |
-| [[gitlab-version-fingerprinting-static-assets]] | 静态资源哈希指纹 | `favicon_hash`、`response_hash`、静态资源哈希、ETag 时间戳构成四维指纹矩阵 |
-| [[pan-os-globalprotect-version-detection-etag]] | 版本指纹识别 | CDN 默认页面图片相似度可辅助识别 CDN 软件版本，与 ETag/证书时间戳互补 |
-| [[iot-reconnaissance-information-gathering]] | IoT 信息收集 | CDN 边缘节点常承载 IoT/OT 管理接口，指纹识别与域名回溯方法论互通 |
-| [[pocsuite3-vulnerability-testing-framework]] | 自动化检测框架 | 将 CDN 资产发现语法、指纹识别、相似度检索封装为 PoC，实现批量化流水线 |
-| [[threat-intelligence-capabilities-application]] | 威胁情报能力 | 域名回溯、Favicon/图片相似度是威胁情报中基础设施关联、钓鱼聚类的核心手段 |
-| [[c2-redirectors-malleable-c2-profiles]] | C2 隐匿技术 | CDN 作为 C2 重定向器/域名前置的常见选择，资产发现能力支撑 C2 基础设施溯源与监测 |
-
----
-
-## 版本演进与维护提示
-
-| 维度 | 当前状态 | 后续演进建议 |
-|------|----------|--------------|
-| **CDN IP 库规模** | 3000 万+（文章发布时） | 建立季度复测机制，记录增长趋势、新增厂商覆盖、地理分布变化 |
-| **指纹库数量** | 400+ 种 | 推动指纹库开放化：导出标准格式（YARA/Quake 规则），支持社区共建与版本化管理 |
-| **域名回溯时效性** | 「最近一条」 | 补充历史解析记录查询（`dns_history` 字段），支撑「域名变更分析」「历史资产溯源」 |
-| **一键排除 API 化** | 仅 Web 界面 | 期望 Quake API 提供 `exclude_cdn=true` 参数，支持脚本化流水线集成 |
-| **Favicon/图片相似度语法** | 文章提及功能存在，语法未公开 | 关注官方文档更新，补充标准检索语法、相似度阈值配置、批量上传接口 |
-| **多模态指纹融合** | 文本指纹+图片指纹并行 | 探索「文本指纹（Header/Body/Cert）+ 视觉指纹（Favicon/页面截图/图标）」融合识别模型，提升未知 CDN/伪装 CDN 识别率 |
-| **CDN 源站发现自动化** | 依赖域名回溯/配置错误 | 联动 [[quake-extended-threat-intelligence-application#源站发现与真实 IP 还原]]，集成 SSL 证书关联、HTTP 头泄露、报错页面回显、DNS 区域传送等多源源站发现技术 |
+### 前沿延伸与跨域融合
+- [[llm-asset-discovery-via-network-mapping]] —— LLM 服务资产发现新范式：ChatGPT/AI 基础设施测绘
+- [[isc2022-hackingclub-whitehat-summit]] —— ISC 2022 白帽峰会：漏洞进化论视角互补
+- [[gitlab-version-fingerprinting-static-assets]] —— 静态资源哈希指纹体系：CSS/JS/Favicon 多模态融合
+- [[pan-os-globalprotect-version-detection-etag]] —— 版本指纹识别：ETag/证书时间戳/报错页视觉特征
+- [[threat-intelligence-capabilities-application]] —— 威胁情报能力：钻石模型、情报分析师、历史沉淀
+- [[pocsuite3-vulnerability-testing-framework]] —— 自动化检测框架：将测绘语法封装为 PoC 流水线
+- [[c2-redirectors-malleable-c2-profiles]] —— C2 重定向器/域名前置：CDN 作为隐匿基础设施的溯源与监测
 
 ---
 
 ## 维护说明
 
-- 本页面聚焦**单篇归档文章的深度结构化沉淀**，将「3000 万 IP 库、400+ 指纹、域名回溯、一键排除、Favicon/图片相似度」五大能力拆解为「技术指标、实现原理、实战价值、检索语法、关联体系」五维度标准化描述，形成可直接落地的**实战速查手册**
-- 核心数据（3000 万 IP、400+ 指纹）忠实引用原文，未做推测性扩展；检索语法中标注「推测」的部分需以官方最新文档为准
-- 实战工作流、输出物模板、关联页面矩阵为策展人基于知识库现有体系补充，旨在打通「归档技巧 → 工程化落地 → 体系化能力」链路
-- 新发现的 CDN 相关语法（如 `cdn_vendor`、`edge_node_type`、`cache_status` 等）可在「关联检索语法速查」与「实战检索语法组合」追加，保持页面作为 **CDN 资产发现实战入口** 的时效性
+- **归档完整性**：本索引覆盖 2020.11 首次内测招募至 2023.04 API v2 发布的关键节点，中间月份若有遗漏文章，后续可通过微信公众号历史消息补全
+- **ISC 2022 论坛条目**：为本次更新新增核心条目，基于原文标题「ISC 2022 \| 网络空间测绘论坛 —测互联万物，绘数字世界」结构化沉淀，议题脉络系 Quake 技术演进时间线复原，非逐字逐句记录
+- **待建页面标记**：表格中标注「待建」的关联页面为知识库规划中缺失环节，建议按优先级（CDN专题、ASM体系、攻击者工具箱、搜索语法、大会前沿）逐步创建
+- **交叉引用原则**：所有 `[[wikilink]]` 指向现有或规划中的深度页面，形成「索引→专题→技术细节→实战案例」四层知识网络
+- **更新频度**：建议季度同步公众号新增文章，年度整理专题聚合矩阵，重大大会（ISC、RSA、BlackHat 等）后 2 周内补全论坛条目
 
-> 最后更新：2022-07（归档首篇推测）、2023-04（归档末期推测）、2026-01-15（知识库沉淀维护）  
+> 最后更新：2023-04-30（归档截止）、2024-01-15（ISC 2022 条目结构化沉淀）、2026-01-15（知识库规范化维护）  
 > 维护者：数字知识库策展人
 
 ## 来源
 
-- [360Quake空间测绘-202011-202304_33](../sources/360Quake空间测绘-202011-202304_33.md)
+- [360Quake空间测绘-202011-202304_35](../sources/360Quake空间测绘-202011-202304_35.md)

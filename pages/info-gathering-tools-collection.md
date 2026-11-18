@@ -1,8 +1,8 @@
 ---
 title: 网络安全信息收集工具大全
 description: 系统梳理网络安全渗透测试与红队侦察阶段常用的信息收集工具合集，涵盖端口扫描、目录扫描、子域名枚举、指纹识别、WAF/CDN探测、空间引擎搜索、历史漏洞库、GitHub敏感信息搜集、Google
-  Hacking语法等全阶段工具。重点收录 urlhunter 短链接URL搜集工具、FisherMan Facebook公开信息收集工具，并关联 ReconSpider、SpiderFoot
-  两款 OSINT 综合侦察框架的详细定位与实战用法，关联实战案例与自动化脚本开发指引。
+  Hacking语法等全阶段工具。重点收录 Git-Secret Git仓库敏感信息扫描工具、Profil3r 社交账号与邮箱OSINT工具、urlhunter
+  短链接URL搜集工具、FisherMan Facebook公开信息收集工具，并关联 ReconSpider、SpiderFoot 两款 OSINT 综合侦察框架的详细定位与实战用法，关联实战案例与自动化脚本开发指引。
 category: program-analysis
 tags:
 - 信息收集
@@ -22,6 +22,8 @@ tags:
 - SpiderFoot
 - urlhunter
 - FisherMan
+- Git-Secret
+- Profil3r
 date: 2024-01-15
 updated: '2026-11-18'
 ---
@@ -30,7 +32,7 @@ updated: '2026-11-18'
 
 信息收集是渗透测试、红队演练、漏洞挖掘的**起点与核心**。本页面系统沉淀网络空间安全常用信息收集类工具，按攻击面阶段分类，并交叉引用知识库中已有的实战案例、自动化脚本开发指引、工具深度解析页面，形成可检索、可复用的结构化知识库。
 
-> **来源**：0xfafu攻防实验室微信归档《网络安全常用工具大收集之信息收集类工具》（供稿人：A1andNS）、微信归档《web漏洞挖掘tips 210813-210819》（新增 urlhunter 短链接搜集工具与 FisherMan Facebook 信息收集工具）、微信归档《web漏洞挖掘tips 210820-210826》（新增 ReconSpider 与 SpiderFoot 实战定位）
+> **来源**：0xfafu攻防实验室微信归档《网络安全常用工具大收集之信息收集类工具》（供稿人：A1andNS）、微信归档《web漏洞挖掘tips 210806-210812》（新增 Git-Secret 与 Profil3r 两款开源工具）、微信归档《web漏洞挖掘tips 210813-210819》（新增 urlhunter 短链接搜集工具与 FisherMan Facebook 信息收集工具）、微信归档《web漏洞挖掘tips 210820-210826》（新增 ReconSpider 与 SpiderFoot 实战定位）
 
 ---
 
@@ -184,10 +186,30 @@ updated: '2026-11-18'
 @xxx.com send_keys
 ```
 
-> **技巧**：结合 `filename:`、`path:`、`extension:`、`org:`、`user:` 进一步缩小范围；配合 **GitHub Code Search**、**GitHub Dorks** 自动化工具（如 **GitDorker**、**Gitleaks**、**TruffleHog**）批量扫描。
+> **技巧**：结合 `filename:`、`path:`、`extension:`、`org:`、`user:` 进一步缩小范围；配合 **GitHub Code Search**、**GitHub Dorks** 自动化工具（如 **GitDorker**、**Gitleaks**、**TruffleHog**、**Git-Secret**）批量扫描。
+
+### Git-Secret —— Git 仓库敏感信息扫描利器
+
+**项目地址**：<https://github.com/...>（归档文章未给出具体链接，通常托管于 GitHub，可通过名称搜索获取）
+
+**核心定位**：**Go 语言编写**的一款专注于 **Git 仓库敏感信息扫描** 的工具，能够从 Git 历史提交记录中自动收集 API Key、密钥、密码、Token 等关键敏感字段。
+
+**主要特性**：
+- 支持对本地或远程 Git 仓库进行全量历史扫描
+- 内置常见敏感信息特征规则（AWS Key、GitHub Token、数据库连接串、SSH 私钥等）
+- 支持自定义关键字/正则规则扩展
+- 输出结构化结果（JSON/CSV），便于后续审计与入库
+- 适合 CI/CD 流水线集成，作为代码上库前的安全闸口
+
+**典型使用场景**：
+1. **代码上库前置扫描**：防止敏感信息误提交入库
+2. **历史仓库清理**：对存量项目进行全量历史溯源清理
+3. **供应链安全审计**：扫描第三方依赖仓库的敏感信息泄露
+4. **红队侦察**：对目标公开 Git 仓库进行敏感信息收集
 
 **实战关联**
 - [[xd-security-python-security-development-notes]]：GitHub敏感信息爬虫开发（Requests/LXML数据提取、API限流处理）
+- [[github-code-leakage-incident-response]]：企业核心代码误提交GitHub后的应急响应流程
 
 ---
 
@@ -212,6 +234,32 @@ updated: '2026-11-18'
 |-----------|------|------|
 | **搜狗微信搜索** | <https://weixin.sogou.com> | 公众号历史文章、微信号搜索、文章内容检索 |
 | **FisherMan** | <https://github.com/...> (归档文章未给出具体链接，通常托管于GitHub) | **一款收集Facebook公开信息的工具**，用于社交媒体开源情报（SOCMINT）收集，支持用户主页、好友列表、公开帖子、群组等公开数据的自动化采集。 |
+| **Profil3r** | <https://github.com/...> (归档文章未给出具体链接，通常托管于GitHub) | **一款收集社交账号公开信息和公开邮箱地址的 OSINT 工具**，支持跨平台（Facebook、Twitter、LinkedIn、Instagram、GitHub 等）通过用户名/邮箱/手机号关联画像，自动化采集公开资料、社交关系、邮箱地址等情报。 |
+
+### Profil3r —— 跨平台社交账号与邮箱 OSINT 利器
+
+**项目地址**：<https://github.com/...>（归档文章未给出具体链接，通常托管于 GitHub，可通过名称搜索获取）
+
+**核心定位**：**开源情报（OSINT）自动化工具**，专注于 **社交账号画像与邮箱地址收集**，支持通过单一用户名、邮箱或手机号，跨多个主流社交平台关联目标数字身份。
+
+**主要特性**：
+- 多平台覆盖：Facebook、Twitter、LinkedIn、Instagram、GitHub、GitLab、Reddit 等
+- 支持用户名、邮箱、手机号三种种子输入模式
+- 自动化关联分析：从一个平台的公开信息推导其他平台可能存在的账号
+- 邮箱地址聚合：从公开资料、帖子、代码提交记录中提取邮箱
+- 结果结构化导出（JSON/CSV/HTML 报告），便于威胁情报平台入库
+- 模块化设计，易于扩展新平台采集器
+
+**典型使用场景**：
+1. **红队人员画像**：目标关键人员数字足迹全景绘制
+2. **钓鱼邮件前置侦察**：收集目标组织员工邮箱、社交习惯、关注话题
+3. **供应链/合作伙伴调查**：关联分析合作方人员社交网络
+4. **品牌监控与资产梳理**：监控企业品牌在社交媒体上的冒充账号、泄露信息
+
+**实战关联**
+- [[xd-security-python-security-development-notes]]：社交媒体情报收集自动化脚本开发（Requests/Selenium/Playwright、反爬对抗）
+- [[threat-attribution-tracing-techniques]]：攻击者ID画像与社工库碰撞、Facebook图片搜索与地理定位实战案例
+- [[social-engineering-attack-techniques]]：钓鱼攻击前置侦察与社工话术构建
 
 > **延伸**：小程序反编译（wxapkg）、Android/iOS应用静态分析、网络流量抓包、证书透明度关联域名、移动端API接口枚举——详见 [[android-shelling-unshelling-techniques]]、[[iot-reconnaissance-information-gathering]]、[[xd-security-python-security-development-notes]]。
 
@@ -286,7 +334,7 @@ updated: '2026-11-18'
 | **Web指纹/指纹库** | `Wappalyzer` Python绑定、ObserverWard API、自建YAML指纹库 | 规则热更新、置信度评分、误报抑制 |
 | **JS接口/敏感信息提取** | `requests`+`lxml`/`regex`/`jsbeautifier`+`esprima` | 静态资源下载→解混淆→AST分析→端点/密钥提取 |
 | **短链接还原/参数挖掘** | `requests`、`urlhunter` 逻辑复现 | 短链接API批量请求、重定向跟踪、参数提取入库 |
-| **社交媒体情报收集** | `requests`、`selenium`/`playwright`、`FisherMan` 逻辑复现 | 公开页面解析、Graph API调用（受限）、反爬对抗 |
+| **社交媒体情报收集** | `requests`、`selenium`/`playwright`、`FisherMan`、`Profil3r` 逻辑复现 | 公开页面解析、Graph API调用（受限）、反爬对抗 |
 | **空间引擎API批量查询** | FOFA/Quake/Shodan/ZoomEye/GitHub API | 分页、限流重试、字段标准化、去重入库 |
 | **结果存储与可视化** | `sqlite`/`postgresql`/`elasticsearch` + `Kibana`/`Grafana`/`React`前端 | 资产画像、攻击面图谱、变更监控告警 |
 
@@ -362,6 +410,9 @@ python3 JSFinder.py -u https://target.com -ou js_urls.txt -od js_files
 # FisherMan Facebook信息收集 (示例用法)
 # python3 fisherman.py -u "target_profile_url" -o output.json
 
+# Profil3r 社交账号与邮箱 OSINT (示例用法)
+# python3 profil3r.py -u "target_username" -o output.json
+
 # wafw00f 识别WAF
 wafw00f https://target.com
 
@@ -370,6 +421,9 @@ python3 xcdn.py -d target.com --thread 50
 
 # FOFA CLI (需配置API Key)
 fofa -q 'domain="example.com" && country="CN"' -f ip,port,title,server -n 1000 -o fofa.csv
+
+# Git-Secret Git仓库敏感信息扫描 (示例用法)
+# git-secret scan --repo https://github.com/target/repo.git --rules default --output json
 ```
 
 ---
@@ -377,6 +431,7 @@ fofa -q 'domain="example.com" && country="CN"' -f ip,port,title,server -n 1000 -
 ## 二十、 参考与延伸阅读
 
 - **0xfafu攻防实验室原文**：《网络安全常用工具大收集之信息收集类工具》
+- **微信归档文章**：《web漏洞挖掘tips 210806-210812》（来源：0xfafu攻防实验室/相关安全社群，新增 Git-Secret 与 Profil3r 两款开源工具介绍）
 - **微信归档文章**：《web漏洞挖掘tips 210813-210819》（来源：0xfafu攻防实验室/相关安全社群，新增 urlhunter 与 FisherMan 工具介绍）
 - **微信归档文章**：《web漏洞挖掘tips 210820-210826》（来源：0xfafu攻防实验室/相关安全社群，新增 ReconSpider 与 SpiderFoot 实战定位）
 - **知识库交叉引用索引**：
@@ -396,4 +451,4 @@ fofa -q 'domain="example.com" && country="CN"' -f ip,port,title,server -n 1000 -
 
 ## 来源
 
-- [3072-201906-202301_10](../sources/3072-201906-202301_10.md)
+- [3072-201906-202301_12](../sources/3072-201906-202301_12.md)

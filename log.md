@@ -772,3 +772,4 @@
 ## [2026-11-18] ingest | 301在路上-201508-202208_273 -> 301-zai-lushang-wechat-archive-201508-202208.md
 ## [2026-11-18] ingest | 301在路上-201508-202208_274 -> github-code-leakage-incident-response.md
 ## [2026-11-18] ingest | 301在路上-201508-202208_275 -> android-sms-trojan-analysis-case-study.md
+## [2026-11-18] ingest | 301在路上-201508-202208_276 -> supply-chain-attack-fundamentals.md

@@ -818,3 +818,4 @@
 ## [2026-11-18] ingest | 360-IoT安全-201908-202107_12 -> 007攻防实验室.md
 ## [2026-11-18] ingest | 360-IoT安全-201908-202107_13 -> dr-iot-iot-security-assessment-methodology.md, iot-security-certification-landscape-china.md
 ## [2026-11-18] ingest | 360-IoT安全-201908-202107_14 -> firmwaretotal-iot-firmware-analysis-platform.md, firmware-component-reuse-risk-analysis.md, iot-firmware-security-issue-taxonomy.md
+## [2026-11-18] ingest | 360Quake空间测绘-202011-202304_00 -> 360quake-space-mapping-wechat-archive-202011-202304.md

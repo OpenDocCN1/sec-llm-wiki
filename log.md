@@ -795,3 +795,4 @@
 ## [2026-11-18] ingest | 3072-201906-202301_14 -> windows-cryptapi-malware-shellcode-decryption.md, shellcode-analysis-techniques.md
 ## [2026-11-18] ingest | 3072-201906-202301_15 -> shellcode-analysis-techniques.md
 ## [2026-11-18] ingest | 3072-201906-202301_16 -> jumpserver-websocket-rce-vulnerability.md
+## [2026-11-18] ingest | 3072-201906-202301_17 -> hackthebox-buff-writeup.md, port-forwarding-penetration-testing.md, xd-security-privilege-escalation-notes-day58-64.md

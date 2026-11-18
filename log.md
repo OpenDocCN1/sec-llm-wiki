@@ -833,3 +833,4 @@
 ## [2026-11-18] ingest | 360Quake空间测绘-202011-202304_12 -> 360quake-space-mapping-wechat-archive-202011-202304.md, quake-financial-anti-phishing-case-study.md
 ## [2026-11-18] ingest | 360Quake空间测绘-202011-202304_13 -> quake-device-fingerprint-login-restriction.md
 ## [2026-11-18] ingest | 360Quake空间测绘-202011-202304_14 -> quake-extended-threat-intelligence-application.md, 360quake-space-mapping-wechat-archive-202011-202304.md
+## [2026-11-18] ingest | 360Quake空间测绘-202011-202304_15 -> 360-quake-naming-seismic-exploration-analogy.md

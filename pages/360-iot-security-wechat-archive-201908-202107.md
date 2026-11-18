@@ -1,6 +1,7 @@
 ---
 title: 360 IoT安全微信公众号文章归档索引 (2019.08-2021.07)
 description: 360 IoT安全微信公众号2019年8月至2021年7月期间发布文章的汇总索引页面，系统梳理IoT安全、AI安全、漏洞分析、CTF竞赛、固件分析、硬件安全等核心技术方向的内容分布脉络，便于安全研究者追溯技术演进与实战案例。新增
+  2019年12月19日「极智守护——360获年度物联网优秀解决方案奖」文章条目，记录 360 IoT安全大脑核心能力及全生命周期三阶段防护方案（研发期安全组件、上线前安全测评、上线后风险感知与应急响应）。新增
   DrayTek Vigor 在野 0-day 漏洞分析报告条目，补充 2020 年 2 月厂商修复固件 1.5.1 及两个攻击团伙 TTPs 的时间线索引。
 category: ai-security
 tags:
@@ -33,7 +34,7 @@ updated: '2026-11-18'
 
 ### IoT 设备安全与固件分析
 聚焦智能设备攻击面拓展、固件提取与逆向、协议安全分析、供应链安全等方向。
-- **典型覆盖主题**：路由器/摄像头/智能家居固件漏洞挖掘、U-Boot/启动流程安全、OTA 升级机制绕过、IoT 僵尸网络（如 Mozi、Mirai 变种）溯源分析、**DrayTek Vigor 企业级 CPE 设备在野 0-day 漏洞分析（keyPath/rtick 命令注入）**、厂商修复固件 1.5.1 发布及攻击团伙 TTPs 溯源。
+- **典型覆盖主题**：路由器/摄像头/智能家居固件漏洞挖掘、U-Boot/启动流程安全、OTA 升级机制绕过、IoT 僵尸网络（如 Mozi、Mirai 变种）溯源分析、**DrayTek Vigor 企业级 CPE 设备在野 0-day 漏洞分析（keyPath/rtick 命令注入）**、厂商修复固件 1.5.1 发布及攻击团伙 TTPs 溯源、**360 IoT安全大脑核心能力及全生命周期三阶段防护方案（研发期安全组件、上线前安全测评、上线后风险感知与应急响应）**。
 - **关联知识库**：[[iot-device-security-myth-ghost-lab]]（2015 年早期 IoT 安全研究方法论沉淀）、[[ar-drone-2.0-penetration-testing]]（无人机渗透测试实战）、[[secquan-bugwarning-1071987-device-credential-leak]]（设备凭证泄露漏洞案例）。
 
 ### AI 安全与对抗机器学习
@@ -100,6 +101,10 @@ updated: '2026-11-18'
 
 ### 年下半年 (2019.08 - 2019.12)
 - **重点方向**：IoT 僵尸网络溯源（Mozi 家族）、移动端 APT 攻击（APT-C-08）、浏览器 0day 利用技术（V8/ChakraCore）、Linux 内核漏洞利用、CTF 赛季总结（强网杯、RWCTF）、**DrayTek Vigor 在野 0-day 攻击活动首次捕获（2019.12.04）**，360 Netlab 未知威胁检测系统持续监测到两个攻击团伙利用 keyPath/rtick 命令注入漏洞实施窃听、植入后门等恶意行为。
+- **2019-12-19**：发布 **«极智守护——360获年度物联网优秀解决方案奖»**。文章记录 360 在 2019全球国际物联网与智慧未来峰会上荣获「2019年度物联网优秀解决方案」奖项（网络安全领域唯一入选企业）。系统阐述 **360 IoT安全大脑** 核心能力，并详细介绍 **IoT设备全生命周期三阶段防护方案**：
+  1. **研发期（设备设计开发阶段）**：提供通信加密 SDK、数字证书等安全组件，助力厂商快速构建产品安全防护体系。
+  2. **上线前（设备上线前）**：提供全方位安全测评服务，采用人工+自动化方式全方位检测 IoT 设备安全状态，并针对漏洞提供修复建议。
+  3. **上线后（设备上线后）**：提供设备在线风险感知能力，实时监控设备安全状态、预知威胁、发现攻击；遭受攻击时提供两个层面的应急响应能力——**轻量级防火墙**与**漏洞热修补能力**，快速阻断攻击、修补漏洞。
 - **关联每日安全看点归档**：[[daily-security-digest-20191120]] 至 [[daily-security-digest-20191230]]（涵盖同期 Fuzzing、CodeQL、对抗 AI、Gmail XSS、MySQL/Php 反序列化、iCloud 绕过、macOS 取证、Modlishka 钓鱼、永恒之蓝后渗透、Chrome 0day、uClibc 堆利用、Pwn2Own WebKit、AWD 经验、Frida/SSL Pinning、小米 RCE、PHP 0day、D3CTF、VMpwn、CDPSvc 提权、RealWorldCTF Safari、DroneSploit、AirDos、区块链安全、IoT 隐私、DLL Hollowing、蔓灵花 APT、zzzphp SQLi、ATT&CK/APT 归因、Google Project Zero 在野漏洞、Chrome WebSQL RCE、VMware Fusion RCE、Mozi P2P 僵尸网络、内网穿透、零知识证明、Hypervisor、机器学习测试 WAF、Django CVE-2019-19844、Empire 3.0、FLIRT/Binary Ninja 去混淆、Web API 安全、Google Cloud Shell、iOS 代码签名、SOP 绕过、Nightmare 逆向、移动端渗透、Fuzzing 艺术等高密度技术资讯）。
 
 ### 年全年 (2020.01 - 2020.12)
@@ -140,9 +145,9 @@ updated: '2026-11-18'
 
 ---
 
-> **最后更新**：2024-12-19（知识库结构化沉淀版本）  
+> **最后更新**：2025-10-16（知识库结构化沉淀版本）  
 > **维护者**：数字知识库策展组
 
 ## 来源
 
-- [360-IoT安全-201908-202107_05](../sources/360-IoT安全-201908-202107_05.md)
+- [360-IoT安全-201908-202107_06](../sources/360-IoT安全-201908-202107_06.md)

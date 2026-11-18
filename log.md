@@ -816,3 +816,4 @@
 ## [2026-11-18] ingest | 360-IoT安全-201908-202107_10 -> simjacker-sat-browser-vulnerability-analysis.md
 ## [2026-11-18] ingest | 360-IoT安全-201908-202107_11 -> mlps20-wireless-security-requirements.md
 ## [2026-11-18] ingest | 360-IoT安全-201908-202107_12 -> 007攻防实验室.md
+## [2026-11-18] ingest | 360-IoT安全-201908-202107_13 -> dr-iot-iot-security-assessment-methodology.md, iot-security-certification-landscape-china.md

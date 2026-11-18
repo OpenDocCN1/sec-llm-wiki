@@ -810,3 +810,4 @@
 ## [2026-11-18] ingest | 360-IoT安全-201908-202107_04 -> 360-netlab-fiber-router-zero-day-botnet-exploitation.md
 ## [2026-11-18] ingest | 360-IoT安全-201908-202107_05 -> draytek-vigor-zero-day-command-injection-analysis.md, 360-iot-security-wechat-archive-201908-202107.md
 ## [2026-11-18] ingest | 360-IoT安全-201908-202107_06 -> 360-iot-security-wechat-archive-201908-202107.md
+## [2026-11-18] ingest | 360-IoT安全-201908-202107_07 -> iot-firmware-backdoor-detection-analysis.md, cve-2019-16920-dlink-command-injection-analysis.md, firmware-component-reuse-risk-analysis.md

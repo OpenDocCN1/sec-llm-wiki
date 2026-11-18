@@ -884,3 +884,4 @@
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_63 -> cobalt-strike-team-server-quake-scanning.md
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_64 -> 360quake-space-mapping-wechat-archive-202011-202304.md, 360-quake-v5-beta-release-features.md
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_65 -> quake-cobaltstrike-clone-site-phishing-detection.md
+## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_66 -> 360quake-space-mapping-wechat-archive-202011-202304.md

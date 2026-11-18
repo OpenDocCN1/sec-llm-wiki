@@ -1,7 +1,7 @@
 ---
 title: 360 Quake 空间测绘引擎进阶搜索语法与实战技巧
 description: 系统梳理 360 Quake 空间测绘引擎的进阶搜索语法与实战技巧：name:unknown 识别未知协议、response_hash 精确匹配响应特征、隐藏产品‘扫描黑洞’溯源蜜罐、空响应
-  MD5 检测对抗行为、多端口 OR/AND 检索、批量搜索清空、域名通配符差异等
+  MD5 检测对抗行为、多端口 OR/AND 检索、批量搜索清空、域名通配符差异、Alt-Svc 响应头检索 HTTP/3 与 QUIC 协议资产等
 category: program-analysis
 tags:
 - 360 Quake
@@ -18,15 +18,18 @@ tags:
 - 资产测绘
 - 协议识别
 - 蜜罐识别
+- HTTP/3
+- QUIC
+- Alt-Svc
 date: '2023-04-01'
 updated: '2026-11-18'
 ---
 
 ## 概述
 
-本页面整合自 360 Quake 微信公众号归档文章《一些内部未公开的小蜜蜜》，系统沉淀 Quake 搜索语法实战技巧，形成可落地的空间测绘语法速查与实战指引。内容覆盖未知协议识别、响应特征精确匹配、隐藏产品标记溯源、空响应对抗检测、多端口组合检索、批量搜索清空、域名通配符差异等核心进阶用法。
+本页面整合自 360 Quake 微信公众号归档文章《一些内部未公开的小蜜蜜》及《HTTP/3：最新版本的 HTTP》，系统沉淀 Quake 搜索语法实战技巧，形成可落地的空间测绘语法速查与实战指引。内容覆盖未知协议识别、响应特征精确匹配、隐藏产品标记溯源、空响应对抗检测、多端口组合检索、批量搜索清空、域名通配符差异、Alt-Svc 响应头检索 HTTP/3 与 QUIC 协议资产发现等核心进阶用法。
 
-> 关联页面：[[360quake-space-mapping-wechat-archive-202011-202304]]、`[[iot-reconnaissance-information-gathering]]`、`[[gitlab-version-fingerprinting-static-assets]]`、`[[cve-2022-36537-r1soft-zk-rce]]`、`[[pan-os-globalprotect-version-detection-etag]]`
+> 关联页面：[[360quake-space-mapping-wechat-archive-202011-202304]]、`[[iot-reconnaissance-information-gathering]]`、`[[gitlab-version-fingerprinting-static-assets]]`、`[[cve-2022-36537-r1soft-zk-rce]]`、`[[pan-os-globalprotect-version-detection-etag]]`、`[[deep-protocol-feature-analysis]]`
 
 ---
 
@@ -127,7 +130,76 @@ response_hash:"d41d8cd98f00b204e9800998ecf8427e"
 
 ---
 
-## 五、实用技巧合集
+## 五、HTTP/3 与 QUIC 协议资产发现：Alt-Svc 响应头检索
+
+### 背景知识
+
+HTTP/3（HTTP over QUIC）是超文本传输协议的第三个主要版本。传统 HTTP 基于 TCP，但 TCP 设计于 1974 年，存在队头阻塞、握手延迟高、安全性依赖上层 TLS 等局限。HTTP/3 基于 Google 2012 年开发的 QUIC 协议，运行在 UDP 之上，内置 TLS 1.3、多路复用、连接迁移、前向纠错等特性，显著提升传输效率与安全性。
+
+**Alt-Svc 响应头**全称为 Alternative Service，用于告知客户端当前站点支持的备选访问方式（协议/主机/端口），实现新旧协议平滑过渡与向下兼容。
+
+### Alt-Svc 语法结构
+
+```http
+Alt-Svc: clear
+Alt-Svc: <service-list>; ma=<max-age>
+Alt-Svc: <service-list>; ma=<max-age>; persist=1
+```
+
+| 参数 | 说明 |
+|------|------|
+| `<service-list>` | 分号分隔的访问方式列表，格式：`<service-name>="<host-name>:<port-number>"`，`<service-name>` 需为有效 ALPN 标识符（如 `h3`、`h3-29`、`quic`） |
+| `ma=<max-age>` | 可选，备选服务有效期（秒），默认 86400（24 小时） |
+| `persist=1` | 可选，标识该备选方式在网络环境变更或会话间持续保持 |
+
+### Quake 检索语法
+
+```plaintext
+"Alt-Svc: h3" OR "Alt-Svc: QUIC"
+```
+
+> **注意**：需使用英文双引号包裹完整头部片段，`OR` 大写表示逻辑或。
+
+### 实战统计（基于 Quake 全网测绘数据）
+
+| 指标 | 数值 | 说明 |
+|------|------|------|
+| 独立 IP 数量 | 632,706 | 响应头包含 `h3` 或 `QUIC` 的去重资产 |
+| 全球分布特征 | 美国占比最高 | 近一年美国部署 HTTP/3 资产远超其他国家 |
+
+![HTTP/3 检索结果示例](../Images/47888b51355b917317e839e2964672e4.png)
+![HTTP/3 全球分布热力图](../Images/1d50226a0a58bfbd054c36b88a7b0105.png)
+
+### 安全运营启示
+
+1. **协议识别盲区**：HTTP/3 基于 UDP，多数防火墙默认策略仅放行 TCP 知名服务，长时 UDP 会话易被丢弃或误判，导致：
+   - WAF/IDS 对 HTTP/3 流量可见性缺失
+   - 资产测绘若仅探测 TCP 端口将遗漏 HTTP/3 服务
+2. **资产收集补全**：引入 Alt-Svc 检索作为 Web 资产发现的补充维度，覆盖仅开放 UDP/443 或同时启用 HTTP/2+HTTP/3 的站点
+3. **威胁狩猎**：异常 Alt-Svc 配置（如指向非标准端口、非自有域名）可能指示配置错误、劫持或恶意代理
+4. **红队视角**：HTTP/3 的连接迁移特性可用于绕过基于 IP 的会话绑定；UDP 特性可规避部分基于 TCP 的流量审计
+
+### 组合检索示例
+
+```plaintext
+# 核心资产 + HTTP/3
+domain:target.com "Alt-Svc: h3"
+
+# 广域资产发现 + 协议版本分布
+domain:*target.com ("Alt-Svc: h3" OR "Alt-Svc: h3-29" OR "Alt-Svc: QUIC")
+
+# 结合端口与协议
+ports:"443,8443" ("Alt-Svc: h3" OR "Alt-Svc: QUIC")
+
+# 排除已知 CDN，聚焦源站
+("Alt-Svc: h3" OR "Alt-Svc: QUIC") NOT product:"Cloudflare" NOT product:"Akamai"
+```
+
+> 关联页面：`[[deep-protocol-feature-analysis]]`（360 Quake 深度协议特征技术体系：高仿真请求构造、高信息熵响应采集、多维特征关联分析）
+
+---
+
+## 六、实用技巧合集
 
 ### 多端口组合检索
 
@@ -148,6 +220,7 @@ ports: "80,8080,443"
 
 - 快速定位 Web 管理界面常见端口组合
 - 筛选同时开放 HTTP/HTTPS/代理端口的主机（可能为负载均衡、CDN 节点、多服务主机）
+- 结合 HTTP/3 检索：`ports:"443,8443" "Alt-Svc: h3"`
 
 ### 批量搜索清空
 
@@ -184,10 +257,11 @@ ports: "80,8080,443"
 - 资产收集初期用 `*baidu.com` 广撒网，发现关联域名
 - 确认核心域名后用 `*.baidu.com` 精准枚举子域名
 - 结合 `[[gitlab-version-fingerprinting-static-assets]]` 中 Favicon Hash + Quake 联动思路，可进一步关联同组织资产
+- HTTP/3 资产发现：`domain:*target.com "Alt-Svc: h3"`
 
 ---
 
-## 六、综合实战工作流示例
+## 七、综合实战工作流示例
 
 ### 蜜罐/对抗设施排查流程
 
@@ -204,7 +278,7 @@ flowchart TD
     I --> J[排除黑洞后 剩余为主动对抗节点]
 ```
 
-### 资产收集增强组合
+### 资产收集增强组合（含 HTTP/3）
 
 ```plaintext
 # 1. 广域资产发现
@@ -216,19 +290,31 @@ domain:*.target.com
 # 3. 核心端口服务识别
 domain:target.com ports:"80,443,8080,8443"
 
-# 4. 未知协议排查
+# 4. HTTP/3 与 QUIC 协议资产发现
+domain:target.com ("Alt-Svc: h3" OR "Alt-Svc: QUIC")
+
+# 5. 未知协议排查
 domain:target.com name:unknown
 
-# 5. 空响应对抗节点识别
+# 6. 空响应对抗节点识别
 domain:target.com response_hash:"d41d8cd98f00b204e9800998ecf8427e"
 
-# 6. 特征响应溯源 (需终身用户)
+# 7. 特征响应溯源 (需终身用户)
 # response_hash:"<已知特征MD5>"
 ```
 
+### 红队基础设施隐蔽度自检清单
+
+| 检查项 | Quake 检索语法 | 预期结果 |
+|--------|----------------|----------|
+| C2 端口是否暴露 | `ip:<your_ip> ports:"<c2_port>"` | 无记录 |
+| HTTP/3 备选服务泄露源站 | `ip:<your_ip> "Alt-Svc: h3"` | 无 Alt-Svc 或指向 CDN |
+| 空响应对抗特征 | `ip:<your_ip> response_hash:"d41d8cd98f00b204e9800998ecf8427e"` | 无记录 |
+| 扫描黑洞误判 | `ip:<your_ip> product:"扫描黑洞"` | 无记录 |
+
 ---
 
-## 七、参考与延伸阅读
+## 八、参考与延伸阅读
 
 | 页面 | 关联点 |
 |------|--------|
@@ -242,11 +328,12 @@ domain:target.com response_hash:"d41d8cd98f00b204e9800998ecf8427e"
 
 ---
 
-## 八、变更记录
+## 九、变更记录
 
 | 日期 | 版本 | 变更说明 |
 |------|------|----------|
 | 2023-04-01 | 1.0 | 初始版本：整合《一些内部未公开的小蜜蜜》全文，结构化沉淀 7 大进阶技巧并建立交叉引用 |
+| 2026-11-18 | 2.0 | 新增 HTTP/3 与 QUIC 协议资产发现章节：Alt-Svc 响应头检索语法、全网统计数据（632,706 独立 IP）、全球分布分析、安全运营启示、组合检索示例、红队自检清单；关联 deep-protocol-feature-analysis 页面；更新标签与描述 |
 
 ---
 
@@ -254,4 +341,4 @@ domain:target.com response_hash:"d41d8cd98f00b204e9800998ecf8427e"
 
 ## 来源
 
-- [360Quake空间测绘-202011-202304_25](../sources/360Quake空间测绘-202011-202304_25.md)
+- [360Quake空间测绘-202011-202304_26](../sources/360Quake空间测绘-202011-202304_26.md)

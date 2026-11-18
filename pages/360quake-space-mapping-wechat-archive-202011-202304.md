@@ -1,7 +1,8 @@
 ---
 title: 360 Quake 空间测绘微信归档：搜索语法实战技巧合集（2020-11 ~ 2023-04）
 description: 整合 360 Quake 微信公众号归档文章《一些内部未公开的小蜜蜜》，系统沉淀 Quake 搜索语法实战技巧：unknown 服务检索、response_hash
-  精确匹配、隐藏产品标记识别、空响应检测、多端口/通配符/批量清空等高级用法，形成可落地的空间测绘语法速查与实战指引。
+  精确匹配、隐藏产品标记识别、空响应检测、多端口/通配符/批量清空等高级用法，形成可落地的空间测绘语法速查与实战指引。新增 HTTP/3 协议分析文章条目，记录
+  Alt-Svc 响应头检索语法与全球资产分布统计。
 category: program-analysis
 tags:
 - 360 Quake
@@ -19,6 +20,10 @@ tags:
 - 资产测绘
 - 协议识别
 - 蜜罐识别
+- HTTP/3
+- QUIC
+- Alt-Svc
+- 协议分析
 date: 2022-07-01
 updated: '2026-11-18'
 ---
@@ -41,9 +46,11 @@ updated: '2026-11-18'
 
 这些技巧体现了**从「协议识别盲区」到「响应指纹精准溯源」再到「对抗性资产画像」的完整技术链路**，是 Quake 空间测绘语法体系中**高阶实战能力**的重要补充。
 
+**新增条目**：2023 年 4 月文章《HTTP/3：最新版本的 HTTP》，记录 HTTP/3 协议栈演进、Alt-Svc 响应头语法规范、Quake 检索语句 `"Alt-Svc: h3" OR "Alt-Svc: QUIC"` 及全球资产分布统计（632,706 独立 IP，美国遥遥领先）。
+
 ---
 
-## 核心技巧深度解析
+## 核心技巧深度解析（源自《一些内部未公开的小蜜蜜》）
 
 ### Tip 1：未知服务检索 —— `name:unknown`
 
@@ -215,15 +222,105 @@ flowchart TD
 
 ---
 
+## 新增条目：HTTP/3 协议分析与 Alt-Svc 检索实战（2023-04）
+
+> 来源：360 Quake 微信公众号文章《HTTP/3：最新版本的 HTTP》
+> 发布时间：2023 年 4 月（推测，基于归档序列）
+
+### 文章核心内容
+
+#### HTTP/3 协议栈演进
+HTTP/3（HTTP over QUIC）是超文本传输协议的第三个主要版本。传统 HTTP 基于 TCP（1974 年设计），受限于队头阻塞、握手延迟、中间设备僵化等局限。HTTP/3 基于 Google 2012 年开发的 **QUIC 协议**（UDP 上实现可靠传输、多路复用、0-RTT/1-RTT 握手、内置 TLS 1.3），彻底解决 TCP 层面的历史包袱。
+
+| 协议版本 | 传输层 | 关键特性 | 典型延迟 |
+|----------|--------|----------|----------|
+| HTTP/1.1 | TCP | 串行请求、队头阻塞 | 高 |
+| HTTP/2 | TCP | 多路复用、头部压缩、服务器推送 | 中（仍受 TCP 队头阻塞） |
+| **HTTP/3** | **QUIC/UDP** | **多路复用无队头阻塞、0-RTT 恢复、连接迁移、内置加密** | **低** |
+
+#### Alt-Svc 响应头：协议协商与发现机制
+
+**定义**：`Alt-Svc`（Alternative Services）用于服务端宣告当前源站的**备选访问方式**，实现新协议（如 HTTP/3/QUIC）的渐进式部署与向下兼容。
+
+**语法规范**：
+```http
+Alt-Svc: clear
+Alt-Svc: <service-list>; ma=<max-age>
+Alt-Svc: <service-list>; ma=<max-age>; persist=1
+```
+
+| 参数 | 说明 |
+|------|------|
+| `<service-list>` | 分号分隔的访问方式列表，格式：`<service-name>="<host>:<port>"`，`service-name` 必为合法 ALPN 标识符（如 `h3`、`h3-29`、`quic`） |
+| `ma=<max-age>` | 可选，备选服务有效期（秒），默认 86400（24 小时），过期后客户端应重新获取 |
+| `persist=1` | 可选，标识该备选服务在网络环境变更/会话间持续有效 |
+
+**典型示例**：
+```http
+Alt-Svc: h3=":443"; ma=86400; persist=1, h3-29=":443"; ma=86400
+```
+表示：同主机 443 端口支持 HTTP/3 (h3) 与草案版本 (h3-29)，有效期 24 小时，持久化生效。
+
+#### Quake 检索语句与全球资产分布统计
+
+**检索语句**：
+```text
+"Alt-Svc: h3" OR "Alt-Svc: QUIC"
+```
+
+**统计结果**（文章发布时快照）：
+| 指标 | 数值 | 备注 |
+|------|------|------|
+| **独立 IP 数量** | **632,706** | 全网响应头包含 `h3` 或 `QUIC` 的资产 |
+| **Top 1 国家** | **美国** | 资产数量远超其他国家，遥遥领先 |
+| **协议采纳态势** | 仍处早期 | 网络空间对 HTTP/3「不是十分青睐」，部署集中于大型 CDN/云厂商/头部互联网企业 |
+
+**全球分布热力图特征**：
+- 美国东/西海岸、硅谷、弗吉尼亚北部等数据中心密集区极度聚集
+- 欧洲（德国、英国、荷兰）、亚太（日本、新加坡、中国香港）次之
+- 中国大陆资产相对较少，主要集中于头部云厂商边缘节点
+
+#### 安全运营启示
+
+| 维度 | 说明 |
+|------|------|
+| **流量识别盲区** | HTTP/3 基于 UDP，传统基于 TCP 的流量审计、WAF、防火墙默认策略可能**漏检或误拦截**长连接 QUIC 会话 |
+| **协议指纹补充** | 需在资产测绘、流量分析、威胁狩猎中引入 **ALPN 字段（`h3`/`h3-29`/`quic`）**、**Alt-Svc 头**、**UDP 443 端口**作为 HTTP/3 识别特征 |
+| **攻击面变化** | QUIC 的 0-RTT 重放风险、连接迁移导致的会话关联难题、内置加密导致的中间设备可见性下降，均需纳入威胁建模 |
+| **资产发现增强** | 结合 `response_hash` 对 Alt-Svc 响应体去重，可快速识别同款 CDN/边缘节点部署指纹 |
+
+### 实战检索语法速查（HTTP/3 专项）
+
+| 目标 | Quake 语法 | 说明 |
+|------|------------|------|
+| **Alt-Svc 宣告 HTTP/3** | `"Alt-Svc: h3"` | 精确匹配响应头包含 `h3` 标识 |
+| **Alt-Svc 宣告 QUIC 通用** | `"Alt-Svc: QUIC"` | 兼容早期草案版本标识 |
+| **组合检索** | `"Alt-Svc: h3" OR "Alt-Svc: QUIC"` | 文章原文推荐，覆盖面最广 |
+| **结合端口过滤** | `("Alt-Svc: h3" OR "Alt-Svc: QUIC") AND port:443` | 仅看标准 HTTPS 端口上的 HTTP/3 部署 |
+| **结合证书指纹** | `"Alt-Svc: h3" AND cert_sha256:"<sha256>"` | 定位特定证书关联的 HTTP/3 资产（需权限） |
+| **按国家聚合** | `"Alt-Svc: h3" AND country:"US"` | 结合地理字段统计分布（需支持） |
+
+### 关联技术体系延伸
+
+| 技术点 | 关联页面 | 互补价值 |
+|--------|----------|----------|
+| **深度协议特征提取** | [[deep-protocol-feature-analysis]] | HTTP/3 的高仿真请求构造、DOM/JS/重定向链特征、AI 聚类识别均适用于 QUIC 封装后的 HTTP 语义层 |
+| **版本指纹识别体系** | [[gitlab-version-fingerprinting-static-assets]]、[[pan-os-globalprotect-version-detection-etag]] | `Alt-Svc` 头、`response_hash`、静态资源哈希、ETag 时间戳构成**四维指纹矩阵**（协议/响应体/静态资源/HTTP 头元数据） |
+| **IoT/非标协议发现** | [[iot-reconnaissance-information-gathering]] | `name:unknown` 与 `Alt-Svc` 检索互补：前者发现「未识别协议」，后者发现「已标准化但非常规部署」 |
+| **自动化检测框架** | [[pocsuite3-vulnerability-testing-framework]] | 将 HTTP/3 检索语法封装为 PoC，实现批量资产发现 → 指纹确认 → 漏洞验证（如 QUIC 0-RTT 重放、HTTP/3 请求走私）联动流水线 |
+| **对抗性资产画像** | [[quake-extended-threat-intelligence-application]] | HTTP/3 部署资产多为高价值目标（CDN、云边缘、核心业务），需纳入 ASM 核心资产池并强化监测 |
+
+---
+
 ## 关联知识库页面
 
 | 页面 | 关联点 | 互引说明 |
 |------|--------|----------|
 | [[360quake-space-mapping-wechat-archive-202011-202304]] | 归档总索引 | 本条目为其中「实战技巧分享类」核心代表，提供语法速查与实战工作流补充 |
-| [[deep-protocol-feature-analysis]] | 深度协议特征技术 | Tip1/Tip2 体现「协议识别盲区→响应指纹精准溯源」技术链路的工程化落地 |
+| [[deep-protocol-feature-analysis]] | 深度协议特征技术 | Tip1/Tip2 体现「协议识别盲区→响应指纹精准溯源」技术链路的工程化落地；HTTP/3 条目延伸 QUIC 协议层特征提取 |
 | [[pan-os-globalprotect-version-detection-etag]] | 版本指纹识别 | `response_hash` 与 `ETag` 时间戳构成「响应体哈希 / HTTP 头元数据」双指纹维度 |
 | [[gitlab-version-fingerprinting-static-assets]] | 静态资源哈希指纹 | 三大指纹体系（响应体/HTTP头/静态资源）互补，覆盖 Web/服务/应用全层资产 |
-| [[quake-extended-threat-intelligence-application]] | ETI 与 ASM 场景 | Tip3/Tip4 直接支撑「资产去噪」「真实攻击面还原」「对抗情报生产」三大场景 |
+| [[quake-extended-threat-intelligence-application]] | ETI 与 ASM 场景 | Tip3/Tip4 直接支撑「资产去噪」「真实攻击面还原」「对抗情报生产」三大场景；HTTP/3 条目补充高价值资产识别 |
 | [[iot-reconnaissance-information-gathering]] | IoT 信息收集 | `name:unknown` 是发现非标 IoT/OT 协议的核心入口，配合 SNMP/协议逆向形成完整链路 |
 | [[pocsuite3-vulnerability-testing-framework]] | 自动化检测框架 | 语法片段库可封装为 Pocsuite3 PoC，实现批量化资产发现与漏洞验证联动 |
 | [[iot-firmware-backdoor-detection-analysis]] | 固件后门/蜜罐检测 | 「扫描黑洞」画像与固件级蜜罐/欺骗防御特征高度重合，可交叉验证 |
@@ -240,6 +337,9 @@ flowchart TD
 | **通配符语法边界** | 仅域名字段验证 | 测试 `ip`、`cert`、`header` 等字段是否支持通配符，补充语法兼容性矩阵 |
 | **批量清空 API 化** | 仅 Web 界面按钮 | 推动 Quake API 提供 `session_reset` 或等效参数，支持脚本化流水线异常恢复 |
 | **空响应主动探测** | 被动记录 | 引入主动差分探针（如发送 TLS ClientHello、HTTP GET、SSH Banner 等），区分「真空」与「选择性响应」 |
+| **HTTP/3 采纳率追踪** | 2023-04 快照：632,706 IP | 建立定期（季度/半年）复测机制，记录独立 IP 增长趋势、Top 国家变化、CDN/云厂商部署渗透率 |
+| **Alt-Svc 语法变体监测** | `h3`、`h3-29`、`QUIC` | 关注 IETF QUIC/WG 标准化进程，及时补充 `h3-Q050` 等草案标识，维护检索语法的完备性 |
+| **QUIC 安全检测规则** | 暂无 | 联动 [[cobalt-strike-ssl-keystore-evasion]]、[[c2-redirectors-malleable-c2-profiles]] 等 C2 隐匿技术，研究 QUIC 作为 C2 通道的检测对抗 |
 
 ---
 
@@ -248,12 +348,12 @@ flowchart TD
 - 本页面聚焦**单篇归档文章的深度结构化沉淀**，提炼五大核心技巧并构建实战工作流，形成「语法速查表 + 研判方法论 + 产出物模板」三位一体的可落地知识单元
 - 核心语法（`name:unknown`、`response_hash`、空响应 MD5、多端口、通配符）均为文章原文直接披露，未做推测性扩展；权限门槛、产品标记体系等随平台演进可能变更，建议半年一校验
 - 实战工作流、输出物模板、关联页面矩阵为策展人基于知识库现有体系补充，旨在打通「归档技巧 → 工程化落地 → 体系化能力」链路
+- **新增 HTTP/3 条目**基于 2023-04 归档文章整理，记录 Alt-Svc 语法规范、Quake 检索语句、全球资产分布统计（632,706 IP、美国领先）及安全运营启示，补全「新协议识别与资产测绘」维度
 - 新发现的 Quake 语法技巧（如 `cert_hash`、`header_hash`、`favicon_hash` 等）可在「工程化组合技巧速查表」追加，保持页面作为**高阶语法实战速查入口**的时效性
 
-> 最后更新：2022-07（文章发布期推测）、2026-01-15（知识库沉淀维护）  
+> 最后更新：2022-07（首篇文章发布期推测）、2023-04（HTTP/3 文章发布期推测）、2026-01-15（知识库沉淀维护）  
 > 维护者：数字知识库策展人
 
 ## 来源
 
-- [360Quake空间测绘-202011-202304_24](../sources/360Quake空间测绘-202011-202304_24.md)
-- [360Quake空间测绘-202011-202304_25](../sources/360Quake空间测绘-202011-202304_25.md)
+- [360Quake空间测绘-202011-202304_26](../sources/360Quake空间测绘-202011-202304_26.md)

@@ -860,3 +860,4 @@
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_39 -> quake-city-asset-mapping-regulatory.md
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_40 -> quake-search-syntax-usage-tips.md
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_41 -> quake-cloud-waf-bypass-techniques.md
+## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_42 -> quake-search-syntax-usage-tips.md

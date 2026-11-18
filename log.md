@@ -799,3 +799,4 @@
 ## [2026-11-18] ingest | 3072-201906-202301_18 -> cve-2017-11882-rtf-exploitation-shellcode-extraction.md, dotnettojscript-technique-loader-extraction.md, shellcode-analysis-techniques.md
 ## [2026-11-18] ingest | 3072-201906-202301_19 -> cve-2012-1876-ie-heap-overflow-analysis.md
 ## [2026-11-18] ingest | 3072-201906-202301_20 -> fuzzing-fundamentals.md
+## [2026-11-18] ingest | 3072-201906-202301_21 -> hacker101-ctf-writeup.md

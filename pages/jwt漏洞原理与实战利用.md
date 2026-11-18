@@ -3,7 +3,7 @@ title: JWT漏洞原理与实战利用
 description: 系统梳理 JWT 结构、常见漏洞（算法混淆、密钥爆破、None Algorithm、信息泄露、refresh_token 越权、kid 注入）及利用工具，结合
   DDCTF、0w1Club CTF 与 WebGoat 靶场（Lesson 5/8/10/11）实战复现垂直越权、盐值离线爆破、SQL 注入绕过、refresh_token
   越权刷新 access_token、kid 参数 SQL 注入四大经典漏洞场景全过程。深度解析 JWT 在 CSRF 防御中的 Token 生成与验证实现细节，结合
-  Java JWT 库源码分析完善防御视角内容。
+  Java JWT 库源码分析完善防御视角内容。新增国外实战站点 JWT 算法混淆绕过、电商站会话验证绕过两大实战挖掘案例。
 category: program-analysis
 tags:
 - JWT
@@ -24,8 +24,11 @@ tags:
 - 源码分析
 - refresh_token
 - kid参数注入
+- 实战挖掘
+- 算法降级
+- 签名移除
 date: '2023-04-16'
-updated: '2026-11-14'
+updated: '2026-11-18'
 ---
 
 ## JWT 结构详解
@@ -674,6 +677,92 @@ Token:     eyJ0eXAiOiJKV1QiLCJhbGciOiJub25lIn0.eyJ1c2VybmFtZSI6ImFkbWluJyBVUklPT
 | JWT 解析后的用户输入直接拼接 SQL | 使用参数化查询 / 预编译语句 |
 | 业务逻辑过度信任客户端传递的身份标识 | 服务端维护会话映射，JWT 仅作标识不作授权依据 |
 
+## 国外实战站点 JWT 漏洞挖掘案例（2021-08 归档文章）
+
+> 来源：微信公众号归档文章《web漏洞挖掘tips 210813-210819》
+
+### 案例一：国外某站 JWT 算法混淆与签名移除绕过实现管理员登录
+
+#### 目标环境
+- 登录后以 `ethicalkaps` 身份访问
+- 请求参数 `auth` 为 JWT 格式：`Base64(Header).Base64(Data).Base64(Signature)`
+
+#### 漏洞挖掘全过程
+
+**步骤 1：解码 JWT 分析结构**
+```
+Header:    {"alg":"HS256","typ":"JWT"}
+Payload:   {"username":"ethicalkaps", ...}
+```
+
+**步骤 2：尝试算法降级攻击（HS256 → None）并修改用户名**
+- 将 Header 中 `alg` 从 `HS256` 改为 `None`
+- 将 Payload 中 `username` 从 `ethicalkaps` 改为 `admin`
+- 重新编码发送，服务器返回 **200 OK** 但仍无法以管理员身份登录
+
+**步骤 3：删除签名部分完全绕过验证**
+- 在步骤 2 基础上，**完全移除 Signature 部分**（仅保留 `header.payload.` 两段）
+- 再次发送请求，**成功以管理员身份登录**
+
+#### 攻击链总结
+| 阶段 | 操作 | 结果 |
+|------|------|------|
+| 1 | 解码 JWT，识别 HS256 算法与 username 字段 | 明确攻击面 |
+| 2 | 修改 `alg: "None"` + `username: "admin"`，保留签名 | 200 OK 但权限未提升（签名验证仍生效） |
+| 3 | **删除签名部分**（`header.payload.`），发送无签名 Token | **成功越权登录为 admin** |
+
+#### 核心根因分析
+服务端 JWT 校验逻辑存在缺陷：
+1. **算法白名单缺失**：未显式拒绝 `alg: "none"`，允许算法降级
+2. **签名验证逻辑缺陷**：当 `alg=none` 时，本应跳过签名验证，但实现上可能仍要求签名存在；攻击者通过**完全移除签名段**触发了另一代码路径的绕过
+3. **业务逻辑过度信任客户端 Payload**：直接使用 Payload 中的 `username` 进行身份判定，无服务端会话绑定
+
+#### 修复建议
+- 严格维护算法白名单，仅允许预期算法（HS256/RS256），**显式拒绝 `none`**
+- 签名验证逻辑需统一：`alg=none` 时应直接报错拒绝，而非尝试验证空签名
+- 关键身份字段（如 `username`、`role`）应由服务端会话维护，JWT 仅作无状态标识
+
+---
+
+### 案例二：国外某电商站会话验证绕过实现任意用户地址读取与修改
+
+> 注：此案例虽非纯 JWT 漏洞，但涉及类似 JWT 的 `auth` 参数结构与会话验证逻辑缺陷，具有参考价值。
+
+#### 目标环境
+- 站点假设为 `redacted.com`
+- 基于 Cookie 的身份验证：`ud=XXXX; c=CUSTOMER_ID; XSSRF-TOKEN=XXXX; sessid=XXXX`
+- 两个修改地址接口：
+  1. 显性接口：`https://www.redacted.com/profile/address`（校验严格，未突破）
+  2. **隐藏 JSON 接口**：`https://www.redacted.com/checkout/adv/address/view`（核心突破点）
+
+#### 漏洞挖掘全过程
+
+**阶段一：信息泄露——任意用户地址读取**
+1. 发现隐藏接口仅校验 Cookie 中的 `c` (CUSTOMER_ID) 和 `ud`（仅验证存在性，**不验证内容**）
+2. `sessid` 和 `XSSRF-TOKEN` **可省略**，服务器仍视为合法请求
+3. 攻击者将 `c` 修改为受害者 `CUSTOMER_ID`，`ud` 填任意值，成功获取受害者地址信息
+4. 响应 JSON 中**泄露了 `CSRF_token`** 字段
+
+**阶段二：权限越权——任意用户地址修改**
+1. 编辑/更新地址功能点使用 **POST 请求**，验证方式为 **CSRF-token**（而非 Cookie）
+2. 利用阶段一泄露的受害者 `CSRF_token`，构造 POST 请求修改受害者地址
+3. 成功实现**任意用户地址的读取与修改**
+
+#### 攻击链关键点
+| 缺陷点 | 表现 | 利用方式 |
+|--------|------|----------|
+| 隐藏接口暴露 | `/checkout/adv/address/view` 未在前端暴露 | 目录枚举/接口推测发现 |
+| 会话验证不一致 | 读取用 Cookie(`c`+`ud`)，写入用 CSRF-token | 组合利用两套验证体系的差异 |
+| 参数校验缺失 | `ud` 仅验证存在性，不验证有效性 | 任意值绕过 |
+| 敏感 Token 泄露 | 读取接口响应中返回 `CSRF_token` | 拿来即用于写入接口 |
+| 可省略验证字段 | `sessid`、`XSSRF-TOKEN` 可省略 | 简化攻击构造 |
+
+#### 修复建议
+- **统一会话验证逻辑**：读写操作应使用同一套验证机制，避免差异被利用
+- **隐藏接口同等防护**：非前端暴露的接口必须同等执行鉴权、审计
+- **Token 最小权限**：读取接口不应返回可用于写入操作的 CSRF Token
+- **参数完整性校验**：所有会话标识参数（`ud`、`sessid` 等）必须验证有效性而非仅存在性
+
 ## Java 预编译防御 SQL 注入（补充）
 
 > 来源：[[xd-security-deserialization-xxe-notes-day37-39]]（XD安全 Day40-41 学习笔记）
@@ -716,6 +805,8 @@ ResultSet rs = ps.executeQuery();
 - **CyberChef** / **jwt.io** ：Base64URL 编解码、签名计算、Token 调试
 - **Burp Suite** 插件：JWT Editor、JSON Web Tokens 支持自动化测试
 - **自定义脚本**：针对非标准签名（如 MD5+salt）需自行编写爆破/伪造脚本，建议与后端语言保持一致（PHP/Python/Node.js/Go）
+- **urlhunter**（Go 编写）：搜索短链接服务（bit.ly、goo.gl 等）中暴露的 URL，发现更多参数
+- **FisherMan**：收集 Facebook 公开信息的工具
 
 ## 交叉引用与延伸阅读
 
@@ -733,9 +824,11 @@ ResultSet rs = ps.executeQuery();
 - 博客园对应文章：<https://www.cnblogs.com/jinbuqi/p/10361698.html>
 - CSRF Token 防御原文：[无名安全团队文章](http://mp.weixin.qq.com/s?__biz=Mzg5MDY2MTUyMA==&mid=2247486542&idx=1&sn=3828e2d41f13049dd4f974394272d568)
 - XD安全学习笔记原文：[Day40-41 Java安全](http://mp.weixin.qq.com/s?__biz=Mzg5MDY2MTUyMA==&mid=2247485028&idx=1&sn=2fc279d7fc79cad6169aed6286653e37)
+- 归档文章：[web漏洞挖掘tips 210813-210819](http://mp.weixin.qq.com/s?__biz=MzU4OTk0NDMzOA==&mid=2247483870&idx=1&sn=65ae935b16df4e6e28de2fd04b2124a9)
 
 ## 来源
 
 - [0x00实验室-202108-202304_073](../sources/0x00实验室-202108-202304_073.md)
 - [xd_security_day40_41_java_notes](../sources/xd_security_day40_41_java_notes.md)
 - [0x00实验室-202108-202304_090](../sources/0x00实验室-202108-202304_090.md)
+- [3072-201906-202301_10](../sources/3072-201906-202301_10.md)

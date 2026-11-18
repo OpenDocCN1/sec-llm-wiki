@@ -1,7 +1,7 @@
 ---
 title: 网络安全信息收集工具大全
 description: 系统梳理网络安全渗透测试与红队侦察阶段常用的信息收集工具合集，涵盖端口扫描、目录扫描、子域名枚举、指纹识别、WAF/CDN探测、空间引擎搜索、历史漏洞库、GitHub敏感信息搜集、Google
-  Hacking语法等全阶段工具，并关联实战案例与自动化脚本开发指引。
+  Hacking语法等全阶段工具，并关联实战案例与自动化脚本开发指引。新增 ReconSpider 与 SpiderFoot 两款 OSINT 综合侦察框架的详细定位与实战用法。
 category: program-analysis
 tags:
 - 信息收集
@@ -16,15 +16,18 @@ tags:
 - Google Hacking
 - 空间引擎
 - 红队侦察
+- OSINT
+- ReconSpider
+- SpiderFoot
 date: 2024-01-15
-updated: '2026-11-15'
+updated: '2026-11-18'
 ---
 
 ## 概述
 
 信息收集是渗透测试、红队演练、漏洞挖掘的**起点与核心**。本页面系统沉淀网络空间安全常用信息收集类工具，按攻击面阶段分类，并交叉引用知识库中已有的实战案例、自动化脚本开发指引、工具深度解析页面，形成可检索、可复用的结构化知识库。
 
-> **来源**：0xfafu攻防实验室微信归档《网络安全常用工具大收集之信息收集类工具》（供稿人：A1andNS）
+> **来源**：0xfafu攻防实验室微信归档《网络安全常用工具大收集之信息收集类工具》（供稿人：A1andNS）、微信归档《web漏洞挖掘tips 210820-210826》（新增 ReconSpider 与 SpiderFoot 实战定位）
 
 ---
 
@@ -251,9 +254,23 @@ updated: '2026-11-15'
 ## 十六、 自动化信息收集工具链与开发指引
 
 ### 一站式侦察框架
-- **OneForAll**：子域名+端口+指纹+漏洞检测一体化
-- **Goby**：资产映射+漏洞扫描+利用一体化
-- **ReconFTW** / **AutoRecon** / **bba** / **Recon-ng** / **SpiderFoot** / **Amass** / **Assetfinder** / **Subfinder** / **httpx** / **nuclei** —— 组合成现代化侦察管线
+
+| 工具 | 项目地址 | 定位与核心能力 | 实战场景 |
+|------|----------|----------------|----------|
+| **OneForAll** | <https://github.com/shmilylty/OneForAll> | 子域名+端口+指纹+漏洞检测一体化，多源聚合、去重、存活探测 | 红队侦察首选、资产梳理自动化 |
+| **Goby** | <https://gobies.org> | 资产映射+漏洞扫描+利用一体化，图形化攻击面管理 | 可视化红队作战、快速定位高危资产 |
+| **ReconSpider** | <https://github.com/bhavsec/reconspider> | **OSINT综合侦察框架**，模块化设计，覆盖IP地址、组织架构、邮箱收集、子域名枚举、端口扫描、WAF识别、CMS指纹、Whois查询、Google Dorks自动化等20+模块。支持CLI交互与批量任务，适合快速建立目标全景画像。 | 归档文章《web漏洞挖掘tips 210820-210826》推荐：适用于红队侦察初期的全维度信息自动化聚合，可替代多个单点工具组合。 |
+| **SpiderFoot** | <https://github.com/smicallef/spiderfoot> | **全功能OSINT自动化平台**，内置200+模块，覆盖IP、域名、ASN、邮箱、人名、比特币地址等实体类型，支持被动/主动扫描、关联图谱可视化、数据导出（JSON/CSV/GraphML）、Web UI与CLI双模式。通过模块链式调用自动发现关联资产（如从邮箱反查GitHub、从域名关联SSL证书再关联子域名）。 | 归档文章《web漏洞挖掘tips 210820-210826》推荐：适合深度威胁情报分析、攻击面关联图谱构建、红队前置侦察自动化编排。 |
+| **Recon-ng** | <https://github.com/lanmaster53/recon-ng> | 模块化侦察框架、Metasploit风格交互、市场化模块生态 | 定制化侦察工作流开发 |
+| **Amass** | <https://github.com/OWASP/Amass> | OWASP旗下、深度DNS枚举、图谱可视化、数据源丰富 | 子域名深度挖掘、基础设施映射 |
+| **Assetfinder** | <https://github.com/tomnomnom/assetfinder> | 子域名快速发现、被动源聚合、Go语言高性能 | 轻量级子域名收集 |
+| **Subfinder** | <https://github.com/projectdiscovery/subfinder> | ProjectDiscovery出品、被动源极全、速度快、配置简单 | 现代化子域名枚举标杆 |
+| **httpx** | <https://github.com/projectdiscovery/httpx> | HTTP探活、指纹识别、技术栈检测、支持管道流 | 批量存活验证、指纹采集 |
+| **nuclei** | <https://github.com/projectdiscovery/nuclei> | 基于模板的漏洞扫描、覆盖CVE/配置错误/暴露面、YAML模板生态 | 自动化漏洞验证、规模化扫描 |
+| **naabu** | <https://github.com/projectdiscovery/naabu> | 快速端口扫描器、SYN/CONNECT扫描、与httpx/nuclei管道联动 | 高性能端口探测 |
+| **ReconFTW** | <https://github.com/six2dez/reconftw> | Bash编写、集成上述大部分工具、全自动化侦察管线 | 一键式全流程侦察 |
+| **AutoRecon** | <https://github.com/Tib3rius/AutoRecon> | Python编写、结构化输出、适合OSCP/渗透测试报告 | 标准化渗透测试侦察 |
+| **bba** | <https://github.com/lanmaster53/bba> | 批量资产分析、快速筛选高价值目标 | 红队目标优先级排序 |
 
 ### Python 自动化脚本开发核心模块（参考 [[xd-security-python-security-development-notes]]）
 | 模块 | 关键库/工具 | 实现要点 |
@@ -294,7 +311,7 @@ updated: '2026-11-15'
 
 1. **基础掌握**：Nmap/dirsearch/OneForAll/Wappalyzer/FOFA/Google Hacking 熟练单工具操作
 2. **管线化**：编写/二开自动化侦察脚本（子域名→存活→端口→指纹→漏洞扫描→报告），参考 [[xd-security-python-security-development-notes]]
-3. **规模化**：引入 Amass/Subfinder/httpx/nuclei/naabu/Goby/ObserverWard 构建分布式侦察集群
+3. **规模化**：引入 Amass/Subfinder/httpx/nuclei/naabu/Goby/ObserverWard/ReconSpider/SpiderFoot 构建分布式侦察集群
 4. **实战化**：结合真实渗透项目（[[vulnerability-mining-recon-aiqicha-fofa]]、[[loan-company-penetration-test-case-study]]、[[shiro-internal-penetration-case-study]]）复盘侦察盲区与失误
 5. **对抗化**：WAF/CDN识别绕过（[[xd-security-waf-bypass-techniques-day46-49]]）、内存免杀（[[inceptor-av-edr-evasion-framework]]）、C2隐匿（[[c2-redirectors-malleable-c2-profiles]]）、溯源反制（[[threat-attribution-tracing-techniques]]）
 6. **工程化**：CI/CD集成、资产变更监控、知识图谱构建、攻击面可视化、红蓝对抗复盘体系
@@ -323,6 +340,12 @@ nuclei -l httpx.json -t cves/ -t vulnerabilities/ -t misconfiguration/ -t exposu
 # ObserverWard 批量指纹识别
 observerward -i subs.txt -o finger.json --fmt json
 
+# ReconSpider 交互式侦察
+python3 reconspider.py --target example.com --all
+
+# SpiderFoot 启动Web UI
+python3 sf.py -l 127.0.0.1:5001
+
 # JSFinder 提取JS接口
 python3 JSFinder.py -u https://target.com -ou js_urls.txt -od js_files
 
@@ -341,6 +364,7 @@ fofa -q 'domain="example.com" && country="CN"' -f ip,port,title,server -n 1000 -
 ## 二十、 参考与延伸阅读
 
 - **0xfafu攻防实验室原文**：《网络安全常用工具大收集之信息收集类工具》
+- **微信归档文章**：《web漏洞挖掘tips 210820-210826》（来源：0xfafu攻防实验室/相关安全社群，新增 ReconSpider 与 SpiderFoot 实战定位）
 - **知识库交叉引用索引**：
   - 资产测绘与侦察方法论：[[vulnerability-mining-recon-aiqicha-fofa]]
   - IoT侦察全流程：[[iot-reconnaissance-information-gathering]]
@@ -354,8 +378,9 @@ fofa -q 'domain="example.com" && country="CN"' -f ip,port,title,server -n 1000 -
 
 ---
 
-> **维护提示**：工具链迭代极快，建议每季度核验工具可用性、更新指纹库、补充新工具（如 **AttackSurfaceMapper**、**MapCIDR**、**Dnsx**、**Shuffledns**、**Goaltdns**、**Altdns**、**Massdns**、**Puredns**、**Subfinder**、**Assetfinder**、**Findomain**、**Crobat**、**Chaos Client**、**Amass**、**ReconFTW**、**AutoRecon**、**Bba**、**FinalRecon**、**Recon-ng**、**SpiderFoot** 等现代化侦察生态），并同步更新实战案例交叉引用。
+> **维护提示**：工具链迭代极快，建议每季度核验工具可用性、更新指纹库、补充新工具（如 **AttackSurfaceMapper**、**MapCIDR**、**Dnsx**、**Shuffledns**、**Goaltdns**、**Altdns**、**Massdns**、**Puredns**、**Subfinder**、**Assetfinder**、**Findomain**、**Crobat**、**Chaos Client**、**Amass**、**ReconFTW**、**AutoRecon**、**Bba**、**FinalRecon**、**Recon-ng**、**SpiderFoot**、**ReconSpider** 等现代化侦察生态），并同步更新实战案例交叉引用。
 
 ## 来源
 
 - [0xfafu攻防实验室-202010-202112_12](../sources/0xfafu攻防实验室-202010-202112_12.md)
+- [3072-201906-202301_09](../sources/3072-201906-202301_09.md)

@@ -779,3 +779,4 @@
 ## [2026-11-18] ingest | 301在路上-201508-202208_280 -> wooyun-gamification-whitehat-culture.md
 ## [2026-11-18] ingest | 301在路上-201508-202208_281 -> wooyun-gamification-whitehat-culture.md, 301-zai-lushang-wechat-archive-201508-202208.md
 ## [2026-11-18] ingest | 3072-201906-202301_00 -> 3072-security-team-wechat-archive-201906-202301.md
+## [2026-11-18] ingest | 3072-201906-202301_01 -> confucius-apt-sample-analysis.md

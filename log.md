@@ -814,3 +814,4 @@
 ## [2026-11-18] ingest | 360-IoT安全-201908-202107_08 -> 5g-reasoner-protocol-vulnerability-analysis.md, iot-4g-5g-security-testing-checklist.md
 ## [2026-11-18] ingest | 360-IoT安全-201908-202107_09 -> satellite-communication-security-threats-analysis.md, blockstream-bitcoin-satellite-vulnerability-cve-2019-9690.md, comtech-modem-edmac-replay-attack.md
 ## [2026-11-18] ingest | 360-IoT安全-201908-202107_10 -> simjacker-sat-browser-vulnerability-analysis.md
+## [2026-11-18] ingest | 360-IoT安全-201908-202107_11 -> mlps20-wireless-security-requirements.md

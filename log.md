@@ -849,3 +849,4 @@
 ## [2026-11-18] ingest | 360Quake空间测绘-202011-202304_28 -> 360quake-space-mapping-wechat-archive-202011-202304.md, quake-search-syntax-usage-tips.md
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_29 -> src-asset-collection-vulnerability-hunting-workflow.md, arl-continuous-asset-monitoring-fingerprint-detection.md
 ## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_30 -> 360quake-space-mapping-wechat-archive-202011-202304.md, quake-search-syntax-usage-tips.md
+## [2026-11-19] ingest | 360Quake空间测绘-202011-202304_31 -> cve-2022-22954-vmware-workspace-one-access-ssti.md, quake-search-syntax-usage-tips.md

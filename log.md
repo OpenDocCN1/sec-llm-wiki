@@ -807,3 +807,4 @@
 ## [2026-11-18] ingest | 360-IoT安全-201908-202107_01 -> 0x4d5a-wechat-archive-202103-202209.md
 ## [2026-11-18] ingest | 360-IoT安全-201908-202107_02 -> iot-firmware-backdoor-detection-analysis.md
 ## [2026-11-18] ingest | 360-IoT安全-201908-202107_03 -> 5g-messaging-rcs-technical-overview.md, rcs-security-vulnerabilities-analysis.md
+## [2026-11-18] ingest | 360-IoT安全-201908-202107_04 -> 360-netlab-fiber-router-zero-day-botnet-exploitation.md

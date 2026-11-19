@@ -21,7 +21,7 @@ tags:
 - 数据投毒
 - 红队测试
 date: 2022-09-30
-updated: '2026-11-18'
+updated: '2026-11-19'
 ---
 
 ## 概述
@@ -144,7 +144,7 @@ updated: '2026-11-18'
 ### 2021-03
 | 日期 | 标题 | 核心标签 | 简介 |
 |------|------|----------|------|
-| 2021-03-28 | 3月 CVE 漏洞聚合周报：Cisco 系列、GitLab、Foxit PhantomPDF、Apache Druid 等 | CVE、漏洞聚合、Cisco、GitLab、Foxit、Druid、RCE、信息泄露 | 关联 [[cve-digest-20210325]]、[[cve-digest-20210326]]、[[cve-digest-20210327]]、[[cve-digest-20210328]]、[[cve-digest-20210330]]、[[cve-digest-20210331]] |
+| 2021-03-28 | 3月 CVE 漏洞聚合周报：Cisco 系列、GitLab、Foxit PhantomPDF、Apache Druid 等 | CVE、漏洞聚合、Cisco、GitLab、Foxit、Druid、RCE、信息泄露 | 关联 [[cve-digest-20210325]] 至 [[cve-digest-20210426]] 系列页面 |
 | 2021-03-15 | 第五空间 2020 Web 方向题解复盘：SSRF、XXE、反序列化、Laravel POP链 | CTF、第五空间、SSRF、XXE、PHP反序列化、Laravel、WebUploader | 关联 [[diwuzhijian-2020-web-writeup]] |
 | 2021-03-05 | 团队公众号正式启动，发布开篇寄语与技术规划 | 团队建设、技术规划、AI安全、二进制、Web、红蓝对抗 | 起始月份，团队公众号正式开始定期推送 |
 
@@ -240,5 +240,4 @@ updated: '2026-11-18'
 
 ## 来源
 
-- [0x4d5a-202103-202209_00](../sources/0x4d5a-202103-202209_00.md)
-- [360-IoT安全-201908-202107_01](../sources/360-IoT安全-201908-202107_01.md)
+- [360安全应急响应中心-201408-202303_159](../sources/360安全应急响应中心-201408-202303_159.md)

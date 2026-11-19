@@ -1045,3 +1045,4 @@
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_142 -> 360-infosec-department-recruitment-2023.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_143 -> 0w1club-iot-security-talent-training-program.md, security-resume-writing-guide.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_144 -> 360-src-hack-glory-2019-team-competition.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_145 -> (无沉淀)

@@ -995,3 +995,4 @@
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_092 -> 360-src-hacking-style-hiphop-release.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_093 -> anquanke-2020-q1-quarterly.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_094 -> 360-infosec-department-recruitment-2023.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_095 -> 360-infosec-department-recruitment-2023.md

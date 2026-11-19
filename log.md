@@ -955,3 +955,4 @@
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_052 -> 360-src-white-hat-satisfaction-survey-2023.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_053 -> (无沉淀)
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_054 -> 360src-vulnerability-handling-standards-v1-2021.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_055 -> 360-local-security-brain.md, 360-real-combat-exercise-case-study.md

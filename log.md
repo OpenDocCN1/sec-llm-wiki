@@ -1199,3 +1199,4 @@
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_296 -> isc-2014-conference-overview.md
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_297 -> php-code-execution-vulnerabilities.md
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_298 -> 360-src-mid-autumn-2014-tshirt-giveaway.md
+## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_299 -> 360-tianxun-wireless-intrusion-defense.md

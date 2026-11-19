@@ -1127,3 +1127,4 @@
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_224 -> 360-iot-security-grand-competition-2017.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_225 -> isc-2017-360src-booth-activities.md
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_226 -> 360-src-qixi-2017-gift-box.md
+## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_227 -> 360-src-hack-glory-season2-2018.md

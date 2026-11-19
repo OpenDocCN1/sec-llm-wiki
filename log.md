@@ -1139,3 +1139,4 @@
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_236 -> 360-src-hack-glory-5-2017.md
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_237 -> security-practitioner-legal-compliance.md, whitehat-enterprise-collaboration-guide.md
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_238 -> syscan360-2017-seattle-conference.md, 360-iot-security-protection-plan.md
+## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_239 -> cve-2017-7494-samba-rce-analysis.md

@@ -1132,3 +1132,4 @@
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_229 -> 360-2018-autumn-campus-recruitment-announcement.md
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_230 -> earthquake-self-rescue-guide.md
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_231 -> 360-src-hack-glory-season2-2017.md
+## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_232 -> 360-src-nanjing-whitehat-salon-2023.md

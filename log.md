@@ -1188,3 +1188,4 @@
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_285 -> 360-iot-security-wechat-archive-201908-202107.md
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_286 -> 360-src-mobile-security-engineer-recruitment.md
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_287 -> cve-2014-3619-glusterfs-dos-analysis.md
+## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_288 -> macos-shellshock-bash-patching-guide.md

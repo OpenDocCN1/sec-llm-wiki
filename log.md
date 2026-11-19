@@ -977,3 +977,4 @@
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_074 -> 360-src-huashan-lunjian-2020-support.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_075 -> 360-src-xsafe-plan-vulnerability-rewards.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_076 -> isc2020-360soc-security-operations.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_077 -> xiaomi-security-operations-practice.md

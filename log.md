@@ -972,3 +972,5 @@
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_069 -> xiaomi-aiot-security-summit-2020.md, 360-iot-security-wechat-archive-201908-202107.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_070 -> 360src-iot-security-protection-plan.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_071 -> 360src-iot-security-protection-plan.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_072 -> anquanke-platform.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_073 -> 360-src-mid-autumn-2020-gift-box-event.md

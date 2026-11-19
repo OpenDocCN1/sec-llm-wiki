@@ -992,3 +992,5 @@
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_089 -> 360-src-team-formation-double-reward-2020.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_090 -> 360-entity-list-designation-2023.md, 360-local-security-brain.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_091 -> 360-src-may-2020-double-reward-activity.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_092 -> 360-src-hacking-style-hiphop-release.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_093 -> anquanke-2020-q1-quarterly.md

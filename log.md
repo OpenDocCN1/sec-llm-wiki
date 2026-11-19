@@ -1147,3 +1147,4 @@
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_244 -> butian-white-hat-conference-2023.md
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_245 -> 360-src-monthly-team-reward-rules.md
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_246 -> 360-src-quarterly-travel-reward-2017.md
+## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_247 -> 360-2017-spring-campus-recruitment-announcement.md

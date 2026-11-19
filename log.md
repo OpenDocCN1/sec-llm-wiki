@@ -1195,3 +1195,4 @@
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_292 -> ios-pairing-record-forensic-bypass.md
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_293 -> social-engineering-attack-techniques.md, security-practitioner-ethics-values.md, osint-social-engineering-scam-investigation-case-study.md
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_294 -> (无沉淀)
+## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_295 -> rfid-shielding-products-contactless-card-security.md

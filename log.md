@@ -966,3 +966,5 @@
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_063 -> 360-src-new-year-2021-gift-box.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_064 -> 360-src-8th-anniversary-thank-you-2020.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_065 -> 360src-2020-white-hat-hero-ranking.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_066 -> jingqi-cybersecurity-conference-2020.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_067 -> 360-src-lengbao-plan-2021-winter.md

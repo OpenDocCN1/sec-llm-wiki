@@ -1097,3 +1097,4 @@
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_194 -> 360-src-4th-anniversary-award-2018.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_195 -> 360-src-4th-anniversary-award-2018.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_196 -> 360-src-4th-anniversary-award-2018.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_197 -> zipperdown-vulnerability-analysis.md, 360-appscan-mobile-vulnerability-tools.md, nirvan-team-ios-security-research.md

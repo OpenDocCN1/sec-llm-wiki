@@ -1129,3 +1129,4 @@
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_226 -> 360-src-qixi-2017-gift-box.md
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_227 -> 360-src-hack-glory-season2-2018.md
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_228 -> 360-src-qixi-2017-gift-box.md
+## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_229 -> 360-2018-autumn-campus-recruitment-announcement.md

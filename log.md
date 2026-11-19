@@ -957,3 +957,4 @@
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_054 -> 360src-vulnerability-handling-standards-v1-2021.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_055 -> 360-local-security-brain.md, 360-real-combat-exercise-case-study.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_056 -> 360-src-spring-2021-double-reward-activity.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_057 -> zhou-hongyi-two-sessions-white-hat-talent-proposals.md

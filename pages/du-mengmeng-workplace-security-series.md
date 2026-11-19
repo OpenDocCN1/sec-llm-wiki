@@ -1,6 +1,6 @@
 ---
 title: 360安全科普系列漫画《杜懵懵职场记》全集索引
-description: 360安全团队出品的职场信息安全科普漫画系列《杜懵懵职场记》全集索引页面。通过主角杜懵懵的职场历险，以幽默漫画形式演绎社工钓鱼、弱口令复用、宏病毒、恶意软件、数据泄露、物理安全、移动设备安全等人为安全风险，提供通俗易懂的防范指引与最佳实践。新增第7期「事"雨"愿违」勒索软件与数据备份深度解析、第8期「心有'锁'属」屏幕锁定与物理安全深度解析、第9期「热祸招殃」移动端钓鱼/社工攻击防范详细案例解析。
+description: 360安全团队出品的职场信息安全科普漫画系列《杜懵懵职场记》全集索引页面。通过主角杜懵懵的职场历险，以幽默漫画形式演绎社工钓鱼、弱口令复用、宏病毒、恶意软件、数据泄露、物理安全、移动设备安全、公共Wi-Fi风险、勒索软件与数据备份等人为安全风险，提供通俗易懂的防范指引与最佳实践。新增第6期「一网情深」公共Wi-Fi中间人攻击深度解析、第7期「事"雨"愿违」勒索软件与数据备份深度解析、第8期「心有'锁'属」屏幕锁定与物理安全深度解析、第9期「热祸招殃」移动端钓鱼/社工攻击防范详细案例解析。
 category: ai-security
 tags:
 - 360安全
@@ -24,13 +24,18 @@ tags:
 - 勒索软件
 - 数据备份
 - 业务连续性
+- 公共Wi-Fi
+- 中间人攻击
+- 流量劫持
+- ARP欺骗
+- VPN零信任
 date: '2023-04-13'
 updated: '2026-11-19'
 ---
 
 ## 系列概述
 
-《杜懵懵职场记》是 **360安全团队（360安全科普）** 出品的长期连载漫画专栏，以职场新人 **杜懵懵** 为主角，通过其在日常办公中遭遇的各类安全事件，将枯燥的信息安全知识转化为生动、易懂、有梗的图文故事。系列坚持「专注你的安全办公」宗旨，覆盖 **社工钓鱼、弱口令/口令复用、宏病毒与办公文档安全、恶意软件与点击诱导、物理安全与尾随、数据外泄与权限滥用、公共 Wi-Fi 与移动办公风险、勒索软件与数据备份、移动应用权限滥用与二维码钓鱼、社会工程学心理操纵** 等核心人为风险场景，是企业开展安全意识培训、员工入职安全教育的优质素材库。
+《杜懵懵职场记》是 **360安全团队（360安全科普）** 出品的长期连载漫画专栏，以职场新人 **杜懵懵** 为主角，通过其在日常办公中遭遇的各类安全事件，将枯燥的信息安全知识转化为生动、易懂、有梗的图文故事。系列坚持「专注你的安全办公」宗旨，覆盖 **社工钓鱼、弱口令/口令复用、宏病毒与办公文档安全、恶意软件与点击诱导、物理安全与尾随、数据外泄与权限滥用、公共 Wi-Fi 与移动办公风险、勒索软件与数据备份、移动应用权限滥用与二维码钓鱼、社会工程学心理操纵、供应链账号管控** 等核心人为风险场景，是企业开展安全意识培训、员工入职安全教育的优质素材库。
 
 > **发布节奏**：每周不定期放送  
 > **发布渠道**：360安全科普微信公众号（原 `MjM5NjM2NDU0Ng==`，后迁移至 `MzkzOTIyMzYyMg==`）  
@@ -48,14 +53,120 @@ updated: '2026-11-19'
 | 03 | [百"密"一疏](http://mp.weixin.qq.com/s?__biz=MjM5NjM2NDU0Ng==&mid=2450189854&idx=1&sn=62bd2103f5816c11155305e31c480e6a&chksm=b11426738663af658f4ecfa0178ee1b903b9df5481185c8b118e618314d0ce3c896e9c581b0d&scene=21#wechat_redirect) | **弱口令/口令复用/凭证填充** | 通用弱密码、多系统同一套密码、泄露库撞库 | 强策略密码+密码管理器、全员强制 MFA、定期巡检弱口令、监控异地登录 | [原文](http://mp.weixin.qq.com/s?__biz=MjM5NjM2NDU0Ng==&mid=2450189854&idx=1&sn=62bd2103f5816c11155305e31c480e6a&chksm=b11426738663af658f4ecfa0178ee1b903b9df5481185c8b118e618314d0ce3c896e9c581b0d&scene=21#wechat_redirect) |
 | 04 | [以身试"毒"](http://mp.weixin.qq.com/s?__biz=MjM5NjM2NDU0Ng==&mid=2450189875&idx=1&sn=30217597eb2cfd827457984e70b5cd96&chksm=b114265e8663af4817d85a73c81f075f3465f41976578dfbfd5f86f410b983670c6d15431582&scene=21#wechat_redirect) | **恶意软件/诱导下载/驱动级木马** | 伪装工具/破解版软件、浏览器劫持下载、免杀上线 | 仅官方渠道获取软件、EDR/杀毒实时防护、最小权限原则、禁用自动运行 | [原文](http://mp.weixin.qq.com/s?__biz=MjM5NjM2NDU0Ng==&mid=2450189875&idx=1&sn=30217597eb2cfd827457984e70b5cd96&chksm=b114265e8663af4817d85a73c81f075f3465f41976578dfbfd5f86f410b983670c6d15431582&scene=21#wechat_redirect) |
 | 05 | [自投"罗"网](http://mp.weixin.qq.com/s?__biz=MjM5NjM2NDU0Ng==&mid=2450189897&idx=1&sn=716b756f32892971f1efede2398ff622&chksm=b11426248663af32b6995a326e55781a1624fcbbf13a6a20b96fdd42b0e02899519c26a890ff&scene=21#wechat_redirect) | **社工信息收集/过度分享/OSINT** | 朋友圈/工牌/快递单泄露工号、部门、系统版本等侦察情报 | 清理社交媒体敏感信息、工牌反面/快递单撕毁、禁止发工位屏照、定期 OSINT 自查 | [原文](http://mp.weixin.qq.com/s?__biz=MjM5NjM2NDU0Ng==&mid=2450189897&idx=1&sn=716b756f32892971f1efede2398ff622&chksm=b11426248663af32b6995a326e55781a1624fcbbf13a6a20b96fdd42b0e02899519c26a890ff&scene=21#wechat_redirect) |
-| 06 | [一"网"情深](http://mp.weixin.qq.com/s?__biz=MjM5NjM2NDU0Ng==&mid=2450189932&idx=1&sn=2c910a16f980bf02c715c499481bcd33&chksm=b11426018663af1728f6e86f16e474717bcb5c2a4d73bcb15551e1b2115ab528a0637fb091a4&scene=21#wechat_redirect) | **公共 Wi-Fi/中间人劫持/流量窃听** | 伪造热点、ARP 欺骗、明文协议窃取 Cookie/凭证 | 禁用自动连接 Wi-Fi、必须走企业 VPN/Zero Trust、识别 HTTPS/TLS、敏感操作禁用公共网 | [原文](http://mp.weixin.qq.com/s?__biz=MjM5NjM2NDU0Ng==&mid=2450189932&idx=1&sn=2c910a16f980bf02c715c499481bcd33&chksm=b11426018663af1728f6e86f16e474717bcb5c2a4d73bcb15551e1b2115ab528a0637fb091a4&scene=21#wechat_redirect) |
+| 06 | [一"网"情深](http://mp.weixin.qq.com/s?__biz=MzkzOTIyMzYyMg==&mid=2247488146&idx=1&sn=1cce573e85b4a297b271a7531492c20f&chksm=c2f56dbbf582e4ad6f93d9d1920b18228fea61389373f082cf945c154f5da6d1b7bd3cf22bbc&scene=126&sessionid=1681377387#rd) | **公共 Wi-Fi/中间人劫持/流量窃听** | 伪造热点、ARP 欺骗、明文协议窃取 Cookie/凭证 | 禁用自动连接 Wi-Fi、必须走企业 VPN/Zero Trust、识别 HTTPS/TLS、敏感操作禁用公共网 | [原文](http://mp.weixin.qq.com/s?__biz=MzkzOTIyMzYyMg==&mid=2247488146&idx=1&sn=1cce573e85b4a297b271a7531492c20f&chksm=c2f56dbbf582e4ad6f93d9d1920b18228fea61389373f082cf945c154f5da6d1b7bd3cf22bbc&scene=126&sessionid=1681377387#rd) |
 | 07 | [事"雨"愿违](http://mp.weixin.qq.com/s?__biz=MzkzOTIyMzYyMg==&mid=2247488147&idx=1&sn=4e266f81a1b09c8e36db912ce6cd5d10&chksm=c2f56dbaf582e4ac03525d2fe6892ff99871cf7be139444e0370e41201217c59e85aba126357&scene=126&sessionid=1681377387#rd) | **勒索软件/数据备份/业务连续性** | 单点存储、无离线备份、勒索加密导致数据永久丢失、邮件附件投递恶意代码 | 3-2-1 备份策略、离线/不可变备份、定期演练恢复、邮件网关拦截可疑附件、不轻信陌生邮件附件 | [原文](http://mp.weixin.qq.com/s?__biz=MzkzOTIyMzYyMg==&mid=2247488147&idx=1&sn=4e266f81a1b09c8e36db912ce6cd5d10&chksm=c2f56dbaf582e4ac03525d2fe6892ff99871cf7be139444e0370e41201217c59e85aba126357&scene=126&sessionid=1681377387#rd) |
 | 08 | [心有"锁"属](http://mp.weixin.qq.com/s?__biz=MzkzOTIyMzYyMg==&mid=2247488149&idx=2&sn=f436a5833cacf37d639f4d11e0b8b374&chksm=c2f56dbcf582e4aabf8899d1304506362f4b658799b10d4f2c630ad6bd276a44943e9fc6a1a6&scene=126&sessionid=1681377382#rd) | **屏幕锁定/物理访问/内部威胁/清洁桌面** | 离座不锁屏、尾随入内、U 盘植入恶意代码、肩窥密码、敏感文档遗留 | Win+L / Cmd+Ctrl+Q 肌肉记忆、访客陪同制、USB 管控、清洁桌面政策、自动锁屏策略下发 | [原文](http://mp.weixin.qq.com/s?__biz=MzkzOTIyMzYyMg==&mid=2247488149&idx=2&sn=f436a5833cacf37d639f4d11e0b8b374&chksm=c2f56dbcf582e4aabf8899d1304506362f4b658799b10d4f2c630ad6bd276a44943e9fc6a1a6&scene=126&sessionid=1681377382#rd) |
 | 09 | **["热"祸招殃](http://mp.weixin.qq.com/s?__biz=MzkzOTIyMzYyMg==&mid=2247488155&idx=1&sn=83740a9304acb3e627cc690337f14d4f&chksm=c2f56db2f582e4a420128dc4ee7876a0bf42bbcd14d153e5067e9b1304df915fa1f0840596ac&scene=126&sessionid=1681377382#rd)** | **移动设备安全/应用权限/恶意 App/二维码钓鱼** | 扫码下载「热门」应用、过度授权权限、恶意 SDK 窃取通讯录/短信/定位/剪贴板、后台静默推广/扣费 | 仅官方应用商店下载、最小权限原则「拒绝即可用」、MDM 合规管控、定期清理闲置 App、警惕「扫码领礼品/下载热门应用」诱饵 | [原文](http://mp.weixin.qq.com/s?__biz=MzkzOTIyMzYyMg==&mid=2247488155&idx=1&sn=83740a9304acb3e627cc690337f14d4f&chksm=c2f56db2f582e4a420128dc4ee7876a0bf42bbcd14d153e5067e9b1304df915fa1f0840596ac&scene=126&sessionid=1681377382#rd) |
 | 10 | [事"雨"愿违](http://mp.weixin.qq.com/s?__biz=MzkzOTIyMzYyMg==&mid=2247488156&idx=1&sn=f355a1d53c501131d7ce8429124c0674&chksm=c2f56db5f582e4a32fde6fa4a9d354bcc45abea8b141d914655a307e21e64bb32283007666ee&scene=126&sessionid=1681377382#rd) | **供应链/第三方服务商风险/权限过大** | 外包账号弱口令、VPN 无 MFA、权限未最小化、离职未回收 | 供应商准入评估、专用账号+MFA+定期轮换、离职即时回收、零信任网络准入 | [原文](http://mp.weixin.qq.com/s?__biz=MzkzOTIyMzYyMg==&mid=2247488156&idx=1&sn=f355a1d53c501131d7ce8429124c0674&chksm=c2f56db5f582e4a32fde6fa4a9d354bcc45abea8b141d914655a307e21e64bb32283007666ee&scene=126&sessionid=1681377382#rd) |
 | 11 | [最"强"大脑](http://mp.weixin.qq.com/s?__biz=MzkzOTIyMzYyMg==&mid=2247488158&idx=1&sn=db1be047e7d083c49d3a57e4f58b4969&chksm=c2f56db7f582e4a145e2522609dda9037bd1394a96b262abb593e074c31179022a7ac6c02fd2&scene=21#wechat_redirect) | **社会工程学心理操纵/冒充权威/紧迫感诱导** | 冒充领导/IT/安保、制造紧急感绕过验证、电话/即时通讯实施 vishing | 核实身份多渠道确认、建立授权审批流程、拒绝越权操作、定期反钓鱼演练 | [原文](http://mp.weixin.qq.com/s?__biz=MzkzOTIyMzYyMg==&mid=2247488158&idx=1&sn=db1be047e7d083c49d3a57e4f58b4969&chksm=c2f56db7f582e4a145e2522609dda9037bd1394a96b262abb593e074c31179022a7ac6c02fd2&scene=21#wechat_redirect) |
 
-> **注**：第 7、10 期标题均为「事"雨"愿违」，内容分别聚焦「勒索软件备份」与「供应链账号管控」，建议按核心主题区分检索。第 7、8、9、10、11 期已于公众号迁移后（`MzkzOTIyMzYyMg==`）发布，链接为新号地址。
+> **注**：第 7、10 期标题均为「事"雨"愿违」，内容分别聚焦「勒索软件备份」与「供应链账号管控」，建议按核心主题区分检索。第 6、7、8、9、10、11 期已于公众号迁移后（`MzkzOTIyMzYyMg==`）发布，链接为新号地址。
+
+---
+
+## 深度聚焦：第 6 期「一"网"情深」—— 公共 Wi-Fi 中间人攻击与流量劫持防范案例库
+
+### 漫画情节复盘与攻击链还原
+
+第 6 期「一"网"情深」通过杜懵懵在咖啡厅/机场/酒店连接「免费公共 Wi-Fi」办公的典型场景，展示了 **伪造热点/ARP 欺骗 → 中间人劫持 → 明文流量窃听/会话劫持/凭证窃取** 的完整攻击链条。漫画以「一网情深」的谐音双关，讽刺「贪图免费网络便利，却深陷安全泥沼」的职场现实。
+
+```mermaid
+flowchart LR
+    A[攻击者部署伪造热点\nESSID 伪装成官方 Wi-Fi\n或利用 Karma 攻击响应探测请求] --> B[杜懵懵设备自动连接\n或手动点击「免费/官方」热点]
+    B --> C[攻击者建立中间人位置\nARP 欺骗/NDP 欺骗/DHCP 劫持/DNS 劫持]
+    C --> D{流量处理方式}
+    D -->|全透传| E[被动嗅探明文流量\nHTTP/HTTP Basic Auth/FTP/Telnet/SMTP/POP3/IMAP]
+    D -->|主动篡改| F[注入恶意脚本/重定向钓鱼页\n降级 HTTPS→HTTP/SSL Strip]
+    D -->|会话劫持| G[窃取 Session Cookie/Token\n重放请求冒充受害者]
+    E --> H[凭证/敏感数据/通信内容泄露]
+    F --> I[凭证钓鱼/恶意代码投递]
+    G --> J[账号接管/横向访问业务系统]
+    
+    style A fill:#fff3e0,stroke:#ff9800
+    style B fill:#ffebee,stroke:#f44336
+    style C fill:#ffebee,stroke:#f44336
+    style H fill:#fce4ec,stroke:#e91e63
+    style I fill:#fce4ec,stroke:#e91e63
+    style J fill:#fce4ec,stroke:#e91e63
+```
+
+### 核心攻击技术拆解（对标 MITRE ATT&CK Enterprise Matrix）
+
+| 攻击阶段 | 技术编号 | 技术名称 | 漫画呈现 | 真实变种说明 |
+|----------|----------|----------|----------|--------------|
+| **初始访问** | T1556.002 | **Password Policy Manipulation** (延伸) | 诱导连接恶意热点 | Evil Twin、Karma Attack、MANA Toolkit、Wi-Fi Pineapple、Hostapd-wpe、Wifiphisher、Airgeddon 等工具自动化部署伪造 AP |
+| | T1557 | **Adversary-in-the-Middle** | 建立中间人位置 | ARP 欺骗、NDP 欺骗、DHCP 劫持、DNS 劫持、ICMP 重定向、WPAD 攻击、BGP 劫持（大规模） |
+| **凭证访问** | T1040 | **Network Sniffing** | 窃听明文流量 | Wireshark/tcpdump/tshark 抓包、dsniff/ettercap/bettercap 自动化提取凭证、HTTP/HTTP Basic Auth/FTP/Telnet/SMTP/IMAP/POP3/SNMP 社区字符串等明文协议 |
+| | T1557.001 | **Adversary-in-the-Middle: LLMNR/NBT-NS Poisoning** | 解析内网主机名 | 配合 Responder/Inveigh 工具毒化 LLMNR/NBT-NS/mDNS，获取 NTLMv2 挑战响应离线破解 |
+| | T1557.002 | **Adversary-in-the-Middle: ARP Spoofing** | ARP 欺骗网关/目标 | 经典双向 ARP 投毒、Gratious ARP、VLAN 跨段 ARP 欺骗、IPv6 NDP 欺骗（NS/NA/RA 消息伪造） |
+| **收集/渗出** | T1005 | **Data from Local System** | 窃取浏览器 Cookie/会话 | 会话劫持、Cookie 重放、Pass-the-Cookie、Token 窃取（OAuth/JWT/SAML） |
+| **影响** | T1499 | **Endpoint Denial of Service** | 断网/服务不可用 | 持续 ARP 投毒导致网络瘫痪、DHCP 饱和攻击、Wi-Fi 取消关联帧洪泛（802.11 Deauth） |
+
+### 公共 Wi-Fi 典型攻击工具与演进趋势（2023-2024 观测）
+
+| 工具/框架 | 核心能力 | 显著特征 | 适用场景 | 检测难度 |
+|-----------|----------|----------|----------|----------|
+| **Wi-Fi Pineapple (MK7/Enterprise)** | Evil Twin、Karma、PineAP、捕获握手包、MITM 模块 | 硬件一体化、Web 管理界面、模块化扩展、便携隐蔽 | 咖啡厅/酒店/会议/红队实战 | 中等（无线侧检测 WIPS/WIDS、频谱分析） |
+| **bettercap** | ARP/DNS/DHCP/NDP/BLE/USB/HID 欺骗、HTTP/HTTPS 代理注入、SSL Strip、HSTS Bypass、WebSocket 劫持 | 模块化 Go 实现、跨平台、强大的代理/篡改能力、CAPLETS 扩展 | 内网横向、无线/有线 MITM、IoT/BLE 攻击 | 高（用户态、无内核驱动、EDR 行为分析可捕获） |
+| **MITMf** | ARP/DNS/DHCP 欺骗、SSL Strip+、HTST Bypass、注入 BeEF/浏览器利用框架、WPAD 攻击 | Python 旧版、功能全、社区维护减缓 | 经典内网 MITM 教学/演练 | 中等 |
+| **Responder / Inveigh** | LLMNR/NBT-NS/mDNS/DNS 毒化、NTLMv1/v2 挑战捕获、SMB 中继 | 专注命名解析投毒、配合 Hashcat/John 离线破解、Inveigh 支持 .NET/Cobalt Strike 集成 | 内网横向移动前置侦察、凭证获取 | 中高（流量特征明显、NDR 可检测） |
+| **Wifiphisher / Airgeddon / Fluxion** | 自动化 Evil Twin、社工钓鱼页面、捕获 WPA/WPA2 握手包/企业级认证凭证 | Bash/Python 脚本、Kali 预装、交互式菜单 | 无线渗透测试、红队无线入口 | 中等（需无线网卡监听模式、物理距离近） |
+| **SSLstrip2 / dns2proxy** | HTTPS 降级攻击、HSTS 绕过、DNS 劫持配合 | 专注 TLS 降级、需受害者未预加载 HSTS/HPKP | 针对未部署 HSTS 预加载的站点 | 高（现代浏览器预加载列表、HSTS 强制、证书透明度） |
+| **Captive Portal Phishing (CaptiveFlask/evilportal)** | 伪造 Portal 认证页、窃取凭证/推送恶意 APK/配置文件 | 利用设备自动弹出 Portal 窗口特性、无需用户主动打开浏览器 | 机场/酒店/商场/企业访客网络 | 高（用户极难分辨真伪、需证书绑定/企业 SSO） |
+
+> **趋势洞察**：
+> - **HTTPS 普及迫使攻击升级**：单纯嗅探明文收效递减，转向 SSL Strip+、HSTS Bypass、证书伪造（需 CA 受信/私钥窃取）、客户端漏洞利用（浏览器/验证逻辑缺陷）
+> - **企业级 Wi-Fi (WPA2/3-Enterprise) 成新目标**：PEAP/MSCHAPv2 降级、EAP-TLS 证书钓鱼、RADIUS 共享密钥破解、EDUROAM 漫游劫持
+> - **5G/蜂窝网络卸载 (Wi-Fi Offload/Passpoint/Hotspot 2.0) 扩大攻击面**：ANQP 信息泄露、NAI 领域欺骗、EAP 认证中继攻击
+> - **物理层隐蔽性增强**：SDRAngel/HackRF/BladeRF/USRP 软件定义无线电实现物理层伪造、信号强度压制合法 AP、信道跳变跟踪
+> - **零信任架构 (ZTNA/SDP) 成根本对策**：不再信任网络位置，设备身份+用户身份+姿态评估动态授权，微分段限制横向移动
+
+### 实战防范检查清单（企业可直接下发员工/IT/安全部）
+
+#### 🔴 红线禁止项（触发即违规）
+- [ ] **严禁** 在未启动企业 VPN/Zero Trust 客户端的情况下连接公共 Wi-Fi 处理公务/访问内网系统
+- [ ] **严禁** 连接无加密/开放认证/弱加密（WEP/WPA-TKIP）的 Wi-Fi 热点
+- [ ] **严禁** 忽略浏览器证书警告/「不安全」提示继续访问业务系统
+- [ ] **严禁** 在公共网络环境下通过 HTTP/明文协议传输敏感数据（含 FTP/Telnet/SMTP/POP3/IMAP 无加密）
+- [ ] **严禁** 设备配置「自动连接开放网络」「自动连接已保存热点」等风险功能
+
+#### 🟡 必配基线策略（IT/安全部统一下发）
+
+| 策略项 | Windows (GPO/Intune/EDR) | macOS (MDM/Profile) | Linux (NetworkManager/systemd-resolved/nmcli) | 移动端 (MDM/UEM/Android Enterprise/iOS Supervised) | 验证方式 |
+|--------|---------------------------|---------------------|-----------------------------------------------|--------------------------------------------------|----------|
+| **VPN/零信任强制** | 启用 Always On VPN / 设备隧道、注册表锁定、防火墙默认拒绝非隧道出站 | 配置 Per-App VPN / 网络扩展、强制隧道模式 | systemd-networkd/NetworkManager 配置强制路由、防火墙标记非隧道流量丢弃 | MDM 推送托管 VPN 配置、按需隧道/永隧道、分流策略仅允许企业流量 | VPN 连接率审计、非隧道流量拦截日志 |
+| **Wi-Fi 策略** | 仅允许企业颁发证书/PSK 的 SSID、禁用自动连接、禁用 Internet 共享/热点 | 仅允许配置文件内 SSID、禁用自动加入、禁用个人热点 | NetworkManager 仅连接受管连接、忽略未知 AP、配置 802.1X 证书认证 | MDM 部署 Wi-Fi 配置文件（EAP-TLS/PEAP）、禁止添加/修改网络、禁用 Wi-Fi Direct/AirDrop | 合规扫描、无线侧 WIPS/WIDS 告警 |
+| **证书/HTTPS 强制** | 部署企业根证书、启用证书透明度检查、浏览器策略禁用继续访问不安全站点 | 部署企业根证书、Safari/Chrome 策略强制 HTTPS、HSTS 预加载列表 | 配置 curl/wget/apt/yum/dnf 强制 TLS 验证、证书固定、启用 DoH/DoT | MDM 推送根证书、配置浏览器/应用强制 HTTPS、启用网络加密 DNS | 证书验证失败拦截统计、HSTS 覆盖率 |
+| **协议禁用** | 组策略禁用 SMBv1/LLMNR/NBT-NS/WPAD、防火墙阻断 137/138/139/445/5353/5985/5986 出站 | 禁用 SMBv1、配置防火墙阻断 NetBIOS/LLMNR/mDNS、关闭共享服务 | 禁用 avahi/avahi-daemon、systemd-resolved 禁用 LLMNR/mDNS、nftables 阻断相关端口 | MDM 禁用文件共享/网络发现、应用沙箱隔离网络命名空间 | 端口扫描/流量审计零暴露 |
+| **设备态势感知** | EDR 采集网络接口/连接 SSID/BSSID/信道/加密类型/网关 MAC、上报异常变更 | MDM/EDR 采集网络状态、Wi-Fi 诊断日志、上报异常 | eBPF/审计框架监控网络配置变更、连接事件、ARP 表异常 | MDM/MTD 实时采集 Wi-Fi/蜂窝网络指纹、地理位置、设备指纹 | 资产管理系统网络指纹库、异常告警响应时间 |
+
+#### 🟢 进阶技术管控措施（安全运营/蓝队/架构层）
+
+| 管控层面 | 措施 | 关联工具/平台 | 关键度量指标 |
+|----------|------|--------------|--------------|
+| **无线入侵防御 (WIPS/WIDS)** | 部署企业级 AP 集成 WIPS、专用传感器覆盖盲区、检测 Evil Twin/Karma/Deauth/ARP 欺骗/非法 AP/客户端异常漫游、自动遏制 (Deauth 遏制合法客户端需合规审慎) | Cisco Meraki/Catalyst、Aruba/HPE、Ruckus/CommScope、Ubiquiti、Mist/Juniper、华为/锐捷/华三 + 专用 WIPS 传感器 (AirMagnet/CommView/Redwall) | 非法 AP 检出率 100%、遏制响应时间 < 30 秒、误遏制率 < 0.1% |
+| **网络检测响应 (NDR)** | 全流量镜像/NetFlow/sFlow 分析、ARP/DNS/DHCP/ICMP/NDP 异常建模、SSL/TLS 指纹识别 (JA3/JA3S/HALO)、加密流量分析 (ETA/Zeek/Suricata) 识别 MITM 代理/降级/注入特征 | 360天眼/天御、腾讯御点、奇安信天擎/网络流量分析、ExtraHop、Vectra AI、Darktrace、Corelight/Zeek、Suricata、NTAP/PacketBeat | MITM 攻击检出率 > 95%、平均检出时间 (MTTD) < 10 分钟、加密流量可见性覆盖率 > 90% |
+| **零信任网络准入 (ZTNA/SDP)** | 身份为新边界：设备合规+用户认证+上下文风险评分 → 动态策略授权最小权限访问、微分段隔离横向移动、会话持续验证、无隧道架构 (SDP) 隐藏应用端口 | Cloudflare Zero Trust/ZTNA、Zscaler ZPA、Palo Alto Prisma Access、Okta ASA、VMware Workspace ONE、锐捷/深信服/三零卫士/数科/天融信 国产零信任 | 隐藏资产端口 100%、横向移动演练阻断率 100%、平均授权决策延迟 < 50ms |
+| **DNS 安全** | 部署加密 DNS (DoH/DoT/DoQ) 防劫持、RPZ 策略阻断恶意域名、DNSSEC 验证、权威/递归分离、内网 DNS 仅解析内部域名、禁止公共递归 | Infoblox、BlueCat、Cisco Umbrella、Quad9、Cloudflare Gateway、PowerDNS/Unbound/Knot + RPZ、Windows DNS 策略/DoH、systemd-resolved DoT | DNS 劫持拦截率 100%、恶意域名解析阻断率 99.9%、DNSSEC 验证覆盖率 100% |
+| **威胁情报喂养** | 实时订阅恶意 IP/域名/证书指纹/AP BSSID/SSID 威胁情报、喂养防火墙/代理/WIPS/NDR/EDR/SIEM、自动化 IOC 封锁/告警富化 | 360 TIP、微步在线、安恒威胁情报、奇安信 TI、AlienVault OTX、MISP/OpenCTI、STIX/TAXII、商业/开源情报源融合 | 情报覆盖率、封锁生效时间 < 5 分钟、误封率 < 0.01% |
+| **红蓝/紫队演练** | 定期实施无线/有线 MITM 红队演练 (Evil Twin/ARP/DNS/SSL Strip/会话劫持/凭证窃取/横向移动)、蓝队检测响应复盘、紫队联合优化规则/流程/架构 | BAS (AttackIQ/SafeBreach/Scythe/红队工具箱)、C2 框架 (Cobalt Strike/Sliver/Havoc/Brute Ratel)、MITRE CALDERA、自动化紫队平台 | 演练覆盖核心场景 100%、检出率逐季提升、响应流程 SLA 达标率 100% |
+
+### 典型变种攻击场景演练脚本（紫队演练素材）
+
+#### 场景一：咖啡厅/机场/酒店「Evil Twin + Captive Portal 钓鱼」
+- **攻击路径**：攻击者部署 Pineapple/软 AP，ESSID 伪装「Starbucks_Free/airport_wifi/Hotel_Guest」 → 发送 Deauth 帧迫使受害者断开合法连接 → 受害者连接伪造 AP → 强制弹出 Captive Portal 伪造登录页 → 窃取企业账号/社交账号/支付凭证 → 后台推送恶意配置文件/APK
+- **检测点**：WIPS 告警「非法 AP/Deauth 洪泛/客户端异常关联」、NDR 发现 DNS/HTTP 流量指向未知网段、MTD/EDR 告警「未知配置文件安装/非官方应用安装」
+- **响应演练**：WIPS 自动遏制非法 AP → 隔离受害终端 (EDR/MDM) → 撤销泄露凭证/强制重置+MFA → 溯源物理位置/取证攻击设备 → 发布紧急通报更新钓鱼演练语料库
+
+#### 场景二：企业访客网络/会议室「ARP/DNS 欺骗 + SSL Strip+ 会话劫持」
+- **攻击路径**：攻击者接入企业访客 VLAN/会议室网口 → 部署 bettercap/Responder → ARP 投毒网关/目标主机 → DNS 劫持业务域名 → SSL Strip+ 降级 HTTPS → 注入 BeEF Hook/窃取 Session Cookie → 重放 Cookie 访问 OA/邮件/代码库
+- **检测点**：NDR 告警「ARP 表频繁变更/DNS 响应异常/JA3 指纹异常/HTTP 注入特征」、交换机 DAI/IPSG 告警「非法 ARP/DHCP」、EDR 告警「浏览器进程异常网络连接/内存注入」
+- **响应演练**：交换机端口隔离/DAI 自动阻断 → 网络层封禁攻击者 IP/MAC → 撤销受害者所有会话 Token → 全网强制密码重置+MFA → 启用 HSTS Preload/证书固定/HPKP/Expect-CT → 会议室/访客网络启用 802.1X/端口隔离/微分段
+
+#### 场景三：远程办公/出差「住宅/租赁房路由器劫持 + 供应链攻击」
+- **攻击路径**：攻击者提前控制酒店/民宿/共享办公路由器 (默认口令/漏洞/供应链植入) → 修改 DNS/刷入恶意固件/部署 MITM 代理 → 员工连接「可信」Wi-Fi → 全流量劫持/注入/窃取 → 利用窃取凭证/VPN 证书横向入侵企业内网
+- **检测点**：VPN/零信任网关检测「设备指纹异常/地理位置不可能/网络指纹不匹配/客户端版本异常」、NDR 发现 VPN 隧道内异常协议/流量特征、UEBA 发现账号异常行为
+- **响应演练**：零信任网关基于设备态势拒绝访问/要求强认证 → 吊销受损设备证书/Token → 重置员工凭证+硬件 MFA → 供应链路由器固件完整性验证/替换可信设备 → 更新差旅安全指引（自带 4G/5G 随身 Wi-Fi/企业 eSIM/卫星通信备选）
 
 ---
 
@@ -349,7 +460,7 @@ flowchart LR
 
 ---
 
-## 核心知识图谱：人为风险八大簇（新增移动端钓鱼簇、物理安全簇、勒索软件簇）
+## 核心知识图谱：人为风险八大簇（新增移动端钓鱼簇、物理安全簇、勒索软件簇、公共Wi-Fi簇）
 
 ```mermaid
 mindmap
@@ -413,17 +524,18 @@ mindmap
 
 ## 企业落地指引：从「看漫画」到「建体系」
 
-### 入职安全教育「必修课」（更新版含第 7、8、9、10、11 期）
+### 入职安全教育「必修课」（更新版含第 6、7、8、9、10、11 期）
 - **素材包**：将 11 期漫画制成 PDF/短视频/互动 H5，纳入新员工入职第一周必学清单
 - **考核点**：
   - 钓鱼邮件识别 3 要素（发件人域名、链接真实性、紧迫感陷阱）
   - 密码策略 3 要求（长度/复杂度/唯一性+管理器+MFA）
   - 离屏锁屏肌肉记忆（`Win+L` / `Cmd+Ctrl+Q`）
+  - **公共 Wi-Fi 3 不准：不连不明热点、不传明文敏感、不忽略证书警告**
   - **移动办公 3 不准：不扫不明码、不装非官方应用、不给高危权限**
   - **物理安全 3 铁律：离座必锁、桌面清洁、陌生人不单独接触终端**
   - **数据备份 3 原则：3-2-1-1-0 黄金法则、定期演练、离线不可变**
-  - 异常上报流程（疑似钓鱼/恶意应用/账号异常/物理安全事件/勒索软件 → 安全邮箱/热线/IT 工单）
-- **交付物**：《员工安全红绿榜》单页卡、钓鱼演练邮件/二维码/APK 模板库、移动安全配置向导视频、物理安全检查清单海报、备份恢复演练操作手册
+  - 异常上报流程（疑似钓鱼/恶意应用/账号异常/物理安全事件/勒索软件/公共Wi-Fi异常 → 安全邮箱/热线/IT 工单）
+- **交付物**：《员工安全红绿榜》单页卡、钓鱼演练邮件/二维码/APK 模板库、移动安全配置向导视频、物理安全检查清单海报、备份恢复演练操作手册、公共Wi-Fi安全使用指引卡
 
 ### 专项月度主题日（扩展版）
 
@@ -432,20 +544,20 @@ mindmap
 | 1月 | 反钓鱼月 | 01、11 | 实战钓鱼演练(邮件/即时通讯/二维码)+复盘分享会 | 点击率 < 5%、上报率 > 80%、MTTD < 10 分钟 |
 | 3月 | 密码卫生月 | 03 | 弱口令扫描+密码管理器推广+MFA 全员强制 | 弱口令账号清零、MFA 覆盖率 100% |
 | 5月 | 终端加固月 | 02、04 | 宏策略下发+EDR覆盖率提升+补丁基线合规 | 宏阻断率、EDR 覆盖率、补丁合规率 |
-| 7月 | **移动办公安全月** | **06、09** | **VPN/MDM合规检查+恶意应用清理行动+Quishing演练** | **MDM合规率、非白名单应用清零、Quishing点击率** |
+| 7月 | **移动办公安全月** | **06、09** | **VPN/MDM合规检查+恶意应用清理行动+Quishing演练+公共Wi-Fi红队演练** | **MDM合规率、非白名单应用清零、Quishing点击率、Evil Twin检出率** |
 | 9月 | **物理安全月** | **05、08** | **尾随测试+清洁桌面突击检查+工牌/快递单销毁宣导+BadUSB演练** | **尾随成功率、桌面违规率、USB管控拦截率** |
 | 11月 | **数据韧性月** | **07** | **备份恢复演练+勒索应急桌面推演+数据分级演练** | **RPO/RTO 达标率、恢复成功率、不可变备份覆盖率** |
 
-### 红队视角的「杜懵懵」靶场搭建（含物理、移动端、勒索软件）
+### 红队视角的「杜懵懵」靶场搭建（含物理、移动端、勒索软件、公共Wi-Fi）
 
-- **场景复刻**：基于漫画情节搭建钓鱼页面、宏文档、弱口令服务、公共 Wi-Fi 热点、**伪造应用商店页面、恶意 APK 分发站、二维码钓鱼物理场景、BadUSB 硬件设备、尾随门禁测试环境、共享工位未锁屏终端、勒索软件投递/执行/加密/横向移动全链路靶场** 等靶场
-- **紫队演练**：红队按漫画攻击链实施（含物理渗透、移动端社工分发、勒索软件实战投递），蓝队检测响应（MDM/MTD/网关/UEBA/门禁联动/EDR 联动/备份恢复验证），事后对照漫画「防范要点」复盘差距
-- **度量指标**：点击率↓、上报率↑、平均检出时间（MTTD）↓、平均恢复时间（MTTR）↓、**恶意应用安装拦截率、高危权限授予阻断率、物理渗透成功率、尾随拦截率、未锁屏终端发现率、备份恢复成功率、RPO/RTO 达标率**
+- **场景复刻**：基于漫画情节搭建钓鱼页面、宏文档、弱口令服务、公共 Wi-Fi 热点、**伪造应用商店页面、恶意 APK 分发站、二维码钓鱼物理场景、BadUSB 硬件设备、尾随门禁测试环境、共享工位未锁屏终端、勒索软件投递/执行/加密/横向移动全链路靶场、Evil Twin/Captive Portal/ARP/DNS/SSL Strip+ MITM 全套无线靶场** 等靶场
+- **紫队演练**：红队按漫画攻击链实施（含物理渗透、移动端社工分发、勒索软件实战投递、无线 MITM 全链路），蓝队检测响应（MDM/MTD/网关/UEBA/门禁联动/EDR 联动/WIPS/WIDS/NDR/零信任网关/备份恢复验证），事后对照漫画「防范要点」复盘差距
+- **度量指标**：点击率↓、上报率↑、平均检出时间（MTTD）↓、平均恢复时间（MTTR）↓、**恶意应用安装拦截率、高危权限授予阻断率、物理渗透成功率、尾随拦截率、未锁屏终端发现率、备份恢复成功率、RPO/RTO 达标率、Evil Twin检出率、MITM阻断率、SSL Strip检出率**
 
 ### 文化渗透：让安全成为「显性文化」
-- **周边衍生**：杜懵懵贴纸、鼠标垫、工牌套、弱口令「黑名单」桌签、**「扫码三思」手机支架、「权限最小化」屏幕擦布、「离座必锁」显示器贴、「拒绝尾随」门禁贴纸、「清洁桌面」文件盒贴纸、「3-2-1-1-0」备份法则杯垫、「不做杜懵懵」励志折叠凳**
-- **内部梗运营**：将「愿者上钩」「百密一疏」「热祸招殃」「最强大脑」「心有锁属」「事雨愿违」等标题转化为内部安全黑话，降低沟通成本
-- **正向激励**：设立「反钓鱼达人」「密码卫士」「移动安全卫士」「物理安全卫士」「清洁桌面标兵」「备份守护者」季度奖项，获奖者获得定制周边+奖金+内部荣誉墙
+- **周边衍生**：杜懵懵贴纸、鼠标垫、工牌套、弱口令「黑名单」桌签、**「扫码三思」手机支架、「权限最小化」屏幕擦布、「离座必锁」显示器贴、「拒绝尾随」门禁贴纸、「清洁桌面」文件盒贴纸、「3-2-1-1-0」备份法则杯垫、「不做杜懵懵」励志折叠凳、「拒绝蹭网」随身Wi-Fi钥匙扣、「证书警告不忽略」浏览器书签栏贴纸**
+- **内部梗运营**：将「愿者上钩」「百密一疏」「热祸招殃」「最强大脑」「心有锁属」「事雨愿违」「一网情深」等标题转化为内部安全黑话，降低沟通成本
+- **正向激励**：设立「反钓鱼达人」「密码卫士」「移动安全卫士」「物理安全卫士」「清洁桌面标兵」「备份守护者」「Wi-Fi卫士」季度奖项，获奖者获得定制周边+奖金+内部荣誉墙
 
 ---
 
@@ -455,19 +567,19 @@ mindmap
 - [[360-src-8th-anniversary-thank-you-2020]] — 360 SRC 社区运营八周年，白帽子生态与科普内容协同
 - [[360-src-hacking-style-hiphop-release]] — 360 SRC Hacking Club 跨界嘻哈，安全文化年轻化传播
 - [[360-tianyu-mobile-security-brand]] — 360 天御移动安全品牌，对应漫画第 06、09 期移动办公风险技术侧支撑
-- [[360-cert-2020-annual-vulnerability-report]] — 360 CERT 年报漏洞态势，为漫画「宏病毒/恶意软件/移动恶意应用/勒索软件」提供威胁情报背书
+- [[360-cert-2020-annual-vulnerability-report]] — 360 CERT 年报漏洞态势，为漫画「宏病毒/恶意软件/移动恶意应用/勒索软件/公共Wi-Fi攻击」提供威胁情报背书
 
 ### 攻击技术与防御对策深度页
-- [[physical-social-engineering-case-study]] — 物理社工实战复盘，对应漫画第 05、08 期尾随、工牌泄露、U 盘植入，**延伸至第 08 期 BadUSB/HID 攻击、第 09 期物理场景二维码钓鱼**
-- [[auth-bypass-via-response-manipulation]] — 认证绕过实战，关联漫画第 03 期弱口令、第 10 期供应链账号管控、**第 08 期物理访问绕过认证、第 09 期短信验证码劫持绕过 MFA、第 07 期勒索软件利用凭证横向移动**
-- [[iot-device-compromise-internal-penetration]] — IoT/OT 设备弱口令横向移动，延伸漫画第 03、10 期凭证复用风险
-- [[honeytoken-data-leak-detection-technique]] — 蜜签/金丝雀令牌检测数据泄露，呼应漫画第 05 期过度分享导致的情报侦察、**第 08 期物理接触窃密、第 09 期通讯录/剪贴板数据窃取检测、第 07 期勒索软件窃取数据双重勒索**
-- [[ops-security-case-studies-301]] — 运维安全四大实战案例（VPN 漫游、vCenter 陷落、.git 泄露、Zabbix 默认口令），为漫画第 03、07、08、10 期提供技术侧深度佐证
+- [[physical-social-engineering-case-study]] — 物理社工实战复盘，对应漫画第 05、08 期尾随、工牌泄露、U 盘植入、**延伸至第 08 期 BadUSB/HID 攻击、第 09 期物理场景二维码钓鱼、第 06 期物理场景 Evil Twin 部署**
+- [[auth-bypass-via-response-manipulation]] — 认证绕过实战，关联漫画第 03 期弱口令、第 10 期供应链账号管控、**第 08 期物理访问绕过认证、第 09 期短信验证码劫持绕过 MFA、第 07 期勒索软件利用凭证横向移动、第 06 期会话劫持绕过认证**
+- [[iot-device-compromise-internal-penetration]] — IoT/OT 设备弱口令横向移动，延伸漫画第 03、10 期凭证复用风险、**第 06 期路由器/网关劫持供应链攻击**
+- [[honeytoken-data-leak-detection-technique]] — 蜜签/金丝雀令牌检测数据泄露，呼应漫画第 05 期过度分享导致的情报侦察、**第 08 期物理接触窃密、第 09 期通讯录/剪贴板数据窃取检测、第 07 期勒索软件窃取数据双重勒索、第 06 期流量窃听凭证泄露检测**
+- [[ops-security-case-studies-301]] — 运维安全四大实战案例（VPN 漫游、vCenter 陷落、.git 泄露、Zabbix 默认口令），为漫画第 03、06、07、08、10 期提供技术侧深度佐证
 - [[remote-work-security-covid19-20200210]] — 远程办公安全最佳实践，对应漫画第 06、07、08、09 期公共网络与移动设备、物理安全、勒索软件风险
 
 ### 行业趋势与合规参考
 - [[app-information-service-management-regulation-2016]] — APP 合规规定，关联漫画第 09 期移动应用权限合规、隐私政策合规
-- [[data-breach-45billion-chinese-platforms-analysis]] — 45 亿数据泄露分析，量化漫画第 03、05、07、08、09 期凭证/隐私/业务数据泄露的现实后果
+- [[data-breach-45billion-chinese-platforms-analysis]] — 45 亿数据泄露分析，量化漫画第 03、05、06、07、08、09 期凭证/隐私/业务数据泄露的现实后果
 - [[threat-intelligence-service-enterprise-view]] — 威胁情报甲方视角，指导如何将漫画科普转化为可落地的情报驱动防御
 
 ### 职业发展与安全文化
@@ -483,19 +595,19 @@ mindmap
 |------|------|----------|--------|
 | 1.0 | 2023-04-13 | 初版发布：收录第 1-11 期全集索引、七大风险簇知识图谱、企业落地四步法、交叉引用矩阵 | 知识库策展人 |
 | 1.1 | 2023-04-13 | 更新第 10 期《事"雨"愿违》链接为新公众号（`MzkzOTIyMzYyMg==`）地址，补充迁移说明 | 知识库策展人 |
-| 2.0 | 2026-11-19 | **重大更新**：新增第 7 期「事"雨"愿违」勒索软件与数据备份深度解析章节，包含攻击链还原、MITRE ATT&CK 映射、勒索软件家族趋势、实战防范清单、紫队演练脚本、备份韧性技术矩阵；新增第 8 期「心有'锁'属」屏幕锁定与物理安全深度解析章节，包含攻击链还原、MITRE ATT&CK Physical Access 映射、实战防范清单、紫队演练脚本、物理安全管控技术矩阵；新增第 9 期「热祸招殃」深度解析章节，包含攻击链还原、MITRE ATT&CK Mobile 映射、实战防范清单、紫队演练脚本、移动端管控技术矩阵；风险簇扩展为八大簇；月度主题日新增物理安全月、移动办公安全月、数据韧性月；周边衍生与文化梗扩展 | 知识库策展人 |
+| 2.0 | 2026-11-19 | **重大更新**：新增第 6 期「一"网"情深」公共 Wi-Fi 中间人攻击与流量劫持深度解析章节，包含攻击链还原、MITRE ATT&CK 映射、攻击工具趋势、实战防范清单、紫队演练脚本、零信任/NDR/WIPS 技术矩阵；新增第 7 期「事"雨"愿违」勒索软件与数据备份深度解析章节，包含攻击链还原、MITRE ATT&CK 映射、勒索软件家族趋势、实战防范清单、紫队演练脚本、备份韧性技术矩阵；新增第 8 期「心有'锁'属」屏幕锁定与物理安全深度解析章节，包含攻击链还原、MITRE ATT&CK Physical Access 映射、实战防范清单、紫队演练脚本、物理安全管控技术矩阵；新增第 9 期「热祸招殃」深度解析章节，包含攻击链还原、MITRE ATT&CK Mobile 映射、实战防范清单、紫队演练脚本、移动端管控技术矩阵；风险簇扩展为八大簇；月度主题日新增物理安全月、移动办公安全月、数据韧性月；周边衍生与文化梗扩展 | 知识库策展人 |
 
 > **后续维护触发点**：
 > - 360 安全科普公众号发布第 12 期及后续新作 → 追加剧集表、更新知识图谱
 > - 系列推出实体书/视频化/互动 H5/小程序游戏等新形态 → 新增「多媒体素材库」章节
-> - 企业实战落地产出可复用模板（演练邮件/二维码/APK/BadUSB 固件、考核题库、周边设计源文件、MDM/USB 策略模板、门禁联动脚本、备份恢复演练脚本、勒索软件应急预案模板） → 挂载附件或链接至内部资源库
-> - MITRE ATT&CK Enterprise/Mobile Matrix 更新 / 新型物理/移动/勒索攻击技术（如 PWA 钓鱼、Instant App 滥用、NFC 标签钓鱼、USB4/Thunderbolt DMA 攻击、无线键鼠注入、RaaS 新家族、勒索软件针对云原生/容器/备份 API 的新 TTPs）出现 → 同步更新攻击技术映射表
+> - 企业实战落地产出可复用模板（演练邮件/二维码/APK/BadUSB 固件、考核题库、周边设计源文件、MDM/USB 策略模板、门禁联动脚本、备份恢复演练脚本、勒索软件应急预案模板、**Evil Twin/ARP/DNS/SSL Strip 演练脚本、WIPS/WIDS 规则模板、零信任策略模板**） → 挂载附件或链接至内部资源库
+> - MITRE ATT&CK Enterprise/Mobile Matrix 更新 / 新型物理/移动/勒索/无线攻击技术（如 PWA 钓鱼、Instant App 滥用、NFC 标签钓鱼、USB4/Thunderbolt DMA 攻击、无线键鼠注入、RaaS 新家族、勒索软件针对云原生/容器/备份 API 的新 TTPs、Wi-Fi 6/6E/7 新协议攻击面、Passpoint/Hotspot 2.0 漏洞、5G/Wi-Fi 融合卸载攻击）出现 → 同步更新攻击技术映射表
 
 ---
 
 ## 快速检索标签云
 
-`#360安全科普` `#杜懵懵职场记` `#安全意识培训` `#钓鱼演练` `#弱口令治理` `#宏病毒防范` `#勒索软件备份` `#物理安全` `#屏幕锁定` `#清洁桌面` `#BadUSB` `#尾随防范` `#移动办公安全` `#供应链账号管控` `#社工心理操纵` `#员工入职教育` `#紫队演练` `#安全文化建设` `#二维码钓鱼` `#Quishing` `#恶意应用防范` `#移动威胁防御` `#MTD` `#MDM合规` `#最小权限原则` `#无障碍服务劫持` `#短信验证码劫持` `#USB管控` `#门禁联动` `#3-2-1-1-0备份法则` `#RaaS` `#双重勒索` `#攻击面管理` `#零信任`
+`#360安全科普` `#杜懵懵职场记` `#安全意识培训` `#钓鱼演练` `#弱口令治理` `#宏病毒防范` `#勒索软件备份` `#物理安全` `#屏幕锁定` `#清洁桌面` `#BadUSB` `#尾随防范` `#移动办公安全` `#供应链账号管控` `#社工心理操纵` `#员工入职教育` `#紫队演练` `#安全文化建设` `#二维码钓鱼` `#Quishing` `#恶意应用防范` `#移动威胁防御` `#MTD` `#MDM合规` `#最小权限原则` `#无障碍服务劫持` `#短信验证码劫持` `#USB管控` `#门禁联动` `#3-2-1-1-0备份法则` `#RaaS` `#双重勒索` `#攻击面管理` `#零信任` `#公共Wi-Fi安全` `#中间人攻击` `#ARP欺骗` `#DNS劫持` `#SSL Strip` `#Evil Twin` `#Captive Portal` `#WIPS` `#WIDS` `#NDR` `#会话劫持` `#流量劫持`
 
 ---
 
@@ -503,4 +615,4 @@ mindmap
 
 ## 来源
 
-- [360安全应急响应中心-201408-202303_108](../sources/360安全应急响应中心-201408-202303_108.md)
+- [360安全应急响应中心-201408-202303_109](../sources/360安全应急响应中心-201408-202303_109.md)

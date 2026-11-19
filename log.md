@@ -1185,3 +1185,4 @@
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_282 -> kaspersky-interpol-android-banking-malware-report-2014.md, icloud-china-man-in-the-middle-attack-2014.md
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_283 -> selfmite-sms-worm-family-analysis.md
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_284 -> cve-2014-0226-apache-httpd-info-leak-analysis.md
+## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_285 -> 360-iot-security-wechat-archive-201908-202107.md

@@ -1068,3 +1068,4 @@
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_165 -> 360-security-router-p2-1111-promotion.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_166 -> 301-zai-lushang-wechat-archive-201508-202308.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_167 -> 0w1club-iot-security-talent-training-program.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_168 -> 360-iot-security-talent-training-program.md, 360-iot-security-wechat-archive-201908-202107.md

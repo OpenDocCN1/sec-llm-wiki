@@ -1157,3 +1157,4 @@
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_254 -> mongodb-security-hardening-360-dba-guide.md
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_255 -> (无沉淀)
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_256 -> anzai-hacker-microfilm-i-m-here-premiere.md
+## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_257 -> cve-2016-8655-linux-kernel-race-condition.md

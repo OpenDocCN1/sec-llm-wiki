@@ -974,3 +974,4 @@
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_071 -> 360src-iot-security-protection-plan.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_072 -> anquanke-platform.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_073 -> 360-src-mid-autumn-2020-gift-box-event.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_074 -> 360-src-huashan-lunjian-2020-support.md

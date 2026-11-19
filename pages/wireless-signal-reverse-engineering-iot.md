@@ -1,7 +1,8 @@
 ---
 title: IoT 无线电信号逆向工程全流程解析
 description: 系统梳理 IoT 无线电信号逆向工程全流程：频段确认与信号采集、调制方式识别、芯片协议指纹匹配（PT2262 等）、便携式 SDR 审计平台架构、低成本
-  CC1101 研发板搭建与解码实现、典型攻击面（嗅探、重放、干扰、爆破）及防御对策。基于 360 IoT 安全人才培养计划第四课归档文章整理。
+  CC1101 研发板搭建与解码实现、典型攻击面（嗅探、重放、干扰、爆破）及防御对策。基于 360 IoT 安全人才培养计划第四课归档文章整理，融入讲师曾颖涛实战经验、特斯拉/沃尔沃/别克/雪佛兰车锁漏洞案例、黑客马拉松
+  IoT 漏洞挖掘赛黑客屋附加题实战场景。
 category: program-analysis
 tags:
 - IoT安全
@@ -14,16 +15,28 @@ tags:
 - 360 IoT人才培养
 - 硬件安全
 - 射频分析
-date: 2019-12-20
+- 黑客马拉松
+- 车锁安全
+date: 2018-12-20
 updated: '2026-11-19'
 ---
 
 ## 概述
 
-本页面系统沉淀 **360 IoT 安全人才培养计划第四课「无线电信号逆向与伪造」**（讲师：曾颖涛，授课时间：12月20日）的核心知识体系。课程从 SDR 硬件选型、信号采集分析流程、芯片协议指纹识别、便携式审计平台架构设计、低成本 CC1101 研发板搭建，到典型攻击面与防御对策，构建了 IoT 无线电信号逆向工程的完整实战知识链路。
+本页面系统沉淀 **360 IoT 安全人才培养计划第四课「无线电信号逆向与伪造」**（讲师：曾颖涛，授课时间：2018年12月20日 20:00）的核心知识体系。课程从 SDR 硬件选型、信号采集分析流程、芯片协议指纹识别、便携式审计平台架构设计、低成本 CC1101 研发板搭建，到典型攻击面与防御对策，构建了 IoT 无线电信号逆向工程的完整实战知识链路。
 
 > **归档来源**：360 IoT 安全生态守护计划 · IoT 安全人才培养第四课课程回顾  
+> **讲师简介**：曾颖涛——UnicornTeam 无线安全研究员；神话行动1期学员；HITB、BlackHat、DEFCON、Xkungfoo 安全会议演讲者。HackKEY、HackCube、Chimera 等攻防安全演示产品研发者。曾发现特斯拉、沃尔沃、别克、雪佛兰等多款汽车无线车锁程序的多个安全漏洞并被美国 Jalopnik 汽车评测博客、WIRED、央视等知名媒体报道。  
 > **关联培训体系**：[[360-iot-security-talent-training-program]]、[[0w1club-iot-security-talent-training-program]]、[[iot-security-talent-training-program]]
+
+---
+
+## 课程核心议程
+
+1. **无线电相关硬件介绍** —— SDR 硬件选型对比（HackRF One / CC1101 / BladeRF / LimeSDR / USRP 等）
+2. **如何逆向无线电射频信号** —— 信号分析完整流程：频段确认 → 调制识别 → 协议指纹匹配 → 便携平台搭建 → 重放/干扰/爆破攻击面
+3. **无线电安全中的防御攻击手段** —— 攻防对抗全景
+4. **如何打造一款属于自己的攻击设备** —— CC1101 低成本研发板解码实现要点
 
 ---
 
@@ -39,11 +52,13 @@ updated: '2026-11-19'
 | **BladeRF** | LMS6002D | 300 MHz – 3.8 GHz | 56 MHz | 全双工收发 | ~3000+ 元 | 高性能收发、蜂窝网络仿真 |
 | **OpenBT** | CC2564B | 2.4 GHz | - | 蓝牙专用 | 低 | 蓝牙协议分析、BLE 抓包 |
 | **USRP 系列** | 多款子板可选 | DC – 6 GHz+ | 高达 200 MHz+ | 全双工收发 | 万元级 | 科研级、协议栈开发、物理层算法验证 |
+| **CC1101 模块** | CC1101 | 315/433/868/915 MHz | ~200 kHz | 半双工收发 | ~¥15–25 | 低成本亚 GHz 协议解码、固定码/滚动码攻击、便携平台集成 |
 
 **关键选型指引**：
 - **零成本入门** → 电视棒（仅接收，无法发射，频段不覆盖 2.4/5 GHz WiFi）
 - **性价比首选** → HackRF One（覆盖主流 IoT 频段、支持发射、社区生态成熟）
 - **高带宽/全双工需求** → LimeSDR / BladeRF / USRP
+- **极低成本研发/量产原型** → CC1101 模块 + MCU（本课重点实战方向）
 
 > **交叉引用**：[[0w1club-hardware-atlas]] 记录了 Proxymark3、Ubertooth One 等硬件设备的租借与实战部署细节；[[ble-packet-capture-comparison]]、[[nrf-sniffer-ble-setup-guide]] 专门对比 BLE 抓包硬件方案。
 
@@ -78,7 +93,7 @@ updated: '2026-11-19'
 
 ### 芯片协议指纹匹配（以 PT2262 为例）
 
-**PT2262/PT2272/SC2262/HS2260 等编码芯片特征**：
+**PT2262/PT2272/SC2262/HS2260/EV1527/HT6P20B 等编码芯片特征**：
 - **编码方式**：三态编码（0、1、浮空/同步），每位由**两个脉冲**组成
 - **波形模板**：
   - `0` → `短高 + 长低` (01)
@@ -98,7 +113,7 @@ updated: '2026-11-19'
 
 ## 便携式 SDR 审计平台架构
 
-课程展示了一款 **3 cm × 3 cm 正方形** 的便携式无线电安全审计平台原型，核心架构如下：
+课程展示了一款 **3 cm × 3 cm 正方形** 的便携式无线电安全审计平台原型（HackCube 系列），核心架构如下：
 
 ```
 ┌─────────────────────────────────────┐
@@ -132,7 +147,7 @@ updated: '2026-11-19'
 | **HID 物理渗透** | 键盘/鼠标/大容量存储模拟 | USB Device Gadget (Linux) / TinyUSB (裸机) |
 | **自动化攻击** | 重放、爆破、干扰、滚动码预测 | 内置攻击脚本库 + 定时任务调度 |
 
-> **同类实践**：[[raspberry-pi-zero-w-badusb]] 记录树莓派 Zero W 基于 P4wnP1 / USB Gadget 实现 BadUSB 的两条技术路线；[[0w1club-hardware-atlas]] 收录树莓派 3、Bad USB、Proxymark3 等设备租借与实战部署。
+> **同类实践**：[[raspberry-pi-zero-w-badusb]] 记录树莓派 Zero W 基于 P4wnP1 / USB Gadget 实现 BadUSB 的两条技术路线；[[0w1club-hardware-atlas]] 收录树莓派 3、Bad USB、Proxymark3 等设备租借与实战部署；[[badusb-hid-attack-arduino-leonardo]] 对比 Arduino Leonardo 与树莓派 Zero W 两大主流 BadUSB 平台。
 
 ---
 
@@ -326,7 +341,7 @@ bool decode_pt2262(uint32_t *widths, uint8_t count) {
 - **两种实现路径**：
   - **波形级重放**：HackRF/BladeRF `hackrf_transfer -t replay.iq -f 433920000 -s 8000000` — 保真度最高，含调制细节
   - **符号级重放**：MCU + CC1101 按协议时序重新编码发射 — 灵活性高，可篡改数据位
-- **典型目标**：车库门、电动卷帘门、无线插座、简易安防报警器
+- **典型目标**：车库门、电动卷帘门、无线插座、简易安防报警器、**汽车无线车锁（特斯拉/沃尔沃/别克/雪佛兰等）**
 
 ### 干扰攻击 — 拒绝服务
 - **连续波 (CW) 干扰**：发射单一载波频率，提高噪声本底，阻塞接收机 AGC/解调
@@ -360,6 +375,48 @@ bool decode_pt2262(uint32_t *widths, uint8_t count) {
 
 ---
 
+## 第3讲优秀作业展示：固件漏洞复现实战
+
+课程回顾了第3讲「固件二进制漏洞挖掘」（讲师：陈千）的优秀作业——**厦门理工学院 南溟同学** 的完整复现流程，涵盖三个 CVE：
+
+| CVE 编号 | 影响组件 | 漏洞类型 | 复现关键点 |
+|----------|----------|----------|------------|
+| **CVE-2018-17068** | 特定路由器固件 | 栈溢出 / 命令注入 | 环境搭建、固件解包、IDA Pro 静态分析、QEMU 模拟动态调试、ROP 链构造 |
+| **CVE-2018-5767** | 特定摄像头固件 | 认证绕过 / RCE | 固件提取、Web 界面逆向、认证逻辑缺陷分析、Payload 构造 |
+| **CVE-2016-5367** | 特定 IoT 设备固件 | 缓冲区溢出 | MIPS 架构下的漏洞定位、Shellcode 编写、利用链稳定性优化 |
+
+**导师点评**：独立完成环境搭建、认真完成漏洞复现、分析与利用，并尝试对公网受影响主机进行测试。  
+**导师建议**：MIPS 反编译目前尚无相对完美的解决方案，建议还是多学习汇编知识，对以后的成长很有帮助。
+
+> **关联页面**：[[iot-security-talent-training-program]] 记录 0w1Club IoT 人才培养计划第 1-9 课课程体系；[[chimay-red-vulnerability-analysis]] 基于第九课 Chimay-Red 漏洞分析实验环境搭建；[[xihulunjian-2020-iot-pwn3-ezarmpwn-writeup]] 西湖论剑 2020 IoT 闯关赛 pwn3 实战。
+
+---
+
+## 黑客马拉松 IoT 漏洞挖掘赛：黑客屋附加题实战场景
+
+### 活动背景
+2018年12月初，从参与 IoT 安全人才培养计划的高校中选拔出 10 支战队，进行了**黑客马拉松线下 IoT 漏洞挖决赛**。比赛特设 **黑客屋** 附加题环节，因题目难度较高，并无战队夺取这 20 分附加分。
+
+### 题目公开与资源下载
+- **下载地址**：https://yunpan.360.cn/surl_yHcrf4DyU58 （提取码：7171）
+- **题目数量**：2 道
+- **活动时间**：2018年12月18日 — 2018年12月30日
+
+### 奖励机制
+| 奖励类型 | 奖品 | 获取条件 |
+|----------|------|----------|
+| **首位正确完成 2 道题** | **360 安全路由** | 提交题号+思路+答案，经验证首位正确者 |
+| **评论区点赞最多** | **黑客马拉松同款纪念卫衣** | 在文章下评论互动，点赞数最高者 |
+
+### 提交方式（三选一均有效）
+1. 微信公众号后台发消息
+2. 邮箱：security@360.cn
+3. 文章下留言
+
+> **实战意义**：黑客屋附加题模拟真实 IoT 设备固件/射频环境，要求参赛者在受限时间内完成固件逆向、协议分析、漏洞利用全链路，是检验「无线电信号逆向 + 固件漏洞挖掘」综合实战能力的高阶场景。
+
+---
+
 ## 知识图谱交叉引用索引
 
 ### 同源培训体系
@@ -372,6 +429,7 @@ bool decode_pt2262(uint32_t *widths, uint8_t count) {
 - [[ble-packet-capture-comparison]] — 四大 BLE 抓包方案对比 (Ubertooth One、CC2540、Hollong、nRF Sniffer)
 - [[nrf-sniffer-ble-setup-guide]] — nRF Sniffer + Wireshark 环境部署与解密实战
 - [[raspberry-pi-zero-w-badusb]] — 树莓派 Zero W BadUSB 双路线部署 (P4wnP1 / USB Gadget)
+- [[badusb-hid-attack-arduino-leonardo]] — Arduino Leonardo vs 树莓派 Zero W BadUSB 实战对比
 
 ### 协议逆向与波形取证实战
 - [[automotive-protocol-analysis-uart-ble]] — UART 波形反转识别、Bluetooth LE SMP Legacy Pairing 解密
@@ -384,9 +442,9 @@ bool decode_pt2262(uint32_t *widths, uint8_t count) {
 - [[iot-firmware-backdoor-detection-analysis]] — 摄像头/路由器固件后门模式 (Telnet 隐匿、隐藏 Web 界面、魔法包激活)
 - [[firmware-component-reuse-risk-analysis]] — BusyBox/OpenSSL 组件复用导致的跨厂商漏洞感染链
 - [[firmwaretotal-iot-firmware-analysis-platform]] — 360 FirmwareTotal 自动化固件分析平台能力与实战案例
+- [[chimay-red-vulnerability-analysis]] — Chimay-Red 路由器固件漏洞在 x86/MIPS 双架构下的静态/动态分析
 
 ### 红队物理渗透与无线攻击
-- [[badusb-hid-attack-arduino-leonardo]] — Arduino Leonardo vs 树莓派 Zero W BadUSB 实战对比
 - [[comtech-modem-edmac-replay-attack]] — 卫星调制解调器 EDMAC 重放攻击与 BlockStream 比特币卫星数据伪造
 - [[satellite-communication-security-threats-analysis]] — 卫星通信转发器威胁面 (窃听/伪造/资源窃取) 与 SDR 攻击路径
 
@@ -418,8 +476,9 @@ bool decode_pt2262(uint32_t *widths, uint8_t count) {
 
 | 版本 | 日期 | 变更摘要 |
 |------|------|----------|
-| 1.0 | 2019-12-20 | 初稿：基于 360 IoT 第四课归档文章整理，构建全流程知识页 |
+| 1.0 | 2018-12-20 | 初稿：基于 360 IoT 第四课归档文章整理，融入讲师曾颖涛实战经验、车锁漏洞案例、黑客屋挑战题 |
 | 1.1 | 2024-01-15 | 补全 CC1101 寄存器配置细节、中断解码代码模板、攻击面对比表、防御清单；新增交叉引用索引 |
+| 1.2 | 2026-11-19 | 结构化重组：增加课程核心议程、第3讲作业展示表格、黑客马拉松黑客屋实战场景详情、奖励机制表；完善讲师简介与车锁漏洞案例关联 |
 
 ---
 
@@ -427,4 +486,4 @@ bool decode_pt2262(uint32_t *widths, uint8_t count) {
 
 ## 来源
 
-- [360安全应急响应中心-201408-202303_155](../sources/360安全应急响应中心-201408-202303_155.md)
+- [360安全应急响应中心-201408-202303_158](../sources/360安全应急响应中心-201408-202303_158.md)

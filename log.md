@@ -942,3 +942,4 @@
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_039 -> 360-src-white-hat-growth-plan.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_040 -> 360-src-mobile-app-special-testing-2021-double11.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_041 -> 360-src-spring-festival-2023-greeting.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_042 -> 360-src-mid-autumn-2021-gift-box-event.md

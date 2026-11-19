@@ -923,3 +923,4 @@
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_020 -> 360-src-privacy-vulnerability-handling-standard-v1.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_021 -> 301-zai-lushang-wechat-archive-201508-202208.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_022 -> 360-src-mid-autumn-2022-gift-box-event.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_023 -> 360-src-mid-autumn-2022-gift-box-event.md

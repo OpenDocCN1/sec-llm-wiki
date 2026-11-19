@@ -911,3 +911,4 @@
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_008 -> 360src-2022-annual-award-ceremony-metaverse.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_009 -> 360src-award-ceremony-qa-2023.md, 360src-vulnerability-handling-standards-v2.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_010 -> 360src-2022-anniversary-yearend-sprint.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_011 -> 360src-2022-annual-award-ceremony-metaverse.md

@@ -948,3 +948,4 @@
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_045 -> isc2021-hackingclub-whitehat-summit.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_046 -> 360-src-xsafe-plan-vulnerability-rewards.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_047 -> anquanke-2021-electronic-magazine-h1.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_048 -> isc2021-hackingclub-whitehat-summit.md

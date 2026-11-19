@@ -932,3 +932,4 @@
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_029 -> 360-infosec-department-recruitment-2023.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_030 -> security-team-wechat-archive-2023.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_031 -> 360src-2021-white-hat-hero-ranking.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_032 -> security-team-wechat-archive-2023.md

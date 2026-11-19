@@ -1027,3 +1027,4 @@
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_124 -> social-engineering-attack-techniques.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_125 -> oppo-ogeek-2019-network-security-challenge.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_126 -> 301-zai-lushang-wechat-archive-201508-202208.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_127 -> 360-home-firewall-router-5pro-launch.md

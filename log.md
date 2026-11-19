@@ -1037,3 +1037,4 @@
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_134 -> 360-src-jingcheng-shier-shichen-competition-2019.md, 360-src-reliable-hacker-music-festival-awards-2019.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_135 -> oppo-ogeek-2019-network-security-challenge.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_136 -> iot-security-talent-training-program.md, chimay-red-vulnerability-analysis.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_137 -> defcon-china-1.0-2019-360src-volunteer.md

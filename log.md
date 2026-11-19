@@ -945,3 +945,4 @@
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_042 -> 360-src-mid-autumn-2021-gift-box-event.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_043 -> isc2021-360soc-security-operations.md, 360-local-security-brain.md, 360-zhouhe-huoan-platforms.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_044 -> 360-tianyu-mobile-security-brand.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_045 -> isc2021-hackingclub-whitehat-summit.md

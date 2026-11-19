@@ -1,7 +1,8 @@
 ---
 title: 360安全应急响应中心微信公众号文章归档索引（2014年8月-2023年3月）
 description: 360安全应急响应中心（360-CERT）微信公众号2014年8月至2023年3月期间发布文章的归档索引页面，汇总安全通告、漏洞分析、威胁情报、应急响应实践等核心内容，建立可交叉引用的结构化知识入口。新增
-  ISC 2022 亿级流量元宇宙大会安全运营保障实战案例条目。
+  ISC 2022 亿级流量元宇宙大会安全运营保障实战案例条目、2018年8月 ZipperDown 漏洞预警文章条目（含 ZipArchive 库软链接路径穿越技术细节、Nirvan
+  Team 补丁提交记录及 PoC 链接）。
 category: ai-security
 tags:
 - 360-CERT
@@ -15,6 +16,10 @@ tags:
 - ISC2022
 - 元宇宙安全
 - SOC运营
+- ZipperDown
+- ZipArchive
+- 路径穿越
+- Nirvan-Team
 date: '2014-08-01'
 updated: '2026-11-19'
 ---
@@ -72,7 +77,7 @@ updated: '2026-11-19'
 - [ ] **2015年**：WooYun 平台活跃期，360-CERT 协同厂商修复大量高危漏洞；Xen XSA-148、BadTunnel 等虚拟化/协议层漏洞应急
 - [ ] **2016年**：勒索病毒爆发前夜、NSA 武器库泄露（Shadow Brokers）、CVE-2016-3213 BadTunnel、Java 反序列化漏洞潮
 - [ ] **2017年**：WannaCry/NotPetya/BadRabbit 全球勒索爆发期，永恒之蓝利用链深度复盘，APT 组织溯源报告密集发布
-- [ ] **2018年**：GDPR 生效合规解读、Spectre/Meltdown 侧信道漏洞、供应链攻击（Event-Stream、Drupalgeddon2）、IoT 僵尸网络演进
+- [ ] **2018年**：GDPR 生效合规解读、Spectre/Meltdown 侧信道漏洞、供应链攻击（Event-Stream、Drupalgeddon2）、IoT 僵尸网络演进、**ZipperDown 漏洞预警（5月盘古团队披露）、ZipArchive 库软链接路径穿越漏洞跟进分析（8月 Nirvan Team 披露 PoC 与补丁记录）**
 - [ ] **2019年**：BlueKeep (CVE-2019-0708) RDP 蠕虫预警、ThinkPHP/Struts2/Shiro 反序列化高频爆发、APT-C-35/APT-C-06 等组织画像
 - [ ] **2020年**：COVID-19 期间网络攻击激增、[[360-cert-2020-annual-vulnerability-report]] 发布、Exchange/VPN/零信任专题、红队基建对抗
 - [ ] **2021年**：Log4j2 (CVE-2021-44228) 全网应急、ProxyLogon/ProxyShell Exchange 漏洞链、[[deep-protocol-analysis-automated-vulnerability-discovery]] 方法论落地、[[http3-quic-protocol-security-analysis]] 协议安全
@@ -88,6 +93,20 @@ updated: '2026-11-19'
 - [ ] **移动安全/IoT 安全**：Android/iOS 系统漏洞、App 加固对抗、IoT 固件分析、Mirai 变种追踪、5G/RCS 协议安全（[[rcs-security-vulnerabilities-analysis]]）
 - [ ] **云原生/Kubernetes 安全**：容器逃逸（CVE-2019-5736 等）、K8s 配置错误、供应链投毒、Service Mesh 安全、eBPF 运行时检测
 - [ ] **重大活动安保/会议安全运营**：ISC 系列大会安全保障实战复盘、亿级流量元宇宙环境下的 XDR 跨域关联与六位一体监测响应体系建设（[[isc2022-360soc-security-operations]]）
+
+---
+
+## 重点历史文章条目（结构化沉淀示例）
+
+### 2018年8月
+- **iOS 第三方解压缩库 0-Day 预警（ZipperDown 后续：ZipArchive 软链接路径穿越）**  
+  - **发布时间**：2018-08-30  
+  - **核心内容**：针对 5 月 15 日盘古团队披露的 ZipperDown 漏洞，360 Nirvan Team 深入分析 ZipArchive 库未安全处理 Zip 包中软链接导致的路径穿越问题。文章详细说明漏洞构造方法（添加指向 `../` 的软链接 PDIR，配合文件名 `PDIR/XXX` 实现任意级目录穿越），提供 PoC 仓库地址（https://github.com/Proteas/ZipArchive-Dir-Traversal-PoC），复现截图展示任意文件写入效果。  
+  - **补丁提交记录**：2018-05-16 Nirvan Team 向 ZipArchive 官方库提交 Pull Request #454 修复相对路径及软链接问题，但官方以“缺乏证据证明符号链接引发安全问题”关闭 PR，后 Nirvan Team 构造新 PoC 证明并公开披露。  
+  - **时间线**：2018-05-15 ZipperDown 披露 → 2018-05-16 Nirvan Team 提交补丁 → 2018-08-30 披露软链接路径穿越细节与 PoC。  
+  - **参考链接**：ZipperDown 官网、ZipArchive 库、补丁 PR #454、开发者拒绝理由、PoC 仓库。  
+  - **关联标签**：`ZipperDown` `ZipArchive` `路径穿越` `软链接` `Nirvan-Team` `iOS安全` `0day`  
+  - **交叉引用**：[[360-infosec-department-recruitment-2023]]（Nirvan Team 团队背景）、[[360-cert-2020-annual-vulnerability-report]]（年度漏洞态势视角）
 
 ---
 
@@ -122,10 +141,10 @@ updated: '2026-11-19'
 
 ---
 
-> **最后更新**：2025-01（知识库结构化整理版本，新增 ISC 2022 安全运营实战条目）  
+> **最后更新**：2025-01（知识库结构化整理版本，新增 ISC 2022 安全运营实战条目、2018年8月 ZipperDown 后续漏洞预警条目）  
 > **维护者**：数字知识库策展人  
 > **数据源**：360安全应急响应中心微信公众号历史消息（2014-08 至 2023-03）
 
 ## 来源
 
-- [360安全应急响应中心-201408-202303_024](../sources/360安全应急响应中心-201408-202303_024.md)
+- [360安全应急响应中心-201408-202303_172](../sources/360安全应急响应中心-201408-202303_172.md)

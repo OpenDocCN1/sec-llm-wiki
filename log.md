@@ -959,3 +959,5 @@
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_056 -> 360-src-spring-2021-double-reward-activity.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_057 -> zhou-hongyi-two-sessions-white-hat-talent-proposals.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_058 -> defcon-29-china-party-2021-vr.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_059 -> 360-infosec-department-recruitment-2023.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_060 -> (无沉淀)

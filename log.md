@@ -1065,3 +1065,4 @@
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_162 -> 360-iot-security-talent-training-program.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_163 -> 360-iot-security-talent-training-program.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_164 -> 0w1club-iot-security-talent-training-program.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_165 -> 360-security-router-p2-1111-promotion.md

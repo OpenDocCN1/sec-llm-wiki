@@ -1173,3 +1173,4 @@
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_270 -> 360-iot-security-wechat-archive-201908-202107.md, wireless-signal-reverse-engineering-iot.md
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_271 -> visa-paywave-contactless-vulnerability-2014.md
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_272 -> wifi-security-bypass-techniques.md
+## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_273 -> 0x6270-security-team-wechat-archive-202203-202304.md, notepadpp-camellia-supply-chain-incident.md, 0x6270-hvv-2022-threat-intelligence-summary.md

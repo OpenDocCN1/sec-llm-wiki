@@ -1160,3 +1160,4 @@
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_257 -> cve-2016-8655-linux-kernel-race-condition.md
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_258 -> 360-vulpecker-2016-android-vulnerability-yearend-review.md
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_259 -> huxin-jing-xss-active-defense-tool.md
+## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_260 -> social-engineering-attack-techniques.md, credential-stuffing-password-hygiene.md

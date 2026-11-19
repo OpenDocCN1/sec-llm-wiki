@@ -1039,3 +1039,4 @@
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_136 -> iot-security-talent-training-program.md, chimay-red-vulnerability-analysis.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_137 -> defcon-china-1.0-2019-360src-volunteer.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_138 -> iot-security-talent-training-program.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_139 -> security-team-wechat-archive-2023.md

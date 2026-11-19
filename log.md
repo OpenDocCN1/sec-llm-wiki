@@ -1061,3 +1061,4 @@
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_158 -> 360-iot-security-talent-training-program.md, wireless-signal-reverse-engineering-iot.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_159 -> 0x4d5a-wechat-archive-202103-202209.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_160 -> 360-mini-router-pinduoduo-promotion.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_161 -> 360-src-48hour-hackathon-iot-chengdu-2018.md, 360-iot-security-talent-training-program.md

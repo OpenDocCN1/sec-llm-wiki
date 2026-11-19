@@ -1,137 +1,147 @@
 ---
-title: 0w1Club IoT安全人才培养计划第六课：三位优秀实习生求职全链路经验分享
-description: 记录0w1Club IoT安全人才培养计划第六课预告内容，三位来自不同高校、不同年级、不同专业的优秀实习生分享从校园准备到拿下心仪实习Offer的完整经验，涵盖简历打磨、渠道挖掘、面试技巧等求职全链路指导。
-category: ai-security
+title: 0w1Club IoT安全人才培养计划第五课预告与第四课优秀作业展示
+description: 记录0w1Club IoT安全人才培养计划第五课预告（固件二进制漏洞挖掘，讲师陈千）及第四课优秀作业展示：滚动码信号逆向分析、无线信号解码与发射实验。
+category: program-analysis
 tags:
 - 0w1Club
 - IoT安全
 - 人才培养
-- 实习求职
-- 简历指导
-- 面试技巧
-- 春招
-- 成都信息工程大学
-- 中国海洋大学
+- 固件安全
+- 二进制漏洞挖掘
+- 滚动码
+- 无线信号分析
+- 逆向工程
+- 硬件安全
 - 微信归档
-date: 2024-03-21
+date: 2019-01-20
 updated: '2026-11-19'
 ---
 
-# 0w1Club IoT安全人才培养计划第六课预告
+# 0w1Club IoT安全人才培养计划第五课预告与第四课优秀作业展示
 
-## 课程概览
+## 课程系列概览
+
+本页面归档 **0w1Club IoT安全人才培养计划** 第五课预告及第四课优秀作业展示内容。该计划由 360 信息安全部支持，旨在通过系统化课程与实战作业培养 IoT 安全方向人才。
+
+> 系列课程主页：[[0w1club-iot-security-talent-training-program]]
+
+---
+
+## 第五课预告：IoT 设备固件二进制漏洞挖掘
 
 | 项目 | 内容 |
 |------|------|
-| **课程名称** | IoT安全人才培养计划第六课 |
-| **课题** | 如何找到心仪实习——三位优秀实习生经验分享 |
-| **授课时间** | 本周四（3月21日）晚 20:00 |
-| **形式** | 线上分享 + 互动问答 |
-| **参与方式** | 评论区提问，点赞前三名可直接参与听课 |
+| **课题** | IoT设备固件二进制漏洞挖掘 |
+| **授课时间** | 1月24日 20:00 |
+| **讲师** | 陈千（360信息安全部安全工程师） |
+| **核心内容** | 固件重打包技巧、二进制程序漏洞挖掘常用方法与思路：模糊测试、工具静态审计、人工审计等 |
 
-## 核心内容：求职全链路指导
+### 讲师简介
 
-本期课程邀请三位**已拿下心仪实习 Offer**的优秀实习生，从**在校准备、渠道挖掘、面试技巧**三大维度，为同学们抽丝剥茧、理清实习求职头绪。
+陈千，360 信息安全部安全工程师，长期围绕 IoT 设备开展安全研究，侧重二进制漏洞挖掘。曾在 NETGEAR、D-Link 等路由器，海康威视、大华、宇视科技等摄像头，西门子、施耐德、麦科等 PLC 设备，以及企业级交换机、防火墙中累计发现 40 余个漏洞。同时也是一名 CTF 爱好者。
 
-### 覆盖全链路关键环节
+### 知识延伸：固件漏洞挖掘相关技术栈
+
+- 固件提取与分析平台：[[firmwaretotal-iot-firmware-analysis-platform]]
+- 固件通用安全问题分类：[[iot-firmware-security-issue-taxonomy]]
+- 固件组件复用供应链风险：[[firmware-component-reuse-risk-analysis]]
+- 典型路由器固件漏洞实战：[[chimay-red-vulnerability-analysis]]、[[cve-2019-16920-dlink-command-injection-analysis]]
+- 硬件调试与固件提取工具链：[[ft232h-spi-flash-firmware-extraction]]、[[0w1club-hardware-atlas]]
+- 模糊测试基础与实战：[[fuzzing-fundamentals]]、[[fuzzing-gimp-aflpp-0day-discovery]]、[[fuzzing-course-sakura-training]]
+
+---
+
+## 第四课优秀作业展示
+
+第四课作业方向为 **无线信号分析与逆向**，两份优秀作业分别聚焦滚动码协议逆向与无线信号解码发射全流程实战。
+
+### 优秀作业一：滚动码信号逆向分析
+
+- **作者**：Nxe（山东科技大学）
+- **核心成果**：
+  - 对难度较高的滚动码信号进行尝试性分析
+  - 逆向还原协议中各字段含义，逆向完成度高
+  - 涵盖信号捕获、调制方式识别、时序分析、编码规则还原、加密算法推导全链路
+
+> **讲师点评**：尝试分析了难度很高的滚动码信号值得鼓励，逆向得到协议中的各种含义逆向完成度很高，希望后面可以尝试发射信号进行实验。
+
+#### 相关技术延伸
+
+- 车载无线协议逆向实战：[[automotive-protocol-analysis-uart-ble]]
+- BLE 设备协议分析与攻击：[[ble-smart-bracelet-protocol-analysis-attack]]
+- RFID/近场通信安全：[[0w1club-hardware-atlas]]（含 Proxymark3 设备租借）
+- 无线信号捕获硬件选型：[[ble-packet-capture-comparison]]、[[nrf-sniffer-ble-setup-guide]]
+- USB HID 流量取证与信号还原：[[usb-hid-traffic-forensics]]
+
+---
+
+### 优秀作业二：无线信号解码与发射实验
+
+- **作者**：王过年（成都信息工程大学）
+- **核心成果**：
+  - 尝试多种分析软件减少解码工作量
+  - 使用单片机 + 超再生模块实现信号发射，验证解码正确性
+  - 完整复现：信号采集 → 波形分析 → 协议解码 → 发射端硬件搭建 → 实测验证
+
+> **讲师点评**：减少解码的工作量尝试了各种分析软件，尝试使用单片机加超再生模块发射信号值得学习，如果找不到测试环境可以购买无线门铃进行实验。
+
+#### 相关技术延伸
+
+- BadUSB/HID 攻击与硬件仿真：[[badusb-hid-attack-arduino-leonardo]]、[[raspberry-pi-zero-w-badusb]]
+- 树莓派 Zero W 作为无线发射平台：[[0w1club-hardware-atlas]]、[[0w1club-week8-raspberry-pi-training]]
+- 无线协议分析工具链：[[automotive-protocol-analysis-uart-ble]]、[[ble-packet-capture-comparison]]
+- 低成本无线实验环境搭建：[[nodemcu-esp8266-firmware-lua-tutorial]]
+
+---
+
+## 系列课程历史回顾索引
+
+| 期数 | 主题 | 备注 |
+|------|------|------|
+| 启动仪式 | 360 IoT安全生态守护计划·IoT安全人才培养正式启动 | 计划发布 |
+| 第1讲 | 第1讲优秀作业分享 | 入门基础 |
+| 第2讲 | 第2讲课程回顾 | — |
+| 第3讲 | IoT安全人才培养计划第三课预告&第二课优秀作业 | — |
+| 第4讲 | IoT安全人才培养计划第四课预告&第三课优秀作业 | 本页展示其优秀作业 |
+| 第5讲 | **本页主题：第五课预告&第四课优秀作业** | 固件二进制漏洞挖掘 |
+| 第6讲 | 第六课预告：三位优秀实习生求职经验分享 | [[0w1club-iot-security-talent-training-program]] |
+| 第7讲 | 第七课：路由器任意命令执行漏洞挖掘与简历指导 | [[0w1club-iot-security-talent-training-program]] |
+| 第9讲 | 第九课：Chimay-Red漏洞分析实验环境搭建与实战 | [[chimay-red-vulnerability-analysis]] |
+
+---
+
+## 知识卡片：IoT 固件与无线安全学习路径建议
 
 ```text
-校园技能积累 → 简历打磨定制 → 优质渠道挖掘 → 投递策略制定
-→ 笔试/面试准备 → 实战技巧复盘 → Offer 筛选决策 → 实习入职衔接
+【固件层面】
+□ 固件获取：厂官网/网盘/硬件提取(SPI/UART/JTAG) → [[ft232h-spi-flash-firmware-extraction]]
+□ 固件解包：binwalk/自定义脚本 → 文件系统提取
+□ 静态分析：IDA Pro/Ghidra/radare2 逆向二进制 → [[chimay-red-vulnerability-analysis]]、[[ghidra-reverse-engineering-framework-introduction]]
+□ 动态调试：QEMU 用户模式/系统模式仿真 + gdb/pwndbg → [[chimay-red-vulnerability-analysis]]
+□ 漏洞挖掘：Fuzzing(AFL++/libFuzzer) + 静态审计 + 补丁对比 → [[fuzzing-fundamentals]]、[[fuzzing-gimp-aflpp-0day-discovery]]
+□ 供应链视角：组件版本滞后/复用风险评估 → [[firmware-component-reuse-risk-analysis]]、[[firmwaretotal-iot-firmware-analysis-platform]]
+
+【无线/射频层面】
+□ 信号捕获：HackRF/BladeRF/RTL-SDR/Ubertooth One/CC2540/nRF Sniffer → [[ble-packet-capture-comparison]]、[[nrf-sniffer-ble-setup-guide]]、[[0w1club-hardware-atlas]]
+□ 协议逆向：调制识别 → 同步/编码/帧结构 → 加密/认证逻辑 → [[automotive-protocol-analysis-uart-ble]]、[[ble-smart-bracelet-protocol-analysis-attack]]
+□ 重放/注入：GNU Radio/Yard Stick One/自制发射板(单片机+射频模块) → 本页作业二实战
+□ 典型协议：滚动码/定码/蓝牙BLE/ZigBee/LoRa/NB-IoT → [[mlps20-wireless-security-requirements]]
+
+【工程化实战】
+□ 硬件租借/自购：树莓派/Arduino/ESP8266/ESP32/Proxymark3/Ubertooth → [[0w1club-hardware-atlas]]、[[nodemcu-esp8266-firmware-lua-tutorial]]
+□ 靶场搭建：路由器/摄像头/智能家居实体设备 + 虚拟化仿真环境
+□ 文档沉淀：Writeup/工具开源/漏洞上报(CNVD/CVE) → [[cve-id-application-guide]]
 ```
 
-## 嘉宾阵容
-
-### gakki —— 大四·信息安全·成都信息工程大学
-| 维度 | 详情 |
-|------|------|
-| **现役岗位** | 安全运营工程师 |
-| **专业背景** | 信息安全专业 |
-| **分享侧重** | 校园期安全运营技能树构建、实习渠道拓展、面试实战心态 |
-
-### RWind —— 大三·计算机科学与技术·中国海洋大学
-| 维度 | 详情 |
-|------|------|
-| **现役岗位** | IoT安全工程师 |
-| **专业背景** | 计算机科学与技术 |
-| **分享侧重** | 非安全专业转型 IoT 安全、大三提前布局、技术深度与广度平衡 |
-
-### rootclay —— 大四·信息安全·成都信息工程大学
-| 维度 | 详情 |
-|------|------|
-| **现役岗位** | 信息安全工程师 |
-| **专业背景** | 信息安全专业 |
-| **分享侧重** | 简历项目经历包装、核心能力凸显、多 Offer 博弈与选择 |
-
-> 三位嘉宾覆盖：**不同高校、不同年级、不同专业、不同岗位方向**，形成互补视角，极具参考价值。
-
-## 互动环节设计
-
-| 环节 | 规则 | 奖励 |
-|------|------|------|
-| **提问征集** | 评论区提出与实习求职相关问题 | — |
-| **点赞选题** | 点赞数前三的问题 | 直接获得本节课程听课资格 |
-| **现场答疑** | 嘉宾针对高赞问题逐一拆解 | 实战级避坑指南 |
-
-## 系列课程回顾索引
-
-| 期数 | 主题 | 链接 |
-|------|------|------|
-| 第七课 | 路由器任意命令执行漏洞挖掘与简历指导 | [[0w1club-iot-security-talent-training-program]] |
-| 第五课 | 第五课预告 & 第四课优秀作业 | [回顾](https://mp.weixin.qq.com/s?__biz=MzkzOTIyMzYyMg==&mid=2247488119&idx=1&sn=8eb29ab0da2986774c57714522661220) |
-| 第四课 | 第四课课程回顾 | [回顾](https://mp.weixin.qq.com/s?__biz=MzkzOTIyMzYyMg==&mid=2247488119&idx=1&sn=c1a055d120bd3e33130921dc5b883199) |
-| 第三课 | 第三课课程回顾 | [回顾](https://mp.weixin.qq.com/s?__biz=MzkzOTIyMzYyMg==&mid=2247488119&idx=2&sn=2d1ff45bcfc7011a18a68de220a80647) |
-| 第二课 | 第二课课程回顾 | [回顾](https://mp.weixin.qq.com/s?__biz=MzkzOTIyMzYyMg==&mid=2247488119&idx=3&sn=52f3e8e9a97705cf251c25f958763455) |
-| 第一课 | 第一课课程回顾 | [回顾](https://mp.weixin.qq.com/s?__biz=MzkzOTIyMzYyMg==&mid=2247488119&idx=2&sn=ecca99b0d2e3f73ed02e52a462b29186) |
-
-## 关联知识库交叉引用
-
-- [[0w1club-wechat-archive-201707-201903]] — 0w1Club 早期微信归档索引（含社团培训体系演进）
-- [[0w1club-tiesan-training-camp]] — 0w1Club「铁三训练营」课程体系与征稿活动
-- [[0w1club-iot-security-talent-talent-training-program]] — 第七课：路由器漏洞挖掘与简历指导（本系列后续课程）
-- [[360-src-48hour-hackathon-iot-xian-2019]] — 360 SRC IoT 黑客马拉松（同期 IoT 人才培养实践）
-- [[xiaomi-aiot-security-summit-2020]] — 小米 AIoT 安全峰会（行业级 IoT 安全人才生态建设）
-- [[security-career-city-choice]] — 301在路上：安全从业者城市选择与职业妥协（职业发展视角补充）
-
-## 知识卡片：实习求职全链路关键动作清单
-
-```text
-【校园积累期】
-□ 确定目标岗位（运营/渗透/IoT/代码审计/应急响应…）
-□ 刷通一套系统性技术栈（Web/二进制/协议/固件/云原生…）
-□ 产出 1-2 个可落地的项目/漏洞/工具/博客/Writeup
-□ 搭建个人技术主页/GitHub，沉淀可展示资产
-
-【简历打磨期】
-□ 按 JD 定制：每个岗位一份简历，关键词对齐
-□ 核心能力前置：项目/漏洞/竞赛/博客/证书/博客链接
-□ 量化成果：发现 X 类漏洞 Y 个，SRC 排名 Top Z，CVE-N 个
-□ 排版克制：≤3 色、留白、层级清晰、1 页优先
-
-【渠道挖掘期】
-□ 官网/招聘平台/内推/师兄师姐/技术社群/会议现场/HR 私信
-□ 建立「岗位-渠道-进度-反馈」追踪表，周复盘
-□ 关注春招/秋招/实习专场时间窗口，提前 1-2 月布局
-
-【面试攻坚期】
-□ 基础八股：网络/OS/数据结构/数据库/语言底层/安全原理
-□ 实战复盘：项目细节→难点→解决方案→技术选型理由→复盘优化
-□ 场景题/手写代码/漏洞分析/威胁建模/开放性思考
-□ 反向提问：团队技术栈/导师制/业务场景/成长路径/加班真相
-
-【决策入职期】
-□ 多维对比：技术成长/导师质量/业务核心度/薪资/地点/文化
-□ 背调/体检/三方/Offer 到期时间管理
-□ 入职前预习：内网工具链/业务架构/团队 Wiki/前任交接文档
-```
+---
 
 ## 文档来源
 
-- 原文标题：`IoT安全人才培养计划第六课预告`
+- 原文标题：`IoT安全人才培养计划第五课预告&第四课优秀作业`
 - 发布平台：0w1Club 微信公众号
-- 发布日期：2024 年 3 月（预计授课日期 3月21日 周四晚 20:00）
-- 原文链接：[http://mp.weixin.qq.com/s?__biz=MzkzOTIyMzYyMg==&mid=2247488111&idx=1&sn=789f4740074db4499e941ec9e06986ff](http://mp.weixin.qq.com/s?__biz=MzkzOTIyMzYyMg==&mid=2247488111&idx=1&sn=789f4740074db4499e941ec9e06986ff)
+- 原文链接：[http://mp.weixin.qq.com/s?__biz=MzkzOTIyMzYyMg==&mid=2247488107&idx=1&sn=a9c148ea2c93064ee82d82e48d88ad6e](http://mp.weixin.qq.com/s?__biz=MzkzOTIyMzYyMg==&mid=2247488107&idx=1&sn=a9c148ea2c93064ee82d82e48d88ad6e)
+- 归档日期：2019 年 1 月（第五课授课日期为 1月24日）
 
 ## 来源
 
-- [360安全应急响应中心-201408-202303_146](../sources/360安全应急响应中心-201408-202303_146.md)
+- [360安全应急响应中心-201408-202303_150](../sources/360安全应急响应中心-201408-202303_150.md)

@@ -1189,3 +1189,4 @@
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_286 -> 360-src-mobile-security-engineer-recruitment.md
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_287 -> cve-2014-3619-glusterfs-dos-analysis.md
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_288 -> macos-shellshock-bash-patching-guide.md
+## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_289 -> 360-src-shellshock-cve-2014-6271-analysis.md

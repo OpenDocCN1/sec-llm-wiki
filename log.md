@@ -951,3 +951,5 @@
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_048 -> isc2021-hackingclub-whitehat-summit.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_049 -> oppo-security-ai-challenge-2021.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_050 -> 360-src-dragon-boat-festival-2023.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_051 -> (无沉淀)
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_052 -> 360-src-white-hat-satisfaction-survey-2023.md

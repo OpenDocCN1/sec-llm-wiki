@@ -1081,3 +1081,4 @@
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_178 -> 360-2019-autumn-campus-recruitment-online-presentation.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_179 -> 360-defcon-2018-iot-challenge.md, 360-src-iot-security-protection-plan.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_180 -> 360-infosec-team-building-2018.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_181 -> security-team-wechat-archive-2023.md

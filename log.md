@@ -903,3 +903,5 @@
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_000 -> 360-cert-wechat-archive-201408-202303.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_001 -> 360-infosec-department-recruitment-2023.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_002 -> 360-src-spring-2023-double-reward-activity.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_003 -> 360src-vulnerability-handling-standards-v2.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_004 -> (无沉淀)

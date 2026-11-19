@@ -927,3 +927,4 @@
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_024 -> isc2022-360soc-security-operations.md, isc2022-hackingclub-whitehat-summit.md, 360-cert-wechat-archive-201408-202303.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_025 -> defcon-30-china-party-2022-metaverse.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_026 -> 360-src-dragon-boat-festival-2023.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_027 -> 0x6270-security-team-wechat-archive-202203-202304.md

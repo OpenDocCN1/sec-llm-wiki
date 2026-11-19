@@ -905,3 +905,4 @@
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_002 -> 360-src-spring-2023-double-reward-activity.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_003 -> 360src-vulnerability-handling-standards-v2.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_004 -> (无沉淀)
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_005 -> 360src-2022-white-hat-hero-ranking.md

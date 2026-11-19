@@ -1003,3 +1003,4 @@
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_100 -> du-mengmeng-workplace-security-series.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_101 -> 360-src-48hour-hackathon-iot-xian-2023.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_102 -> realworld-ctf-2019.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_103 -> 360src-2019-yearend-sprint.md

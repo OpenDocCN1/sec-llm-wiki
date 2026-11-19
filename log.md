@@ -990,3 +990,4 @@
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_087 -> 301-zai-lushang-wechat-archive-201508-202208.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_088 -> 360-src-dragon-boat-festival-2023.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_089 -> 360-src-team-formation-double-reward-2020.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_090 -> 360-entity-list-designation-2023.md, 360-local-security-brain.md

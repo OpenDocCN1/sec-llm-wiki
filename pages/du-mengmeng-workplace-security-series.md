@@ -1,7 +1,7 @@
 ---
 title: 360安全科普系列漫画《杜懵懵职场记》全集索引
 description: 360安全团队出品的职场信息安全科普漫画系列《杜懵懵职场记》全集索引页面。通过主角杜懵懵的职场历险，以幽默漫画形式演绎社工钓鱼、弱口令复用、宏病毒、恶意软件、数据泄露、物理安全等人为安全风险，提供通俗易懂的防范指引与最佳实践。
-category: uncategorized
+category: ai-security
 tags:
 - 360安全
 - 安全科普
@@ -41,10 +41,10 @@ updated: '2026-11-19'
 | 07 | [事"雨"愿违](http://mp.weixin.qq.com/s?__biz=MjM5NjM2NDU0Ng==&mid=2450189937&idx=1&sn=d482ccf640537402b42c67deff4bfe20&chksm=b114261c8663af0a43d647e2b7f0c1efa9520201f5a1fe42ca17caf022a70c9f44166421f836&scene=21#wechat_redirect) | **数据备份/勒索软件/业务连续性** | 单点存储、无离线备份、勒索加密导致数据永久丢失 | 3-2-1 备份策略、离线/不可变备份、定期演练恢复、邮件网关拦截可疑附件 | [原文](http://mp.weixin.qq.com/s?__biz=MjM5NjM2NDU0Ng==&mid=2450189937&idx=1&sn=d482ccf640537402b42c67deff4bfe20&chksm=b114261c8663af0a43d647e2b7f0c1efa9520201f5a1fe42ca17caf022a70c9f44166421f836&scene=21#wechat_redirect) |
 | 08 | [心有"锁"属](http://mp.weixin.qq.com/s?__biz=MjM5NjM2NDU0Ng==&mid=2450189957&idx=2&sn=f8e457442cc64e8e33654f54a9bdbc34&chksm=b11426e88663affee89825145006f499a9ec916d6027e3e1103b5e3690b307bbf58a76145681&scene=21#wechat_redirect) | **屏幕锁定/物理访问/内部威胁** | 离座不锁屏、尾随入内、U 盘植入恶意代码、肩窥密码 | Win+L / Cmd+Ctrl+Q 肌肉记忆、访客陪同制、USB 管控、清洁桌面政策 | [原文](http://mp.weixin.qq.com/s?__biz=MjM5NjM2NDU0Ng==&mid=2450189957&idx=2&sn=f8e457442cc64e8e33654f54a9bdbc34&chksm=b11426e88663affee89825145006f499a9ec916d6027e3e1103b5e3690b307bbf58a76145681&scene=21#wechat_redirect) |
 | 09 | ["热"祸招殃](http://mp.weixin.qq.com/s?__biz=MjM5NjM2NDU0Ng==&mid=2450189985&idx=1&sn=137719e31706bc55071b9fc45f976be8&chksm=b11426cc8663afda0709349c9c22ca808eba3cf2cc5b88b4e465583730871dab06855c1fa1f9&scene=21#wechat_redirect) | **移动设备安全/应用权限/恶意 App** | 过度授权、侧载 APK、恶意 SDK 窃取通讯录/短信/定位 | 仅官方应用商店下载、最小权限原则、MDM 合规管控、定期清理闲置 App | [原文](http://mp.weixin.qq.com/s?__biz=MjM5NjM2NDU0Ng==&mid=2450189985&idx=1&sn=137719e31706bc55071b9fc45f976be8&chksm=b11426cc8663afda0709349c9c22ca808eba3cf2cc5b88b4e465583730871dab06855c1fa1f9&scene=21#wechat_redirect) |
-| 10 | [事"雨"愿违](http://mp.weixin.qq.com/s?__biz=MjM5NjM2NDU0Ng==&mid=2450189990&idx=1&sn=9cbe9801582ee863bbea2225c7b9b8b5&chksm=b11426cb8663afddc9c4a588715c4f04dbb1fc43d87c33089243b0887e8b299b800af6230839&scene=21#wechat_redirect) | **供应链/第三方服务商风险/权限过大** | 外包账号弱口令、VPN 无 MFA、权限未最小化、离职未回收 | 供应商准入评估、专用账号+MFA+定期轮换、离职即时回收、零信任网络准入 | [原文](http://mp.weixin.qq.com/s?__biz=MjM5NjM2NDU0Ng==&mid=2450189990&idx=1&sn=9cbe9801582ee863bbea2225c7b9b8b5&chksm=b11426cb8663afddc9c4a588715c4f04dbb1fc43d87c33089243b0887e8b299b800af6230839&scene=21#wechat_redirect) |
+| 10 | [事"雨"愿违](http://mp.weixin.qq.com/s?__biz=MzkzOTIyMzYyMg==&mid=2247488156&idx=1&sn=f355a1d53c501131d7ce8429124c0674&chksm=c2f56db5f582e4a32fde6fa4a9d354bcc45abea8b141d914655a307e21e64bb32283007666ee&scene=126&sessionid=1681377382#rd) | **供应链/第三方服务商风险/权限过大** | 外包账号弱口令、VPN 无 MFA、权限未最小化、离职未回收 | 供应商准入评估、专用账号+MFA+定期轮换、离职即时回收、零信任网络准入 | [原文](http://mp.weixin.qq.com/s?__biz=MzkzOTIyMzYyMg==&mid=2247488156&idx=1&sn=f355a1d53c501131d7ce8429124c0674&chksm=c2f56db5f582e4a32fde6fa4a9d354bcc45abea8b141d914655a307e21e64bb32283007666ee&scene=126&sessionid=1681377382#rd) |
 | 11 | [最"强"大脑](http://mp.weixin.qq.com/s?__biz=MzkzOTIyMzYyMg==&mid=2247488158&idx=1&sn=db1be047e7d083c49d3a57e4f58b4969&chksm=c2f56db7f582e4a145e2522609dda9037bd1394a96b262abb593e074c31179022a7ac6c02fd2&scene=21#wechat_redirect) | **社会工程学心理操纵/冒充权威/紧迫感诱导** | 冒充领导/IT/安保、制造紧急感绕过验证、电话/即时通讯实施 vishing | 核实身份多渠道确认、建立授权审批流程、拒绝越权操作、定期反钓鱼演练 | [原文](http://mp.weixin.qq.com/s?__biz=MzkzOTIyMzYyMg==&mid=2247488158&idx=1&sn=db1be047e7d083c49d3a57e4f58b4969&chksm=c2f56db7f582e4a145e2522609dda9037bd1394a96b262abb593e074c31179022a7ac6c02fd2&scene=21#wechat_redirect) |
 
-> **注**：第 7、10 期标题均为「事"雨"愿违」，内容分别聚焦「勒索软件备份」与「供应链账号管控」，建议按核心主题区分检索。
+> **注**：第 7、10 期标题均为「事"雨"愿违」，内容分别聚焦「勒索软件备份」与「供应链账号管控」，建议按核心主题区分检索。第 10 期已于公众号迁移后（`MzkzOTIyMzYyMg==`）重新发布，链接已更新为新号地址。
 
 ---
 
@@ -154,6 +154,7 @@ mindmap
 | 版本 | 日期 | 变更摘要 | 维护人 |
 |------|------|----------|--------|
 | 1.0 | 2023-04-13 | 初版发布：收录第 1-11 期全集索引、七大风险簇知识图谱、企业落地四步法、交叉引用矩阵 | 知识库策展人 |
+| 1.1 | 2023-04-13 | 更新第 10 期《事"雨"愿违》链接为新公众号（`MzkzOTIyMzYyMg==`）地址，补充迁移说明 | 知识库策展人 |
 
 > **后续维护触发点**：
 > - 360 安全科普公众号发布第 12 期及后续新作 → 追加剧集表、更新知识图谱
@@ -168,4 +169,4 @@ mindmap
 
 ## 来源
 
-- [360安全应急响应中心-201408-202303_097](../sources/360安全应急响应中心-201408-202303_097.md)
+- [360安全应急响应中心-201408-202303_099](../sources/360安全应急响应中心-201408-202303_099.md)

@@ -1125,3 +1125,4 @@
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_222 -> xingji-mi-hang-ctf-community-challenge.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_223 -> xingji-mi-hang-ctf-community-challenge.md, isc-2017-360src-booth-activities.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_224 -> 360-iot-security-grand-competition-2017.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_225 -> isc-2017-360src-booth-activities.md

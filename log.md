@@ -1137,3 +1137,4 @@
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_234 -> wctf-2017-360-vulcan-sharing-session.md
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_235 -> 360-infosec-team-building-baiyangdian-trip.md
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_236 -> 360-src-hack-glory-5-2017.md
+## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_237 -> security-practitioner-legal-compliance.md, whitehat-enterprise-collaboration-guide.md

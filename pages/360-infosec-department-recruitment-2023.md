@@ -129,7 +129,7 @@ updated: '2026-11-19'
 
 ## 相关背景与交叉引用
 
-- 360集团旗下的 **360-CERT（360安全应急响应中心）** 长期发布漏洞通告、威胁情报与应急响应实践，其微信公众号文章已归档至 [[360-cert-wechat-archive-201408-202303]]，年度漏洞态势分析见 [[360-cert-2020-annual-vulnerability-report]]。
+- 360集团旗下的 **360-CERT（360安全应急响应中心）** 长期发布漏洞通告、威胁情报与应急响应实践，年度漏洞态势分析见 [[360-cert-2020-annual-vulnerability-report]]。
 - 360在 **网络空间测绘** 与 **自动化漏洞发现** 方向有持续投入，相关方法论可参考 [[deep-protocol-analysis-automated-vulnerability-discovery]]（360 Quake深度协议特征分析）与 [[quake-cobaltstrike-clone-site-phishing-detection]]（Quake主动测绘检测Cobalt Strike钓鱼站点）。
 - 360创始人周鸿祎对安全团队建设、股权激励与理想主义驱动的系统性思考，记录于 [[301-security-team-building-zhou-hongyi-philosophy]]。
 - 本次招聘涉及的 **红蓝对抗、HIDS/EDR建设、威胁狩猎、SIEM规则优化、样本溯源** 等能力，均与 [[hvv-blue-team-recruitment-standards]]（HVV蓝军分级标准）、[[security-leadership-team-management]]（安全领导力与团队管理）、[[security-team-communication-art]]（安全团队沟通艺术）等页面中的实战经验高度关联。
@@ -141,10 +141,6 @@ updated: '2026-11-19'
 > **简历请发送邮件：security@360.cn**  
 > **邮件命名方式：360信息安全部-职位-姓名-联系方式**
 
----
+## 来源
 
-## 来源信息
-
-- 原文链接：`http://mp.weixin.qq.com/s?__biz=MzkzOTIyMzYyMg==&mid=2247490918&idx=2&sn=7601f7a4a3bd958c65eb9caec7fd49c2`（360集团信息安部微信公众号）
-- 发布时间：2023年4月（由URL中sessionid=1681377324推算）
-- [360安全应急响应中心-201408-202303_001](../sources/360安全应急响应中心-201408-202303_001.md)
+- [360安全应急响应中心-201408-202303_029](../sources/360安全应急响应中心-201408-202303_029.md)

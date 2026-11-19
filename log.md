@@ -1207,3 +1207,5 @@
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_304 -> (无沉淀)
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_305 -> 360-src-mid-autumn-2014-tshirt-giveaway.md
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_306 -> android-launchanywhere-accountmanager-bypass.md
+## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_307 -> 360-src-wechat-fun-post-tycoon-standards.md
+## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_308 -> 360-src-mid-autumn-2014-tshirt-giveaway.md

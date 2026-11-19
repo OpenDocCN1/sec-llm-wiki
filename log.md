@@ -919,3 +919,4 @@
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_016 -> jingqi-cybersecurity-conference-2022.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_017 -> 360-src-enterprise-security-cloud-2022-activity.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_018 -> 301-zai-lushang-wechat-archive-201508-202208.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_019 -> 360-src-mobile-app-vulnerability-reward-upgrade.md

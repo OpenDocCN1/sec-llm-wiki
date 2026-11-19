@@ -278,6 +278,7 @@
 - [[tctf-2021-worldcup-xss-go-ssti]] `TCTF` `XSS` `SSTI` `Go` `模板注入` `2021` — 复现 2021 TCTF worldcup 三关挑战：Level 1/2 利用反引号逃逸与 Unicode 编码绕过实现 XSS 窃取 Nonce，Level 3 结合 Go 模板注入（SSTI）泄露服务端变量从而精准押注拿 Flag
 - [[threat-intelligence-capabilities-application]] `威胁情报` `微步在线` `薛峰` `2015年` `新兴安全技术大会` `索尼泄密` `XcodeGhost` `钻石模型` `情报分析师` `历史沉淀` — 沉淀 2015 年新兴安全技术大会上微步在线 CEO 薛峰的威胁情报分享，从索尼泄密、XcodeGhost 事件切入，阐述数据积累与分析双维度能力、钻石模型应用、情报分析师核心地位，形成威胁情报早期实践视角的历史沉淀。
 - [[vulnhub-sunset-decoy-ctf-writeup]] `VulnHub` `CTF` `渗透测试` `提权` `SSH绕过` `chkrootkit` `ZIP破解` `实战复现` — 从信息收集、ZIP 密码破解、SSH 受限 Shell 绕过、chkrootkit 0.49 本地提权到最终获取 Root 权限的全链路复现
+- [[wctf-2017-360-vulcan-sharing-session]] `WCTF` `360 Vulcan Team` `CTF` `网络安全人才培养` `实战攻防技术` `黑客大师赛` `2017年` `微信归档` — 记录 2017 年 360 Vulcan Team 主办的 WCTF 世界黑客大师赛分享会，顶尖战队现场讲解赛题与解题思路，聚焦实战攻防技术传承与网络安全人才培养
 - [[wechat-pc-v8-rce-0day-analysis]] `WeChat` `0day` `RCE` `V8引擎` `Chromium` `CobaltStrike` `内网渗透` `社会工程学` `漏洞复现` `漏洞速报` — 深度解析微信 PC 版 3.2.1.141 及以下版本因内嵌 Chromium V8 引擎漏洞且沙箱默认关闭，导致点击恶意链接即触发 RCE，配合 CobaltStrike 实现内网横向渗透的完整攻击链复现与防护指南。补充 2023 年 4 月早期漏洞速报信息。
 - [[white-hat-ethics-industry-trust]] `白帽黑客` `安全伦理` `漏洞反馈` `SRC运营` `合规测试` `行业信任` `360SRC` `网络安全文化` — 基于 360 SRC 对白帽黑客 getshell1993 与栋栋的栋的访谈，沉淀白帽子「不作恶、走 SRC 合规反馈漏洞」的道德表述，结合行业实践探讨白帽伦理与企业信任的双向建设。
 - [[white-hat-geek-festival-2020]] `白帽极客节` `SRC` `公益挖洞` `白帽子` `漏洞奖励计划` `360SRC` `阿里巴巴安全` `蚂蚁金服安全` `网络安全公益` `2020年` — 记录2020年首届白帽极客节：13家企业SRC联合发起公益挖洞活动，247名白帽子提交688个漏洞，捐赠善款15.6万余元及物资助力31所贫困学校体育设施建设

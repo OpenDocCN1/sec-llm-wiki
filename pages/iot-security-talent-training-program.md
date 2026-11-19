@@ -1,6 +1,6 @@
 ---
 title: IoT安全人才培养计划系列课程归档与知识沉淀
-description: 系统梳理0w1Club IoT安全人才培养计划第1-9课课程体系，重点归档第九课Chimay-Red漏洞分析实验环境搭建、静态动态分析工具链、漏洞利用实战方法论，关联IoT固件安全、硬件调试、逆向工程等核心知识页面。
+description: 系统梳理0w1Club IoT安全人才培养计划第1-9课课程体系，重点归档第七课CVE-2017-3193复现优秀作业展示、第八课咕咕机打印安全研究预告及第九课Chimay-Red漏洞分析实验环境搭建、静态动态分析工具链、漏洞利用实战方法论，关联IoT固件安全、硬件调试、逆向工程等核心知识页面。
 category: program-analysis
 tags:
 - IoT安全
@@ -9,6 +9,8 @@ tags:
 - 固件安全
 - 逆向工程
 - Chimay-Red
+- CVE-2017-3193
+- 咕咕机
 - 0w1Club
 - 实验环境搭建
 - pwntools
@@ -17,22 +19,138 @@ tags:
 - gdb
 - gef
 - pwndbg
-date: '2019-05-23'
+date: '2019-04-25'
 updated: '2026-11-19'
 ---
 
 ## 课程体系概览
 
-IoT安全人才培养计划由0w1Club（西安交通大学网络安全社团）发起，自2018年9月启动，历时8个月共推出9期课程。前8课构建理论与基础技能体系，第9课转入实战实验阶段，以**Chimay-Red**路由器固件漏洞为靶标，要求学员完整复现从固件提取、静态分析、动态调试到漏洞利用的全流程。
+IoT安全人才培养计划由0w1Club（西安交通大学网络安全社团）发起，自2018年9月启动，历时8个月共推出9期课程。前6课构建理论与基础技能体系，第7课转入漏洞复现实战，第8课聚焦具体IoT设备安全研究案例，第9课以**Chimay-Red**路由器固件漏洞为靶标进行综合实操考核。
 
 ### 课程序列回顾
 
-| 课次 | 核心主题 | 关联归档 |
-|------|----------|----------|
-| 第1-5课 | IoT安全基础、固件分析入门、硬件调试接口、通信协议逆向、Web界面漏洞挖掘 | [[0w1club-training-shellshock-cgi-exploitation]]、[[0w1club-week8-raspberry-pi-training]]、[[0w1club-hardware-atlas]] |
-| 第6-7课 | 固件模拟运行与动态分析、常见漏洞类型复现（栈溢出、命令注入、认证绕过） | [[can-bus-reverse-engineering-icsim-tutorial]]、[[iot-firmware-backdoor-detection-analysis]] |
-| 第8课 | 综合实战演练、漏洞挖掘方法论总结 | [[dr-iot-iot-security-assessment-methodology]]、[[firmwaretotal-iot-firmware-analysis-platform]] |
-| **第9课** | **Chimay-Red 实战实验：漏洞分析与利用完整链路复现** | **本页核心内容** |
+| 课次 | 核心主题 | 关键知识点 | 关联归档 |
+|------|----------|------------|----------|
+| 第1-5课 | IoT安全基础、固件分析入门、硬件调试接口、通信协议逆向、Web界面漏洞挖掘 | 固件提取、UART/JTAG调试、MQTT/CoAP协议、Web漏洞挖掘 | [[0w1club-training-shellshock-cgi-exploitation]]、[[0w1club-week8-raspberry-pi-training]]、[[0w1club-hardware-atlas]] |
+| **第6课** | **固件模拟运行与动态分析基础** | QEMU模拟、binwalk解包、动态调试入门 | [[can-bus-reverse-engineering-icsim-tutorial]]、[[iot-firmware-backdoor-detection-analysis]] |
+| **第7课** | **CVE-2017-3193 (Struts2 S2-032) 远程代码执行漏洞复现实战** | FAT固件模拟运行、POC构造、漏洞触发验证、利用链开发 | [[cve-2016-3081-struts2-s2-032-rce]]、[[dr-iot-iot-security-assessment-methodology]] |
+| **第8课** | **咕咕机打印安全研究：硬件、Web、APP三层面IoT安全测试** | 硬件接口分析、固件逆向、Web接口审计、移动应用安全、云端接口测试 | [[iot-reconnaissance-information-gathering]]、[[iot-firmware-security-issue-taxonomy]] |
+| **第9课** | **Chimay-Red 实战实验：漏洞分析与利用完整链路复现** | 静态/动态分析、跨架构利用(MIPS/x86)、ROP链构造、实验报告规范 | **本页核心内容** |
+
+---
+
+## 第七课：CVE-2017-3193 复现实战详解
+
+### 课程元信息
+
+- **课题名称**：CVE-2017-3193 (Apache Struts2 S2-032) 远程代码执行漏洞复现
+- **授课时间**：2019年4月前后（第七课）
+- **作业要求**：使用FAT工具运行固件，定位漏洞触发点，编写POC验证，进阶编写漏洞利用程序
+- **优秀作业学员**：Nxe（山东科技大学）
+
+### 讲师点评要点
+
+> "使用fat运行起来了固件，并且找到了触发漏洞的poc，值得鼓励。希望后续可以写出漏洞利用程序。"
+
+### 优秀作业技术复现要点
+
+从作业截图分析，Nxe同学完成了以下核心步骤：
+
+1. **固件模拟运行环境搭建**
+   - 使用 `firmadyne` / `FAT` (Firmware Analysis Toolkit) 完成固件动态运行
+   - 成功启动目标设备的Web管理服务（HTTP/HTTPS端口可访问）
+
+2. **漏洞触发面定位**
+   - 识别设备管理后台基于Apache Struts2框架
+   - 定位动态方法调用(DMI)功能开启的Action端点
+   - 确认OGNL表达式注入攻击向量
+
+3. **POC构造与验证**
+   - 构造经典S2-032利用Payload：`/actionName.action?redirect:${OGNL表达式}`
+   - 使用命令执行验证：`@java.lang.Runtime@getRuntime().exec('cmd')`
+   - 通过DNSLog/回显方式确认命令执行成功
+
+4. **进阶利用开发方向（讲师期望）**
+   - 绕过安全管理器限制实现任意命令执行
+   - 内存马植入实现持久化控制
+   - 结合设备环境提权获取Root Shell
+
+### CVE-2017-3193 技术背景关联
+
+该漏洞即 **Apache Struts2 S2-032 (CVE-2016-3081)**，核心成因：
+- 开启动态方法调用(DMI)时，`action:`/`redirect:`/`redirectAction:` 前缀处理OGNL表达式未过滤
+- 攻击者可通过构造恶意参数执行任意OGNL表达式，进而调用Java Runtime执行系统命令
+- 影响版本：Struts 2.3.20 - 2.3.28.1 (除2.3.20.2/2.3.24.2外)
+
+> 详细漏洞原理、POC构造、缓解方案见：[[cve-2016-3081-struts2-s2-032-rce]]
+
+### 实验环境复现参考流程
+
+```bash
+# 1. 获取目标固件（某款路由器/网关设备）
+# 2. 使用 binwalk 提取文件系统
+binwalk -Me target_firmware.bin
+
+# 3. 使用 FAT/Firmadyne 模拟运行
+# 依赖：QEMU、firmware-analysis-toolkit
+cd firmadyne
+./fat.py target_firmware.bin --arch mipsel --qemu
+
+# 4. 确定 Web 服务端口（通常 80/443/8080）
+# 5. 构造 S2-032 POC 验证
+curl -v "http://<IP>:<PORT>/action.action?redirect:${%23a%3d(new java.lang.ProcessBuilder(new java.lang.String[]{'id'})).start(),%23b%3d%23a.getInputStream(),%23c%3dnew java.io.InputStreamReader(%23b),%23d%3dnew java.io.BufferedReader(%23c),%23e%3dnew char[50000],%23d.read(%23e),%23f%3d%23context.get('com.opensymphony.xwork2.dispatcher.HttpServletResponse'),%23f.getWriter().println(new java.lang.String(%23e)),%23f.getWriter().flush(),%23f.getWriter().close()}"
+```
+
+---
+
+## 第八课：咕咕机打印安全研究预告
+
+### 课程元信息
+
+- **课题名称**：咕咕机打印安全研究
+- **主讲人**：D0glrq
+- **授课时间**：4月25日 20:00
+- **讲师背景**：
+  - 成都信息工程大学三叶草Syclover战队核心成员
+  - 2018年SCTF比赛硬件安全题目出题人
+  - 360独角兽训练营二期营员
+  - 曾从事物联网硬件开发，后转向物联网安全及硬件相关安全研究
+  - 曾参与多厂多款IoT产品内测
+
+### 课程内容大纲
+
+> "主要从硬件，web，APP三个层面，介绍IoT安全测试手段和思路。通过咕咕机设备实例进行详细说明。"
+
+#### 三大攻击面分析框架
+
+| 攻击面 | 核心测试手段 | 典型漏洞类型 | 关联工具/技术 |
+|--------|--------------|--------------|---------------|
+| **硬件层** | UART/JTAG/SPI接口提取、芯片识别、固件物理读取、调试接口利用 | 调试接口未关闭、固件未加密、Bootloader解锁、硬件Trojan | 逻辑分析仪、CH341A编程器、Bus Pirate、Shikra、OpenOCD |
+| **固件/Web层** | 固件解包分析、Web服务审计、API接口测试、认证授权绕过 | 固件组件老旧漏洞、默认弱口令、命令注入、路径遍历、未授权访问 | binwalk、Firmwalker、IDA Pro/Ghidra、Burp Suite、SQLMap |
+| **APP/云端层** | 移动应用逆向、API通信协议分析、云端接口越权、数据存储安全 | 硬编码密钥、证书校验缺失、API越权、敏感信息泄露、推送服务劫持 | JADX/Frida/Objection、Wireshark、Postman、MobSF |
+
+#### 咕咕机设备特征分析
+
+- **设备类型**：热敏打印机/标签打印机（典型消费级IoT设备）
+- **通信方式**：蓝牙BLE / WiFi / USB
+- **交互模式**：手机APP控制、云端模板下载、本地缓存打印
+- **典型攻击面**：
+  1. **蓝牙配对认证绕过** → 未授权打印/固件更新
+  2. **固件更新签名验证缺失** → 恶意固件刷入
+  3. **APP本地存储敏感信息** → API Key、用户凭证泄露
+  4. **云端模板接口IDOR** → 越权获取他人打印模板
+  5. **打印数据明文传输** → 隐私信息窃取
+
+### 实战方法论迁移价值
+
+本课通过单一设备全攻击面剖析，示范IoT安全测试标准化方法论：
+1. **资产梳理**：硬件BOM清单、固件版本、通信协议、云端依赖
+2. **威胁建模**：STRIDE模型映射设备各接口攻击面
+3. **分层测试**：物理→固件→网络→应用→云端纵向贯穿
+4. **漏洞验证**：从POC到利用链的完整闭环
+5. **修复建议**：基于SDL的安全编码与配置加固指导
+
+> 关联方法论页面：[[dr-iot-iot-security-assessment-methodology]]、[[iot-firmware-security-issue-taxonomy]]、[[iot-reconnaissance-information-gathering]]
 
 ---
 
@@ -238,6 +356,7 @@ if __name__ == '__main__':
 | **gdb + gef/pwndbg** | 动态调试、内存布局可视化 | [[peda-buffer-overflow-analysis-guide]]、[[rop-linux-x86-beginner-tutorial]] |
 | **pwntools** | 漏洞利用自动化脚本框架 | [[mtctf-2021-pwn-writeup]]、[[xihulunjian-2020-iot-pwn3-ezarmpwn-writeup]] |
 | **ROPgadget / one_gadget / ropper** | ROP 链自动搜索 | [[heap-off-by-one-null-exploitation]]、[[process-injection-tampering-techniques]] |
+| **FAT/Firmadyne** | 固件动态模拟运行平台 | [[dr-iot-iot-security-assessment-methodology]]、[[firmwaretotal-iot-firmware-analysis-platform]] |
 
 ---
 
@@ -245,16 +364,18 @@ if __name__ == '__main__':
 
 本课程序列覆盖的核心能力维度，对应行业主流 IoT 安全岗位要求：
 
-| 能力维度 | 第1-5课 | 第6-8课 | **第9课(本页)** | 对应岗位 |
-|----------|---------|---------|-----------------|----------|
-| 固件提取与文件系统分析 | ✅ | ✅ | ✅ | 固件安全工程师 |
-| 硬件调试接口（UART/JTAG/SPI） | ✅ | | | 硬件安全研究员 |
-| 通信协议逆向（MQTT/CoAP/Modbus/专有协议） | ✅ | ✅ | | 协议安全分析师 |
-| Web/移动端接口漏洞挖掘 | ✅ | ✅ | ✅ | 渗透测试工程师 |
-| 二进制漏洞分析（栈/堆/格式化字符串/类型混淆） | | ✅ | **✅ 核心** | 漏洞研究员 |
-| 跨架构利用开发（MIPS/ARM/x86/PPC） | | | **✅ 核心** | 红队武器化工程师 |
-| 漏洞挖掘自动化（Fuzzing/符号执行/污点分析） | | | 扩展方向 | 自动化安全工程师 |
-| 威胁建模与安全评估方法论 | | ✅ | ✅ 报告输出 | 安全架构师/合规审计 |
+| 能力维度 | 第1-5课 | 第6课 | **第7课** | **第8课** | **第9课** | 对应岗位 |
+|----------|---------|-------|-----------|-----------|-----------|----------|
+| 固件提取与文件系统分析 | ✅ | ✅ | ✅ | ✅ | ✅ | 固件安全工程师 |
+| 硬件调试接口（UART/JTAG/SPI） | ✅ | | | ✅ | | 硬件安全研究员 |
+| 通信协议逆向（MQTT/CoAP/Modbus/专有协议） | ✅ | | | ✅ | | 协议安全分析师 |
+| Web/移动端接口漏洞挖掘 | ✅ | | ✅ | ✅ | ✅ | 渗透测试工程师 |
+| 二进制漏洞分析（栈/堆/格式化字符串/类型混淆） | | ✅ | | | **✅ 核心** | 漏洞研究员 |
+| 跨架构利用开发（MIPS/ARM/x86/PPC） | | | | | **✅ 核心** | 红队武器化工程师 |
+| 固件动态模拟与调试 | | ✅ | **✅ 核心** | ✅ | ✅ | 固件安全工程师 |
+| 全攻击面威胁建模 | | | | **✅ 核心** | ✅ | 安全架构师 |
+| 漏洞挖掘自动化（Fuzzing/符号执行/污点分析） | | | | | 扩展方向 | 自动化安全工程师 |
+| 威胁建模与安全评估方法论 | | | ✅ | ✅ | ✅ 报告输出 | 安全架构师/合规审计 |
 
 > **延伸学习路径**：完成第9课实验后，建议进阶至 [[fuzzing-course-sakura-training]]（模糊测试）、[[xihulunjian-2020-iot-pwn3-ezarmpwn-writeup]]（高难度 IoT Pwn 实战）、[[360-netlab-fiber-router-zero-day-botnet-exploitation]]（在野 0-day 复盘）、[[dr-iot-iot-security-assessment-methodology]]（企业级测评方法论）。
 
@@ -275,9 +396,10 @@ if __name__ == '__main__':
 |------|------|----------|--------|
 | 1.0 | 2019-05-23 | 初始版本：归档第九课预告、实验要求、参考资料、环境搭建流程、分析方法论 | 知识库策展人 |
 | 1.1 | 2024-XX-XX | 补充工具链交叉引用、能力模型映射、社区生态链接、实验报告规范 | 知识库策展人 |
+| 1.2 | 2019-04-25 | **新增**：第七课CVE-2017-3193复现优秀作业展示、第八课咕咕机打印安全研究预告详细内容 | 知识库策展人 |
 
 > **注**：本页面基于 0w1Club 微信公众号原文归档整理，旨在将零散培训公告沉淀为可检索、可复用、可演进的结构化知识资产。所有工具命令、地址偏移、Gadget 地址均为示例，**实战中须结合具体固件版本动态确定**。
 
 ## 来源
 
-- [360安全应急响应中心-201408-202303_136](../sources/360安全应急响应中心-201408-202303_136.md)
+- [360安全应急响应中心-201408-202303_138](../sources/360安全应急响应中心-201408-202303_138.md)

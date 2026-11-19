@@ -1118,3 +1118,4 @@
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_215 -> zhou-hongyi-autobiography-disruptor-launch.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_216 -> pika-360-rocksdb-redis-compatible-storage.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_217 -> anquanke-2017-q3-quarterly.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_218 -> 360-src-points-mall-book-exchange.md

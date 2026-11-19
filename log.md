@@ -1180,3 +1180,4 @@
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_277 -> 360-children-guard-2-vulnerability-analysis.md, childrens-smartwatch-security-vulnerabilities.md
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_278 -> 360-src-wechat-fun-post-tycoon-standards.md
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_279 -> alipay-activity-hijacking-malware-analysis.md
+## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_280 -> 360-src-points-mall-welfare-update-2023.md

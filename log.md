@@ -1054,3 +1054,4 @@
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_151 -> anquanke-2018-q4-quarterly.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_152 -> 360src-2018-yearend-personal-summary.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_153 -> 360-src-hacker-house-iot-challenges-writeup.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_154 -> 360-iot-security-wechat-archive-201908-202107.md, 360-iot-security-talent-training-program.md

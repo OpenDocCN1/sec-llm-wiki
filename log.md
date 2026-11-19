@@ -1074,3 +1074,4 @@
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_171 -> isc-2018-360sec-onsite-tour.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_172 -> 360-cert-wechat-archive-201408-202303.md, zipperdown-vulnerability-analysis.md, nirvan-team-ios-security-research.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_173 -> 360-src-ssc-summit-2018.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_174 -> workplace-night-escort-security-awareness-case.md

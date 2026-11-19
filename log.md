@@ -1183,3 +1183,4 @@
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_280 -> 360-src-points-mall-welfare-update-2023.md
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_281 -> 360-src-wechat-fun-post-tycoon-standards.md
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_282 -> kaspersky-interpol-android-banking-malware-report-2014.md, icloud-china-man-in-the-middle-attack-2014.md
+## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_283 -> selfmite-sms-worm-family-analysis.md

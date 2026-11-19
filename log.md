@@ -930,3 +930,4 @@
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_027 -> 0x6270-security-team-wechat-archive-202203-202304.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_028 -> 360-src-spring-2022-activity.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_029 -> 360-infosec-department-recruitment-2023.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_030 -> security-team-wechat-archive-2023.md

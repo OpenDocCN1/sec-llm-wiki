@@ -1122,3 +1122,4 @@
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_219 -> 360-src-browser-generic-vulnerability-reward-policy-2017.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_220 -> 360-src-white-hat-holiday-interview.md, social-engineering-attack-techniques.md, white-hat-ethics-industry-trust.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_221 -> 360-src-puzzle-event-security-summit.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_222 -> xingji-mi-hang-ctf-community-challenge.md

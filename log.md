@@ -1177,3 +1177,4 @@
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_274 -> e4a-chinese-programming-malware-analysis.md
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_275 -> 301-zai-lushang-wechat-archive-201508-202308.md
 ## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_276 -> 360-children-guard-2-vulnerability-analysis.md
+## [2026-11-20] ingest | 360安全应急响应中心-201408-202303_277 -> 360-children-guard-2-vulnerability-analysis.md, childrens-smartwatch-security-vulnerabilities.md

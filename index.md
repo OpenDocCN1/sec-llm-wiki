@@ -239,6 +239,7 @@
 - [[threat-intelligence-capabilities-application]] `威胁情报` `微步在线` `薛峰` `2015年` `新兴安全技术大会` `索尼泄密` `XcodeGhost` `钻石模型` `情报分析师` `历史沉淀` — 沉淀 2015 年新兴安全技术大会上微步在线 CEO 薛峰的威胁情报分享，从索尼泄密、XcodeGhost 事件切入，阐述数据积累与分析双维度能力、钻石模型应用、情报分析师核心地位，形成威胁情报早期实践视角的历史沉淀。
 - [[vulnhub-sunset-decoy-ctf-writeup]] `VulnHub` `CTF` `渗透测试` `提权` `SSH绕过` `chkrootkit` `ZIP破解` `实战复现` — 从信息收集、ZIP 密码破解、SSH 受限 Shell 绕过、chkrootkit 0.49 本地提权到最终获取 Root 权限的全链路复现
 - [[wechat-pc-v8-rce-0day-analysis]] `WeChat` `0day` `RCE` `V8引擎` `Chromium` `CobaltStrike` `内网渗透` `社会工程学` `漏洞复现` `漏洞速报` — 深度解析微信 PC 版 3.2.1.141 及以下版本因内嵌 Chromium V8 引擎漏洞且沙箱默认关闭，导致点击恶意链接即触发 RCE，配合 CobaltStrike 实现内网横向渗透的完整攻击链复现与防护指南。补充 2023 年 4 月早期漏洞速报信息。
+- [[white-hat-geek-festival-2020]] `白帽极客节` `SRC` `公益挖洞` `白帽子` `漏洞奖励计划` `360SRC` `阿里巴巴安全` `蚂蚁金服安全` `网络安全公益` `2020年` — 记录2020年首届白帽极客节：13家企业SRC联合发起公益挖洞活动，247名白帽子提交688个漏洞，捐赠善款15.6万余元及物资助力31所贫困学校体育设施建设
 - [[wooyun-whitehat-disclosure-motivations]] `WooYun` `白帽子` `漏洞披露` `安全社区` `乌云众测` `杨蔚` `301在路上` `安全生态史` — 基于301在路上微信归档文章，系统沉淀2015-2016年间多位白帽子关于加入WooYun平台的核心动机证言：技术成长、社区归属、职业转型、经济激励、平台使命认同等多维度实证素材，附平台「尊重、进步、意义」三大使命宣言全文。
 - [[xiaomi-aiot-security-summit-2020]] `小米` `AIoT安全` `安全峰会` `白帽子颁奖` `360SRC` `MIDC` `物联网安全` `2020年` — 记录2020年11月6日在北京小米科技园举办的第四届小米AIoT安全峰会核心看点：嘉宾阵容与议题方向、小米安全中心年度白帽颁奖、MIDC线下科技展、AIoT安全实验室线上体验、小米之家全屋智能家居馆，以及360 SRC作为生态支持单位的参与情况。
 - [[xmind-xss-to-rce-vulnerability]] `XMind` `Electron` `XSS` `RCE` `子进程注入` `钓鱼攻击` `Eclipse RCP` `漏洞复现` — 复现 XMind 思维导图软件最新版本中从 XSS 到命令执行的完整利用链，分析其触发条件、Electron 架构根因与钓鱼攻击可行性

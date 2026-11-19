@@ -285,6 +285,7 @@
 - [[blockstream-bitcoin-satellite-vulnerability-cve-2019-9690]] `BlockStream` `Bitcoin Satellite` `CVE-2019-9690` `卫星通信安全` `比特币交易伪造` `Telstar 18V` `空口数据加密` `离线节点攻击` — 深度复现 BlockStream 比特币卫星项目空口数据未加密导致的伪造交易注入漏洞（CVE-2019-9690），含 Telstar 18V 接收解码实测、上行信号计算、大功率伪造发射攻击链及无网络区域节点无法验证的放大危害
 - [[dbank-wallet-security-challenge-2018]] `Dbank` `钱包安全` `红蓝对抗` `漏洞赏金` `DEF CON 2018` `360安全` `HackerOne` `区块链安全竞赛` — 记录 2018 年 Dbank 数字钱包安全挑战赛全流程：百万美元奖金池、红蓝对抗赛制（360 安全团队蓝方、全球白帽红方）、三阶段赛程（线上两轮 + DEF CON 2018 线下决赛）、目标范围、漏洞评级标准、报告流程及合作伙伴 HackerOne / Packet Hacking Village。
 - [[eos-vulcan-vulnerability-disclosure]] `EOS` `Vulcan团队` `360安全` `远程代码执行` `超级节点` `智能合约虚拟机` `区块链3.0` `零日漏洞` `负责任披露` — 360 Vulcan团队在EOS区块链平台智能合约虚拟机中发现系列高危漏洞，攻击者可通过恶意合约实现超级节点远程代码执行，进而控制全网节点、窃取私钥、篡改交易。EOS官方确认暂缓主网上线修复漏洞。
+- [[ethereum-smart-contract-vulnerability-types]] `智能合约安全` `以太坊` `漏洞分类` `整数溢出` `重入攻击` `拒绝服务` `伪随机数` `抢跑攻击` `时间戳依赖` `短地址攻击` `SafeMath` `OpenZeppelin` — 系统梳理以太坊智能合约七大主流漏洞类型：整数溢出、未校验底层调用返回值、拒绝服务、伪随机可预测、抢跑攻击、时间戳依赖、短地址攻击，附原理复现与防范模式。基于 0Kee Team 实战教程整理。
 - [[sim-token-airdrop-vulnerability-analysis]] `SIM token` `空投漏洞` `自动化薅羊毛` `智能合约安全` `以太坊` `攻击复现` — 深度复现 SIM 代币合约 initialize() 逻辑漏洞，分析攻击者通过部署恶意合约批量创建临时合约触发空投、转移代币并自毁销毁痕迹的完整攻击链，附带 Remix 复现代码与交易流程解析。
 - [[solidifi-smart-contract-static-analysis-evaluation]] `智能合约安全` `静态分析` `漏洞检测评估` `Bug 注入` `SolidiFI` `ISSTA 2020` — ISSTA 2020 论文解读：SolidiFI 通过向智能合约所有语法合法位置注入 7 类典型漏洞代码片段，系统评估 Oyente、Securify、Mythril、SmartCheck、Manticore、Slither 六大静态分析工具的漏报与误报表现，揭示现有工具在检测能力与实用性上的显著鸿沟。
 

@@ -1090,3 +1090,4 @@
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_187 -> 360-src-hack-glory-season2-2018.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_188 -> macos-kernel-extension-vulnerability-hunting.md
 ## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_189 -> eos-vulcan-vulnerability-disclosure.md
+## [2026-11-19] ingest | 360安全应急响应中心-201408-202303_190 -> ethereum-smart-contract-vulnerability-types.md

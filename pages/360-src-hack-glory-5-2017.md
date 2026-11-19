@@ -1,6 +1,7 @@
 ---
 title: 360 SRC HACK荣耀5漏洞奖励活动
-description: 记录2017年360安全应急响应中心（360 SRC）推出的HACK荣耀第五赛季漏洞奖励活动，提供7倍起奖金，并同步开展福州黑客马拉松城市投票。补充六大「白帽流派」隐喻、活动口号素材及社群运营互动细节。
+description: 记录2017年360安全应急响应中心（360 SRC）推出的HACK荣耀第五赛季漏洞奖励活动，提供7倍起奖金，并同步开展福州黑客马拉松城市投票。补充六大「白帽流派」隐喻、活动口号素材及社群运营互动细节。新增2017年端午节HACK荣耀翻倍活动战报，记录36名白帽子提交24个有效漏洞、奖励15万余元、单个最高55000元、无MVP及BlackHat
+  2017名额等详情。
 category: ai-security
 tags:
 - 360 SRC
@@ -14,8 +15,8 @@ tags:
 - 微信归档
 - 白帽流派隐喻
 - 社群运营
-date: '2017-12-01'
-updated: '2026-11-19'
+date: '2017-06-01'
+updated: '2026-11-20'
 ---
 
 ## 活动概况
@@ -24,7 +25,41 @@ updated: '2026-11-19'
 
 > 原文发布于 360 SRC 微信公众号，标题为《HACK荣耀5：青春荒唐不负你，漏洞奖金7倍起》，发布时间约为 2017 年 12 月（文中提及「2017年最后一次高额奖金活动」）。
 
-## 核心奖励机制
+## 2017年端午节HACK荣耀翻倍活动战报
+
+> 原文：[http://mp.weixin.qq.com/s?__biz=MzkzOTIyMzYyMg==&mid=2247488026&idx=1&sn=b709f699bb1354891816ecba89abae08&chksm=c2f56d33f582e425c9404d971c85d32e1f69ab923c00737f9e415dff8ca52a2ddd130c831c1f&scene=126&sessionid=1681377444#rd](http://mp.weixin.qq.com/s?__biz=MzkzOTIyMzYyMg==&mid=2247488026&idx=1&sn=b709f699bb1354891816ecba89abae08&chksm=c2f56d33f582e425c9404d971c85d32e1f69ab923c00737f9e415dff8ca52a2ddd130c831c1f&scene=126&sessionid=1681377444#rd)
+
+### 活动基本信息
+
+- **活动名称**：HACK荣耀端午翻倍活动
+- **活动时间**：2017年第二季度末（端午节前后），为期15天
+- **活动性质**：季度内的短期高额奖励活动，区别于年末的第五赛季大型活动
+
+### 战报核心数据
+
+| 指标 | 数值 | 备注 |
+|------|------|------|
+| 参与白帽子数量 | **36名** | 白帽精英 |
+| 有效漏洞数量 | **24个** | 经审核确认 |
+| 累计奖励金额 | **15万余元** | 人民币 |
+| 单个漏洞最高奖励 | **55,000元** | 单次最高奖金 |
+| MVP获得者 | **无** | 无白帽子满足每个业务均发现高危以上漏洞条件 |
+| BlackHat 2017名额 | **无人获得** | 因无MVP产生，席位空缺 |
+
+### 活动结果分析
+
+- **参与度**：15天内吸引36名白帽子参与，平均每位白帽子提交约0.67个有效漏洞
+- **奖励分布**：总奖金15万余元，单个最高5.5万元，说明存在高危/严重级别漏洞被挖掘
+- **MVP门槛未达成**：「每个业务都发现高危以上漏洞」条件过高，反映360业务线广、攻击面大，全覆盖挖掘难度极大
+- **BlackHat 2017名额**：作为MVP配套奖励，因无MVP产生而空缺
+
+### 后续运营动作
+
+活动结束时官方发文表示：「**接下来，我们还将不定期地举办各种类型的活动，敬请各位期待~**」并提醒「**第二季度留给挖洞队的时间不多了，让最爱的她懂你的浪漫，那就快抱着季度旅行大奖回家！**」，引导白帽子冲刺季度榜单排名。
+
+- 关联阅读：[季度奖励公告：和最爱的人开始一场说走就走的旅行](http://mp.weixin.qq.com/s?__biz=MjM5NjM2NDU0Ng==&mid=2450188692&idx=1&sn=76e2f26a4de27e40c6f14c19dd39595c&chksm=b111421f98663a8ef9713cad2704b1b96bbe2f63d263c2da84400ca9729b521cd3fb04de120e2&scene=21#wechat_redirect)
+
+## 核心奖励机制（第五赛季）
 
 - **基础奖励倍数**：漏洞奖金 **7 倍起步**（相对标准基线），为 2017 年最后一次高额奖金活动。
 - **单个漏洞最高奖励**：**¥70,000**（人民币七万元）。
@@ -51,7 +86,7 @@ updated: '2026-11-19'
 
 ## 同期联动：福州黑客马拉松城市投票
 
-活动同步发起 **「下一站黑客马拉松去哪个城市？」** 互动投票，候选城市为 **福州**。
+第五赛季活动同步发起 **「下一站黑客马拉松去哪个城市？」** 互动投票，候选城市为 **福州**。
 
 ### 投票互动细节
 
@@ -64,12 +99,13 @@ updated: '2026-11-19'
 
 HACK荣耀系列是 360 SRC 面向白帽子的重要众测激励品牌，形成了多赛季运营节奏：
 
-| 赛季 | 年份 | 关键特征 | 关联页面 |
+| 赛季/活动 | 年份/时间 | 关键特征 | 关联页面 |
 |------|------|----------|----------|
+| **HACK荣耀端午翻倍活动** | **2017年Q2（端午前后）** | **15天、36人、24洞、15万奖金、单洞最高5.5万、无MVP** | **本页面战报章节** |
+| **HACK荣耀 第五赛季** | **2017年年底** | **7倍起奖金、单洞最高7万、六大白帽流派、福州投票** | **本页面核心内容** |
 | HACK荣耀 第2赛季 | 2018 | 高危 5 倍、中危 1.5 倍；多产品高危额外奖励 | [[360-src-hack-glory-season2-2018]] |
 | HACK荣耀 第3赛季「落日余烬」 | 2018 | 高危 5 倍、中危 1.5 倍；众测活动 | [[360-src-hack-glory-season3-2018]] |
 | HACK荣耀 第4赛季 | 2018 | 结合 Xman 夏令营参访、IoT 守护计划推广、ISC 大会门票激励 | [[360-src-hack-glory-season4-2018]] |
-| **HACK荣耀 第5赛季** | **2017** | **7 倍起奖金；福州黑客马拉松投票；六大白帽流派隐喻** | **本页面** |
 | HACK荣耀 团队战 | 2019 | 四赛季制、组队规则、Firstblood/MVP/战队排名 | [[360-src-hack-glory-2019-team-competition]] |
 
 同期 360 SRC 还开展过多场 **48 小时黑客马拉松 IoT 破解大奖赛**，分别在西安举办：
@@ -79,7 +115,8 @@ HACK荣耀系列是 360 SRC 面向白帽子的重要众测激励品牌，形成�
 ## 运营意义与方法论沉淀
 
 ### 奖励迭代：从固定倍数向「赛季制 + 高倍数 + 城市联动」演进
-- 第5赛季将倍数推至 **7倍**，并锚定「年度最后一次」，制造稀缺性与紧迫感。
+- 端午翻倍活动作为季度短期激励，验证了「短周期、高频次」运营节奏的可行性。
+- 第五赛季将倍数推至 **7倍**，并锚定「年度最后一次」，制造稀缺性与紧迫感。
 - 后续赛季虽降回 5倍，但引入「多产品额外奖励」「团队战」「Firstblood/MVP」等精细化机制。
 
 ### 社群文化建设：六大流派隐喻作为「用户画像标签体系」的前置实践
@@ -104,11 +141,12 @@ HACK荣耀系列是 360 SRC 面向白帽子的重要众测激励品牌，形成�
 
 ## 原文链接
 
-- 活动主页面：[http://mp.weixin.qq.com/s?__biz=MzkzOTIyMzYyMg==&mid=2247488053&idx=1&sn=b3f0dded3bc8b7df195576b0b2e92b3b&chksm=c2f56d1cf582e40a4b109ea95506573ef2515376f68ca0a5e8a262d42b301b9e602b36b0ad53&scene=126&sessionid=1681377434#rd](http://mp.weixin.qq.com/s?__biz=MzkzOTIyMzYyMg==&mid=2247488053&idx=1&sn=b3f0dded3bc8b7df195576b0b2e92b3b&chksm=c2f56d1cf582e40a4b109ea95506573ef2515376f68ca0a5e8a262d42b301b9e602b36b0ad53&scene=126&sessionid=1681377434#rd)
+- 第五赛季活动主页面：[http://mp.weixin.qq.com/s?__biz=MzkzOTIyMzYyMg==&mid=2247488053&idx=1&sn=b3f0dded3bc8b7df195576b0b2e92b3b&chksm=c2f56d1cf582e40a4b109ea95506573ef2515376f68ca0a5e8a262d42b301b9e602b36b0ad53&scene=126&sessionid=1681377434#rd](http://mp.weixin.qq.com/s?__biz=MzkzOTIyMzYyMg==&mid=2247488053&idx=1&sn=b3f0dded3bc8b7df195576b0b2e92b3b&chksm=c2f56d1cf582e40a4b109ea95506573ef2515376f68ca0a5e8a262d42b301b9e602b36b0ad53&scene=126&sessionid=1681377434#rd)
 - 六大白帽流派文章（含福州投票入口）：[http://mp.weixin.qq.com/s?__biz=MzkzOTIyMzYyMg==&mid=2247488052&idx=1&sn=ea2ff833e489252e2bc494180ee94b98&chksm=c2f56d1df582e40bd7088b8b86f8aecada5cc94e757c0f5eef6040b92a58e94433150763a6d4&scene=126&sessionid=1681377434#rd](http://mp.weixin.qq.com/s?__biz=MzkzOTIyMzYyMg==&mid=2247488052&idx=1&sn=ea2ff833e489252e2bc494180ee94b98&chksm=c2f56d1df582e40bd7088b8b86f8aecada5cc94e757c0f5eef6040b92a58e94433150763a6d4&scene=126&sessionid=1681377434#rd)
+- 端午翻倍活动战报：[http://mp.weixin.qq.com/s?__biz=MzkzOTIyMzYyMg==&mid=2247488026&idx=1&sn=b709f699bb1354891816ecba89abae08&chksm=c2f56d33f582e425c9404d971c85d32e1f69ab923c00737f9e415dff8ca52a2ddd130c831c1f&scene=126&sessionid=1681377444#rd](http://mp.weixin.qq.com/s?__biz=MzkzOTIyMzYyMg==&mid=2247488026&idx=1&sn=b709f699bb1354891816ecba89abae08&chksm=c2f56d33f582e425c9404d971c85d32e1f69ab923c00737f9e415dff8ca52a2ddd130c831c1f&scene=126&sessionid=1681377444#rd)
 - 福州黑客马拉松投票页：[http://mp.weixin.qq.com/s?__biz=MjM5NjM2NDU0Ng==&mid=2450189056&idx=1&sn=1bd7e940fae0958ce5ff52e4b6d9c1bc&chksm=b114236d8663aa7ba317fa4c80c8540ba1e21b53667fa31d15c0d1c70f68a89e0447b0f2d8c9&scene=21#wechat_redirect](http://mp.weixin.qq.com/s?__biz=MjM5NjM2NDU0Ng==&mid=2450189056&idx=1&sn=1bd7e940fae0958ce5ff52e4b6d9c1bc&chksm=b114236d8663aa7ba317fa4c80c8540ba1e21b53667fa31d15c0d1c70f68a89e0447b0f2d8c9&scene=21#wechat_redirect)
+- 季度奖励公告：[http://mp.weixin.qq.com/s?__biz=MjM5NjM2NDU0Ng==&mid=2450188692&idx=1&sn=76e2f26a4de27e40c6f14c19dd39595c&chksm=b11421f98663a8ef9713cad2704b1b96bbe2f63d263c2da84400ca9729b521cd3fb04de120e2&scene=21#wechat_redirect](http://mp.weixin.qq.com/s?__biz=MjM5NjM2NDU0Ng==&mid=2450188692&idx=1&sn=76e2f26a4de27e40c6f14c19dd39595c&chksm=b11421f98663a8ef9713cad2704b1b96bbe2f63d263c2da84400ca9729b521cd3fb04de120e2&scene=21#wechat_redirect)
 
 ## 来源
 
-- [360安全应急响应中心-201408-202303_210](../sources/360安全应急响应中心-201408-202303_210.md)
-- [360安全应急响应中心-201408-202303_211](../sources/360安全应急响应中心-201408-202303_211.md)
+- [360安全应急响应中心-201408-202303_236](../sources/360安全应急响应中心-201408-202303_236.md)

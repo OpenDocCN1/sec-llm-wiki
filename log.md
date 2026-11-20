@@ -1311,3 +1311,4 @@
 ## [2026-11-21] ingest | 360数字安全-201909-202001_099 -> 360-k12-cybersecurity-talent-cultivation.md, 360-network-security-university-talent-cultivation.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_100 -> 360-medical-federated-learning-security.md, medical-data-security-breaches.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_101 -> magento-marketplace-data-breach-2019.md, elasticsearch-2-7b-email-leak-2019.md, blockchain-cryptocurrency-scams-prevention.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_102 -> 360-real-combat-exercise-case-study.md, 360-local-security-brain.md

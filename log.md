@@ -1263,3 +1263,4 @@
 ## [2026-11-20] ingest | 360数字安全-201909-202001_051 -> oilrig-apt-poison-frog-backdoor.md, 360-2019-ransomware-annual-review.md, nexusguard-q3-2019-ddos-report-analysis.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_052 -> 360企业安全-wechat-archive-2019.md, 360-local-security-brain.md, 360-big-security-gov-enterprise-strategy-2019.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_053 -> 360-企业安全-wechat-archive-2019.md, 360-real-combat-exercise-case-study.md, 360-financial-security-solution.md
+## [2026-11-20] ingest | 360数字安全-201909-202001_054 -> cve-2019-7405-tplink-auth-bypass.md, iot-rsa-key-entropy-weakness-keyfactor-research.md, critical-infrastructure-cyber-attack-trends.md

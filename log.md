@@ -1270,3 +1270,4 @@
 ## [2026-11-20] ingest | 360数字安全-201909-202001_058 -> 360-security-awareness-ransomware.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_059 -> 360-iot-security-wechat-archive-201908-202107.md, 5g-mobile-communication-security-challenges.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_060 -> 360-vulcan-team-vulnerability-research.md, 360-network-security-university-talent-cultivation.md
+## [2026-11-20] ingest | 360数字安全-201909-202001_061 -> mercedes-benz-360-partnership-2019.md

@@ -1302,3 +1302,4 @@
 ## [2026-11-21] ingest | 360数字安全-201909-202001_090 -> 301-zai-lushang-wechat-archive-201508-202208.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_091 -> cve-2019-16920-dlink-command-injection-analysis.md, firmwaretotal-iot-firmware-analysis-platform.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_092 -> 360-digital-security-wechat-archive-201909-202001.md, 360-dns-guard-promotion-campaign.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_093 -> 360-network-security-university-talent-cultivation.md

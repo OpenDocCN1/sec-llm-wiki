@@ -1319,3 +1319,4 @@
 ## [2026-11-21] ingest | 360数字安全-201909-202001_107 -> elasticsearch-2-7b-email-leak-2019.md, ginp-android-banking-malware-analysis.md, docker-api-unauthorized-access-cryptojacking-campaign.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_108 -> apt33-elfin-iranian-apt-ics-targeting.md, critical-infrastructure-cyber-attack-trends.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_109 -> 360-企业安全-wechat-archive-2019.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_110 -> apt33-elfin-iranian-apt-ics-targeting.md, 360-alpha-lab-pixel-tiyunzong-exploit-chain.md, sowbug-apt-group-felismus-malware-analysis.md

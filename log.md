@@ -1220,3 +1220,4 @@
 ## [2026-11-20] ingest | 360数字安全-201909-202001_008 -> 360-local-security-brain.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_009 -> 2019-cybersecurity-year-review.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_010 -> 360企业安全-wechat-archive-2020.md
+## [2026-11-20] ingest | 360数字安全-201909-202001_011 -> 360-2019-ransomware-annual-review.md

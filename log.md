@@ -1265,3 +1265,4 @@
 ## [2026-11-20] ingest | 360数字安全-201909-202001_053 -> 360-企业安全-wechat-archive-2019.md, 360-real-combat-exercise-case-study.md, 360-financial-security-solution.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_054 -> cve-2019-7405-tplink-auth-bypass.md, iot-rsa-key-entropy-weakness-keyfactor-research.md, critical-infrastructure-cyber-attack-trends.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_055 -> mercedes-benz-mbux-vulnerabilities-2021.md, 360-automotive-security-strategy.md
+## [2026-11-20] ingest | 360数字安全-201909-202001_056 -> 360-automotive-security-strategy.md, 360-iot-security-wechat-archive-201908-202107.md, mercedes-benz-360-partnership-2019.md

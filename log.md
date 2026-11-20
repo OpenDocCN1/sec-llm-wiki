@@ -1249,3 +1249,4 @@
 ## [2026-11-20] ingest | 360数字安全-201909-202001_037 -> critical-infrastructure-cyber-attack-trends.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_038 -> zero-knowledge-proof-blockchain-security-privacy.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_039 -> citrix-cve-2019-19781-analysis.md, apt20-2fa-bypass-campaign.md, supply-chain-attack-fundamentals.md
+## [2026-11-20] ingest | 360数字安全-201909-202001_040 -> 360-automotive-security-strategy.md, mercedes-benz-mbux-vulnerabilities-2021.md

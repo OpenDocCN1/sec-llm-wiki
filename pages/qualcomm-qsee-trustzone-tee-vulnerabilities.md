@@ -23,7 +23,9 @@ updated: '2026-11-21'
 
 ## 概述
 
-2019 年 11 月 14 日，网络安全公司 **CheckPoint** 发布研究报告，披露 **高通芯片 QSEE (Qualcomm Secure Execution Environment)** 存在多个安全漏洞。QSEE 是基于 **ARM TrustZone** 技术实现的 **TEE (Trusted Execution Environment，可信执行环境)**，被称为高通芯片的“安全世界”，负责保护设备中最敏感的数据：私有加密密钥、密码、信用卡/借记卡凭证、指纹等生物识别信息。
+2019 年 11 月，网络安全公司 **CheckPoint** 发布研究报告，披露 **高通芯片 QSEE (Qualcomm Secure Execution Environment)** 存在多个安全漏洞。QSEE 是基于 **ARM TrustZone** 技术实现的 **TEE (Trusted Execution Environment，可信执行环境)**，被称为高通芯片的“安全世界”，负责保护设备中最敏感的数据：私有加密密钥、密码、信用卡/借记卡凭证、指纹等生物识别信息。
+
+据 360 数字安全 2019 年 11 月 21 日快报引用外媒报道，CheckPoint 公布在 Android 设备的高通可信执行环境中发现的漏洞，攻击者能够利用此漏洞获取敏感的设备信息。该漏洞存在于高通公司基于 ARM TrustZone 实施 TEE 的方式中，**可能会导致受保护的数据泄露、设备生根、引导加载程序解锁、无法检测到的 APT 执行等问题**。高通发言人声明表示该漏洞已被修复，建议用户及时下载补丁。
 
 研究人员通过 **逆向工程** 高通 Secure World 操作系统，并开发专用 **模糊测试工具**，在三星、LG、摩托罗拉设备上发现 **7 个漏洞**，影响范围覆盖 **Pixel、LG、小米、索尼、HTC、OnePlus、三星** 等主流厂商的手机、平板及 IoT 设备，**受影响设备达亿级规模**。
 
@@ -104,7 +106,7 @@ while (true) {
 
 ## 攻击向量与利用原语
 
-CheckPoint 展示了漏洞利用后可实现的核心能力：
+CheckPoint 展示了漏洞利用后可实现的核心能力，与快报提及的“受保护数据泄露、设备生根、引导加载程序解锁、无法检测到的 APT 执行”高度吻合：
 
 | 攻击能力 | 技术实现 | 安全影响 |
 |----------|----------|----------|
@@ -152,6 +154,7 @@ CheckPoint 展示了漏洞利用后可实现的核心能力：
 | **2019-11 周内** | 三星发布 11 月安全补丁，修复 6 个 SVE 漏洞 |
 | **2019-11 周内** | 高通发布安全公告，向 OEM 推送 QSEE 修复二进制 |
 | **2019-11 周内** | LG 发布修复补丁 |
+| **2019-11-21** | 360 数字安全快报披露该漏洞信息，提醒用户及时下载补丁 |
 | **2019-12** | 摩托罗拉确认 `prov` 漏洞，计划在后续版本修复 |
 | **2020-Q1** | 大多数主流设备通过 OTA 推送含修复的安全补丁级别 |
 
@@ -216,8 +219,9 @@ CheckPoint 对高通 QSEE 的研究揭示了 **移动 SoC 可信执行环境** �
 
 ---
 
-> **参考来源**：CheckPoint Research Blog "Qualcomm QSEE Vulnerabilities" (2019-11-14)、ARM TrustZone Architecture Specification、GlobalPlatform TEE System Architecture v1.2、厂商安全公告 (三星 SVE-2019-13949/50/52、高通 CVE-2019-10574、LG、Motorola)。
+> **参考来源**：CheckPoint Research Blog "Qualcomm QSEE Vulnerabilities" (2019-11-14)、ARM TrustZone Architecture Specification、GlobalPlatform TEE System Architecture v1.2、厂商安全公告 (三星 SVE-2019-13949/50/52、高通 CVE-2019-10574、LG、Motorola)、360数字安全 20191121 每日安全看点。
 
 ## 来源
 
 - [360数字安全-201909-202001_111](../sources/360数字安全-201909-202001_111.md)
+- [360数字安全-201909-202001_120](../sources/360数字安全-201909-202001_120.md)

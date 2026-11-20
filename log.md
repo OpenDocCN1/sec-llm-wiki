@@ -1328,3 +1328,4 @@
 ## [2026-11-21] ingest | 360数字安全-201909-202001_116 -> 2019-cybersecurity-victim-profile-analysis.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_117 -> 360-iot-security-wechat-archive-201908-202107.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_118 -> 360-vulcan-team-vulnerability-research.md, 2019-apt-annual-review.md, 360-automotive-security-strategy.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_119 -> world-5g-conference-2019-security-expert-consensus.md

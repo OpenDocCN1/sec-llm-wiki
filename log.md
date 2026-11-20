@@ -1315,3 +1315,4 @@
 ## [2026-11-21] ingest | 360数字安全-201909-202001_103 -> 360-city-security-group-three-brains.md, 360-local-security-brain.md, 360-network-security-university-talent-cultivation.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_104 -> childrens-smartwatch-security-vulnerabilities.md, apache-flink-unauthenticated-jar-upload-rce.md, automotive-security-fundamentals.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_105 -> satellite-communication-security-threats-analysis.md, comtech-modem-edmac-replay-attack.md, blockstream-bitcoin-satellite-vulnerability-cve-2019-9690.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_106 -> 360-enterprise-security-wechat-archive-2019.md, 360-dns-guard-promotion-campaign.md, 360-local-security-brain.md

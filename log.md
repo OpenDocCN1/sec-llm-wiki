@@ -1277,3 +1277,4 @@
 ## [2026-11-20] ingest | 360数字安全-201909-202001_065 -> cybersecurity-industry-security-controllable-seminar.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_066 -> elasticsearch-2-7b-email-leak-2019.md, blink-camera-vulnerabilities-tenable-2019.md, evil-corp-sanctions-2019.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_067 -> 360-city-security-group-three-brains.md
+## [2026-11-20] ingest | 360数字安全-201909-202001_068 -> plundervolt-intel-sgx-voltage-fault-injection.md, north-korea-apt-operations-south-korea.md, operation-wizardopium-chrome-windows-zero-day-chain.md

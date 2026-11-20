@@ -1244,3 +1244,4 @@
 ## [2026-11-20] ingest | 360数字安全-201909-202001_032 -> 360-city-security-group-three-brains.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_033 -> 360企业安全-wechat-archive-2019.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_034 -> ransomware-history-30-year-evolution.md, automotive-security-fundamentals.md, critical-infrastructure-cyber-attack-trends.md
+## [2026-11-20] ingest | 360数字安全-201909-202001_035 -> 360-src-christmas-greeting.md

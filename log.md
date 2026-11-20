@@ -1322,3 +1322,4 @@
 ## [2026-11-21] ingest | 360数字安全-201909-202001_110 -> apt33-elfin-iranian-apt-ics-targeting.md, 360-alpha-lab-pixel-tiyunzong-exploit-chain.md, sowbug-apt-group-felismus-malware-analysis.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_111 -> qualcomm-qsee-trustzone-tee-vulnerabilities.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_112 -> 360-alpha-lab-pixel-tiyunzong-exploit-chain.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_113 -> cyberbunker-takedown-2019.md, satan-ransomware-variant-analysis-2019.md, bluekeep-wild-exploitation-2019.md

@@ -1260,3 +1260,4 @@
 ## [2026-11-20] ingest | 360数字安全-201909-202001_048 -> critical-infrastructure-cyber-attack-trends.md, 360-2019-ransomware-annual-review.md, insider-threat-courier-waybill-data-leakage.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_049 -> cac-network-information-content-ecology-governance-regulations-2020.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_050 -> 360-iot-security-brain-solution.md, 360-iot-security-wechat-archive-201908-202107.md
+## [2026-11-20] ingest | 360数字安全-201909-202001_051 -> oilrig-apt-poison-frog-backdoor.md, 360-2019-ransomware-annual-review.md, nexusguard-q3-2019-ddos-report-analysis.md

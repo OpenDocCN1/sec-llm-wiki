@@ -1332,3 +1332,4 @@
 ## [2026-11-21] ingest | 360数字安全-201909-202001_120 -> daily-security-digest-20191121.md, qualcomm-qsee-trustzone-tee-vulnerabilities.md, world-5g-conference-2019-security-expert-consensus.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_121 -> 2019-apt-annual-review.md, golden-eagle-apt-c-34.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_122 -> world-5g-conference-2019-security-expert-consensus.md, 360企业安全-wechat-archive-2019.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_123 -> world-5g-conference-2019-security-expert-consensus.md, supply-chain-attack-fundamentals.md, threat-attribution-tracing-techniques.md

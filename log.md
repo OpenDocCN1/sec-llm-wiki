@@ -1231,3 +1231,4 @@
 ## [2026-11-20] ingest | 360数字安全-201909-202001_019 -> 360企业安全-wechat-archive-2020.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_020 -> 360企业安全-wechat-archive-2019.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_021 -> microsoft-dcu-apt-domain-seizure.md, critical-infrastructure-cyber-attack-trends.md, intel-mds-load-port-sniffing-side-channel.md
+## [2026-11-20] ingest | 360数字安全-201909-202001_022 -> 0x00lab-wechat-archive-202108-202304.md

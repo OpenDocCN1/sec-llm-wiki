@@ -1247,3 +1247,4 @@
 ## [2026-11-20] ingest | 360数字安全-201909-202001_035 -> 360-src-christmas-greeting.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_036 -> critical-infrastructure-cyber-attack-trends.md, social-engineering-attack-techniques.md, api-business-logic-phone-enumeration.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_037 -> critical-infrastructure-cyber-attack-trends.md
+## [2026-11-20] ingest | 360数字安全-201909-202001_038 -> zero-knowledge-proof-blockchain-security-privacy.md

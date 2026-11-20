@@ -341,6 +341,7 @@
 - [[ethereum-smart-contract-vulnerability-types]] `智能合约安全` `以太坊` `漏洞分类` `重入攻击` `访问控制` `delegatecall` `整数溢出` `未校验返回值` `拒绝服务` `伪随机数` `抢跑攻击` `时间戳依赖` `短地址攻击` `SafeMath` `OpenZeppelin` — 系统梳理以太坊智能合约九大主流漏洞类型：重入攻击、访问控制缺陷、整数溢出、未校验底层调用返回值、拒绝服务、伪随机可预测、抢跑攻击、时间戳依赖、短地址攻击，附原理复现、攻击代码示例、delegatecall 利用原理及防范模式。基于 0Kee Team 实战教程整理。
 - [[sim-token-airdrop-vulnerability-analysis]] `SIM token` `空投漏洞` `自动化薅羊毛` `智能合约安全` `以太坊` `攻击复现` — 深度复现 SIM 代币合约 initialize() 逻辑漏洞，分析攻击者通过部署恶意合约批量创建临时合约触发空投、转移代币并自毁销毁痕迹的完整攻击链，附带 Remix 复现代码与交易流程解析。
 - [[solidifi-smart-contract-static-analysis-evaluation]] `智能合约安全` `静态分析` `漏洞检测评估` `Bug 注入` `SolidiFI` `ISSTA 2020` — ISSTA 2020 论文解读：SolidiFI 通过向智能合约所有语法合法位置注入 7 类典型漏洞代码片段，系统评估 Oyente、Securify、Mythril、SmartCheck、Manticore、Slither 六大静态分析工具的漏报与误报表现，揭示现有工具在检测能力与实用性上的显著鸿沟。
+- [[zero-knowledge-proof-blockchain-security-privacy]] `零知识证明` `ZK-SNARKs` `Zcash` `以太坊` `电路设计漏洞` `可信设置` `侧信道攻击` `地址关联性` `360安全` `区块链隐私` — 系统梳理零知识证明（ZKP/ZK-SNARKs）在区块链应用中的四大安全隐私风险：电路设计逻辑漏洞、开发者误用库接口、可信设置毒废料风险、侧信道攻击与地址关联性破解，结合 Zcash、以太坊等项目实证案例。
 
 ## program-analysis
 

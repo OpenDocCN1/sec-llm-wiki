@@ -1279,3 +1279,4 @@
 ## [2026-11-20] ingest | 360数字安全-201909-202001_067 -> 360-city-security-group-three-brains.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_068 -> plundervolt-intel-sgx-voltage-fault-injection.md, north-korea-apt-operations-south-korea.md, operation-wizardopium-chrome-windows-zero-day-chain.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_069 -> 360-unicorn-team-smart-lock-vulnerability-research.md
+## [2026-11-20] ingest | 360数字安全-201909-202001_070 -> 360企业安全-wechat-archive-2019.md, 360-big-security-gov-enterprise-strategy-2019.md, 360-local-security-brain.md

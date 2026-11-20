@@ -1299,3 +1299,4 @@
 ## [2026-11-21] ingest | 360数字安全-201909-202001_087 -> carnegie-2019-new-technologies-threats-governance.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_088 -> daily-security-digest-20191207.md, strandhogg-android-taskaffinity-vulnerability.md, medical-data-security-breaches.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_089 -> 360-企业安全-wechat-archive-2019.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_090 -> 301-zai-lushang-wechat-archive-201508-202208.md

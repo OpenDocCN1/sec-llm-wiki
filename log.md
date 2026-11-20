@@ -1289,3 +1289,4 @@
 ## [2026-11-20] ingest | 360数字安全-201909-202001_077 -> sha-zhu-pan-fraud-analysis.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_078 -> vulnerability-patch-management-trends-2019.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_079 -> 360-企业安全-wechat-archive-2019.md, 360-zhouhe-huoan-platforms.md, 360-network-security-university-talent-cultivation.md
+## [2026-11-20] ingest | 360数字安全-201909-202001_080 -> 360-vulcan-team-vulnerability-research.md, cve-2019-5544-vmware-openslp-rce.md

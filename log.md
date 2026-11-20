@@ -1234,3 +1234,4 @@
 ## [2026-11-20] ingest | 360数字安全-201909-202001_022 -> 0x00lab-wechat-archive-202108-202304.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_023 -> ransomware-history-30-year-evolution.md, social-engineering-attack-techniques.md, critical-infrastructure-cyber-attack-trends.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_024 -> 2020-cybersecurity-predictions.md
+## [2026-11-20] ingest | 360数字安全-201909-202001_025 -> 301-zai-lushang-wechat-archive-201508-202308.md, 2019-cybersecurity-victim-profile-analysis.md

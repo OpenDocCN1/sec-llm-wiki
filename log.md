@@ -1230,3 +1230,4 @@
 ## [2026-11-20] ingest | 360数字安全-201909-202001_018 -> buran-ransomware-technical-analysis.md, 360-2019-ransomware-annual-review.md, 360-cert-wechat-archive-201408-202303.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_019 -> 360企业安全-wechat-archive-2020.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_020 -> 360企业安全-wechat-archive-2019.md
+## [2026-11-20] ingest | 360数字安全-201909-202001_021 -> microsoft-dcu-apt-domain-seizure.md, critical-infrastructure-cyber-attack-trends.md, intel-mds-load-port-sniffing-side-channel.md

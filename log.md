@@ -1297,3 +1297,4 @@
 ## [2026-11-21] ingest | 360数字安全-201909-202001_085 -> 301-zai-lushang-wechat-archive-201508-202308.md, iot-firmware-security-issue-taxonomy.md, ai-security-offense-defense-overview.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_086 -> 2020-cybersecurity-predictions.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_087 -> carnegie-2019-new-technologies-threats-governance.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_088 -> daily-security-digest-20191207.md, strandhogg-android-taskaffinity-vulnerability.md, medical-data-security-breaches.md

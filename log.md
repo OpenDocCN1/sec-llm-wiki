@@ -1268,3 +1268,4 @@
 ## [2026-11-20] ingest | 360数字安全-201909-202001_056 -> 360-automotive-security-strategy.md, 360-iot-security-wechat-archive-201908-202107.md, mercedes-benz-360-partnership-2019.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_057 -> 360-2019-ransomware-annual-review.md, 2019-cybersecurity-year-review.md, gallium-apt-telecom-targeting.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_058 -> 360-security-awareness-ransomware.md
+## [2026-11-20] ingest | 360数字安全-201909-202001_059 -> 360-iot-security-wechat-archive-201908-202107.md, 5g-mobile-communication-security-challenges.md

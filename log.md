@@ -1305,3 +1305,4 @@
 ## [2026-11-21] ingest | 360数字安全-201909-202001_093 -> 360-network-security-university-talent-cultivation.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_094 -> cac-network-information-content-ecology-governance-regulations-2020.md, sodinokibi-ransomware-dll-process-injection-analysis.md, im-rat-malware-infrastructure-takedown-europol.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_095 -> 3ctf-2019-first-competition.md, 360-network-security-university-talent-cultivation.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_096 -> ai-security-offense-defense-overview.md

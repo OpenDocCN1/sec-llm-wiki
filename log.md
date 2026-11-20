@@ -1286,3 +1286,4 @@
 ## [2026-11-20] ingest | 360数字安全-201909-202001_074 -> gamaredon-apt-ukraine-targeting.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_075 -> ai-security-offense-defense-overview.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_076 -> zerocleare-wiper-malware-apt34.md, cve-2019-14899-vpn-traffic-hijack.md, github-security-lab-launch.md
+## [2026-11-20] ingest | 360数字安全-201909-202001_077 -> sha-zhu-pan-fraud-analysis.md

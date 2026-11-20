@@ -1275,3 +1275,4 @@
 ## [2026-11-20] ingest | 360数字安全-201909-202001_063 -> 360-vulcan-team-vulnerability-research.md, 360-unicorn-team-smart-lock-vulnerability-research.md, cybersecurity-industry-security-controllable-seminar.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_064 -> vulnerability-research-2010s-decade-review.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_065 -> cybersecurity-industry-security-controllable-seminar.md
+## [2026-11-20] ingest | 360数字安全-201909-202001_066 -> elasticsearch-2-7b-email-leak-2019.md, blink-camera-vulnerabilities-tenable-2019.md, evil-corp-sanctions-2019.md

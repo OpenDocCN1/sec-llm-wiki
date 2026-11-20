@@ -1224,3 +1224,4 @@
 ## [2026-11-20] ingest | 360数字安全-201909-202001_012 -> daily-security-digest-20200101.md, ransomware-history-30-year-evolution.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_013 -> huoluan-botnet-campaign-analysis.md, software-download-station-supply-chain-attacks.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_014 -> daily-security-digest-20191231.md, supply-chain-attack-fundamentals.md, blockchain-cryptocurrency-scams-prevention.md
+## [2026-11-20] ingest | 360数字安全-201909-202001_015 -> microsoft-dcu-apt-domain-seizure.md, thallium-apt37-group-profile.md

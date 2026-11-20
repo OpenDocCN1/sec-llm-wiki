@@ -1,193 +1,309 @@
 ---
-title: 2020年网络安全形势预测汇总：关键基础设施攻击复盘与十大趋势前瞻
-description: 结合「零日」公众号2019年关键基础设施攻击复盘（Norsk Hydro、伊朗、委内瑞拉、印度核电站、美国航空等）与2020+四大趋势预测（隐蔽化攻击手段、国家级对抗常态化、太空领域攻击面展开、5G/IoT融合放大威胁），并融合360专家组与国际安全大咖的十大方向前瞻（AI攻防、5G/IoT、云安全SASE、勒索病毒、区块链、供应链、关键基础设施、智慧城市、芯片安全、移动安全、深度伪造、车联网、网络战），形成结构化知识页面。
+title: CYFIRMA 2020 网络威胁预测报告深度解析
+description: 基于 CYFIRMA 2020 年网络威胁预测报告，深度分析地缘政治网络战、国家级黑客组织动态、黑客即服务模式、大型赛事定向攻击、多态恶意软件与量子计算威胁等核心趋势，结合知识库现有页面形成交叉引用的结构化知识页面。
 category: ai-security
 tags:
-- 网络安全预测
-- 2020年
-- 关键基础设施安全
-- 隐蔽化攻击
-- 国家级对抗
-- 太空安全
-- 5G安全
-- IoT安全
-- 360专家
-- 国际安全大咖
-- AI攻防
-- 勒索病毒
-- 供应链安全
-- 智慧城市安全
-- 芯片安全
-- 车联网安全
-- 网络战
+- CYFIRMA
+- 2020年网络威胁预测
+- 地缘政治网络战
+- 国家级黑客组织
+- 黑客即服务
+- 东京奥运会网络安全
+- 多态恶意软件
+- 量子计算威胁
+- 海莲花组织
+- 拉撒路集团
 date: 2020-01-01
 updated: '2026-11-20'
 ---
 
 ## 概述
 
-本页面沉淀自两大核心来源，形成「复盘-预测-交叉验证」的立体知识结构：
+本页面基于 **CYFIRMA**（由 Goldman Sachs 与 Zodius Capital 支持的预测性网络威胁情报平台）发布的《2020 年网络威胁预测报告》进行结构化沉淀。报告从地缘政治博弈、国家级攻击行动、黑客经济模式演变、大型赛事安全风险、恶意代码技术演进、量子计算前沿威胁等六大维度，勾勒出 2020 年网络威胁全景图。
 
-1. **「零日」公众号深度复盘**（约 2020 年初发布）：回顾 2019 年全球关键基础设施高危攻击事件，提炼 2020+ 四大演进趋势——**隐蔽化攻击手段、国家级对抗常态化、太空领域攻击面展开、5G/IoT 融合放大威胁**。
-2. **360数字安全《网络安全之昨日今朝（今朝篇）》**（2020 年 1 月）：汇总 360 内部 8 位核心专家与 10 位国际安全大咖对 2020 年网络安全形势的十大方向前瞻。
-
-两份文献在**关键基础设施、国家级对抗、5G/IoT 融合、勒索病毒、供应链、智慧城市**等核心议题上高度趋同，互为印证，共同勾勒出 2020 年代网络安全威胁全景图。
+报告核心观点与知识库现有页面 [[2020-cybersecurity-predictions]]（零日视角复盘+360专家十大趋势）、[[critical-infrastructure-cyber-attack-trends]]（关键基础设施攻击趋势深度分析）高度呼应，互为印证，共同构建 2020 年代网络安全威胁认知框架。
 
 ---
 
-## 一、2019 年关键基础设施攻击复盘（零日视角）
+## 一、地缘政治霸权竞赛驱动网络战常态化
 
-| 时间 | 事件 | 目标领域 | 影响后果 | 典型特征 |
-|------|------|----------|----------|----------|
-| 2019-03 | Norsk Hydro 全球 IT 网络遭恶意攻击 | 铝业/制造业 | 自动化生产线被迫关闭，全球业务中断 | 勒索软件 + 工业控制系统入侵 |
-| 2019-06 | 伊朗石油、金融、军事导弹发射控制系统遭攻击 | 能源/金融/军工 | 多次陷入瘫痪，国家级关键设施失效 | 国家级 APT、多系统协同打击 |
-| 2019-07 | 委内瑞拉水电站遭网络攻击 | 电力/民生 | 首都及 10 余州水电网崩溃，全国大面积断电 | 物理破坏性攻击、引发社会动荡 |
-| 2019-10 | 印度库丹库拉姆核电站计算机网络遭外来攻击 | 核能/关键基础设施 | 危及印度南部供电，核安全边界被触达 | 跨国定向攻击、核设施渗透 |
-| 2019-12 | 美国 RavnAir 航空公司计算机网络遭攻击 | 航空/交通 | 航班取消，预订系统停摆 | 勒索软件、服务可用性破坏 |
+### 大国博弈直接映射至网络空间
 
-> **核心结论**：化工、能源、金融、电网、水厂、核电站、交通、军事等各领域关键基础设施在 2019 年无一幸免，**攻击威胁已上升为损害国家安全、政治稳定、经济命脉、公民安全的战略级风险**。
+| 地缘政治热点 | 网络空间投射 | 典型特征 |
+|--------------|--------------|----------|
+| **美中科技脱钩** | 华为指责美政府发动系统性渗透攻击、骚扰员工；美以安全由禁止华为设备 | 供应链安全上升为国家战略、实体清单制裁与网络攻击双轨并行 |
+| **日韩历史分歧升级** | 韩终止《军事情报保护协定》（GSOMIA）、日将韩降级为「白名单」除外国 → 网络与国防领域对抗蔓延 | 双边贸易战、情报共享中断催化网络间谍活动高发 |
+| **新兴国家入局** | 越南、伊朗、巴西、西班牙等国加入网络战阵营 | 低成本 TTPs（战术技术流程）、重用旧漏洞/现有恶意软件快速变现 |
 
----
+> **知识库关联**：[[lotte-website-cyberattack-attribution-case-2017]]（萨德部署引发乐天网络攻击归因争议）、[[north-korea-apt-operations-south-korea]]（朝鲜 APT 长期针对韩国军政设施渗透）、[[hwp-vulnerability-exploitation-north-korea]]（HWP 漏洞钓鱼攻击链实战复盘）
 
-## 二、2020+ 关键基础设施攻击四大演进趋势（零日预测）
+### 社会黑客主义、政党与大企业卷入网络犯罪生态
 
-### 趋势 1：攻击手段隐蔽化、难洞察化
+- **黑客活动主义** 成为地缘政治宣泄出口（如日韩网民互相攻击对方政府/企业网站）
+- **政党/竞选团队** 采购网络情报服务干预选举、抹黑对手
+- **跨国大企业** 为商业利益雇佣「出租黑客」窃取竞争对手知识产权
 
-**双重隐蔽性**：
-
-1. **手段隐蔽**：「低可见度慢速」隐形攻击成为主流。Akamai 报告指出，专业犯罪组织利用大型僵尸网络佯攻吸引注意，同时以小规模、长周期、多目标的「撞库式」慢速渗透实现真实入侵。
-   - 案例：2018 年某信用机构遭遇双僵尸网络协同攻击，主力军佯攻，侧翼缓慢渗透。
-   - 关联：[[360-2019-ransomware-annual-review]]（勒索病毒隐蔽传播手法）、[[apt-c-08-mobile-attack-analysis]]（APT-C-08 移动端隐蔽攻击链）
-
-2. **溯源隐蔽**：攻击者利用免费托管服务、匿名基础设施、DNS 注册信息伪造等手段切断归因链条。
-   - 案例：CyberX 发现针对韩国关键设备制造商的间谍活动，C2 服务器使用免费托管，常规 DNS 溯源失效。
-   - 关联：[[cobalt-strike-team-server-quake-scanning]]（Cobalt Strike 基础设施指纹识别与溯源）、[[360-quake-wechat-archive-202011-202304]]（360 Quake 空间测绘溯源能力）
-
-> **防御启示**：单点特征匹配失效，需构建**大时间窗口、多维数据关联、行为基线偏差分析**的威胁感知体系。
-
-### 趋势 2：国家级对抗常态化，关键基础设施成博弈核心靶心
-
-- **大国博弈**：卡巴斯基指责「方程式小组」入侵伊朗、俄罗斯等 30 余国军事/能源/金融部门上万台设备；《华尔街日报》披露俄罗斯黑客组织频繁攻击美电网承包商以入侵电网系统。
-- **非对称打击**：2004 年美曾瘫痪利比亚顶级域名；2019 年委内瑞拉政治危机期间，针对水电网的网络攻击导致全国瘫痪、暴乱频发，委内瑞拉虽归咎美方「精心策划」但毫无反制之力。
-- **战略定位**：美国国土安全部将关键基础设施网络安全威胁列为**最重大战略风险之一**；NIAC 多次警告「国家不足以抵抗针对敏感网络系统的攻击性策略」。
-
-> 关联页面：[[north-korea-apt-operations-south-korea]]（朝鲜 APT 针对韩国关基设施长期渗透）、[[hwp-vulnerability-exploitation-north-korea]]（HWP 漏洞钓鱼攻击链）、[[2022-cybersecurity-year-review]]（2022 俄乌冲突擦除恶意软件/网络战实况验证）
-
-### 趋势 3：攻击面向太空领域展开，卫星系统成新战场
-
-- **专家共识**：2019 全球卫星网络安全峰会专家直言，「网络攻击可劫持、摧毁或瘫痪卫星及太空设备」。
-- **实战先例**：
-  - 2007 年美国环境监测卫星因网络攻击出现信号异常；
-  - 2018 年赛门铁克披露某黑客组织对美军用卫星发起持续性攻击。
-- **趋势判断**：关键基础设施攻击目标**不再局限于地面民生经济领域，已向太空等前沿高地蔓延**。
-
-> 关联：[[5g-reasoner-protocol-vulnerability-analysis]]（5G 卫星融合组网协议漏洞分析）、[[360-iot-security-wechat-archive-201908-202107]]（固件安全平台 FirmwareTotal 覆盖卫星地面站设备）
-
-### 趋势 4：5G/IoT/AI 融合放大攻击面，碎片化攻击成新常态
-
-- **5G 三大特性赋能攻击**：大带宽（加速数据窃取/恶意流量分发）、低时延（实时远程控制工控设备）、大连接（数十亿未联网设备暴露于公网）。
-- **工业互联网/车联网/物联网深度融合**：传统隔离的工控网络通过 5G 切片、MEC 边缘计算节点直接接入云端，**边界消失、攻击面指数级扩大**。
-- **碎片化攻击**：利用海量异构终端的漏洞差异，发起分布式、多向度、难以关联的碎片化渗透。
-
-> 关联页面：[[360-iot-security-protection-plan]]（IoT 设备测试与漏洞赏金生态）、[[360-iot-security-wechat-archive-201908-202107]]（在野 0day 追踪/固件自动化分析）、[[quake-extended-threat-intelligence-application]]（攻击面管理三空间映射/供应链风险监控）、[[cve-2016-1897-ffmpeg-arbitrary-file-read]]（供应链第三方库复用导致连锁漏洞案例）
+> **防御启示**：威胁画像不再局限于传统 APT 组织，需建立 **「地缘政治事件-网络攻击活动」时空关联分析模型**，参考 [[quake-extended-threat-intelligence-application]]（攻击面管理三空间映射：数字/物理/社会空间）。
 
 ---
 
-## 三、360 专家组与国际大咖十大方向前瞻（交叉对照表）
+## 二、国家级黑客组织动态：从「海莲花」到「拉撒路」的多元化图谱
 
-| 方向 | 360 专家核心观点 | 国际大咖核心观点 | 与零日趋势呼应点 | 关联知识页 |
-|------|-----------------|-----------------|-----------------|-----------|
-| **AI 攻防** | 杜跃进：安全必须智能化、自主多维分析；本地安全大脑实战化运营 | Siman：AI 驱动犯罪规模化、遗传算法生成变种绕过 AV；Jou：AI/ML 是增强非银弹 | 趋势1 隐蔽攻击需智能化感知对抗 | [[360-local-security-brain]]、[[0xfafu-security-team-wechat-archive-202010-202112]]、[[0x6270-security-team-wechat-archive-202203-202304]] |
-| **5G / IoT** | 李康：供应链代码复用导致跨代漏洞连锁；黄琳：架构简化为终端+云端，安全方案需重构 | Oka：CASE 趋势扩大攻击面至后端/基建/开源软件供应链 | 趋势4 5G/IoT 融合放大攻击面 | [[5g-reasoner-protocol-vulnerability-analysis]]、[[360-iot-security-protection-plan]]、[[360-iot-security-wechat-archive-201908-202107]] |
-| **云安全 SASE** | 濮灿：云安全服务市场 80 亿/增 45%，SD-WAN+云安全融合成风口 | — | 趋势4 边界消失需云原生安全架构 | [[360-zhouhe-huoan-platforms]]、[[isc2022-360soc-security-operations]] |
-| **勒索病毒** | 彭峙酿：针对交易所/公链/合约持续升级，链上隐私成热点 | Oltsik：至少 3 美州紧急状态，成本超 100 亿，$20\%$ 组织受影响 | 趋势1 隐蔽化勒索投递；趋势2 国家级勒索行动 | [[360-2019-ransomware-annual-review]]、[[2022-cybersecurity-year-review]]、[[hvv-2021-vulnerability-collection]] |
-| **区块链安全** | 彭峙酿：建议区块链企业与安全企业深度合作，护佑资产隐私 | Siman：AI 变种攻击加密货币目标 | 趋势2 国家级针对金融基础设施攻击 | — |
-| **供应链安全** | 李康：老旧/新设备共用代码库，EOL 设备停止审计遗漏新设备同源漏洞 | Oka：汽车级 Linux 等开源软件引入供应链风险 | 趋势4 代码复用放大漏洞传播 | [[cve-2016-1897-ffmpeg-arbitrary-file-read]]、[[360-appscan-mobile-vulnerability-tools]]、[[360-src-iot-security-protection-plan]] |
-| **关键基础设施** | 张建新：5G+工业互联网暴露面剧增，需政-厂-运三方大数据协同 | Neray：网络战常态化，85% 关基私有无保护，企业须自强 | **核心呼应**：零日复盘与预测的直接对应 | [[360-real-combat-exercise-case-study]]、[[north-korea-apt-operations-south-korea]]、[[isc2022-360soc-security-operations]] |
-| **智慧城市** | — | Heiland：城市智能设施成攻击靶心；Harel：需嵌入式安全否则瘫痪电网 | 趋势3/4 太空+5G/IoT 融合下的城市级攻击面 | [[quake-extended-threat-intelligence-application]]、[[360-iot-security-wechat-archive-201908-202107]] |
-| **芯片安全** | 李均：侧信道/错误注入/逆向破解增多，**不对任何管道做安全假设** | — | 趋势1/4 硬件层隐蔽攻击与供应链信任链断裂 | [[360-src-iot-security-protection-plan]]、[[360-tianxun-wireless-intrusion-defense]] |
-| **移动/车联网安全** | 黄琳/侯文婷：车联网全链路安全需求、JS/SDK/信任链三大挑战 | Fox：CNP 欺诈/全渠道攻击；Oka：攻击面延伸至后端/基建/服务 | 趋势4 5G 融合下的移动终端与车载系统攻击面 | [[mercedes-benz-mbux-vulnerabilities-2021]]、[[1024-security-team-wechat-archive-202204-202209]]、[[360-mobile-security-statistical-overview]] |
-| **深度伪造** | — | Ritter：选举深度伪造实时化、传播快、下架慢，身份验证危机 | 趋势1 AI 生成内容用于社工/欺诈/诈骗 | [[0x6270-security-team-wechat-archive-202203-202304]]、[[du-mengmeng-workplace-security-series]] |
-| **网络战** | 张建新：真正网络战巨大挑战 | Neray：网络武器与动能武器协同，地缘政治冲突常态化 | 趋势2 国家级对抗常态化的终极形态 | [[2022-cybersecurity-year-review]]、[[lotte-website-cyberattack-attribution-case-2017]] |
+### 海莲花组织 - 越南政府资助疑云
 
----
+| 属性 | 详情 |
+|------|------|
+| **疑似背景** | 越南政府资助（OceanLotus / APT32 / SeaLotus） |
+| **目标地域** | 中国、老挝、泰国、柬埔寨等东南亚国家 |
+| **目标行业** | 意见领袖/影响者、银行、媒体机构、房地产、外资企业 |
+| **TTPs 特征** | 利用 **旧漏洞（N-day）+ 现有恶意软件重组** 实现低成本高收益攻击 |
+| **代表工具** | 复用 Cobalt Strike、Metasploit 框架，植入定制化后门 |
 
-## 四、核心防御建议与能力建设方向
+> **技术关联**：[[cobalt-strike-team-server-quake-scanning]]（Cobalt Strike 基础设施指纹识别与全网溯源）、[[360-quake-wechat-archive-202011-202304]]（360 Quake 空间测绘威胁狩猎实战）
 
-### 构建「大数据驱动、多维关联、自主分析」的智能安全大脑
-- 单点、静态、规则匹配在隐蔽化攻击面前失效。
-- 参考落地：[[360-local-security-brain]]（本地安全大脑/360SOC 实战化运营）、[[360-zhouhe-huoan-platforms]]（宙合 NDR + 虎安 EDR/CWPP 云原生体系）、[[isc2022-360soc-security-operations]]（百万级长连接混合云安全运营保障实战）。
+### 拉撒路集团 - 朝鲜国家级网络武装力量
 
-### 供应链安全前置：全生命周期代码审计与固件安全分析
-- IoT/车联网/工控设备需建立 SBOM（软件物料清单）管理、固件自动化分析平台。
-- 参考落地：[[360-iot-security-wechat-archive-201908-202107]]（FirmwareTotal 固件安全平台、在野 0day 追踪）、[[cve-2016-1897-ffmpeg-arbitrary-file-read]]（第三方库复用风险复盘）。
+| 属性 | 详情 |
+|------|------|
+| **疑似背景** | 朝鲜侦察总局（RGB）直属，别名 Hidden Cobra、APT38、Bluenoroff |
+| **核心动机** | **经济获利（窃取加密货币、SWIFT 银行抢劫）+ 政治情报窃取** 双重任务 |
+| **商业化运作** | 提供 **「黑客即服务」** 给其他国家/组织，承接定向攻击任务 |
+| **日韩冲突中角色** | CYFIRMA 观测到其「出租黑客」档案被用于攻击日企（半导体、教育、媒体、科技、旅游、化妆品、食品饮料） |
+| **经典战役** | 2014 索尼影业攻击、2016 孟加拉央行 8100 万 USD 窃取、2017 WannaCry 勒索病毒、2020+ 系列加密货币交易所攻击 |
 
-### 云原生安全架构重塑：SASE/零信任/XDR/NDR/EDR/CWPP/SOAR 体系化
-- 适应「终端+云端」两级简化架构，实现身份为中心的持续验证与微隔离。
-- 参考落地：[[360-zhouhe-huoan-platforms]]、[[isc2022-360soc-security-operations]]。
+> **深度关联**：[[north-korea-apt-operations-south-korea]]（朝鲜 APT 针对韩国军方/国防承包商长期渗透）、[[2022-cybersecurity-year-review]]（2022 年 Lazarus 利用 Chrome 零日漏洞攻击加密货币公司）、[[apt-c-08-mobile-attack-analysis]]（蔓灵花 APT-C-08 移动端攻击链对比：同为国家级但目标与手法差异显著）
 
-### 关键基础设施韧性建设：IT/OT 融合边界下的资产测绘与实战化红蓝对抗
-- 空间测绘发现影子资产、攻击面管理三空间映射（数字/物理/社会）、实网攻防演习验证防御有效性。
-- 参考落地：[[360-quake-wechat-archive-202011-202304]]（Quake 空间测绘）、[[quake-extended-threat-intelligence-application]]（ASM 三空间映射）、[[360-real-combat-exercise-case-study]]（实网攻防演习全流程复盘）。
+### 俄罗斯「方程式小组」与伊朗/中国 APT 群体的协同与竞争
 
-### 新兴技术风险雷达与快速响应机制
-- Deepfakes、AI 对抗样本、芯片侧信道、5G 协议漏洞、区块链隐私、卫星地面站安全——建立技术跟踪清单与应急预案库。
-- 参考跟踪：[[0x6270-security-team-wechat-archive-202203-202304]]（大模型安全/对抗样本/提示词注入）、[[5g-reasoner-protocol-vulnerability-analysis]]（5G NAS/RRC 协议漏洞与 IoT 检测清单）。
+- 卡巴斯基披露 Equation Group 入侵伊朗、俄罗斯等 30 余国军事/能源/金融设施
+- 伊朗 APT（APT33/34/35、OilRig、MuddyWater）在中东能源/航运/政府领域高频活动
+- 中国 APT（APT10/41、Winnti、Mustang Panda）聚焦知识产权窃取、供应链渗透
 
-### 生态协同常态化：政府-运营商-厂商-白帽社区四方大数据与情报共享
-- 白帽子成长计划、漏洞奖励计划、威胁情报众包、联合应急响应。
-- 参考落地：[[360-src-white-hat-growth-plan]]、[[360src-2020-white-hat-hero-ranking]]、[[360-src-threat-intelligence-bounty-2017]]、[[white-hat-geek-festival-2020]]。
+> **统一视角**：各国 APT 均在构建 **「网络弹药库」**（预置持久化访问、C2 基础设施、武器化漏洞库），为未来全面网络战储备战略资源。
 
 ---
 
-## 五、年度验证闭环：2020 预测 vs 2022 实况回顾
+## 三、黑客即服务模式：网络犯罪产业化的新范式
 
-| 预测方向 | 2020 前瞻要点 | 2022 年实况验证（[[2022-cybersecurity-year-review]]） | 验证结论 |
-|----------|---------------|-----------------------------------------------------|----------|
-| 勒索软件 | 成本超百亿、多州紧急状态 | 全球执法跨国打击 Conti 等团伙、暗网市场；哥斯达黎加政府、医疗/教育机构深受其害 | **高度准确**，甚至低估了跨国执法协作力度 |
-| 关键基础设施/网络战 | 国家级对抗常态化、企业须自强 | 俄乌冲突引发破坏性擦除恶意软件浪潮，工控/能源设施成靶心 | **完全应验**，网络战与动能战深度融合 |
-| 供应链攻击 | 代码复用/开源组件引发连锁漏洞 | Log4j2、SolarWinds 等供应链事件持续发酵，SBOM 强制化成趋势 | **提前锁定**核心攻击向量 |
-| AI 攻防 | AI 驱动犯罪规模化、防御需智能化 | 对抗样本、提示词注入、模型窃取、数据投毒成新战场 | **趋势延续**，攻防对抗上移至模型层 |
-| 5G/IoT/车联网 | 攻击面指数级扩大、碎片化攻击 | MBUX 5 个 RCE、CICV 实车漏洞挖掘赛满分夺冠、车联网安全成国家战略 | **全面爆发**，从理论走向实战 |
-| 太空/卫星安全 | 攻击面向太空展开 | 星链等商业卫星星座成新攻击面，地面站供应链风险凸显 | **初步显现**，尚未成规模化灾难性事件 |
-| 深度伪造 | 选举/身份验证危机 | 深度伪造用于商业诈骗（CEO 欺诈）、社工钓鱼、舆论操纵 | **场景外扩**，从政治选举蔓延至商业欺诈 |
+### 商业模式演进：从「工具租赁」到「全托管攻击」
 
-> **方法论启示**：建立「年度预测-季度跟踪-年度复盘」的滚动验证机制，将预测转化为可度量的防御投资指南。
+| 阶段 | 服务形态 | 典型案例 | 收益模式 |
+|------|----------|----------|----------|
+| 1.0 | 勒索软件即服务 | GandCrab、REvil、LockBit 分成制 | 赎金分成 20%-30% |
+| 2.0 | 初始访问代理 | IAB 出售 VPN/RDP/WebShell 访问权 | 单次售价 $50-$5000 |
+| 3.0 | **全链路定制攻击** | Lazarus Group 受雇攻击特定目标 | 项目制报价 $10万-$100万+ |
+
+### 「出租黑客」市场供需两端分析
+
+**需求方**：
+- 国家情报机构（需可否认性的代理力量）
+- 跨国企业商业间谍需求
+- 敲诈勒索集团（缺乏高阶初始访问能力）
+
+**供给方**：
+- 国家级 APT 闲置产能变现（朝鲜、伊朗、越南等）
+- 网络犯罪联盟核心技术骨干「兼职接单」
+- 灰色地带安全研究员/红队人员
+
+### 监管与溯源困境
+
+- **法律归属模糊**：攻击者、中介、雇主跨国分布，司法管辖权博弈
+- **技术归因困难**：共享基础设施、通用工具链、故意伪装旗帜
+- **资金流向隐蔽**：加密货币混币、DeFi 协议洗钱、NFT 交易掩护
+
+> **防御对策**：建立 **「攻击供应链威胁情报」** 画像，监控地下市场 IAB/初始访问交易、勒索软件联盟招募广告、Cobalt Strike/Metasploit 许可证泄露等早期指标。参考 [[360-src-threat-intelligence-bounty-2017]]（威胁情报专项悬赏机制）、[[cobalt-strike-team-server-quake-scanning]]（C2 基础设施资产测绘）。
 
 ---
 
-## 六、相关知识库入口与延伸阅读
+## 四、大型赛事定向攻击：2020 东京奥运会威胁画像
+
+### 攻击目标层级模型
+
+| 层级 | 目标实体 | 攻击动机 | 典型手法 |
+|------|----------|----------|----------|
+| **核心层** | 组委会、计时计分系统、广播系统、票务系统 | 破坏赛事运行、勒索、政治声明 | 供应链投毒、APT 长期潜伏、DDoS 威胁 |
+| **关联层** | 顶级赞助商、转播商、物流/安保服务商 | 窃取商业机密、品牌劫持、敲诈 | 商业邮件欺诈、凭证填充、VPN 漏洞利用 |
+| **外围层** | 体育场馆智能设施、交通/酒店预订平台、观众服务 App | 数据窃取、钓鱼诈骗、恶意软件分发 | 恶意 App、Wi-Fi 窃听、二维码钓鱼 |
+
+### 历史复盘与经验教训
+
+| 赛事 | 年份 | 典型攻击事件 | 启示 |
+|------|------|--------------|------|
+| 平昌冬奥会 | 2018 | Olympic Destroyer 擦除恶意软件瘫痰开幕式 IT 系统 | 破坏性恶意软件伪装成勒索软件，溯源极难 |
+| 里约奥运会 | 2016 | 世界反兴奋剂机构（WADA）数据泄露、票务钓鱼网站泛滥 | 关联组织数据外泄风险高于核心系统 |
+| 伦敦奥运会 | 2012 | 电力/通信基础设施遭受多轮 DDoS 探测性攻击 | 关键基础设施韧性建设需提前介入 |
+
+> **知识库关联**：[[360-real-combat-exercise-case-study]]（实网攻防演习全流程复盘：红队模拟大型活动攻击）、[[isc2022-360soc-security-operations]]（ISC 2022 亿级流量元宇宙大会安全运营保障实战）。
+
+### 2020 东京奥运会特殊风险因子（CYFIRMA 视角）
+
+- **5G 商用首秀**：大规模 5G 网络切片承载赛事业务，攻击面剧增 → 参考 [[5g-reasoner-protocol-vulnerability-analysis]]（5G NAS/RRC 协议漏洞与 IoT 检测清单）
+- **AI/物联网深度融合**：人脸识别安检、自动驾驶接驳、智能穿戴设备 → 参考 [[360-iot-security-protection-plan]]（IoT 设备漏洞赏金生态）
+- **地缘政治敏感期**：中美、日韩、朝核等多重博弈叠加，国家级 APT 动员度最高
+
+---
+
+## 五、多态恶意软件与新一代威胁载体
+
+### 多宿主/多态恶意软件技术特征
+
+| 特性 | 技术实现 | 防御挑战 |
+|------|----------|----------|
+| **环境感知** | 检测沙箱、虚拟机、调试器、特定进程/注册表/文件路径 → 延迟执行/ benign 行为 | 静态特征匹配失效，动态沙箱需模拟真实用户环境 |
+| **多平台适配** | 单一载荷包含 Windows/macOS/Linux/Android/iOS 多套利用链 | 跨平台关联分析难度大，传统单一端点防御盲区 |
+| **模块化插件架构** | 核心加载器 + 下载器 + 功能模块（键盘记录、屏幕监控、凭证窃取、横向移动、勒索加密、数据过滤） | 模块按需下载，流量特征碎片化，需全流量重组分析 |
+| **自我繁殖与自我毁灭** | 蠕虫模块利用 SMB/RDP/SSH/Web 漏洞横向传播；任务完成后擦除日志、删除自身、加密残留文件 | 取证证据链断裂，需依赖内存取证、网络流量回溯 |
+
+### 勒索软件 2.0：双重勒索 + 数据过滤 + 破坏性擦除
+
+- **双重勒索**：加密文件 + 威胁泄露窃取数据（Maze、REvil、Conti、Clop 首创）
+- **数据过滤恶意软件**：伪装成勒索软件实则定向窃取知识产权/机密文档（如 Lazarus 攻击加密货币交易所）
+- **破坏性擦除软件**：Olympic Destroyer、HermeticWiper、IsaacWiper —— **不索要赎金，纯粹破坏**，常用于地缘政治冲突（俄乌冲突大规模部署）
+
+> **关联验证**：[[2022-cybersecurity-year-review]]（2022 年俄乌冲突擦除恶意软件浪潮实况）、[[buran-ransomware-technical-analysis]]（Buran 勒索病毒 RSA+RC4 混合加密、注册表持久化、卷影删除、日志清理全链路）、[[360-2019-ransomware-annual-review]]（2019 年勒索病毒家族全景与 GandCrab/GlobeImposter/Crysis 技术演进）。
+
+### 供应链投毒与开源组件武器化
+
+- **典型案例**：Event-Stream (npm)、SolarWinds Orion、Log4j2 (Log4Shell)、CodeCov、Kaseya VSA
+- **攻击链**：开源维护者账号劫持/社会工程学 → 注入恶意构建脚本 → 下游自动化 CI/CD 分发 → 千万级终端受影响
+- **防御方向**：SBOM（软件物料清单）强制化、可复现构建、签名验证、SLSA 供应链安全等级框架落地
+
+> **知识库关联**：[[cve-2016-1897-ffmpeg-arbitrary-file-read]]（FFmpeg 旧版本被重命名集成导致连锁漏洞）、[[360-appscan-mobile-vulnerability-tools]]（12 万 APP 扫描发现 5% 受影响 Top 10 易受攻击库统计）、[[critical-infrastructure-cyber-attack-trends]]（供应链攻击向关键基础设施蔓延趋势分析）。
+
+---
+
+## 六、量子计算威胁：从理论推演到工程化风险评估
+
+### 量子计算对现有密码体系的冲击时间表
+
+| 密码算法类型 | 代表算法 | 量子攻击算法 | 破解所需逻辑量子比特估算 | 学术界/业界预判「实用化量子计算机」出现时间窗 |
+|--------------|----------|--------------|--------------------------|-----------------------------------------------|
+| **非对称加密/密钥交换** | RSA-2048, ECC (P-256), DH | Shor 算法 | ~4000-6000 逻辑比特 (纠错后) | 2030-2040 年（NIST PQC 标准化进程 2024 年完成首批标准） |
+| **对称加密/哈希** | AES-256, SHA-256 | Grover 算法 (平方根加速) | 有效安全强度减半 (AES-256 → 128-bit 安全性) | 相对安全，建议迁移至 AES-256/SHA-384 以上 |
+
+### 国家级资源率先获取的非对称风险
+
+- **「先收集、后解密」策略**：国家级攻击者当前大规模采集加密流量（TLS/VPN/SSH/IPsec）、加密备份、加密货币钱包文件、PGP 邮件等，静待量子计算机成熟后批量解密
+- **高价值目标优先**：外交通信、军事指挥链、核设施控制指令、金融结算系统、知识产权核心档案
+- **PKI 信任链崩塌风险**：根 CA 私钥若被破解，整个证书信任体系失效，需提前部署后量子密码迁移方案
+
+### 防御侧部署路线图
+
+1. **资产清查**：识别所有依赖 RSA/ECC/DH 的系统、协议、证书、密钥管理流程
+2. **混合密码过渡**：在 TLS 1.3、IKEv2、SSH、S/MIME 中引入 **Kyber (KEM) + Dilithium (签名)** 混合模式
+3. **长周期数据保护优先**：档案加密、区块链账本、硬件根信任模块 (HSM/TPM) 固件升级
+4. **标准跟踪**：NIST PQC 标准化、IETF PQC 集成 RFC、ISO/IEC 23837 后量子密码测试规范
+
+> **知识库关联**：[[5g-reasoner-protocol-vulnerability-analysis]]（5G AKA 认证协议后量子迁移研究）、[[360-tianxun-wireless-intrusion-defense]]（无线入侵防御系统密码模块升级规划）。
+
+---
+
+## 七、新兴技术融合攻击面：5G/IoT/AI/区块链/云/无人机
+
+CYFIRMA 指出黑客将持续利用以下技术推进攻击载体，与 [[2020-cybersecurity-predictions]]「趋势 4：5G/IoT/AI 融合放大攻击面」及 [[critical-infrastructure-cyber-attack-trends]]「IT/OT 融合安全」高度趋同：
+
+| 技术领域 | 攻击向量演进 | 典型风险场景 | 知识库支撑页面 |
+|----------|--------------|--------------|----------------|
+| **5G** | 网络切片隔离绕过、MEC 边缘节点入侵、RAN 侧信道攻击 | 工业互联网远程控制劫持、车联网 V2X 消息伪造 | [[5g-reasoner-protocol-vulnerability-analysis]] |
+| **IoT/工业4.0** | 固件供应链投毒、OT 协议解析漏洞、PLC 逻辑篡改 | 智能制造产线停摆、电网/水务 SCADA 失控 | [[360-iot-security-wechat-archive-201908-202107]]、[[360-iot-security-protection-plan]] |
+| **AI/对抗样本** | 模型窃取、数据投毒、对抗样本绕过检测、Deepfake 社工 | 人脸支付破解、自动驾驶感知欺骗、舆论操纵 | [[0x6270-security-team-wechat-archive-202203-202304]]、[[0xfafu-security-team-wechat-archive-202010-202112]] |
+| **区块链/加密货币** | 智能合约漏洞 (Reentrancy/Flash Loan)、共识层攻击 (51%/Selfish Mining)、钱包私钥窃取 | DeFi 协议清空、交易所热钱包被盗、跨链桥攻击 | [[2022-cybersecurity-year-review]]（2022 年跨链桥攻击高发） |
+| **云原生/容器** | 容器逃逸、K8s API Server 未授权、供应链镜像投毒、Sidecar 注入 | 多租户数据隔离失效、Serverless 函数劫持 | [[360-zhouhe-huoan-platforms]]、[[isc2022-360soc-security-operations]] |
+| **VR/AR/元宇宙** | 虚拟资产盗窃、身份冒充、社交工程新场景、客户端 0day | 虚拟会议窃听、数字孪生系统篡改 | [[defcon-30-china-party-2022-metaverse]]、[[isc2022-hackingclub-whitehat-summit]] |
+| **无人机/自主系统** | GPS 欺骗、MAVLink 协议劫持、群体协作算法干扰 | 关键设施侦察、物流投递拦截、军民两用设施干扰 | [[ar-drone-2.0-penetration-testing]] |
+
+---
+
+## 八、年度验证闭环：CYFIRMA 2020 预测 vs 2022-2023 实况
+
+| 预测维度 | CYFIRMA 2020 核心判断 | 2022-2023 实况验证 | 验证结论 | 关键佐证事件 |
+|----------|----------------------|-------------------|----------|--------------|
+| **地缘政治网络战** | 大国博弈常态化、新兴国家入局 | 俄乌冲突引发国家级网络对抗、伊朗/朝鲜/越南 APT 高频行动 | **完全应验** | [[2022-cybersecurity-year-review]]（擦除恶意软件浪潮）、[[north-korea-apt-operations-south-korea]] |
+| **黑客即服务** | 国家级 APT 商业化外包、出租黑客市场成熟 | Conti/REvil/RansomHouse 采用 RaaS+IAB 模式，朝鲜 Lazarus 承接外包攻击 | **提前锁定趋势** | [[360-2019-ransomware-annual-review]]、[[hvv-2021-vulnerability-collection]] |
+| **东京奥运会攻击** | 赞助商/组委会/关基设施成重点靶心 | 奥运会延期至 2021 举办，虽无重大破坏性攻击，但赞助商供应链遭多轮钓鱼/凭证填充 | **部分应验（延期改变攻击窗口）** | [[360-real-combat-exercise-case-study]]（大型活动红蓝对抗演练） |
+| **多态恶意软件** | 环境感知、模块化、自我毁灭成标配 | Cobalt Strike/Sliver/Brute Ratel C2 框架模块化插件化、勒索软件双重勒索+数据过滤+反取证 | **技术演进超预期** | [[buran-ransomware-technical-analysis]]、[[cobalt-strike-team-server-quake-scanning]] |
+| **量子计算威胁** | 国家级「先收集后解密」、PKI 崩塌风险 | 2022 年 NIST 发布首批 PQC 标准 (Kyber/Dilithium/SPHINCS+)，各国发布迁移时间表 (美国 NSM-10、欧盟 PQC 路线图) | **政策响应加速落地** | [[5g-reasoner-protocol-vulnerability-analysis]]（5G 后量子迁移研究） |
+| **新兴技术融合攻击面** | 5G/IoT/AI/区块链/云/无人机成新战场 | Log4j2/ProxyLogon/MoveIT 供应链漏洞、MBUX 车载 5 个 RCE、CICV 实车漏洞挖掘赛、DeFi 跨链桥连环被盗 | **全面爆发，从理论走向规模化实战** | [[mercedes-benz-mbux-vulnerabilities-2021]]、[[1024-security-team-wechat-archive-202204-202209]]、[[2022-cybersecurity-year-review]] |
+
+---
+
+## 九、防御体系建设指引：从预测到能力落地
+
+### 威胁情报驱动的动态防御架构
+
+```mermaid
+graph LR
+    A[地缘政治事件监测] --> B[APT 组织意图/能力画像]
+    C[地下市场/代码托管平台监控] --> D[武器化漏洞/工具/基础设施早期预警]
+    E[空间测绘资产发现] --> F[攻击面持续测绘与风险定级]
+    B --> G[威胁情报融合分析平台]
+    D --> G
+    F --> G
+    G --> H[检测规则/签名/行为基线自动下发]
+    H --> I[EDR/NDR/XDR/SOAR 联动响应]
+    I --> J[红蓝对抗实战验证]
+    J --> A
+```
+
+**关键能力建设**：
+- **地缘政治-网络威胁关联分析模型** → 参考 [[quake-extended-threat-intelligence-application]]（社会空间映射）
+- **APT 组织 TTPs 知识图谱** → MITRE ATT&CK + 自定义标签（国家归属、动机、目标行业、工具链版本）
+- **武器化漏洞全生命周期跟踪** → 从 PoC 发布、野外利用、工具化集成、C2 基础设施建设、规模化投递各阶段打标
+
+### 关键基础设施韧性增强六大工程
+
+| 工程名称 | 核心任务 | 落地参考 |
+|----------|----------|----------|
+| **资产全息测绘工程** | IT/OT/IoT/云资产统一发现、指纹识别、漏洞关联、暴露面量化 | [[360-quake-wechat-archive-202011-202304]]、[[quake-cdn-asset-discovery-capabilities]] |
+| **供应链安全免疫工程** | SBOM 强制化、可复现构建、签名验证、开源组件治理、供应商安全准入 | [[cve-2016-1897-ffmpeg-arbitrary-file-read]]、[[360-appscan-mobile-vulnerability-tools]] |
+| **零信任架构重构工程** | 身份为中心、微隔离、持续验证、最小权限、加密通信全覆盖 | [[360-zhouhe-huoan-platforms]]、[[isc2022-360soc-security-operations]] |
+| **智能化威胁狩猎工程** | 基于 ATT&CK 的假设驱动狩猎、UEBA 异常行为建模、威胁情报自动化关联 | [[360-local-security-brain]]、[[360-watchad-ad-security-monitor]] |
+| **实战化红蓝对抗工程** | 常态化实网演练、紫队协作、攻击路径复盘、防御有效性度量 | [[360-real-combat-exercise-case-study]]、[[isc2022-360soc-security-operations]] |
+| **后量子密码迁移工程** | 密码资产清查、混合密码部署、长周期数据重加密、标准跟踪与合规审计 | [[5g-reasoner-protocol-vulnerability-analysis]]、[[360-tianxun-wireless-intrusion-defense]] |
+
+### 生态协同与人才建设
+
+- **威胁情报共享联盟**：政府-运营商-厂商-白帽社区四方数据互通、联合溯源、协同处置
+- **白帽子成长生态**：漏洞奖励计划、实战化培训（[[360-src-white-hat-growth-plan]]、[[0w1club-tiesan-training-camp]]、[[oppo-ogeek-2019-network-security-challenge]]）
+- **跨学科复合型人才培养**：网络空间安全 + 国际关系/地缘政治 + 数据科学 + 法律合规 + 危机管理
+
+---
+
+## 十、相关知识库入口与延伸阅读
 
 ### 核心专题聚合
-- **360 专家团队专题**：[[360-cert-wechat-archive-201408-202303]]、[[360-digital-security-wechat-archive-201909-202001]]、[[360-src-wechat-archive]] 系列
-- **关键基础设施/工控安全**：[[360-real-combat-exercise-case-study]]、[[360-iot-security-protection-plan]]、[[isc2022-360soc-security-operations]]、[[north-korea-apt-operations-south-korea]]
-- **5G/IoT/车联网安全**：[[5g-reasoner-protocol-vulnerability-analysis]]、[[360-iot-security-wechat-archive-201908-202107]]、[[mercedes-benz-mbux-vulnerabilities-2021]]、[[1024-security-team-wechat-archive-202204-202209]]
-- **空间测绘与攻击面管理**：[[360-quake-wechat-archive-202011-202304]]、[[quake-extended-threat-intelligence-application]]、[[quake-search-syntax-usage-tips]]、[[cobalt-strike-team-server-quake-scanning]]
+- **年度预测与复盘系列**：[[2020-cybersecurity-predictions]]（零日+360双源版本）、[[2022-cybersecurity-year-review]]（2022 实况验证）、[[2019-enterprise-data-breaches-top5]]（2019 数据泄露复盘）
+- **关键基础设施/工控安全**：[[critical-infrastructure-cyber-attack-trends]]、[[360-real-combat-exercise-case-study]]、[[north-korea-apt-operations-south-korea]]、[[hwp-vulnerability-exploitation-north-korea]]
+- **APT 组织深度画像**：[[apt-c-08-mobile-attack-analysis]]、[[apt-detection-deployment-strategy]]、[[armada-collective-ddos-extortion-group]]
+- **空间测绘与攻击面管理**：[[360-quake-wechat-archive-202011-202304]]、[[quake-extended-threat-intelligence-application]]、[[cobalt-strike-team-server-quake-scanning]]、[[honeypot-fingerprinting-quake-scanning]]
+- **勒索软件全景演进**：[[360-2019-ransomware-annual-review]]、[[buran-ransomware-technical-analysis]]、[[ransomware-history-30-year-evolution]]、[[hvv-2021-vulnerability-collection]]
+- **5G/IoT/车联网安全**：[[5g-reasoner-protocol-vulnerability-analysis]]、[[360-iot-security-protection-plan]]、[[360-iot-security-wechat-archive-201908-202107]]、[[mercedes-benz-mbux-vulnerabilities-2021]]、[[1024-security-team-wechat-archive-202204-202209]]
 - **AI/大模型安全前沿**：[[0x6270-security-team-wechat-archive-202203-202304]]、[[0xfafu-security-team-wechat-archive-202010-202112]]、[[3072-security-team-wechat-archive-201906-202301]]
-- **年度回顾对比系列**：[[2022-cybersecurity-year-review]]（2022 实况验证）、[[2019-enterprise-data-breaches-top5]]（2019 数据泄露复盘）、[[360-2019-ransomware-annual-review]]（2019 勒索病毒全景）
+- **量子计算与后量子密码**：[[5g-reasoner-protocol-vulnerability-analysis]]、[[360-tianxun-wireless-intrusion-defense]]
+- **大型活动安全保障**：[[isc2022-360soc-security-operations]]、[[360-real-combat-exercise-case-study]]、[[xiaomi-aiot-security-summit-2020]]
 - **白帽生态与人才建设**：[[360-src-white-hat-growth-plan]]、[[360src-2020-white-hat-hero-ranking]]、[[white-hat-geek-festival-2020]]、[[butian-white-hat-conference-2023]]
-- **会议与实战活动**：[[isc-2020-conference-overview]]、[[isc2021-360soc-security-operations]]、[[isc2022-hackingclub-whitehat-summit]]、[[oppo-ogeek-2019-network-security-challenge]]、[[xiaomi-aiot-security-summit-2020]]、[[defcon-china-1.0-2019-360src-volunteer]]
 
 ### 日度威胁情报流（2019 年底 - 2020 年初快照）
-- [[daily-security-digest-20191231]]（拉斯维加斯连续两年最易受攻击城市、供应链间谍 Cloud Hopper、路由器 RCE、IoT 隐私报告、朝鲜 Thallium 组织起诉）
+- [[daily-security-digest-20191231]]（拉斯维加斯连续两年最易受攻击城市、Cloud Hopper 供应链间谍、路由器 RCE、IoT 隐私报告、朝鲜 Thallium 组织起诉）
 - [[daily-security-digest-20200101]]（Travelex 勒索瘫痪、星球大战钓鱼、酷我音乐供应链投毒、特斯拉自动驾驶调查、DoH/DoT 盲点、小米摄像头漏洞、星巴克 API 泄露、汇丰银行异常扣费）
-- [[daily-security-digest-20200102]]-[[daily-security-digest-20200318]]（持续覆盖 CVE-2020-0601 CurveBall、Citrix CVE-2019-19781、ThinkPHP/Weblogic RCE、SMBGhost CVE-2020-0796 等早期 2020 关键漏洞动态）
+- [[daily-security-digest-20200102]]-[[daily-security-digest-20200318]]（持续覆盖 CurveBall、Citrix、ThinkPHP/Weblogic RCE、SMBGhost 等早期 2020 关键漏洞动态）
 
 ---
 
-## 七、页面维护说明
+## 十一、页面维护说明
 
-- **创建基线**：基于「零日」公众号 2019 年关键基础设施攻击复盘文章 + 360数字安全 2020 年预测汇总文章，双源交叉结构化沉淀。
-- **更新策略**：每年度结合 [[2022-cybersecurity-year-review]] 等回顾页面，补充「预测-验证」对照表；重大漏洞事件（如 Log4j2、ProxyLogon、MoveIT 等）发生时，在对应趋势章节追加实战案例链接。
-- **分类定位**：归属 `ai-security` 分类，作为「年度预测类」知识锚点，与「漏洞分析类」「实战复盘类」「工具工程类」页面形成交叉引用网络。
+- **创建基线**：基于 CYFIRMA 2020 年网络威胁预测报告（GDPR.report 引用版本）结构化沉淀，补充地缘政治网络战、国家级 APT 动态、HaaS 模式、大型赛事攻击、多态恶意软件、量子计算威胁等六大专题维度。
+- **更新策略**：每年度结合 [[2022-cybersecurity-year-review]] 等回顾页面补充「预测-验证」对照表；重大 APT 活动披露（如 Lazarus 新战役、OceanLotus 工具链升级）、量子计算里程碑事件（NIST PQC 标准发布、量子优势实验突破）时同步追加。
+- **分类定位**：归属 `ai-security` 分类，作为「威胁情报预测类」知识锚点，与「漏洞分析类」「实战复盘类」「工具工程类」页面形成交叉引用网络。
 - **交叉引用原则**：仅引用知识库中**已存在**的页面（`[[wikilink]]`），避免悬空链接；新增页面时同步补齐反向索引。
 
-> **知识图谱坐标**：本页连接「历史复盘（2019 事件）」→「趋势预测（2020+ 四大趋势）」→「专家共识（360+国际十大方向）」→「能力建设（六大防御方向）」→「年度验证（2022 实况回顾）」→「知识库入口（专题聚合/日度情报）」，形成完整的 **认知-决策-行动-验证** 闭环。
+> **知识图谱坐标**：本页连接「地缘政治驱动因」→「国家级 APT 行动因」→「黑客经济模式演变」→「大型赛事/关键基础设施靶向」→「恶意代码/量子/新兴技术技术演进」→「年度验证闭环」→「防御体系建设指引」→「知识库专题入口」，形成完整的 **战略研判-战术画像-技术演进-工程落地** 认知闭环。
 
 ---
 
 ## 来源
 
-- 「零日」公众号：《下一个十年，隐蔽且威胁无边的关键基础设施攻击》（约 2020 年初发布）
-- 360数字安全微信公众号：《网络安全之昨日今朝（今朝篇）》（2020 年 1 月发布）
-- [360数字安全-201909-202001_016](../sources/360数字安全-201909-202001_016.md)
+- CYFIRMA：《CYFIRMA's Cyber Threat Predictions for 2020》（2019-12-20 发布）
+- GDPR.report 转载：《Privacy & Cyber Threat Horizon for 2020 as seen through the eyes of intelligence experts》
+- 报告原文下载：https://www.cyfirma.com/news/cyfirmas-cyber-threat-predictions-for-2020/
+- [360数字安全-201909-202001_024](../sources/360数字安全-201909-202001_024.md)

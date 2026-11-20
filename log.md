@@ -1296,3 +1296,4 @@
 ## [2026-11-20] ingest | 360数字安全-201909-202001_084 -> 360-enterprise-security-wechat-archive-2019.md, 360-public-security-big-data-conference-2019.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_085 -> 301-zai-lushang-wechat-archive-201508-202308.md, iot-firmware-security-issue-taxonomy.md, ai-security-offense-defense-overview.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_086 -> 2020-cybersecurity-predictions.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_087 -> carnegie-2019-new-technologies-threats-governance.md

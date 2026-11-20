@@ -2,7 +2,7 @@
 title: People Data Labs (PDL) 与 OxyData 亿级数据聚合库 Elasticsearch 裸库泄露事件（2019-11）
 description: 2019 年 11 月，安全研究机构 Data Viper 发现一台未受保护的 Elasticsearch 服务器，暴露由 People
   Data Labs (PDL) 与 OxyData 两大数据聚合公司收集的 12 亿人 / 40 亿账户 / 4TB 个人信息，字段含姓名、邮箱、电话、LinkedIn/Facebook
-  档案，被定性为单一来源最大规模泄露事件之一。
+  档案，被定性为单一来源最大规模泄露事件之一。该服务器托管于 Google Cloud Services，IP 可追溯至公有云基础设施。
 category: ai-security
 tags:
 - Elasticsearch
@@ -14,13 +14,14 @@ tags:
 - 个人信息泄露
 - 裸库
 - 2019年
+- Google Cloud
 date: 2019-11-15
 updated: '2026-11-21'
 ---
 
 ## 事件概述
 
-2019 年 11 月，数据管理公司 **Data Viper** 的威胁情报研究人员在公网发现一台 **未启用任何认证、直接暴露在互联网上的 Elasticsearch 服务器**。该服务器存储了由 **People Data Labs (PDL)** 与 **OxyData** 两大数据聚合/数据增效公司采集、聚合后的海量个人信息数据集。
+2019 年 11 月，数据管理公司 **Data Viper** 的威胁情报研究人员在公网发现一台 **未启用任何认证、直接暴露在互联网上的 Elasticsearch 服务器**。该服务器托管于 **Google Cloud Services**，存储了由 **People Data Labs (PDL)** 与 **OxyData** 两大数据聚合/数据增效公司采集、聚合后的海量个人信息数据集。
 
 > **核心规模指标**
 > - **12 亿+ 自然人** 画像记录
@@ -53,7 +54,7 @@ updated: '2026-11-21'
 
 | 时间节点 | 事件 |
 |----------|------|
-| **2019-11 中旬** | Data Viper 研究员通过网络空间测绘（类似 [[360-quake-wechat-archive-202011-202304]] 能力）发现裸库 IP:9200 开放 |
+| **2019-11 中旬** | Data Viper 研究员通过网络空间测绘（类似 [[360-quake-wechat-archive-202011-202304]] 能力）发现裸库 IP:9200 开放，IP 追溯至 Google Cloud Services |
 | **2019-11-19** | Data Viper 确认数据归属 PDL 与 OxyData，尝试联系两厂商安全团队 |
 | **2019-11-20** | PDL 回复确认：系其旧版弹性集群，**因迁移过程中安全组配置遗漏**导致公网暴露，**非 PDL 核心生产库** |
 | **2019-11-21** | PDL 关闭实例，OxyData 同步下线关联节点；Data Viper 发布技术博客披露细节 |
@@ -65,7 +66,7 @@ updated: '2026-11-21'
 
 | 根因层面 | 具体表现 | 通用教训 |
 |----------|----------|----------|
-| **云资源误配置** | Elasticsearch 绑定 `0.0.0.0:9200`，未启用 X-Pack Security / Search Guard / 基础 HTTP Auth / TLS | [[quake-extended-threat-intelligence-application]] 指出：数据库裸库是攻击面管理 (ASM) 发现的 Top 1 资产风险 |
+| **云资源误配置** | Elasticsearch 绑定 `0.0.0.0:9200`，未启用 X-Pack Security / Search Guard / 基础 HTTP Auth / TLS，托管于公有云且安全组放行 | [[quake-extended-threat-intelligence-application]] 指出：数据库裸库是攻击面管理 (ASM) 发现的 Top 1 资产风险 |
 | **资产全生命周期断层** | 迁移/下线流程缺失「安全组收尾」检查点，遗留实例成为「影子 IT」 | 引入 [[cyberspace-surveying-mapping-theory-framework]] 所述「无状态扫描+指纹识别」持续资产发现 |
 | **数据分级保护缺位** | 高敏感 PII（手机、社交档案）与公开商业数据混存，未字段级加密、未最小化留存 | 落实 GB/T 35273-2020 / ISO 27001 A.8 资产分类与 A.10 加密控制 |
 | **供应链数据流向失控** | PDL/OxyData 作为数据经纪商，**下游客户数量庞大、数据二次分发链路长**，源头泄露放大影响面 | 建立数据血缘追踪、数据使用协议 (DUA) 审计、第三方风险管理 (TPRM) 闭环 |
@@ -85,6 +86,20 @@ updated: '2026-11-21'
 | **身份拼装/合成身份** | 全名+出生年+地址+电话+社交档案 | 信用卡欺诈、贷款欺诈、医疗身份盗用 | [[us-birth-certificate-data-leak-2019]] 出生证明泄露同构风险 |
 | **社工画像建模** | 完整职业轨迹+技能标签+社交图谱 | 定向社工、招聘诈骗、间谍招募 | [[2019-cybersecurity-victim-profile-analysis]] 受害者心理模型 |
 | **OSINT 情报补充** | 结合公开泄露库补全画像 | 威胁情报画像增强、红队侦察降本 | [[llm-asset-discovery-via-network-mapping]] LLM 资产发现 |
+
+## 历史同类 Elasticsearch 裸库事件回溯
+
+根据 [[360数字安全-201909-202001]] 归档记录，2019 年同期仍高发 Elasticsearch 误配置泄露：
+
+| 时间 | 事件 | 规模/特征 |
+|------|------|-----------|
+| **2019 早期** | 俄罗斯公民个人信息裸库 | 2000 万+ 记录，含姓名、地址、护照号 |
+| **2019-05** | Freedom Mobile (加拿大) Elasticsearch 泄露 | 数百万用户 CVV、支付卡数据、个人信息 |
+| **2018-12** | 美国某营销数据库裸库 | 8200 万美国人个人信息 |
+| **2019-12** | Wyze 智能摄像头用户数据库裸库 | [[daily-security-digest-20191228]] 记录，240 万用户数据暴露 |
+| **2019-12** | Bob Diachenko 发现超大规模裸库 | 27 亿邮箱/10 亿明文密码/80 万出生证明，[[elasticsearch-2-7b-email-leak-2019]] 另一同期事件 |
+
+> **技术背景**：Elasticsearch 基于 Lucene 全文检索库构建，广泛用于企业门户、媒体站点、政府平台、商业网站、数字图书馆及搜索引擎。其默认绑定 `0.0.0.0:9200` 且无认证特性，配合云厂商默认安全组放行，成为「开箱即漏」高危组件。
 
 ## 行业响应与修复建议
 
@@ -110,7 +125,7 @@ updated: '2026-11-21'
 | 时间 | 事件 | 关联性 |
 |------|------|--------|
 | **2019-03** | Facebook 5.4 亿记录暴露于未加密 S3 桶 | 同属「云存储误配置」模式，[[2019-enterprise-data-breaches-top5]] 列为年度五大典型泄露 |
-| **2019-12** | Bob Diachenko 发现 27 亿邮箱/10 亿明文密码/80 万出生证明 Elasticsearch 裸库 | [[elasticsearch-2-7b-email-leak-2019]] 另一同期超大规模裸库，**同根同源：资产发现盲区+默认不安全** |
+| **2019-12** | Bob Diachenko 发现 27 亿邮箱/10 亿明文密码/80 万出生证明 Elasticsearch 裸库 | 同根同源：资产发现盲区+默认不安全 |
 | **2019-12** | Wyze 240 万用户数据库裸库泄露 | [[daily-security-digest-20191228]] 记录，IoT 厂商同样因 Elasticsearch 误配置泄露 |
 | **2020 后** | 勒索软件团伙常以「裸库」勒索、兜售 | [[360-2019-ransomware-annual-review]] 指出勒索软件向「窃取+加密」双重勒索演进，裸库成重要情报来源 |
 
@@ -127,6 +142,8 @@ updated: '2026-11-21'
 - [[sha-zhu-pan-fraud-analysis]] — 杀猪盘诈骗全链路，展示泄露字段如何赋能精准社工
 - [[us-birth-certificate-data-leak-2019]] — AWS S3 出生证明泄露，同构高敏感 PII 裸库风险
 - [[cyberspace-surveying-mapping-theory-framework]] — 网络空间测绘理论框架，支撑资产持续发现方法论
+- [[daily-security-digest-20191120]] — 2019年11月安全看点，同期威胁情报背景
+- [[daily-security-digest-20191205]] — 记录 Geost 僵尸网络等同期移动端威胁
 
 ## 结语
 
@@ -135,3 +152,4 @@ PDL/OxyData 亿级聚合库裸库事件揭示了 **「合法数据经纪商 × �
 ## 来源
 
 - [360数字安全-201909-202001_101](../sources/360数字安全-201909-202001_101.md)
+- [360数字安全-201909-202001_107](../sources/360数字安全-201909-202001_107.md)

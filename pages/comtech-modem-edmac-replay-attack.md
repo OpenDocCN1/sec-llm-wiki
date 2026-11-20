@@ -5,8 +5,10 @@ description: Deep analysis of Comtech modem EDMAC/EDMAC2 remote control design f
   lacking physical address and time authentication, enabling replay attacks to disrupt
   satellite links via transparent transponder characteristics. Also covers BlockStream
   Bitcoin satellite unencrypted over-the-air data allowing forged transaction injection
-  (CVE-2019-9690).
-category: program-analysis
+  (CVE-2019-9690). Includes disclosure timeline where researcher Hao Jingli reported
+  to Comtech on March 17, 2019 with no response, and supply chain risk assessment
+  that more modem brands likely share the same physical address authentication gap.
+category: ai-security
 tags:
 - Comtech
 - EDMAC
@@ -19,8 +21,10 @@ tags:
 - Transparent Transponder
 - 360 Security Research
 - POC 2019
+- Vulnerability Disclosure
+- Supply Chain Risk
 date: 2019-11-01
-updated: '2026-11-18'
+updated: '2026-11-21'
 ---
 
 ## 概述
@@ -31,6 +35,23 @@ updated: '2026-11-18'
 2. **BlockStream 比特币卫星项目空口数据未加密**，攻击者可计算上行频率向卫星注入伪造比特币交易（CVE-2019-9690）。
 
 此类漏洞揭示了卫星通信设备厂商在远程管理接口设计中普遍忽视认证与完整性保护的系统性问题。
+
+**关键更新**：2019 年 3 月 17 日，研究员郝经利向 Comtech 官方报告上述漏洞，**至今未收到任何回复**。郝经利判断：**“此漏洞不仅仅存在于 Comtech 调制解调器中，猜测更多品牌的调制解调器的远程控制功能都没有做物理地址认证等安全措施”** —— 这指向整个卫星调制解调器供应链的系统性风险。
+
+## 披露时间线
+
+| 日期 | 事件 | 详情 |
+|------|------|------|
+| **2019-03-17** | 漏洞报告提交 | 郝经利通过官方渠道向 Comtech 报告 EDMAC/EDMAC2 远程控制缺失物理地址认证、时间认证，可导致重放攻击切断卫星链路 |
+| **2019-03 中下旬** | BlockStream 漏洞验证 | 在北京 360 大厦成功接收并解码 Telstar 18V 下行比特币交易数据，**亚洲首个公开接收案例**；确认空口未加密、可伪造交易注入（后获 CVE-2019-9690） |
+| **2019-11-27** | 公开披露 | 在 CIS2019 网络安全创新大会演讲《来自星星的危险》中系统披露上述漏洞及卫星通信三大核心威胁面 |
+| **至今** | 厂商响应 | Comtech **未就 EDMAC 漏洞作出任何回复或发布补丁**；BlockStream 漏洞已获 CVE 编号但修复进度不详 |
+
+> **供应链风险判断（原话）**：  
+> “我们认为，此漏洞不仅仅存在于 Comtech 调制解调器中，猜测更多品牌的调制解调器的远程控制功能都没有做物理地址认证等安全措施。”  
+> —— 郝经利，360 IoT 安全研究院研究员，CIS2019 大会现场
+
+**潜在受影响厂商（同类架构）**：Newtec、iDirect、Gilat、UHP、Advantech Wireless 等采用 “明文控制帧 + 透明转发器” 架构的主流卫星调制解调器厂商。
 
 ## 卫星通信网络基础
 
@@ -52,7 +73,7 @@ updated: '2026-11-18'
 ### 三大核心威胁
 1. **数据窃听（被动）**：利用未加密链路或弱加密，通过接收卡/调制解调器/SDR 解调获取 IP 流
 2. **数据伪造（主动）**：计算上行频率，利用抛物面天线+BUC+LNB 向透明转发器注入伪造信号
-3. **转发器资源窃取**：全球 36% 转发器闲置，攻击者可私自组网（扩频技术隐蔽性强）
+3. **转发器资源窃取**：全球 36% 转发器闲置（2019 年卫星应用大会数据：出租率仅 64%），攻击者可私自组网（扩频技术隐蔽性强）
 
 ### 攻击实现路径
 | 方案 | 设备 | 优势 | 局限 |
@@ -142,7 +163,7 @@ sequenceDiagram
 
 ## 总结
 
-Comtech EDMAC/EDMAC2 重放漏洞与 BlockStream 卫星空口明文漏洞，共同暴露了 **卫星通信“物理层开放、链路层无认证、应用层信任物理隔离”的根本性架构缺陷**。随着低轨星座（Starlink、OneWeb、Kuiper）大规模部署，**射频侧安全将成为下一代空间网络的核心攻防高地**。建议：
+Comtech EDMAC/EDMAC2 重放漏洞与 BlockStream 卫星空口明文漏洞，共同暴露了 **卫星通信“物理层开放、链路层无认证、应用层信任物理隔离”的根本性架构缺陷**。结合 **2019 年 3 月 17 日向 Comtech 报告至今无响应** 以及 **“更多品牌同存物理地址认证缺失”的供应链风险判断**，表明整个行业在远程管理接口安全上存在系统性欠账。随着低轨星座（Starlink、OneWeb、Kuiper）大规模部署，**射频侧安全将成为下一代空间网络的核心攻防高地**。建议：
 
 - **纳入威胁建模**：将卫星链路视为“敌对网络”，而非“可信物理专线”
 - **推动标准制定**：在 DVB-S2X、CCSDS 等标准中强制要求控制平面认证加密
@@ -153,3 +174,4 @@ Comtech EDMAC/EDMAC2 重放漏洞与 BlockStream 卫星空口明文漏洞，共�
 ## 来源
 
 - [360-IoT安全-201908-202107_09](../sources/360-IoT安全-201908-202107_09.md)
+- [360数字安全-201909-202001_105](../sources/360数字安全-201909-202001_105.md)

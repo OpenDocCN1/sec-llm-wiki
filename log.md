@@ -1212,3 +1212,4 @@
 ## [2026-11-20] ingest | 360数字安全-201909-202001_000 -> 360-digital-security-wechat-archive-201909-202001.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_001 -> daily-security-digest-20200108.md, revil-sodinokibi-pulse-secure-vpn-campaign-2020.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_002 -> ransomware-history-30-year-evolution.md, 360-security-awareness-ransomware.md
+## [2026-11-20] ingest | 360数字安全-201909-202001_003 -> 301-zai-lushang-wechat-archive-201508-202308.md, social-engineering-attack-techniques.md

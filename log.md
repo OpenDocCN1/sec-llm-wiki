@@ -1283,3 +1283,4 @@
 ## [2026-11-20] ingest | 360数字安全-201909-202001_071 -> us-birth-certificate-data-leak-2019.md, bayrob-group-cybercrime-sentencing-2019.md, doh-impact-enterprise-dns-security.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_072 -> 360-liewang-platform-cybercrime-investigation.md, bai-cheng-qian-xiao-fang-zha-pian-campaign.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_073 -> api-business-logic-phone-enumeration.md, social-engineering-attack-techniques.md, callerspy-android-spyware-analysis.md
+## [2026-11-20] ingest | 360数字安全-201909-202001_074 -> gamaredon-apt-ukraine-targeting.md

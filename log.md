@@ -1292,3 +1292,4 @@
 ## [2026-11-20] ingest | 360数字安全-201909-202001_080 -> 360-vulcan-team-vulnerability-research.md, cve-2019-5544-vmware-openslp-rce.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_081 -> 360-zhouhe-huoan-platforms.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_082 -> zerocleare-wiper-malware-apt34.md, supply-chain-attack-fundamentals.md, great-cannon-lihkg-ddos-attack.md
+## [2026-11-20] ingest | 360数字安全-201909-202001_083 -> 360-polaris-team-taeert-forum-2019.md, 360-tianyu-mobile-security-brand.md, iot-security-certification-landscape-china.md

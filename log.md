@@ -1308,3 +1308,4 @@
 ## [2026-11-21] ingest | 360数字安全-201909-202001_096 -> ai-security-offense-defense-overview.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_097 -> blockchain-cryptocurrency-scams-prevention.md, 360-2019-ransomware-annual-review.md, magento-marketplace-data-breach-2019.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_098 -> 360-alpha-lab-pixel-tiyunzong-exploit-chain.md, satellite-communication-security-threats-analysis.md, 360-local-security-brain.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_099 -> 360-k12-cybersecurity-talent-cultivation.md, 360-network-security-university-talent-cultivation.md

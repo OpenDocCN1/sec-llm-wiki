@@ -1227,3 +1227,4 @@
 ## [2026-11-20] ingest | 360数字安全-201909-202001_015 -> microsoft-dcu-apt-domain-seizure.md, thallium-apt37-group-profile.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_016 -> 2020-cybersecurity-predictions.md, critical-infrastructure-cyber-attack-trends.md, satellite-communication-security-threats-analysis.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_017 -> daily-security-digest-20191228.md
+## [2026-11-20] ingest | 360数字安全-201909-202001_018 -> buran-ransomware-technical-analysis.md, 360-2019-ransomware-annual-review.md, 360-cert-wechat-archive-201408-202303.md

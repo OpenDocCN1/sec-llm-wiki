@@ -2,7 +2,7 @@
 title: 360安全应急响应中心微信公众号文章归档索引（2014年8月-2023年3月）
 description: 360安全应急响应中心（360-CERT）微信公众号2014年8月至2023年3月期间发布文章的归档索引页面，汇总安全通告、漏洞分析、威胁情报、应急响应实践等核心内容，建立可交叉引用的结构化知识入口。新增
   ISC 2022 亿级流量元宇宙大会安全运营保障实战案例条目、2018年8月 ZipperDown 漏洞预警文章条目（含 ZipArchive 库软链接路径穿越技术细节、Nirvan
-  Team 补丁提交记录及 PoC 链接）。
+  Team 补丁提交记录及 PoC 链接）、2019年下半年 Buran 勒索病毒技术分析文章条目（含 RDP 爆破手动投毒、RSA+RC4 混合加密、注册表持久化、卷影删除、日志清理等完整攻击链分析）。
 category: ai-security
 tags:
 - 360-CERT
@@ -20,8 +20,17 @@ tags:
 - ZipArchive
 - 路径穿越
 - Nirvan-Team
+- Buran
+- 勒索病毒
+- RDP爆破
+- RSA加密
+- RC4加密
+- 注册表持久化
+- 卷影副本删除
+- 日志清理
+- 360安全大脑
 date: '2014-08-01'
-updated: '2026-11-19'
+updated: '2026-11-20'
 ---
 
 ## 概述
@@ -65,6 +74,8 @@ updated: '2026-11-19'
 | [[xen-xsa-148-cloud-vulnerability-analysis]] | Xen XSA-148 虚拟化逃逸漏洞应急响应全时间线：Linode 提前重启、阿里云技术分析、国内云厂商感知滞后复盘（360-CERT 同期发布预警） | 2015 |
 | [[isc2022-360soc-security-operations]] | ISC 2022 大会期间 360 SOC 依托数字安全大脑、XDR 跨域关联、云原生安全体系（虎安、NDR、EDR、CWPP、SOAR）对亿级流量元宇宙大会的全流程安全运营保障实战 | 2022-07 |
 | [[isc2022-hackingclub-whitehat-summit]] | ISC 2022 双视角知识页：HackingClub 白帽峰会议题全景与 360 SOC 大会整体安全运营保障实战，形成「白帽峰会议题」与「大会安全底座」双索引 | 2022-07 |
+| [[360-2019-ransomware-annual-review]] | 基于360安全大脑发布的《2019年勒索病毒疫情分析报告》，全景复盘2019年度勒索病毒攻击趋势、家族分布、地域行业画像、典型事件及解密对抗成果 | 2019 全年 |
+| [[buran-ransomware-technical-analysis]] | 详细记录 Buran 勒索病毒的技术分析：通过 RDP 爆破手动投毒、多参数启动行为（-start/-agent）、RSA+RC4 混合加密机制、注册表持久化、卷影删除、日志清理等完整攻击链 | 2019 下半年 |
 
 > **注**：上表仅列出已结构化入库的关联页面。本归档索引的完整文章清单需进一步按年/月/专题展开，建议后续按「年度→月度→专题」三级目录逐步补全。
 
@@ -78,7 +89,7 @@ updated: '2026-11-19'
 - [ ] **2016年**：勒索病毒爆发前夜、NSA 武器库泄露（Shadow Brokers）、CVE-2016-3213 BadTunnel、Java 反序列化漏洞潮
 - [ ] **2017年**：WannaCry/NotPetya/BadRabbit 全球勒索爆发期，永恒之蓝利用链深度复盘，APT 组织溯源报告密集发布
 - [ ] **2018年**：GDPR 生效合规解读、Spectre/Meltdown 侧信道漏洞、供应链攻击（Event-Stream、Drupalgeddon2）、IoT 僵尸网络演进、**ZipperDown 漏洞预警（5月盘古团队披露）、ZipArchive 库软链接路径穿越漏洞跟进分析（8月 Nirvan Team 披露 PoC 与补丁记录）**
-- [ ] **2019年**：BlueKeep (CVE-2019-0708) RDP 蠕虫预警、ThinkPHP/Struts2/Shiro 反序列化高频爆发、APT-C-35/APT-C-06 等组织画像
+- [ ] **2019年**：BlueKeep (CVE-2019-0708) RDP 蠕虫预警、ThinkPHP/Struts2/Shiro 反序列化高频爆发、APT-C-35/APT-C-06 等组织画像、**Buran 勒索病毒通过 RDP 爆破手动投毒、RSA+RC4 混合加密技术分析、360安全大脑查杀能力跟进**、[[360-2019-ransomware-annual-review]] 发布
 - [ ] **2020年**：COVID-19 期间网络攻击激增、[[360-cert-2020-annual-vulnerability-report]] 发布、Exchange/VPN/零信任专题、红队基建对抗
 - [ ] **2021年**：Log4j2 (CVE-2021-44228) 全网应急、ProxyLogon/ProxyShell Exchange 漏洞链、[[deep-protocol-analysis-automated-vulnerability-discovery]] 方法论落地、[[http3-quic-protocol-security-analysis]] 协议安全
 - [ ] **2022年**：Spring4Shell、Follina (CVE-2022-30190)、Confluence/Atlassian 系列漏洞、[[quake-cobaltstrike-clone-site-phishing-detection]] 主动测绘实战、数据安全法落地、**ISC 2022 亿级流量元宇宙大会安全运营保障实战 ([[isc2022-360soc-security-operations]]、[[isc2022-hackingclub-whitehat-summit]])**
@@ -107,6 +118,16 @@ updated: '2026-11-19'
   - **参考链接**：ZipperDown 官网、ZipArchive 库、补丁 PR #454、开发者拒绝理由、PoC 仓库。  
   - **关联标签**：`ZipperDown` `ZipArchive` `路径穿越` `软链接` `Nirvan-Team` `iOS安全` `0day`  
   - **交叉引用**：[[360-infosec-department-recruitment-2023]]（Nirvan Team 团队背景）、[[360-cert-2020-annual-vulnerability-report]]（年度漏洞态势视角）
+
+### 2019年下半年
+- **捕捉“暴力投毒者” ,360安全大脑强力查杀 Buran 勒索病毒！**  
+  - **发布时间**：2019-10 下旬（约）  
+  - **核心内容**：360安全大脑监测到 Buran 勒索病毒自 2019 年 8 月起通过邮件传播进入国内，近期转为通过 RDP 爆破获取远程桌面密码后手动投毒，感染量快速上升。文章详细解析病毒三种启动参数下的行为：无参数时自我复制设置自启并迁移；`-start` 参数生成 RSA 密钥对与 MachineID、RC4 加密写入注册表、删除卷影副本、禁用自动修复、清理 RDP 连接记录与系统日志、遍历磁盘并为每个盘符创建 `-agent<IndexInReg>` 子进程；`-agent` 参数对文件实施加密，按文件大小采用两种加密策略，并主动避开系统、程序、用户及浏览器相关目录以确保受害者能支付赎金。黑客提供免费解密一个文件以证明解密真实性。360安全大脑已第一时间支持拦截查杀，并给出四条防护建议：安装360安全卫士、设置高强度密码并定期更换、共享文件夹设置访问控制与备份、及时修补系统漏洞。  
+  - **技术细节**：RSA+RC4 混合加密、注册表持久化（`HKCU\Software\Buran`）、`vssadmin delete shadows` 删除卷影、`bcdedit` 禁用恢复、`wevtutil cl` 清理日志、多进程并行加密架构。  
+  - **威胁情报关联**：该文发布前不久，360安全大脑发布《2019年勒索病毒疫情分析报告》（[[360-2019-ransomware-annual-review]]），指出勒索病毒仍为首要威胁；Buran 作为新兴家族在报告发布后不到一个月迅速逞凶，印证威胁态势严峻。  
+  - **参考链接**：原文微信文章（链接见来源）  
+  - **关联标签**：`Buran` `勒索病毒` `RDP爆破` `RSA加密` `RC4加密` `注册表持久化` `卷影副本删除` `日志清理` `360安全大脑` `威胁情报`  
+  - **交叉引用**：[[360-2019-ransomware-annual-review]]（2019年度勒索病毒全景报告）、[[buran-ransomware-technical-analysis]]（Buran技术分析深度页面）
 
 ---
 
@@ -141,10 +162,10 @@ updated: '2026-11-19'
 
 ---
 
-> **最后更新**：2025-01（知识库结构化整理版本，新增 ISC 2022 安全运营实战条目、2018年8月 ZipperDown 后续漏洞预警条目）  
+> **最后更新**：2025-01（知识库结构化整理版本，新增 ISC 2022 安全运营实战条目、2018年8月 ZipperDown 后续漏洞预警条目、2019年下半年 Buran 勒索病毒技术分析条目）  
 > **维护者**：数字知识库策展人  
 > **数据源**：360安全应急响应中心微信公众号历史消息（2014-08 至 2023-03）
 
 ## 来源
 
-- [360安全应急响应中心-201408-202303_172](../sources/360安全应急响应中心-201408-202303_172.md)
+- [360数字安全-201909-202001_018](../sources/360数字安全-201909-202001_018.md)

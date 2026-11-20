@@ -1335,3 +1335,4 @@
 ## [2026-11-21] ingest | 360数字安全-201909-202001_123 -> world-5g-conference-2019-security-expert-consensus.md, supply-chain-attack-fundamentals.md, threat-attribution-tracing-techniques.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_124 -> 360-automotive-security-strategy.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_125 -> world-5g-conference-2019-security-expert-consensus.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_126 -> 5g-mobile-communication-security-challenges.md, 360-automotive-security-strategy.md

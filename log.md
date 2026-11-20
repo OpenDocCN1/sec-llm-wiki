@@ -1236,3 +1236,4 @@
 ## [2026-11-20] ingest | 360数字安全-201909-202001_024 -> 2020-cybersecurity-predictions.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_025 -> 301-zai-lushang-wechat-archive-201508-202308.md, 2019-cybersecurity-victim-profile-analysis.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_026 -> 2019-enterprise-data-breaches-top5.md
+## [2026-11-20] ingest | 360数字安全-201909-202001_027 -> 360企业安全-wechat-archive-2019.md, 360-liewang-platform-cybercrime-investigation.md, 360-city-security-group-three-brains.md

@@ -1325,3 +1325,4 @@
 ## [2026-11-21] ingest | 360数字安全-201909-202001_113 -> cyberbunker-takedown-2019.md, satan-ransomware-variant-analysis-2019.md, bluekeep-wild-exploitation-2019.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_114 -> 360-mobile-security-statistical-overview.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_115 -> world-5g-conference-2019-security-expert-consensus.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_116 -> 2019-cybersecurity-victim-profile-analysis.md

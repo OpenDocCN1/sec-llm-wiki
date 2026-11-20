@@ -1262,3 +1262,4 @@
 ## [2026-11-20] ingest | 360数字安全-201909-202001_050 -> 360-iot-security-brain-solution.md, 360-iot-security-wechat-archive-201908-202107.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_051 -> oilrig-apt-poison-frog-backdoor.md, 360-2019-ransomware-annual-review.md, nexusguard-q3-2019-ddos-report-analysis.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_052 -> 360企业安全-wechat-archive-2019.md, 360-local-security-brain.md, 360-big-security-gov-enterprise-strategy-2019.md
+## [2026-11-20] ingest | 360数字安全-201909-202001_053 -> 360-企业安全-wechat-archive-2019.md, 360-real-combat-exercise-case-study.md, 360-financial-security-solution.md

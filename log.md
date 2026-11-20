@@ -1242,3 +1242,4 @@
 ## [2026-11-20] ingest | 360数字安全-201909-202001_030 -> 360-local-security-brain.md, 360-real-combat-exercise-case-study.md, 360-tianxiang-asset-threat-management.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_031 -> 360企业安全-wechat-archive-2019.md, 360-big-security-gov-enterprise-strategy-2019.md
 ## [2026-11-20] ingest | 360数字安全-201909-202001_032 -> 360-city-security-group-three-brains.md
+## [2026-11-20] ingest | 360数字安全-201909-202001_033 -> 360企业安全-wechat-archive-2019.md

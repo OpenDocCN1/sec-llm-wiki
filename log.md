@@ -1354,3 +1354,4 @@
 ## [2026-11-21] ingest | 360数字安全-201909-202001_142 -> 360-liewang-platform-cybercrime-investigation.md, futures-trading-fraud-case-study-2019.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_143 -> world-5g-conference-2019-security-expert-consensus.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_144 -> 360-local-security-brain.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_145 -> 2019-apt-annual-review.md, critical-infrastructure-cyber-attack-trends.md, north-korea-apt-operations-south-korea.md

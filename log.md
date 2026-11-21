@@ -1396,3 +1396,4 @@
 ## [2026-11-21] ingest | 360数字安全-201909-202001_184 -> xctf-2019-finals-chongqing.md, 360-network-security-university-talent-cultivation.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_185 -> badusb-hid-attack-arduino-leonardo.md, 360-security-guard-badusb-protection.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_186 -> xctf-2019-finals-chongqing.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_187 -> 360-automotive-security-strategy.md, 360企业安全-wechat-archive-2019.md

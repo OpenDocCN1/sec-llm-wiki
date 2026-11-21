@@ -1457,3 +1457,4 @@
 ## [2026-11-22] ingest | 360数字安全-201909-202001_245 -> 360-big-security-gov-enterprise-strategy-2019.md, critical-infrastructure-cyber-attack-trends.md
 ## [2026-11-22] ingest | 360数字安全-201909-202001_246 -> 2019-cybersecurity-talent-development-report-comparison.md
 ## [2026-11-22] ingest | 360数字安全-201909-202001_247 -> 360-main-wechat-archive-2019.md, 360-big-security-gov-enterprise-strategy-2019.md
+## [2026-11-22] ingest | 360数字安全-201909-202001_248 -> 360-attack-defense-strategy-cyber-range.md, 360-real-combat-exercise-case-study.md

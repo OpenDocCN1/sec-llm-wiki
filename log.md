@@ -1488,3 +1488,4 @@
 ## [2026-11-22] ingest | 360数字安全-202001-202009_010 -> isc-2020-ai-security-privacy.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_011 -> 360-enterprise-security-wechat-archive-2020.md, 360-secure-browser-xinchuang-edition.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_012 -> thinmon-backdoor-framework-technical-analysis.md, darkhotel-apt-c-06-group-profile.md
+## [2026-11-22] ingest | 360数字安全-202001-202009_013 -> 360-secure-browser-xinchuang-edition.md, isc-2020-conference-overview.md, 360-enterprise-security-wechat-archive-2020.md

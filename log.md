@@ -1379,3 +1379,4 @@
 ## [2026-11-21] ingest | 360数字安全-201909-202001_167 -> 360bugcloud-vulnerability-response-platform.md, vulnerability-platform-strategic-shift.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_168 -> 360-automotive-security-strategy.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_169 -> 360-industrial-internet-security-brain.md, 360-city-security-group-three-brains.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_170 -> nu1l-ctf-team-profile.md, xctf-2019-finals-chongqing.md, 360-network-security-university-talent-cultivation.md

@@ -67,7 +67,7 @@ ARM TrustZone 是所有 Cortex-A 类处理器的基本功能，通过 ARM 架构
 
 ### 定向模糊测试框架
 
-针对 QSEE 与 Trustlet 交互面设计专用 Fuzzer：
+针对 QSEE 与 Trustlet 交互面设计专用 Fuzzer，CheckPoint 研究人员**特制了一个 fuzzing 工具**，在三星、LG 和摩托罗拉的实体设备上进行了测试：
 
 ```c
 // 伪代码：Trustlet Fuzzing 主循环
@@ -92,15 +92,15 @@ while (true) {
 
 ## 发现的漏洞清单
 
-| 漏洞标识 | 影响组件 | 厂商 | CVE 编号 | 状态 |
-|----------|----------|------|----------|------|
-| **dxhdcp2** | LVE-SMP-190005 | 三星 | — | 已修复 |
-| **sec_store** | SVE-2019-13952 | 三星 | — | 已修复 |
-| **authnr** | SVE-2019-13949 | 三星 | — | 已修复 |
-| **esecomm** | SVE-2019-13950 | 三星 | — | 已修复 |
-| **kmota** | CVE-2019-10574 | 三星 | CVE-2019-10574 | 已修复 |
-| **tzpr25** | — | 三星 | — | 已确认 |
-| **prov** | — | 摩托罗拉 | — | 修复中 |
+| 漏洞标识 | 影响组件 | 厂商 | 厂商漏洞编号 | CVE 编号 | 状态 |
+|----------|----------|------|--------------|----------|------|
+| **dxhdcp2** | HDCP 密钥管理 | 三星 | LVE-SMP-190005 | — | 已修复 |
+| **sec_store** | 安全存储 | 三星 | SVE-2019-13952 | — | 已修复 |
+| **authnr** | 认证服务 | 三星 | SVE-2019-13949 | — | 已修复 |
+| **esecomm** | eSE 通信 | 三星 | SVE-2019-13950 | — | 已修复 |
+| **kmota** | 密钥管理/OTA | 三星 | — | CVE-2019-10574 | 已修复 |
+| **tzpr25** | TrustZone 保护寄存器 | 三星 | — | — | 已确认 |
+| **prov** | Provisioning 流程 | 摩托罗拉 | — | — | 修复中 |
 
 > **漏洞类型推测**：命名模式暗示涉及 **HDCP 密钥管理** (`dxhdcp2`)、**安全存储** (`sec_store`)、**认证服务** (`authnr`)、**eSE 通信** (`esecomm`)、**密钥管理/OTA** (`kmota`)、**TrustZone 保护寄存器** (`tzpr25`)、**Provisioning 流程** (`prov`)。均为 **内存破坏** 或 **逻辑越权**，可导致 Secure World 代码执行或信任链绕过。
 
@@ -117,6 +117,8 @@ CheckPoint 展示了漏洞利用后可实现的核心能力，与快报提及的
 | **提取全盘加密密钥/生物特征** | 直接调用 `sec_store` 导出密钥派生函数 | 离线破解 FDE、伪造指纹解锁、支付欺诈 |
 
 ### 跨设备 Trustlet 移植技术细节
+
+研究人员实现了从另一个设备加载 Trustlets 的技术，只需将 Trustlets 的 `.mdt` 文件中的**哈希表、签名和证书链**替换为来自目标设备制造商 Trustlets 的对应数据：
 
 ```text
 原始 Trustlet (.mdt) 结构：
@@ -135,6 +137,19 @@ CheckPoint 展示了漏洞利用后可实现的核心能力，与快报提及的
 3. 重新计算 Hash Table（若段未修改则保持不变）
 4. 通过漏洞绕过签名验证加载修植后的 Trustlet
 ```
+
+这一技术突破了厂商级的信任边界，使得在某一品牌设备上发现的 Trustlet 漏洞可**直接移植复用**至其他品牌设备，极大扩大了攻击面。
+
+## APT 不可检测利用场景
+
+由于 QSEE 运行在硬件隔离的 Secure World (EL3/Secure EL1)、**高于操作系统内核和 Hypervisor**，传统的安全监控手段（EDR、AV、系统审计日志）**完全不可见** Secure World 内部活动。攻击者利用 QSEE 漏洞可实现：
+
+1. **持久化驻留**：恶意 Trustlet 植入 QSEE 后，即使重刷系统分区、格式化用户数据、甚至更换操作系统，只要 TrustZone 固件未更新，植入体依然存活
+2. **密钥窃取零痕迹**：直接调用硬件加密引擎导出密钥，不留内存残留、不触发系统调用审计
+3. **绕过安全启动验证**：篡改 `kmota`/`sec_store` 验证逻辑，实现 Bootloader 解锁、降级攻击、刷入恶意固件，且不触发防回滚计数器
+4. **跨设备持久化框架**：结合 Trustlet 跨厂商移植技术，构建**平台无关的 APT 持久化武器库**
+
+> **检测盲区**：目前主流移动端安全方案（Google Play Protect、厂商自带安全中心、第三方 EDR）均缺乏对 Secure World 运行时完整性的验证能力。仅可通过**固件版本对比**、**Trustlet 签名白名单校验**、**硬件调试接口 (JTAG/SWD) 物理检测**发现异常。
 
 ## 影响范围评估
 
@@ -214,15 +229,23 @@ CheckPoint 对高通 QSEE 的研究揭示了 **移动 SoC 可信执行环境** �
 2. **专有 TEE 实现需开源审计**：GlobalPlatform TEE 规范未强制实现细节，厂商自研组件成为盲区
 3. **模糊测试必须覆盖 SMC/Trustlet 接口**：传统 OS Fuzzing 遗漏 Secure World 攻击面
 4. **补丁分发链路是最后一道防线**：亿级设备的修复覆盖率直接决定实际危害规模
+5. **跨厂商 Trustlet 移植技术改变威胁模型**：单一设备漏洞可演变为全生态武器化利用
 
 未来防御方向应聚焦于：**TEE 微内核形式化验证、Trustlet 能力最小化、硬件辅助 CFI/MTE、跨厂商统一漏洞响应 SLA、以及面向 Secure World 的持续化模糊测试基础设施建设**。
 
 ---
 
-> **参考来源**：CheckPoint Research Blog "Qualcomm QSEE Vulnerabilities" (2019-11-14)、ARM TrustZone Architecture Specification、GlobalPlatform TEE System Architecture v1.2、厂商安全公告 (三星 SVE-2019-13949/50/52、高通 CVE-2019-10574、LG、Motorola)、360数字安全 20191121 每日安全看点。
+> **参考来源**：
+> - CheckPoint Research Blog: "The Road to Qualcomm TrustZone Apps Fuzzing" (2019-11-14)
+> - The Hacker News: "Qualcomm QSEE Vulnerabilities Allow Undetectable APT Attacks" (2019-11-14)
+> - ARM TrustZone Architecture Specification
+> - GlobalPlatform TEE System Architecture v1.2
+> - 厂商安全公告：三星 SVE-2019-13949/50/52、高通 CVE-2019-10574、LG、Motorola
+> - 360数字安全 20191121 每日安全看点
 
 ## 来源
 
 - [360数字安全-201909-202001_111](../sources/360数字安全-201909-202001_111.md)
 - [360数字安全-201909-202001_120](../sources/360数字安全-201909-202001_120.md)
 - [360数字安全-201909-202001_131](../sources/360数字安全-201909-202001_131.md)
+- [360数字安全-201909-202001_137](../sources/360数字安全-201909-202001_137.md)

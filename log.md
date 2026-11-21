@@ -1401,3 +1401,4 @@
 ## [2026-11-21] ingest | 360数字安全-201909-202001_189 -> 360-enterprise-security-wechat-archive-2019.md, 360-big-security-gov-enterprise-strategy-2019.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_190 -> 360-main-wechat-archive-2018.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_191 -> 360-cloud-security-brain-pengcheng-summit-2019.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_192 -> 2019-digital-military-industry-summit-360-security-brain.md

@@ -56,6 +56,7 @@ updated: '2026-11-21'
 |------|-----------|----------|----------|
 | 11 月上旬 | 360 SRC 双十一促销：中高危漏洞积分折扣兑换硬件/图书、高危赠周鸿祎签名书 | 漏洞奖励计划、双11、积分商城 | [[360-src-double11-2017-promotion]]（机制延续） |
 | 11 月中旬 | 每日安全看点开始高频推送：Fuzzing、CodeQL、CCS2019、对抗AI、Gmail XSS 等 | 威胁情报、漏洞聚合、技术资讯 | [[daily-security-digest-20191120]] 至 [[daily-security-digest-20191129]] |
+| 11 月 14 日 | 360亮相2019中国移动全球合作伙伴大会：城市安全大脑、家庭安全大脑全场景展示 | 5G安全、智慧城市、IoT安全、城市安全大脑、家庭安全大脑 | [[360-city-security-group-three-brains]] |
 | 11 月下旬 | 360 IoT 安全人才培养计划第二讲：固件提取与软件漏洞挖掘 | IoT安全、人才培养、固件分析、逆向工程 | [[360-iot-security-talent-training-program]] |
 
 ### 2019年 12 月
@@ -102,6 +103,7 @@ updated: '2026-11-21'
 - **IoT 安全守护计划**：DEFCON 25/26/27 三届征战、设备测试清单（路由/摄像头/门锁/手表/行车记录仪）、生态守护计划 2.0 → [[360-iot-security-protection-plan]]、[[360-src-iot-security-protection-plan]]、[[360-iot-security-grand-competition-2017]]
 - **无线射频攻击研究**：UnicornTeam ID暴力穷举原型、键盘击键射频传输装置、天巡无线入侵防御系统（WIDS） → [[360-iot-security-wechat-archive-201908-202107]]、[[360-tianxun-wireless-intrusion-defense]]
 - **固件安全自动化**：FirmwareTotal 平台、GPON/DrayTek 在野 0day 追踪 → [[360-iot-security-wechat-archive-201908-202107]]
+- **360家庭安全大脑与智能硬件**：儿童安全、家庭安全、行车安全等线下场景落地，端云协同、AI大数据赋能 → [[360-city-security-group-three-brains]]（关联城市安全大脑）、[[360-tianyu-mobile-security-brand]]（移动安全品牌底座）
 
 ### 红蓝对抗与实战攻防
 - **实网攻防演习**：三轮攻击战术演进、蜜罐诱捕、本地安全大脑日志关联发现 0day 账号异常 → [[360-real-combat-exercise-case-study]]
@@ -112,6 +114,7 @@ updated: '2026-11-21'
 - **ISC 互联网安全大会**：2017/2018/2020/2021/2022 逐届演进、360 SOC 实战保障、元宇宙会议（N世界） → [[isc-2017-360src-booth-activities]]、[[isc-2018-conference-overview]]、[[isc-2020-conference-overview]]、[[isc2021-360soc-security-operations]]、[[isc2022-360soc-security-operations]]
 - **SSC 安全峰会与 DEFCON CHINA**：360 SRC 支持志愿者招募、白帽子门票福利、VR/元宇宙极客派对 → [[360-src-ssc-summit-2019]]、[[defcon-china-1.0-2019-360src-volunteer]]、[[defcon-29-china-party-2021-vr]]、[[defcon-30-china-party-2022-metaverse]]
 - **高校合作与训练营**：Xman 夏令营参访（杨卿/杨常城分享）、IoT 人才培养计划（11所高校60+学员）、贝尔计划（OPPO 2亿启动资金） → [[360-src-xman-summer-camp-visit-2018]]、[[360-iot-security-talent-training-program]]、[[oppo-ogeek-2019-network-security-challenge]]
+- **中国移动全球合作伙伴大会**：360携城市安全大脑、家庭安全大脑打造智慧城市全场景展区，展示5G时代安全落地能力 → [[360-city-security-group-three-brains]]
 
 ### 社群文化与品牌叙事
 - **Hacking Club 与白帽文化**：「白帽很忙」改编歌曲、复古抽奖、X·Safe 翻倍券、首支嘻哈主题曲《Hacking Style》、年度音乐节 → [[isc2021-hackingclub-whitehat-summit]]、[[360-src-hacking-style-hiphop-release]]
@@ -150,6 +153,7 @@ updated: '2026-11-21'
 
 | 版本 | 日期 | 更新说明 |
 |------|------|----------|
+| 1.2 | 2025-01-15 | 新增 2019年11月14日 360亮相中国移动全球合作伙伴大会展区报道文章条目，关联城市安全大脑落地案例页面。 |
 | 1.1 | 2024-12-19 | 新增 2019年10月「360DNS卫士终身免费领取推广活动」条目，完善月度索引与专题聚类（新增产品推广类）。 |
 | 1.0 | 2024-12-19 | 初始版本：基于现有知识库页面，重构 2019-09 至 2020-01 归档索引，建立月度/专题双维度导航与交叉引用体系。 |
 
@@ -159,4 +163,4 @@ updated: '2026-11-21'
 
 ## 来源
 
-- [360数字安全-201909-202001_092](../sources/360数字安全-201909-202001_092.md)
+- [360数字安全-201909-202001_141](../sources/360数字安全-201909-202001_141.md)

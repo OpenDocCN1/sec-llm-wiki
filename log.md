@@ -1361,3 +1361,4 @@
 ## [2026-11-21] ingest | 360数字安全-201909-202001_149 -> 360-src-double11-lucky-draw-promotion.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_150 -> comtech-modem-edmac-replay-attack.md, blockstream-bitcoin-satellite-vulnerability-cve-2019-9690.md, 360-nirvan-team-synology-nas-vulnerabilities-poc2019.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_151 -> 360-liewang-platform-cybercrime-investigation.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_152 -> 360企业安全-wechat-archive-2019.md

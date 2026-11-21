@@ -1383,3 +1383,4 @@
 ## [2026-11-21] ingest | 360数字安全-201909-202001_171 -> 360bugcloud-vulnerability-response-platform.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_172 -> 360企业安全-wechat-archive-2023.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_173 -> 2019-apt-annual-review.md, north-korea-apt-operations-south-korea.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_174 -> 360-city-security-group-three-brains.md, 360企业安全-wechat-archive-2019.md

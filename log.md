@@ -1389,3 +1389,4 @@
 ## [2026-11-21] ingest | 360数字安全-201909-202001_177 -> 360-city-security-group-three-brains.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_178 -> 360watchad-ad-security-monitor.md, supply-chain-attack-fundamentals.md, meshfire-phishing-email-detection-governance.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_179 -> 360-city-security-group-three-brains.md, 360-iot-security-brain-solution.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_180 -> xctf-2019-finals-chongqing.md, 360-network-security-university-talent-cultivation.md

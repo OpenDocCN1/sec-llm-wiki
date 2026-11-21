@@ -3,7 +3,8 @@ title: 360安全应急响应中心微信公众号文章归档索引（2014年8�
 description: 360安全应急响应中心（360-CERT）微信公众号2014年8月至2023年3月期间发布文章的归档索引页面，汇总安全通告、漏洞分析、威胁情报、应急响应实践等核心内容，建立可交叉引用的结构化知识入口。新增
   ISC 2022 亿级流量元宇宙大会安全运营保障实战案例条目、2018年8月 ZipperDown 漏洞预警文章条目（含 ZipArchive 库软链接路径穿越技术细节、Nirvan
   Team 补丁提交记录及 PoC 链接）、2019年下半年 Buran 勒索病毒技术分析文章条目（含 RDP 爆破手动投毒、RSA+RC4 混合加密、注册表持久化、卷影删除、日志清理等完整攻击链分析）、2019年10月
-  360 CERT 研究员获苹果官方致谢因发现 iTunes 安装程序动态库劫持漏洞 (CVE-2019-8801)。
+  360 CERT 研究员获苹果官方致谢因发现 iTunes 安装程序动态库劫持漏洞 (CVE-2019-8801)、2019年10月微软补丁日安全更新预警条目（涵盖
+  59 个 CVE、脚本引擎/Excel/RDP 客户端远程代码执行漏洞等）。
 category: ai-security
 tags:
 - 360-CERT
@@ -34,6 +35,15 @@ tags:
 - iTunes漏洞
 - 动态库劫持
 - 苹果致谢
+- 微软补丁日
+- Patch Tuesday
+- 脚本引擎
+- ChakraCore
+- Excel漏洞
+- RDP客户端
+- CVE-2019-1372
+- CVE-2019-1465
+- CVE-2019-1333
 date: '2014-08-01'
 updated: '2026-11-21'
 ---
@@ -94,7 +104,7 @@ updated: '2026-11-21'
 - [ ] **2016年**：勒索病毒爆发前夜、NSA 武器库泄露（Shadow Brokers）、CVE-2016-3213 BadTunnel、Java 反序列化漏洞潮
 - [ ] **2017年**：WannaCry/NotPetya/BadRabbit 全球勒索爆发期，永恒之蓝利用链深度复盘，APT 组织溯源报告密集发布
 - [ ] **2018年**：GDPR 生效合规解读、Spectre/Meltdown 侧信道漏洞、供应链攻击（Event-Stream、Drupalgeddon2）、IoT 僵尸网络演进、**ZipperDown 漏洞预警（5月盘古团队披露）、ZipArchive 库软链接路径穿越漏洞跟进分析（8月 Nirvan Team 披露 PoC 与补丁记录）**
-- [ ] **2019年**：BlueKeep (CVE-2019-0708) RDP 蠕虫预警、ThinkPHP/Struts2/Shiro 反序列化高频爆发、APT-C-35/APT-C-06 等组织画像、**Buran 勒索病毒通过 RDP 爆破手动投毒、RSA+RC4 混合加密技术分析、360安全大脑查杀能力跟进**、[[360-2019-ransomware-annual-review]] 发布、**360 CERT 高级安全研究员 Hou JingYI 发现 iTunes 安装程序动态库劫持漏洞 (CVE-2019-8801) 获苹果官方致谢**
+- [ ] **2019年**：BlueKeep (CVE-2019-0708) RDP 蠕虫预警、ThinkPHP/Struts2/Shiro 反序列化高频爆发、APT-C-35/APT-C-06 等组织画像、**Buran 勒索病毒通过 RDP 爆破手动投毒、RSA+RC4 混合加密技术分析、360安全大脑查杀能力跟进**、[[360-2019-ransomware-annual-review]] 发布、**360 CERT 高级安全研究员 Hou JingYI 发现 iTunes 安装程序动态库劫持漏洞 (CVE-2019-8801) 获苹果官方致谢**、**微软 2019 年 10 月补丁日安全更新预警（59 个 CVE、脚本引擎/Excel/RDP 客户端远程代码执行漏洞、Azure App Service/IIS 提权漏洞等）**
 - [ ] **2020年**：COVID-19 期间网络攻击激增、[[360-cert-2020-annual-vulnerability-report]] 发布、Exchange/VPN/零信任专题、红队基建对抗
 - [ ] **2021年**：Log4j2 (CVE-2021-44228) 全网应急、ProxyLogon/ProxyShell Exchange 漏洞链、[[deep-protocol-analysis-automated-vulnerability-discovery]] 方法论落地、[[http3-quic-protocol-security-analysis]] 协议安全
 - [ ] **2022年**：Spring4Shell、Follina (CVE-2022-30190)、Confluence/Atlassian 系列漏洞、[[quake-cobaltstrike-clone-site-phishing-detection]] 主动测绘实战、数据安全法落地、**ISC 2022 亿级流量元宇宙大会安全运营保障实战 ([[isc2022-360soc-security-operations]]、[[isc2022-hackingclub-whitehat-summit]])**
@@ -144,6 +154,22 @@ updated: '2026-11-21'
   - **关联标签**：`CVE-2019-8801` `iTunes漏洞` `动态库劫持` `苹果致谢` `360-CERT` `Hou JingYI` `macOS安全` `负责任披露`  
   - **交叉引用**：[[360-infosec-department-recruitment-2023]]（360 信息安全部团队背景）、[[360-cert-2020-annual-vulnerability-report]]（年度漏洞态势视角）
 
+- **微软补丁日：多处信息泄漏漏洞及脚本引擎/Excel/Jet RCE预警**  
+  - **发布时间**：2019-10-09  
+  - **核心内容**：微软于 2019 年 10 月 08 日（美西时间）发布 10 月份安全更新，360CERT 于次日跟进发布预警。此次更新共包含 **59 个 CVE**（9 个 Critical 高危、49 个 Important 中危），微软声明暂无漏洞被公开利用。重点漏洞类别包括：  
+    1. **脚本引擎远程代码执行**（5 个 CVE）：VBScript (CVE-2019-1060, CVE-2019-1238, CVE-2019-1239) 与 Chakra (CVE-2019-1307, CVE-2019-1308)  
+    2. **Excel 远程代码执行**（2 个 CVE）：CVE-2019-1327、CVE-2019-1331  
+    3. **RDP 客户端远程代码执行**：CVE-2019-1333  
+    4. **Azure App Service 远程代码执行**（实为沙箱逃逸/EoP）：CVE-2019-1372  
+    5. **IIS 服务器权限提升**（缓冲区溢出）：CVE-2019-1465  
+    6. **Win10 Mobile 安全特性绕过**（Cortana 锁屏访问文件，需物理接触）：CVE-2019-1314  
+    7. **多处信息泄漏**（9 个 CVE）：涉及 Hyper-V、SQL Server Management Studio、Windows 内核、Windows 更新客户端、Graphics Components、GDI、Open Enclave SDK 等组件  
+  - **修复建议**：通过 360 安全卫士一键更新、开启 Windows 自动更新、或手动下载官方补丁包安装。文中附 Windows Server/Windows 开启自动更新图文步骤。  
+  - **时间线**：2019-10-08 微软官方发布安全公告 → 2019-10-09 360CERT 发布预警。  
+  - **参考链接**：[October 2019 Security Updates](https://portal.msrc.microsoft.com/en-us/security-guidance/releasenotedetail/2019-10)、[Security Update Guide](https://msrc.microsoft.com/update-guide)、[Zero Day Initiative — The October Security Update Review](https://www.thezdi.com/blog/2019/10/8/the-october-2019-security-update-review)  
+  - **关联标签**：`微软补丁日` `Patch Tuesday` `CVE-2019-1372` `CVE-2019-1465` `CVE-2019-1333` `脚本引擎` `ChakraCore` `Excel漏洞` `RDP客户端` `信息泄漏` `Azure App Service` `IIS提权`  
+  - **交叉引用**：[[360-cert-2020-annual-vulnerability-report]]（2020 年度漏洞态势回顾视角）、[[badtunnel-vulnerability-analysis]]（协议层漏洞应急响应对比）
+
 ---
 
 ## 使用指引
@@ -177,10 +203,10 @@ updated: '2026-11-21'
 
 ---
 
-> **最后更新**：2025-01（知识库结构化整理版本，新增 ISC 2022 安全运营实战条目、2018年8月 ZipperDown 后续漏洞预警条目、2019年下半年 Buran 勒索病毒技术分析条目、2019年10月 360 CERT 获苹果官方致谢条目）  
+> **最后更新**：2025-01（知识库结构化整理版本，新增 ISC 2022 安全运营实战条目、2018年8月 ZipperDown 后续漏洞预警条目、2019年下半年 Buran 勒索病毒技术分析条目、2019年10月 360 CERT 获苹果官方致谢条目、2019年10月微软补丁日安全更新预警条目）  
 > **维护者**：数字知识库策展人  
 > **数据源**：360安全应急响应中心微信公众号历史消息（2014-08 至 2023-03）
 
 ## 来源
 
-- [360数字安全-201909-202001_176](../sources/360数字安全-201909-202001_176.md)
+- [360数字安全-201909-202001_224](../sources/360数字安全-201909-202001_224.md)

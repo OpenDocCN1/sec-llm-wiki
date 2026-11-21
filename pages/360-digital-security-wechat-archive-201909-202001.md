@@ -23,7 +23,7 @@ updated: '2026-11-21'
 本页面沉淀 **360数字安全**（含 360 SRC、360 CERT、360 IoT安全、360 Quake 等相关业务线）微信公众号 **2019年9月～2020年1月** 期间的文章发布脉络。该时段正值 360 安全生态从「漏洞奖励计划」向「数字安全大脑、威胁情报、红蓝对抗实战、AI/IoT 安全」全方位拓展的关键期，文章涵盖：
 
 - **SRC 运营活动**：HACK荣耀团队战、季度/节日双倍奖励、白帽子成长计划、线下黑客马拉松
-- **安全会议与人才培养**：ISC 大会、SSC 峰会、DEFCON CHINA、Xman 夏令营参访、高校合作
+- **安全会议与人才培养**：ISC 大会、SSC 峰会、DEFCON CHINA、Xman 夏令营参访、高校合作、世界互联网大会（乌镇）
 - **威胁情报与漏洞分析**：在野 0day 追踪、APT 归因、CVE 深度复盘、FFmpeg/奇酷手机应急响应复盘
 - **AI 与 IoT 安全**：5G 协议漏洞分析、无线射频攻击研究、固件安全自动化平台
 - **红蓝对抗与实战**：实网攻防演习、Cobalt Strike 溯源、域安全入侵感知开源
@@ -49,8 +49,9 @@ updated: '2026-11-21'
 | 10 月初 | 360 SRC 国庆节假期漏洞审核安排 & 白帽子福利预告 | 社群运营、漏洞奖励计划 | — |
 | 10 月中旬 | 360 Quake 网络空间测绘平台能力迭代：Cobalt Strike C2 溯源、JARM TLS 指纹集成 | 网络空间测绘、威胁情报、主动测绘 | [[360-quake-jarm-tls-fingerprinting]]、[[cobalt-strike-team-server-quake-scanning]] |
 | 10 月中旬 | 360DNS卫士终身免费领取推广活动：2步获取百万价值终身授权 | DNS安全、产品推广、企业安全、360DNS卫士 | — |
-| **10 月 28 日** | **安防领域迎来“航母级”产品 360家庭安全大脑揭开神秘面纱** | **IoT安全、家庭安全大脑、端侧AI、图像识别、智能家庭安防、大安全战略** | **[[360-city-security-group-three-brains]]、[[360-iot-security-brain-solution]]、[[360-iot-security-wechat-archive-201908-202107]]** |
+| **10 月 22 日** | **视频回顾：360亮相第六届世界互联网大会（乌镇），参与互联网之光博览会领先科技成果发布会及网络安全技术发展和国际合作论坛** | **世界互联网大会、乌镇、网络安全论坛、视频回顾、360安全大脑** | **[[360-cloud-security-brain-pengcheng-summit-2019]]、[[360-big-security-gov-enterprise-strategy-2019]]** |
 | 10 月 26 日 | 360 WatchAD 开源发布会实录（百战奇御首期） | 域安全、入侵感知、Kerberos、开源工具 | [[360watchad-ad-security-monitor]] |
+| 10 月 28 日 | 安防领域迎来“航母级”产品 360家庭安全大脑揭开神秘面纱 | IoT安全、家庭安全大脑、端侧AI、图像识别、智能家庭安防、大安全战略 | [[360-city-security-group-three-brains]]、[[360-iot-security-brain-solution]]、[[360-iot-security-wechat-archive-201908-202107]] |
 
 ### 2019年 11 月
 | 日期 | 标题/主题 | 核心标签 | 关联页面 |
@@ -114,6 +115,7 @@ updated: '2026-11-21'
 ### 安全会议与人才生态
 - **ISC 互联网安全大会**：2017/2018/2020/2021/2022 逐届演进、360 SOC 实战保障、元宇宙会议（N世界） → [[isc-2017-360src-booth-activities]]、[[isc-2018-conference-overview]]、[[isc-2020-conference-overview]]、[[isc2021-360soc-security-operations]]、[[isc2022-360soc-security-operations]]
 - **SSC 安全峰会与 DEFCON CHINA**：360 SRC 支持志愿者招募、白帽子门票福利、VR/元宇宙极客派对 → [[360-src-ssc-summit-2019]]、[[defcon-china-1.0-2019-360src-volunteer]]、[[defcon-29-china-party-2021-vr]]、[[defcon-30-china-party-2022-metaverse]]
+- **世界互联网大会（乌镇）**：2019年第六届大会，360参与互联网之光博览会领先科技成果发布会及网络安全技术发展和国际合作论坛，展示安全大脑能力 → [[360-cloud-security-brain-pengcheng-summit-2019]]、[[360-big-security-gov-enterprise-strategy-2019]]
 - **高校合作与训练营**：Xman 夏令营参访（杨卿/杨常城分享）、IoT 人才培养计划（11所高校60+学员）、贝尔计划（OPPO 2亿启动资金） → [[360-src-xman-summer-camp-visit-2018]]、[[360-iot-security-talent-training-program]]、[[oppo-ogeek-2019-network-security-challenge]]
 - **中国移动全球合作伙伴大会**：360携城市安全大脑、家庭安全大脑打造智慧城市全场景展区，展示5G时代安全落地能力 → [[360-city-security-group-three-brains]]
 
@@ -167,4 +169,4 @@ updated: '2026-11-21'
 
 ## 来源
 
-- [360数字安全-201909-202001_181](../sources/360数字安全-201909-202001_181.md)
+- [360数字安全-201909-202001_193](../sources/360数字安全-201909-202001_193.md)

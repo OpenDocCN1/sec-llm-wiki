@@ -1412,3 +1412,4 @@
 ## [2026-11-21] ingest | 360数字安全-201909-202001_200 -> world-5g-conference-2019-security-expert-consensus.md, zhou-hongyi-wuzhen-informatization-security-speech.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_201 -> zhou-hongyi-wuzhen-informatization-security-speech.md, 360-enterprise-security-wechat-archive-2019.md, 360-local-security-brain.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_202 -> 360-quanshizhiyan-0day-radar-system.md, 360-vulcan-team-vulnerability-research.md, 2019-apt-annual-review.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_203 -> 360-quanshizhiyan-0day-radar-system.md, 360-vulcan-team-vulnerability-research.md, 360-local-security-brain.md

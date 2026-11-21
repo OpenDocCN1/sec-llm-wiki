@@ -1428,3 +1428,4 @@
 ## [2026-11-21] ingest | 360数字安全-201909-202001_216 -> zhou-hongyi-internet-plus-entrepreneurship-advice.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_217 -> 360-network-security-university-talent-cultivation.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_218 -> zhou-hongyi-internet-plus-entrepreneurship-advice.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_219 -> 360-china-mobile-5g-partnership-2019.md

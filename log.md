@@ -1387,3 +1387,4 @@
 ## [2026-11-21] ingest | 360数字安全-201909-202001_175 -> 360-industrial-internet-security-brain.md, 360-enterprise-security-wechat-archive-2019.md, critical-infrastructure-cyber-attack-trends.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_176 -> 360-cert-wechat-archive-201408-202303.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_177 -> 360-city-security-group-three-brains.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_178 -> 360watchad-ad-security-monitor.md, supply-chain-attack-fundamentals.md, meshfire-phishing-email-detection-governance.md

@@ -1376,3 +1376,4 @@
 ## [2026-11-21] ingest | 360数字安全-201909-202001_164 -> 360-city-security-group-three-brains.md, 360-iot-security-wechat-archive-201908-202107.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_165 -> 360-industrial-internet-security-brain-electric-power.md, 360-industrial-internet-security-brain.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_166 -> 3ctf-2019-first-competition.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_167 -> 360bugcloud-vulnerability-response-platform.md, vulnerability-platform-strategic-shift.md

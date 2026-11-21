@@ -1443,3 +1443,4 @@
 ## [2026-11-21] ingest | 360数字安全-201909-202001_231 -> 360-security-brain-bigdata-cloud.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_232 -> 360-main-wechat-archive-2019.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_233 -> 360-main-wechat-archive-2019.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_234 -> 360-financial-security-solution.md, 360-attack-defense-strategy-cyber-range.md

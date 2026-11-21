@@ -1437,3 +1437,4 @@
 ## [2026-11-21] ingest | 360数字安全-201909-202001_225 -> simjacker-sat-browser-vulnerability-analysis.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_226 -> 360-main-wechat-archive-2019.md, 2019-apt-annual-review.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_227 -> 301-zai-lushang-wechat-archive-201508-202308.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_228 -> 360-security-brain-ai-cloud-threat-intelligence.md

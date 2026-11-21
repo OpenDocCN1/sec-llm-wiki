@@ -1341,3 +1341,4 @@
 ## [2026-11-21] ingest | 360数字安全-201909-202001_129 -> world-5g-conference-2019-security-expert-consensus.md, 360-big-security-gov-enterprise-strategy-2019.md, 360-real-combat-exercise-case-study.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_130 -> world-5g-conference-2019-security-expert-consensus.md, 360-city-security-group-three-brains.md, 5g-mobile-communication-security-challenges.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_131 -> qualcomm-qsee-trustzone-tee-vulnerabilities.md, 5g-reasoner-protocol-vulnerability-analysis.md, lotus-blossom-apt-group.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_132 -> 301-zai-lushang-wechat-archive-201508-202308.md, daily-security-digest-20191118.md

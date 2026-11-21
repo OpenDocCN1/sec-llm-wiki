@@ -1417,3 +1417,4 @@
 ## [2026-11-21] ingest | 360数字安全-201909-202001_205 -> world-5g-conference-2019-security-expert-consensus.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_206 -> zhou-hongyi-wuzhen-informatization-security-speech.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_207 -> 3ctf-2019-first-competition.md, 360-cybersecurity-competition-platform.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_208 -> 360-enterprise-security-wechat-archive-2019.md

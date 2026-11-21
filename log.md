@@ -1394,3 +1394,4 @@
 ## [2026-11-21] ingest | 360数字安全-201909-202001_182 -> 360-7th-collective-wedding-2019.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_183 -> china-cryptography-law-2019.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_184 -> xctf-2019-finals-chongqing.md, 360-network-security-university-talent-cultivation.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_185 -> badusb-hid-attack-arduino-leonardo.md, 360-security-guard-badusb-protection.md

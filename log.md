@@ -1490,3 +1490,4 @@
 ## [2026-11-22] ingest | 360数字安全-202001-202009_012 -> thinmon-backdoor-framework-technical-analysis.md, darkhotel-apt-c-06-group-profile.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_013 -> 360-secure-browser-xinchuang-edition.md, isc-2020-conference-overview.md, 360-enterprise-security-wechat-archive-2020.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_014 -> 360-enterprise-security-wechat-archive-2020.md, 360-liewang-platform-cybercrime-investigation.md, 360-mobile-security-statistical-overview.md
+## [2026-11-22] ingest | 360数字安全-202001-202009_015 -> isc-2020-future-summit-ehud-barak-keynote.md

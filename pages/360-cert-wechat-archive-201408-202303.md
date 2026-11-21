@@ -2,7 +2,8 @@
 title: 360安全应急响应中心微信公众号文章归档索引（2014年8月-2023年3月）
 description: 360安全应急响应中心（360-CERT）微信公众号2014年8月至2023年3月期间发布文章的归档索引页面，汇总安全通告、漏洞分析、威胁情报、应急响应实践等核心内容，建立可交叉引用的结构化知识入口。新增
   ISC 2022 亿级流量元宇宙大会安全运营保障实战案例条目、2018年8月 ZipperDown 漏洞预警文章条目（含 ZipArchive 库软链接路径穿越技术细节、Nirvan
-  Team 补丁提交记录及 PoC 链接）、2019年下半年 Buran 勒索病毒技术分析文章条目（含 RDP 爆破手动投毒、RSA+RC4 混合加密、注册表持久化、卷影删除、日志清理等完整攻击链分析）。
+  Team 补丁提交记录及 PoC 链接）、2019年下半年 Buran 勒索病毒技术分析文章条目（含 RDP 爆破手动投毒、RSA+RC4 混合加密、注册表持久化、卷影删除、日志清理等完整攻击链分析）、2019年10月
+  360 CERT 研究员获苹果官方致谢因发现 iTunes 安装程序动态库劫持漏洞 (CVE-2019-8801)。
 category: ai-security
 tags:
 - 360-CERT
@@ -29,8 +30,12 @@ tags:
 - 卷影副本删除
 - 日志清理
 - 360安全大脑
+- CVE-2019-8801
+- iTunes漏洞
+- 动态库劫持
+- 苹果致谢
 date: '2014-08-01'
-updated: '2026-11-20'
+updated: '2026-11-21'
 ---
 
 ## 概述
@@ -89,7 +94,7 @@ updated: '2026-11-20'
 - [ ] **2016年**：勒索病毒爆发前夜、NSA 武器库泄露（Shadow Brokers）、CVE-2016-3213 BadTunnel、Java 反序列化漏洞潮
 - [ ] **2017年**：WannaCry/NotPetya/BadRabbit 全球勒索爆发期，永恒之蓝利用链深度复盘，APT 组织溯源报告密集发布
 - [ ] **2018年**：GDPR 生效合规解读、Spectre/Meltdown 侧信道漏洞、供应链攻击（Event-Stream、Drupalgeddon2）、IoT 僵尸网络演进、**ZipperDown 漏洞预警（5月盘古团队披露）、ZipArchive 库软链接路径穿越漏洞跟进分析（8月 Nirvan Team 披露 PoC 与补丁记录）**
-- [ ] **2019年**：BlueKeep (CVE-2019-0708) RDP 蠕虫预警、ThinkPHP/Struts2/Shiro 反序列化高频爆发、APT-C-35/APT-C-06 等组织画像、**Buran 勒索病毒通过 RDP 爆破手动投毒、RSA+RC4 混合加密技术分析、360安全大脑查杀能力跟进**、[[360-2019-ransomware-annual-review]] 发布
+- [ ] **2019年**：BlueKeep (CVE-2019-0708) RDP 蠕虫预警、ThinkPHP/Struts2/Shiro 反序列化高频爆发、APT-C-35/APT-C-06 等组织画像、**Buran 勒索病毒通过 RDP 爆破手动投毒、RSA+RC4 混合加密技术分析、360安全大脑查杀能力跟进**、[[360-2019-ransomware-annual-review]] 发布、**360 CERT 高级安全研究员 Hou JingYI 发现 iTunes 安装程序动态库劫持漏洞 (CVE-2019-8801) 获苹果官方致谢**
 - [ ] **2020年**：COVID-19 期间网络攻击激增、[[360-cert-2020-annual-vulnerability-report]] 发布、Exchange/VPN/零信任专题、红队基建对抗
 - [ ] **2021年**：Log4j2 (CVE-2021-44228) 全网应急、ProxyLogon/ProxyShell Exchange 漏洞链、[[deep-protocol-analysis-automated-vulnerability-discovery]] 方法论落地、[[http3-quic-protocol-security-analysis]] 协议安全
 - [ ] **2022年**：Spring4Shell、Follina (CVE-2022-30190)、Confluence/Atlassian 系列漏洞、[[quake-cobaltstrike-clone-site-phishing-detection]] 主动测绘实战、数据安全法落地、**ISC 2022 亿级流量元宇宙大会安全运营保障实战 ([[isc2022-360soc-security-operations]]、[[isc2022-hackingclub-whitehat-summit]])**
@@ -129,6 +134,16 @@ updated: '2026-11-20'
   - **关联标签**：`Buran` `勒索病毒` `RDP爆破` `RSA加密` `RC4加密` `注册表持久化` `卷影副本删除` `日志清理` `360安全大脑` `威胁情报`  
   - **交叉引用**：[[360-2019-ransomware-annual-review]]（2019年度勒索病毒全景报告）、[[buran-ransomware-technical-analysis]]（Buran技术分析深度页面）
 
+- **360 CERT再获苹果官方致谢！**  
+  - **发布时间**：2019-10-30  
+  - **核心内容**：苹果正式推送 macOS Catalina 10.15.1 更新，在官方安全更新致谢名单中，360 CERT 高级安全研究员 **Hou JingYI (@hjy79425575)** 作为 iTunes 漏洞（CVE-2019-8801）发现者受到感谢。该漏洞涉及 iTunes 安装程序存在动态库劫持问题，在不受信任的目录中运行 iTunes 安装程序可能导致任意代码执行。  
+  - **漏洞详情**：CVE-2019-8801 是一个 iTunes 安装程序的动态库劫持漏洞。攻击者可在不受信任的目录中放置恶意动态库，诱导用户运行 iTunes 安装程序，从而实现任意代码执行。  
+  - **影响范围**：macOS Catalina 10.15 之前版本；已在 macOS Catalina 10.15.1 中修复。  
+  - **致谢意义**：这是 360 CERT 团队再次获得苹果官方安全致谢，体现了团队在漏洞挖掘与负责任披露方面的持续实力。360-CERT 作为 360 政企安全态势感知事业部的尖兵团队，严格遵守“协同联动、主动发现、快速响应”的安全准则，截止目前共发布安全预警 200 余次、完整安全分析报告 100 多篇。  
+  - **参考链接**：[原文微信文章](http://mp.weixin.qq.com/s?__biz=MzA4MTg0MDQ4Nw==&mid=2247484322&idx=3&sn=61831ea00e662b8d4dad9c353a56d6c1&chksm=9f8f93aaa8f81abc0c1aae2fac6153589e50e456fd72eab554e268f1054582f60d298e8d48ec&scene=126&sessionid=1681365038#rd)  
+  - **关联标签**：`CVE-2019-8801` `iTunes漏洞` `动态库劫持` `苹果致谢` `360-CERT` `Hou JingYI` `macOS安全` `负责任披露`  
+  - **交叉引用**：[[360-infosec-department-recruitment-2023]]（360 信息安全部团队背景）、[[360-cert-2020-annual-vulnerability-report]]（年度漏洞态势视角）
+
 ---
 
 ## 使用指引
@@ -162,10 +177,10 @@ updated: '2026-11-20'
 
 ---
 
-> **最后更新**：2025-01（知识库结构化整理版本，新增 ISC 2022 安全运营实战条目、2018年8月 ZipperDown 后续漏洞预警条目、2019年下半年 Buran 勒索病毒技术分析条目）  
+> **最后更新**：2025-01（知识库结构化整理版本，新增 ISC 2022 安全运营实战条目、2018年8月 ZipperDown 后续漏洞预警条目、2019年下半年 Buran 勒索病毒技术分析条目、2019年10月 360 CERT 获苹果官方致谢条目）  
 > **维护者**：数字知识库策展人  
 > **数据源**：360安全应急响应中心微信公众号历史消息（2014-08 至 2023-03）
 
 ## 来源
 
-- [360数字安全-201909-202001_018](../sources/360数字安全-201909-202001_018.md)
+- [360数字安全-201909-202001_176](../sources/360数字安全-201909-202001_176.md)

@@ -1434,3 +1434,4 @@
 ## [2026-11-21] ingest | 360数字安全-201909-202001_222 -> 360-main-wechat-archive-2019.md, 360-local-security-brain.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_223 -> syrian-electronic-army-golden-rat-papapanda-apt.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_224 -> 360-cert-wechat-archive-201408-202303.md, microsoft-october-2019-patch-tuesday.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_225 -> simjacker-sat-browser-vulnerability-analysis.md

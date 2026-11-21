@@ -1439,3 +1439,4 @@
 ## [2026-11-21] ingest | 360数字安全-201909-202001_227 -> 301-zai-lushang-wechat-archive-201508-202308.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_228 -> 360-security-brain-ai-cloud-threat-intelligence.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_229 -> 360-security-brain-expert-cloud.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_230 -> wechat-national-day-greeting-video.md

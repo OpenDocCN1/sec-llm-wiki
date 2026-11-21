@@ -1491,3 +1491,4 @@
 ## [2026-11-22] ingest | 360数字安全-202001-202009_013 -> 360-secure-browser-xinchuang-edition.md, isc-2020-conference-overview.md, 360-enterprise-security-wechat-archive-2020.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_014 -> 360-enterprise-security-wechat-archive-2020.md, 360-liewang-platform-cybercrime-investigation.md, 360-mobile-security-statistical-overview.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_015 -> isc-2020-future-summit-ehud-barak-keynote.md
+## [2026-11-22] ingest | 360数字安全-202001-202009_016 -> isc-2020-conference-overview.md, 360-new-generation-security-capability-framework.md, isc-2020-future-summit-saumil-shah-keynote.md

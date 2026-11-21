@@ -1493,3 +1493,4 @@
 ## [2026-11-22] ingest | 360数字安全-202001-202009_015 -> isc-2020-future-summit-ehud-barak-keynote.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_016 -> isc-2020-conference-overview.md, 360-new-generation-security-capability-framework.md, isc-2020-future-summit-saumil-shah-keynote.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_017 -> 2020-chinc-360-medical-cybersecurity.md, 360-enterprise-security-wechat-archive-2020.md, 360-medical-federated-learning-security.md
+## [2026-11-22] ingest | 360数字安全-202001-202009_018 -> 360-financial-security-solution.md

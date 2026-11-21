@@ -1420,3 +1420,4 @@
 ## [2026-11-21] ingest | 360数字安全-201909-202001_208 -> 360-enterprise-security-wechat-archive-2019.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_209 -> world-5g-conference-2019-security-expert-consensus.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_210 -> 360-financial-security-solution.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_211 -> critical-infrastructure-cyber-attack-trends.md, us-iran-cyber-operations-2019.md, 2019-cybersecurity-year-review.md

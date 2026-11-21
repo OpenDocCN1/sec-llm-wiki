@@ -1,7 +1,7 @@
 ---
 title: 0x727开源安全团队微信公众号2021年8月至10月文章归档索引
 description: 0x727开源安全团队微信公众号在2021年8月至10月期间发布文章的汇总索引页面，涵盖AI安全、对抗样本、模型安全、数据投毒、联邦学习安全、隐私计算等前沿技术内容，新增SchTask计划任务持久化工具开源发布条目、漏洞报告自动化平台开源工具发布条目、MetasploitCoop后渗透协作平台开源发布条目。
-category: program-analysis
+category: ai-security
 tags:
 - '0x727'
 - 开源安全团队
@@ -40,7 +40,7 @@ tags:
 - 内网渗透
 - 团队协作
 date: 2021-10-31
-updated: '2026-11-15'
+updated: '2026-11-21'
 ---
 
 ## 0x727开源安全团队简介
@@ -64,9 +64,9 @@ updated: '2026-11-15'
 | 日期 | 标题 | 核心标签 | 简介 |
 |------|------|----------|------|
 | 2021-09-?? | [MetasploitCoop: 基于msf的后渗透协作平台](http://mp.weixin.qq.com/s?__biz=MzkwNTI3MjIyOQ==&mid=2247483702&idx=1&sn=13776d64c385c0dd9005403c5d66c72d) | MetasploitCoop、Metasploit Framework、后渗透、协作平台、C2、Cobalt Strike 替代品、Docker、红队工具、开源项目、内网渗透、团队协作 | 0x727团队开源发布MetasploitCoop项目，一个基于Metasploit Framework的可视化后渗透协作平台，支持团队协作、模块中文化、Docker部署、原生MSF控制台等核心功能，旨在作为Cobalt Strike的开源替代品。 |
-| 2021-09-?? | [待补充] |  |  |
-| 2021-09-?? | [待补充] |  |  |
-| 2021-09-?? | [待补充] |  |  |
+| 2021-09-?? | 待补充 |  |  |
+| 2021-09-?? | 待补充 |  |  |
+| 2021-09-?? | 待补充 |  |  |
 
 ---
 
@@ -75,10 +75,10 @@ updated: '2026-11-15'
 | 日期 | 标题 | 核心标签 | 简介 |
 |------|------|----------|------|
 | 2021-08-05 | [SchTask-计划任务的进阶](http://mp.weixin.qq.com/s?__biz=MzkwNTI3MjIyOQ==&mid=2247483748&idx=1&sn=c4b1fb2229b2114c82962dabe901e6b3) | SchTask、计划任务、持久化、权限维持、C#、红队工具、免杀、Windows Internals、Task Scheduler | 0x727团队成员AnonySec开源发布SchTask工具，利用Windows API创建隐藏计划任务实现权限维持，支持随机进程名伪装、XML文件隐藏、定时触发持久化等核心功能，附技术原理详解与实战使用指南。 |
-| 2021-08-?? | [待补充] |  |  |
-| 2021-08-?? | [待补充] |  |  |
-| 2021-08-?? | [待补充] |  |  |
-| 2021-08-?? | [待补充] |  |  |
+| 2021-08-?? | 待补充 |  |  |
+| 2021-08-?? | 待补充 |  |  |
+| 2021-08-?? | 待补充 |  |  |
+| 2021-08-?? | 待补充 |  |  |
 
 ---
 
@@ -371,9 +371,9 @@ MetasploitCoop 是免费开源项目，欢迎各方贡献：
 - 待补充：强网杯、西湖论剑等国内顶级赛事AI安全方向复盘
 
 ### 红队工具开发系列
-- [[schtask-persistence-tool]] — SchTask计划任务持久化工具技术详解（C#、Task Scheduler、XML隐藏、免杀对抗）
-- [[0x727-bugreporter-automated-report-platform]] — 0x727漏洞报告自动化编写平台（Python/PHP、项目协同、模板化报告、Nginx加固）
-- [[metasploitcoop-collaboration-platform]] — MetasploitCoop后渗透协作平台（Ruby/Python/JS、MSF可视化、团队协作、Docker部署、模块中文化、Cobalt Strike替代品）
+- SchTask计划任务持久化工具技术详解（C#、Task Scheduler、XML隐藏、免杀对抗）
+- 0x727漏洞报告自动化编写平台（Python/PHP、项目协同、模板化报告、Nginx加固）
+- MetasploitCoop后渗透协作平台（Ruby/Python/JS、MSF可视化、团队协作、Docker部署、模块中文化、Cobalt Strike替代品）
 
 ---
 
@@ -400,11 +400,6 @@ MetasploitCoop 是免费开源项目，欢迎各方贡献：
 - [[0x536d72-wechat-archive-202112-202205]] — 0x536d72安全团队微信归档索引
 - [[0th3rs-security-team-wechat-archive-201911-202204]] — 0th3rs安全团队微信归档索引（含CTF、AWD、漏洞分析等内容）
 - [[apt-c-08-mobile-attack-analysis]] — APT-C-08移动端攻击分析（涉及AI驱动的恶意样本分析）
-- [[mtctf-2021-crypto-writeup]] / [[mtctf-2021-web-writeup]] — MTCTF 2021竞赛题解（可能包含AI安全相关挑战）
-- [[tctf-2021-1linephp-zip-include]] / [[tctf-2021-worldcup-xss-go-ssti]] — TCTF 2021竞赛题解
-- [[schtask-persistence-tool]] — SchTask计划任务持久化工具深度技术解析页
-- [[0x727-bugreporter-automated-report-platform]] — 0x727漏洞报告自动化编写平台深度技术解析页
-- [[metasploitcoop-collaboration-platform]] — MetasploitCoop后渗透协作平台深度技术解析页
 - [[process-injection-tampering-techniques]] — 进程注入与篡改技术体系（含计划任务持久化相关的进程镂空技术对比）
 - [[internal-network-pivoting-techniques]] — 内网穿透与横向移动技术体系（持久化作为立足点的后续利用阶段）
 - [[cobalt-strike-external-c2-smb-beacon]] — Cobalt Strike SMB Beacon 与 External C2 通信模型（对比 MetasploitCoop 的 C2 协作模式）
@@ -427,4 +422,4 @@ MetasploitCoop 是免费开源项目，欢迎各方贡献：
 
 ## 来源
 
-- [0x727开源安全团队-202108-202110_4](../sources/0x727开源安全团队-202108-202110_4.md)
+- [360数字安全-201909-202001_135](../sources/360数字安全-201909-202001_135.md)

@@ -1478,3 +1478,4 @@
 ## [2026-11-22] ingest | 360数字安全-202001-202009_000 -> 360-digital-security-wechat-archive-202001-202009.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_001 -> 360-enterprise-security-wechat-archive-2020.md, isc-2020-conference-overview.md, 360-new-generation-security-capability-framework.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_002 -> isc2020-bigdata-security-governance-hengan-jiaxin.md, isc-2020-conference-overview.md
+## [2026-11-22] ingest | 360数字安全-202001-202009_003 -> 360-network-security-university-talent-cultivation.md

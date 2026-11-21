@@ -1,6 +1,6 @@
 ---
 title: 360数字安全微信公众号2019年9月至2020年1月文章归档索引
-description: 360数字安全（360 Digital Security）微信公众号2019年9月至2020年1月期间发布文章的结构化归档索引，涵盖漏洞奖励计划活动、安全会议、威胁情报、AI安全、IoT安全、红蓝对抗实战等核心内容，建立可交叉引用的知识库入口。
+description: 360数字安全（360 Digital Security）微信公众号2019年9月至2020年1月期间发布文章的结构化归档索引，涵盖2019网安周报道、漏洞奖励计划活动、安全会议、威胁情报、AI安全、IoT安全、红蓝对抗实战等核心内容，建立可交叉引用的知识库入口。
 category: ai-security
 tags:
 - 360数字安全
@@ -15,7 +15,7 @@ tags:
 - 2019年
 - 2020年
 date: 2024-12-19
-updated: '2026-11-21'
+updated: '2026-11-22'
 ---
 
 ## 概述
@@ -39,8 +39,9 @@ updated: '2026-11-21'
 ### 2019年 9 月
 | 日期 | 标题/主题 | 核心标签 | 关联页面 |
 |------|-----------|----------|----------|
+| 9 月 16 日 | 2019网安周开幕 周鸿祎阐述大安全时代挑战与对策 | 网络安全宣传周、周鸿祎、APT威胁、安全大脑、大安全生态、政企安全3.0 | [[360-big-security-gov-enterprise-strategy-2019]]、[[zhou-hongyi-wuzhen-informatization-security-speech]] |
 | 9 月中旬 | 360 SRC HACK荣耀 2019 团队竞赛「HACK荣耀」启动 | 漏洞奖励计划、团队竞赛、白帽子 | [[360-src-hack-glory-2019-team-competition]] |
-| 9 月下旬 | 360 IoT安全守护计划 DEFCON 27 三连冠复盘 & 生态守护计划 2.0 发布 | IoT安全、DEFCON、漏洞赏金、白帽子生态 | [[360-src-iot-security-protection-plan]] |
+| 9 月下旬 | 360 IoT安全守护计划 DEFCON 27 三连冠复盘 & 生态守护计划 2.0 发布 | IoT安全、DEFCON、漏洞赏金、白帽子生态 | [[360-src-iot-security-protection-plan]]、[[360-iot-security-grand-competition-2017]] |
 | 9 月底 | 360 WatchAD 域安全入侵感知系统开源发布（百战奇御沙龙） | 域安全、ATT&CK、开源工具、红蓝对抗 | [[360watchad-ad-security-monitor]] |
 
 ### 2019年 10 月
@@ -58,7 +59,7 @@ updated: '2026-11-21'
 |------|-----------|----------|----------|
 | 11 月上旬 | 360 SRC 双十一促销：中高危漏洞积分折扣兑换硬件/图书、高危赠周鸿祎签名书 | 漏洞奖励计划、双11、积分商城 | [[360-src-double11-2017-promotion]]（机制延续） |
 | 11 月中旬 | 每日安全看点开始高频推送：Fuzzing、CodeQL、CCS2019、对抗AI、Gmail XSS 等 | 威胁情报、漏洞聚合、技术资讯 | [[daily-security-digest-20191120]] 至 [[daily-security-digest-20191129]] |
-| 11 月 14 日 | 360亮相2019中国移动全球合作伙伴大会：城市安全大脑、家庭安全大脑全场景展示 | 5G安全、智慧城市、IoT安全、城市安全大脑、家庭安全大脑 | [[360-city-security-group-three-brains]] |
+| 11 月 14 日 | 360亮相2019中国移动全球合作伙伴大会：城市安全大脑、家庭安全大脑全场景展示 | 5G安全、智慧城市、IoT安全、城市安全大脑、家庭安全大脑 | [[360-city-security-group-three-brains]]、[[360-china-mobile-5g-partnership-2019]] |
 | 11 月下旬 | 360 IoT 安全人才培养计划第二讲：固件提取与软件漏洞挖掘 | IoT安全、人才培养、固件分析、逆向工程 | [[360-iot-security-talent-training-program]] |
 
 ### 2019年 12 月
@@ -117,7 +118,7 @@ updated: '2026-11-21'
 - **SSC 安全峰会与 DEFCON CHINA**：360 SRC 支持志愿者招募、白帽子门票福利、VR/元宇宙极客派对 → [[360-src-ssc-summit-2019]]、[[defcon-china-1.0-2019-360src-volunteer]]、[[defcon-29-china-party-2021-vr]]、[[defcon-30-china-party-2022-metaverse]]
 - **世界互联网大会（乌镇）**：2019年第六届大会，360参与互联网之光博览会领先科技成果发布会及网络安全技术发展和国际合作论坛，展示安全大脑能力 → [[360-cloud-security-brain-pengcheng-summit-2019]]、[[360-big-security-gov-enterprise-strategy-2019]]
 - **高校合作与训练营**：Xman 夏令营参访（杨卿/杨常城分享）、IoT 人才培养计划（11所高校60+学员）、贝尔计划（OPPO 2亿启动资金） → [[360-src-xman-summer-camp-visit-2018]]、[[360-iot-security-talent-training-program]]、[[oppo-ogeek-2019-network-security-challenge]]
-- **中国移动全球合作伙伴大会**：360携城市安全大脑、家庭安全大脑打造智慧城市全场景展区，展示5G时代安全落地能力 → [[360-city-security-group-three-brains]]
+- **中国移动全球合作伙伴大会**：360携城市安全大脑、家庭安全大脑打造智慧城市全场景展区，展示5G时代安全落地能力 → [[360-city-security-group-three-brains]]、[[360-china-mobile-5g-partnership-2019]]
 
 ### 社群文化与品牌叙事
 - **Hacking Club 与白帽文化**：「白帽很忙」改编歌曲、复古抽奖、X·Safe 翻倍券、首支嘻哈主题曲《Hacking Style》、年度音乐节 → [[isc2021-hackingclub-whitehat-summit]]、[[360-src-hacking-style-hiphop-release]]
@@ -169,4 +170,4 @@ updated: '2026-11-21'
 
 ## 来源
 
-- [360数字安全-201909-202001_193](../sources/360数字安全-201909-202001_193.md)
+- [360数字安全-201909-202001_252](../sources/360数字安全-201909-202001_252.md)

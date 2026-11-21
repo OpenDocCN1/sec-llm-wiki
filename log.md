@@ -1444,3 +1444,4 @@
 ## [2026-11-21] ingest | 360数字安全-201909-202001_232 -> 360-main-wechat-archive-2019.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_233 -> 360-main-wechat-archive-2019.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_234 -> 360-financial-security-solution.md, 360-attack-defense-strategy-cyber-range.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_235 -> 2019-sasac-financial-security-cyber-seminar.md, 360-enterprise-security-wechat-archive-2019.md

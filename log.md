@@ -1388,3 +1388,4 @@
 ## [2026-11-21] ingest | 360数字安全-201909-202001_176 -> 360-cert-wechat-archive-201408-202303.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_177 -> 360-city-security-group-three-brains.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_178 -> 360watchad-ad-security-monitor.md, supply-chain-attack-fundamentals.md, meshfire-phishing-email-detection-governance.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_179 -> 360-city-security-group-three-brains.md, 360-iot-security-brain-solution.md

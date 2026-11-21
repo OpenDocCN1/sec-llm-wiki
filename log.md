@@ -1454,3 +1454,4 @@
 ## [2026-11-21] ingest | 360数字安全-201909-202001_242 -> 360-industrial-internet-security-brain.md, 360-automotive-security-strategy.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_243 -> 360-tianyu-mobile-security-brand.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_244 -> 2019-cybersecurity-talent-development-report-comparison.md
+## [2026-11-22] ingest | 360数字安全-201909-202001_245 -> 360-big-security-gov-enterprise-strategy-2019.md, critical-infrastructure-cyber-attack-trends.md

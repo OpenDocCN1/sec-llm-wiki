@@ -1339,3 +1339,4 @@
 ## [2026-11-21] ingest | 360数字安全-201909-202001_127 -> critical-infrastructure-cyber-attack-trends.md, security-talent-salary-benchmark.md, phineas-fisher-hacktivist-bug-bounty-2019.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_128 -> world-5g-conference-2019-security-expert-consensus.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_129 -> world-5g-conference-2019-security-expert-consensus.md, 360-big-security-gov-enterprise-strategy-2019.md, 360-real-combat-exercise-case-study.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_130 -> world-5g-conference-2019-security-expert-consensus.md, 360-city-security-group-three-brains.md, 5g-mobile-communication-security-challenges.md

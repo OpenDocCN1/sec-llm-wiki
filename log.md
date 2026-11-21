@@ -1373,3 +1373,4 @@
 ## [2026-11-21] ingest | 360数字安全-201909-202001_161 -> 360-network-security-university-talent-cultivation.md, 360-local-security-brain.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_162 -> 360-industrial-internet-security-brain.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_163 -> 360-big-security-gov-enterprise-strategy-2019.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_164 -> 360-city-security-group-three-brains.md, 360-iot-security-wechat-archive-201908-202107.md

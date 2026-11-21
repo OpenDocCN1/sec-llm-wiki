@@ -1345,3 +1345,4 @@
 ## [2026-11-21] ingest | 360数字安全-201909-202001_133 -> 360-iot-security-wechat-archive-201908-202107.md, 360-unicorn-team-smart-lock-vulnerability-research.md, 360-unicorn-team-defcamp-2018-full-stack-security.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_134 -> 360-vulcan-team-vulnerability-research.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_135 -> 0x727-security-team-wechat-archive-202108-202110.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_136 -> 360-real-combat-exercise-case-study.md

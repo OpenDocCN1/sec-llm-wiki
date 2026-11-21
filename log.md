@@ -1482,3 +1482,4 @@
 ## [2026-11-22] ingest | 360数字安全-202001-202009_004 -> security-operations-weekly-wechat-archive.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_005 -> 360-enterprise-security-wechat-archive-2020.md, 360-big-security-gov-enterprise-strategy-2019.md, 360-gov-enterprise-security-rebranding-2020.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_006 -> isc2020-bigdata-seminar-li-shoupeng-risk-situational-awareness.md
+## [2026-11-22] ingest | 360数字安全-202001-202009_007 -> 360-fenghuo-lab-black-gray-industry-mobile-malware-analysis.md, e4a-chinese-programming-malware-analysis.md, 360-security-brain-ai-cloud-threat-intelligence.md

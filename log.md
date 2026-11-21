@@ -1485,3 +1485,4 @@
 ## [2026-11-22] ingest | 360数字安全-202001-202009_007 -> 360-fenghuo-lab-black-gray-industry-mobile-malware-analysis.md, e4a-chinese-programming-malware-analysis.md, 360-security-brain-ai-cloud-threat-intelligence.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_008 -> 360-enterprise-security-wechat-archive-2020.md, 360-local-security-brain.md, 360-secure-browser-xinchuang-edition.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_009 -> isc-2020-conference-overview.md
+## [2026-11-22] ingest | 360数字安全-202001-202009_010 -> isc-2020-ai-security-privacy.md

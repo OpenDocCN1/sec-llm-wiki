@@ -1368,3 +1368,5 @@
 ## [2026-11-21] ingest | 360数字安全-201909-202001_156 -> (无沉淀)
 ## [2026-11-21] ingest | 360数字安全-201909-202001_157 -> 360-big-security-gov-enterprise-strategy-2019.md, 360-local-security-brain.md, 360-network-security-university-talent-cultivation.md
 ## [2026-11-21] ingest | 360数字安全-201909-202001_158 -> 360企业安全-wechat-archive-2019.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_159 -> 360-industrial-internet-security-brain-electric-power.md
+## [2026-11-21] ingest | 360数字安全-201909-202001_160 -> 03sec-network-security-team-202105-wechat-archive.md

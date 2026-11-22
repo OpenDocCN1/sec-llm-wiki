@@ -1529,3 +1529,4 @@
 ## [2026-11-22] ingest | 360数字安全-202001-202009_051 -> isc-2020-mlps20-forum.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_052 -> isc-2020-threat-intelligence-forum.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_053 -> cve-2020-1337-printdemon2.md, 360-local-security-brain.md, 360-digital-security-wechat-archive-202001-202009.md
+## [2026-11-22] ingest | 360数字安全-202001-202009_054 -> isc-2020-xinchuang-security-forum.md, 360-secure-browser-xinchuang-edition.md

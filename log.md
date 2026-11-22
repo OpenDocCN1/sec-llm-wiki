@@ -1515,3 +1515,4 @@
 ## [2026-11-22] ingest | 360数字安全-202001-202009_037 -> isc-2020-conference-overview.md, xinchuang-security-framework.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_038 -> isc-2020-conference-overview.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_039 -> diaoyucheng-cup-2020-cybersecurity-competition.md, xctf-2019-finals-chongqing.md, 360-cybersecurity-competition-platform.md
+## [2026-11-22] ingest | 360数字安全-202001-202009_040 -> isc-2020-conference-overview.md, 360-enterprise-security-wechat-archive-2020.md, 360-secure-browser-xinchuang-edition.md

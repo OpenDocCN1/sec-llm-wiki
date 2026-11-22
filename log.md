@@ -1509,3 +1509,4 @@
 ## [2026-11-22] ingest | 360数字安全-202001-202009_031 -> 360-industrial-internet-security-brain.md, critical-infrastructure-cyber-attack-trends.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_032 -> isc-2020-security-development-testing-forum.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_033 -> isc-2020-security-analysis-forum.md
+## [2026-11-22] ingest | 360数字安全-202001-202009_034 -> isc-2020-electronic-forensics-judicial-forum.md

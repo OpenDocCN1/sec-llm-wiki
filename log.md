@@ -1617,3 +1617,4 @@
 ## [2026-11-23] ingest | 360数字安全-202001-202009_139 -> daily-security-digest-20200520.md, remote-work-security-covid19-20200210.md, google-cloud-dod-diu-contract-project-maven.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_140 -> 360-enterprise-security-wechat-archive-2020.md, 360-asset-security-management-service.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_141 -> daily-security-digest-20200519.md
+## [2026-11-23] ingest | 360数字安全-202001-202009_142 -> 360-enterprise-security-wechat-archive-2020.md

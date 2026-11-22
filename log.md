@@ -1590,3 +1590,4 @@
 ## [2026-11-22] ingest | 360数字安全-202001-202009_112 -> 360-digital-security-wechat-archive-202001-202009.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_113 -> 360-wic-2020-new-infrastructure-security-six-ones-framework.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_114 -> 5g-mobile-communication-security-challenges.md, 360-security-brain-ai-cloud-threat-intelligence.md, national-5g-security-strategy.md
+## [2026-11-22] ingest | 360数字安全-202001-202009_115 -> 360-industrial-internet-security-brain-electric-power.md, 360-security-services-forum.md

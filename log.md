@@ -1645,3 +1645,4 @@
 ## [2026-11-23] ingest | 360数字安全-202001-202009_167 -> 360-real-combat-exercise-case-study.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_168 -> 360-big-security-gov-enterprise-strategy-2019.md, 360-enterprise-security-wechat-archive-2020.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_169 -> thunderspy-thunderbolt-vulnerability-analysis.md, stamina-malware-image-classification.md, revil-sodinokibi-pulse-secure-vpn-campaign-2020.md
+## [2026-11-23] ingest | 360数字安全-202001-202009_170 -> 360-hospital-network-security-lecture-series-2020.md

@@ -1632,3 +1632,4 @@
 ## [2026-11-23] ingest | 360数字安全-202001-202009_154 -> 360企业安全-wechat-archive-2020.md, 360bugcloud-vulnerability-response-platform.md, 360-mobile-security-statistical-overview.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_155 -> 360-caict-strategic-cooperation-new-infrastructure-security.md, 360-industrial-internet-security-brain.md, 360-automotive-security-strategy.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_156 -> ramsay-malware-airgap-framework.md, synopsys-ossra-2020-report.md, youtube-c2-malware-channel.md
+## [2026-11-23] ingest | 360数字安全-202001-202009_157 -> sha-zhu-pan-fraud-analysis.md, 360-mobile-security-statistical-overview.md

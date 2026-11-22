@@ -1,7 +1,8 @@
 ---
 title: REvil/Sodinokibi 勒索软件针对 Pulse Secure VPN 未修补漏洞的大规模攻击活动 (2020)
-description: 深度解析 REvil/Sodinokibi 勒索软件组织利用 Shodan 搜索引擎识别未修补的 Pulse Secure VPN 服务器，禁用防病毒软件并加密关键业务系统勒索巨额赎金的攻击活动全貌。
-category: program-analysis
+description: 深度解析 REvil/Sodinokibi 勒索软件组织利用 Shodan 搜索引擎识别未修补的 Pulse Secure VPN 服务器，禁用防病毒软件并加密关键业务系统勒索巨额赎金的攻击活动全貌。更新补充全球顶级律所
+  Grubman 窃取明星数据案例。
+category: ai-security
 tags:
 - REvil
 - Sodinokibi
@@ -12,15 +13,17 @@ tags:
 - Threat Intelligence
 - Big Game Hunting
 - '2020'
+- Grubman Shire Meiselas & Sacks
+- Celebrity Data Breach
 date: '2020-01-10'
-updated: '2026-11-20'
+updated: '2026-11-23'
 ---
 
 ## 概述
 
 2020 年初，安全研究人员披露 REvil（亦称 Sodinokibi）勒索软件组织发起大规模攻击活动，专门瞄准**未修补的 Pulse Secure VPN 服务器**。攻击者利用 **Shodan.io** 物联网搜索引擎批量识别易受攻击目标，入侵后禁用防病毒软件，加密关键业务系统并索要巨额赎金。英国安全研究员 Kevin Beaumont 将此类攻击归类为 **"Big Game Hunting"（大猎物狩猎）**，即精准打击大型组织、勒索高额赎金的策略。
 
-> **核心标签**：`REvil` `Sodinokibi` `Pulse Secure VPN` `CVE-2019-11510` `Shodan` `Big Game Hunting` `勒索软件` `威胁情报`
+> **核心标签**：`REvil` `Sodinokibi` `Pulse Secure VPN` `CVE-2019-11510` `Shodan` `Big Game Hunting` `勒索软件` `威胁情报` `Grubman` `明星数据泄露`
 
 ---
 
@@ -31,8 +34,9 @@ updated: '2026-11-20'
 | **2019 年 4 月** | REvil/Sodinokibi 勒索软件首次被发现，初期主要利用 **Oracle WebLogic** 反序列化漏洞（CVE-2019-2725 等）传播 |
 | **2019 年 8 月** | 美国云服务商 **PercSoft** 遭 Sodinokibi 感染，导致其托管的数百家牙医诊所数据加密 |
 | **2019 年 12 月** | 美国主要数据中心提供商 **CyrusOne** 遭 Sodinokibi 打击，部分客户数据受影响 |
-| **2019 年 12 月 23 日** | 美国 IT 管理服务商 **Synoptek（文中误写为 Ynoptek）** 遭攻击，黑客入侵网络部署勒索软件，公司最终支付赎金解密 |
+| **2019 年 12 月 23 日** | 美国 IT 管理服务商 **Synoptek** 遭攻击，黑客入侵网络部署勒索软件，公司最终支付赎金解密 |
 | **2020 年 1 月** | 安全研究员 Kevin Beaumont 披露攻击者转向利用 **Pulse Secure VPN 漏洞（CVE-2019-11510）** 进行初始访问，并通过 Shodan 批量扫描易受攻击目标 |
+| **2020 年 5 月 8 日** | **全球顶级娱乐律所 Grubman Shire Meiselas & Sacks 遭 REvil 攻击**，窃取 756GB 明星机密数据，威胁分 9 批次公开，已泄露 Madonna、Christina Aguilera 等人合同 |
 
 ---
 
@@ -112,6 +116,33 @@ updated: '2026-11-20'
 - **时间**：2019-08 / 2019-12
 - **共同点**：均为**托管服务商（MSP）**，攻击者刻意选择此类高价值跳板目标
 
+### 案例四：Grubman Shire Meiselas & Sacks（全球顶级娱乐律所）★ **新增**
+- **攻击时间**：2020 年 5 月初（5 月 8 日被媒体披露）
+- **攻击组织**：REvil/Sodinokibi
+- **窃取数据量**：**756 GB** 高价值机密数据
+- **受害明星客户**：Lady Gaga、Elton John、Robert De Niro、Madonna、Christina Aguilera 等数十位全球顶级音乐/电影巨星
+- **数据类型**：
+  - 保密合同（演出、代理、版权协议等）
+  - 电话号码、电子邮箱等私人联系方式
+  - 个人通信记录
+  - 保密协议（NDA）
+  - 公司内部文件系统截图
+- **勒索方式**：
+  - **双重勒索升级**：威胁**分 9 批次**在暗网公开数据（而非一次性泄露），持续施压
+  - 赎金要求：**比特币**（BTC），具体金额未公开
+  - 已兑现威胁：5 月 8 日前已发布 Madonna、Christina Aguilera 的法律合同及文件系统截图
+- **律所响应**：Grubman Shire Meiselas & Sacks **未公开确认或置评**（截至披露时）
+- **战略意义**：
+  - **高价值非技术目标**：律所、会计师事务所、公关公司等**专业服务机构**成为重点猎物，因其集中持有多方高敏感数据
+  - **供应链溢出效应**：单一律所失陷波及数十位明星及其商业帝国，放大影响力
+  - **心理战升级**：分批次泄露设计为“滴灌式”媒体曝光，最大化舆论压力与品牌损害
+  - **COVID-19 期间活跃**：疫情期远程办公扩大攻击面，REvil 同期瞄准**美国数十家医院**（利用易受攻击网关）
+
+### 案例五：Travelex（外币兑换机构）
+- **时间**：2020 年 1 月
+- **结果**：支付 **230 万美元** 赎金恢复数据
+- **意义**：首个公开确认支付巨额赎金的跨国企业案例，确立了“大猎物狩猎”高回报预期
+
 ---
 
 ## 缓解与加固指南
@@ -141,6 +172,12 @@ updated: '2026-11-20'
 | **备份策略** | 3-2-1 原则，**离线/不可变备份**，定期演练恢复 | [[cve-2021-21974-vmware-esxi-slp-heap-overflow|ESXiArgs 勒索恢复实战]] |
 | **EDR 部署** | 覆盖全网端点，开启内存扫描、行为分析、蜜罐文件 | [[memory-scanning-tools-evasion-techniques|内存扫描工具对抗]] |
 
+### 专业服务机构（律所/会所/医疗）额外加固
+- **数据分级与最小权限**：按客户/案件隔离存储，严格最小权限原则，减少单点失陷爆炸半径
+- **加密归档**：非活跃案件数据离线加密归档，降低在线攻击面
+- **供应链风险管理**：纳入 [[supply-chain-attack-fundamentals|供应链攻击基础与实证案例]] 评估模型，要求关键服务商通过同等安全认证
+- **危机公关预案**：预设“分批次泄露”场景的媒体沟通、监管报告、客户通知流程
+
 ### 威胁情报集成
 - **订阅源**：REvil/Sodinokibi IoC Feed（AlienVault OTX、MISP、商业 TI 平台）
 - **主动测绘**：使用 [[360-quake-search-syntax-usage-tips|360 Quake]]、`Censys`、`FOFA` 定期扫描本组织资产暴露面
@@ -160,6 +197,7 @@ updated: '2026-11-20'
 | **洗钱** | XMR → 混币器 → 交易所 → 法币，参与过 **DarkSide/BlackMatter** 重组 |
 | **知名 Affiliate** | `UNKN`、`Larva`、`TargetCompany` 等代号 |
 | **勒索站点** | `happyblog[.]onion` (数据泄露)、`revilpay[.]onion` (支付) |
+| **近期目标偏好** | **专业服务机构（律所/会计/医疗）**、MSP、云服务商、制造业、关键基础设施 |
 
 > **溯源提示**：结合 [[bazarloader-conti-ransomware-technical-analysis|BazarLoader/Conti 基础设施关联分析]] 方法，利用 [[360-quake-extended-threat-intelligence-application|360 Quake 指纹关联]] 追踪 REvil C2 与僵尸网络重叠基础设施。
 
@@ -229,25 +267,30 @@ rule REvil_Sodinokibi_Encryptor {
 | [[cobalt-strike-beacon-staging-server-quake-scanning]] | 利用 360 Quake 主动测绘发现内网 Cobalt Strike Beacon（REvil 常用 C2 框架） |
 | [[memory-scanning-tools-evasion-techniques]] | 内存扫描工具对抗 REvil 反射式加载、进程注入、LSASS 访问 |
 | [[shiro-internal-penetration-case-study]] | 从 Web RCE 到域控接管的完整内网渗透实战，战术与 REvil Affiliate 高度相似 |
-| [[supply-chain-attack-fundamentals]] | MSP 供应链攻击风险模型，Synoptek 案例典型注脚 |
+| [[supply-chain-attack-fundamentals]] | MSP/专业服务机构供应链攻击风险模型，Synoptek、Grubman 案例典型注脚 |
 | [[xd-security-internal-network-penetration-notes-day67-68]] | Kerberos 委派攻击、黄金票据、横向移动命令速查 |
 | [[360-quake-extended-threat-intelligence-application]] | 网络空间测绘指纹关联批量发现勒软 C2 基础设施实战流程 |
 | [[vulnerability-mining-recon-aiqicha-fofa]] | 资产测绘语法构造（FOFA/Quake/Shodan）发现本组织暴露的 Pulse Secure VPN |
 | [[redteam-hw-opsec-guidelines]] | HVV/红队演练 OPSEC 规范，防守视角对抗 REvil 类 Affiliate 入侵 |
+| [[2019-cybersecurity-victim-profile-analysis]] | 明星/高净值人群隐私泄露受害者画像与社会工程学视角分析 |
 
 ---
 
 ## 总结
 
-REvil/Sodinokibi 利用 **Pulse Secure VPN CVE-2019-11510** 发起的“Big Game Hunting”活动，展示了**勒索软件即服务**成熟的产业化分工：漏洞挖掘/利用开发、初始访问经纪人、横向移动/域控专家、加密/谈判运营商各司其职。防御核心在于：
+REvil/Sodinokibi 利用 **Pulse Secure VPN CVE-2019-11510** 发起的“Big Game Hunting”活动，展示了**勒索软件即服务**成熟的产业化分工：漏洞挖掘/利用开发、初始访问经纪人、横向移动/域控专家、加密/谈判运营商各司其职。**2020 年 5 月 Grubman 律所案例**标志着攻击目标从技术资产向**高价值非技术数据聚合点**（专业服务机构）战略转移，双重勒索升级为“分批次滴灌式泄露”心理战。
+
+防御核心在于：
 
 1. **资产暴露面归零** —— 持续测绘、及时补丁、MFA 强制、收敛管理口
 2. **纵深检测体系** —— 网络流量异常、端点行为分析、内存扫描、蜜罐欺骗、威胁情报融合
 3. **不可变备份与恢复演练** —— 确保不支付赎金也能在 RTO 内恢复核心业务
-4. **供应链风险管理** —— 评估 MSP/云服务商安全能力，纳入统一监控与应急响应体系
+4. **供应链风险管理** —— 评估 MSP/云服务商/专业服务机构安全能力，纳入统一监控与应急响应体系
+5. **高敏感数据分级隔离** —— 律所、医疗、金融等机构实施按客户/案件的数据隔离与离线加密归档
 
 > **页面维护提示**：随 REvil 基础设施变更、新变种发布、执法打击（如 2021 年 REvil 基础设施被查封、核心成员被捕）及时更新 IoC、TTP 与溯源关联。
 
 ## 来源
 
 - [360数字安全-201909-202001_001](../sources/360数字安全-201909-202001_001.md)
+- [360数字安全-202001-202009_169](../sources/360数字安全-202001-202009_169.md)

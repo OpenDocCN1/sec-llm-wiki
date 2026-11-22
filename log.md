@@ -1586,3 +1586,4 @@
 ## [2026-11-22] ingest | 360数字安全-202001-202009_108 -> 360-digital-security-wechat-archive-202001-202009.md, 360-tianyu-mobile-security-brand.md, 360-industrial-internet-security-brain.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_109 -> 360企业安全-wechat-archive-2020.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_110 -> 360-secure-browser-xinchuang-edition.md
+## [2026-11-22] ingest | 360数字安全-202001-202009_111 -> 360-vision-facial-recognition-security-ecosystem.md

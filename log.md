@@ -1573,3 +1573,4 @@
 ## [2026-11-22] ingest | 360数字安全-202001-202009_095 -> 360-alpha-lab-pixel-tiyunzong-exploit-chain.md, xinchuang-security-framework.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_096 -> us-cyber-command-cyber-range-upgrade.md, 360-attack-defense-strategy-cyber-range.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_097 -> 360-enterprise-security-wechat-archive-2019.md
+## [2026-11-22] ingest | 360数字安全-202001-202009_098 -> citrix-cve-2020-8193-auth-bypass-rce-analysis.md

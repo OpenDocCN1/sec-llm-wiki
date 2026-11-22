@@ -1500,3 +1500,4 @@
 ## [2026-11-22] ingest | 360数字安全-202001-202009_022 -> isc2020-emergency-response-security-operations-forum.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_023 -> isc-2020-cybercrime-combat-forum.md, isc-2020-conference-overview.md, 360-security-brain-ai-cloud-threat-intelligence.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_024 -> 360-network-security-university-talent-cultivation.md, isc-2020-conference-overview.md
+## [2026-11-22] ingest | 360数字安全-202001-202009_025 -> 360-new-generation-security-capability-framework.md, isc-2020-conference-overview.md

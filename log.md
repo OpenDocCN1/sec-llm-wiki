@@ -1611,3 +1611,4 @@
 ## [2026-11-23] ingest | 360数字安全-202001-202009_133 -> peviru-oldpanther-technical-analysis.md, supply-chain-attack-fundamentals.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_134 -> xinchuang-office-security-ecology-seminar.md, 360-enterprise-security-wechat-archive-2020.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_135 -> 360-security-guard-lateral-movement-protection.md
+## [2026-11-23] ingest | 360数字安全-202001-202009_136 -> 360-automotive-security-strategy.md

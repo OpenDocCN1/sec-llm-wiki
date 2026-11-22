@@ -1568,3 +1568,4 @@
 ## [2026-11-22] ingest | 360数字安全-202001-202009_090 -> 360-2020-h1-pc-threat-top10.md, badusb-hid-attack-arduino-leonardo.md, supply-chain-attack-fundamentals.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_091 -> apt-c-42-wellmess-magic-mouse.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_092 -> 360-vulcan-team-vulnerability-research.md
+## [2026-11-22] ingest | 360数字安全-202001-202009_093 -> 360-quake-oracle-cve-2020-5902-case-study.md

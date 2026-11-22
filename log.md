@@ -1564,3 +1564,4 @@
 ## [2026-11-22] ingest | 360数字安全-202001-202009_086 -> 360-industrial-internet-security-brain.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_087 -> mercedes-benz-360-partnership-2019.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_088 -> 360-baoshan-technical-school-talent-base.md
+## [2026-11-22] ingest | 360数字安全-202001-202009_089 -> 360-tianyu-mobile-security-brand.md

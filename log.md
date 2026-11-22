@@ -1628,3 +1628,4 @@
 ## [2026-11-23] ingest | 360数字安全-202001-202009_150 -> 2020-financial-technology-security-forum.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_151 -> privacy-data-leakage-blackmarket-analysis.md, 360-mobile-security-statistical-overview.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_152 -> social-engineering-attack-techniques.md, remote-work-security-covid19-20200210.md, silver-terrier-bec-covid19-campaign.md
+## [2026-11-23] ingest | 360数字安全-202001-202009_153 -> 360-medical-cybersecurity-new-normal-strategy.md

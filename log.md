@@ -1545,3 +1545,4 @@
 ## [2026-11-22] ingest | 360数字安全-202001-202009_067 -> isc-2020-new-infrastructure-day.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_068 -> isc-2020-critical-infrastructure-forum.md, isc-2020-conference-overview.md, isc-2020-mlps20-forum.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_069 -> isc-2020-cloud-security-forum.md
+## [2026-11-22] ingest | 360数字安全-202001-202009_070 -> isc-2020-cloud-security-forum.md, 360-connect-cloud-ecosystem-strategy.md, 360-digital-security-wechat-archive-202001-202009.md

@@ -4,7 +4,7 @@ description: 360安全应急响应中心（360-CERT）微信公众号2014年8月
   ISC 2022 亿级流量元宇宙大会安全运营保障实战案例条目、2018年8月 ZipperDown 漏洞预警文章条目（含 ZipArchive 库软链接路径穿越技术细节、Nirvan
   Team 补丁提交记录及 PoC 链接）、2019年下半年 Buran 勒索病毒技术分析文章条目（含 RDP 爆破手动投毒、RSA+RC4 混合加密、注册表持久化、卷影删除、日志清理等完整攻击链分析）、2019年10月
   360 CERT 研究员获苹果官方致谢因发现 iTunes 安装程序动态库劫持漏洞 (CVE-2019-8801)、2019年10月微软补丁日安全更新预警条目（涵盖
-  59 个 CVE、脚本引擎/Excel/RDP 客户端远程代码执行漏洞等）。
+  59 个 CVE、脚本引擎/Excel/RDP 客户端远程代码执行漏洞等）、2020年8月英特尔官方致谢360-CERT发现并协助修复OpenVINO工具包特权升级漏洞CVE-2020-12287条目。
 category: ai-security
 tags:
 - 360-CERT
@@ -44,8 +44,13 @@ tags:
 - CVE-2019-1372
 - CVE-2019-1465
 - CVE-2019-1333
+- CVE-2020-12287
+- OpenVINO
+- 英特尔致谢
+- 特权升级
+- 侯敬宜
 date: '2014-08-01'
-updated: '2026-11-21'
+updated: '2026-11-22'
 ---
 
 ## 概述
@@ -105,7 +110,7 @@ updated: '2026-11-21'
 - [ ] **2017年**：WannaCry/NotPetya/BadRabbit 全球勒索爆发期，永恒之蓝利用链深度复盘，APT 组织溯源报告密集发布
 - [ ] **2018年**：GDPR 生效合规解读、Spectre/Meltdown 侧信道漏洞、供应链攻击（Event-Stream、Drupalgeddon2）、IoT 僵尸网络演进、**ZipperDown 漏洞预警（5月盘古团队披露）、ZipArchive 库软链接路径穿越漏洞跟进分析（8月 Nirvan Team 披露 PoC 与补丁记录）**
 - [ ] **2019年**：BlueKeep (CVE-2019-0708) RDP 蠕虫预警、ThinkPHP/Struts2/Shiro 反序列化高频爆发、APT-C-35/APT-C-06 等组织画像、**Buran 勒索病毒通过 RDP 爆破手动投毒、RSA+RC4 混合加密技术分析、360安全大脑查杀能力跟进**、[[360-2019-ransomware-annual-review]] 发布、**360 CERT 高级安全研究员 Hou JingYI 发现 iTunes 安装程序动态库劫持漏洞 (CVE-2019-8801) 获苹果官方致谢**、**微软 2019 年 10 月补丁日安全更新预警（59 个 CVE、脚本引擎/Excel/RDP 客户端远程代码执行漏洞、Azure App Service/IIS 提权漏洞等）**
-- [ ] **2020年**：COVID-19 期间网络攻击激增、[[360-cert-2020-annual-vulnerability-report]] 发布、Exchange/VPN/零信任专题、红队基建对抗
+- [ ] **2020年**：COVID-19 期间网络攻击激增、[[360-cert-2020-annual-vulnerability-report]] 发布、Exchange/VPN/零信任专题、红队基建对抗、**英特尔官方致谢 360-CERT 发现并协助修复 OpenVINO 工具包特权升级漏洞 CVE-2020-12287**
 - [ ] **2021年**：Log4j2 (CVE-2021-44228) 全网应急、ProxyLogon/ProxyShell Exchange 漏洞链、[[deep-protocol-analysis-automated-vulnerability-discovery]] 方法论落地、[[http3-quic-protocol-security-analysis]] 协议安全
 - [ ] **2022年**：Spring4Shell、Follina (CVE-2022-30190)、Confluence/Atlassian 系列漏洞、[[quake-cobaltstrike-clone-site-phishing-detection]] 主动测绘实战、数据安全法落地、**ISC 2022 亿级流量元宇宙大会安全运营保障实战 ([[isc2022-360soc-security-operations]]、[[isc2022-hackingclub-whitehat-summit]])**
 - [ ] **2023年**（1月-3月）：早期漏洞通告、年度威胁趋势预测、重保/护网（HVV）蓝队指引
@@ -170,6 +175,17 @@ updated: '2026-11-21'
   - **关联标签**：`微软补丁日` `Patch Tuesday` `CVE-2019-1372` `CVE-2019-1465` `CVE-2019-1333` `脚本引擎` `ChakraCore` `Excel漏洞` `RDP客户端` `信息泄漏` `Azure App Service` `IIS提权`  
   - **交叉引用**：[[360-cert-2020-annual-vulnerability-report]]（2020 年度漏洞态势回顾视角）、[[badtunnel-vulnerability-analysis]]（协议层漏洞应急响应对比）
 
+### 2020年8月
+- **再下一城！英特尔官方致谢360-CERT发现并协助修复OpenVINO工具包漏洞！**  
+  - **发布时间**：2020-08-12  
+  - **核心内容**：英特尔官方发布新一轮安全更新，公开致谢360网络安全响应中心（360-CERT）研究人员**侯敬宜**发现并协助修复英特尔OpenVINO工具包特权升级漏洞 **CVE-2020-12287**。  
+  - **漏洞详情**：该漏洞存在于英特尔OpenVINO工具包中。利用该漏洞，经过身份验证的攻击者可通过本地访问启用特权升级，从而获得系统管理员权限，并进一步部署恶意软件安装、数据窃取等活动。OpenVINO工具包是英特尔于2018年面向软件开发人员、数据科学家推出的视觉推理和神经网络优化工具套件，广泛应用于监控、医疗、办公自动化、自动驾驶等边缘计算和计算机视觉领域，支持CPU、GPU、FPGA、Movidius VPU等加速器。  
+  - **响应过程**：发现该漏洞后，360-CERT安全专家第一时间向英特尔官方提交报告，并协助修补。英特尔已发布安全补丁修复该漏洞，建议相关单位尽快将系统更新至英特尔® OpenVINO™ 工具包发行版 2020.2。  
+  - **团队背景**：360-CERT作为360安全态势感知事业部的尖兵团队，谨守“协同联动、主动发现、快速响应”安全准则，长期聚焦应急响应、威胁情报、漏洞挖掘研究。截止发文时，团队共发布安全预警200余次，完整安全分析报告100多篇，自主研发的态势感知平台已应用于政府、金融、互联网等多种网络环境，帮助用户处理上万次安全风险。  
+  - **参考链接**：[原文微信文章](http://mp.weixin.qq.com/s?__biz=MzA4MTg0MDQ4Nw==&mid=2247492532&idx=2&sn=70b98238b99ae4189b9d94c0a555f29f&chksm=9f8c73bca8fbfaaa80aed47ef694f709e58abae1e361823dc2ee8248773ea8c81f84dbdaefd8&scene=126&sessionid=1681364916#rd)  
+  - **关联标签**：`CVE-2020-12287` `OpenVINO` `英特尔致谢` `特权升级` `侯敬宜` `360-CERT` `漏洞挖掘` `负责任披露` `边缘计算安全` `AI安全`  
+  - **交叉引用**：[[360-infosec-department-recruitment-2023]]（360信息安全部团队背景）、[[360-cert-2020-annual-vulnerability-report]]（2020年度漏洞态势回顾视角）、[[ai-security-offense-defense-overview]]（AI安全攻防全景）
+
 ---
 
 ## 使用指引
@@ -203,10 +219,10 @@ updated: '2026-11-21'
 
 ---
 
-> **最后更新**：2025-01（知识库结构化整理版本，新增 ISC 2022 安全运营实战条目、2018年8月 ZipperDown 后续漏洞预警条目、2019年下半年 Buran 勒索病毒技术分析条目、2019年10月 360 CERT 获苹果官方致谢条目、2019年10月微软补丁日安全更新预警条目）  
+> **最后更新**：2025-01（知识库结构化整理版本，新增 ISC 2022 安全运营实战条目、2018年8月 ZipperDown 后续漏洞预警条目、2019年下半年 Buran 勒索病毒技术分析条目、2019年10月 360 CERT 获苹果官方致谢条目、2019年10月微软补丁日安全更新预警条目、**2020年8月英特尔官方致谢360-CERT发现并协助修复OpenVINO工具包漏洞CVE-2020-12287条目**）  
 > **维护者**：数字知识库策展人  
 > **数据源**：360安全应急响应中心微信公众号历史消息（2014-08 至 2023-03）
 
 ## 来源
 
-- [360数字安全-201909-202001_224](../sources/360数字安全-201909-202001_224.md)
+- [360数字安全-202001-202009_056](../sources/360数字安全-202001-202009_056.md)

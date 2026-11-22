@@ -1534,3 +1534,4 @@
 ## [2026-11-22] ingest | 360数字安全-202001-202009_056 -> 360-cert-wechat-archive-201408-202303.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_057 -> isc-2020-xinchuang-security-forum.md, xinchuang-security-framework.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_058 -> isc-2020-electric-power-security-forum.md, 360-industrial-internet-security-brain-electric-power.md
+## [2026-11-22] ingest | 360数字安全-202001-202009_059 -> isc-2020-industrial-internet-security-forum.md, 360-industrial-internet-security-brain.md

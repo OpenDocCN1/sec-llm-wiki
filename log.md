@@ -1613,3 +1613,4 @@
 ## [2026-11-23] ingest | 360数字安全-202001-202009_135 -> 360-security-guard-lateral-movement-protection.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_136 -> 360-automotive-security-strategy.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_137 -> 360-entity-list-designation-2023.md
+## [2026-11-23] ingest | 360数字安全-202001-202009_138 -> 360-industrial-internet-security-brain.md

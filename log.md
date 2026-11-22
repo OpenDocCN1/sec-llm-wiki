@@ -1532,3 +1532,4 @@
 ## [2026-11-22] ingest | 360数字安全-202001-202009_054 -> isc-2020-xinchuang-security-forum.md, 360-secure-browser-xinchuang-edition.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_055 -> isc-2020-conference-overview.md, isc-innovation-unicorn-sandbox-competition.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_056 -> 360-cert-wechat-archive-201408-202303.md
+## [2026-11-22] ingest | 360数字安全-202001-202009_057 -> isc-2020-xinchuang-security-forum.md, xinchuang-security-framework.md

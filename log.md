@@ -1563,3 +1563,4 @@
 ## [2026-11-22] ingest | 360数字安全-202001-202009_085 -> 360-enterprise-security-wechat-archive-2020.md, 360-big-security-gov-enterprise-strategy-2019.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_086 -> 360-industrial-internet-security-brain.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_087 -> mercedes-benz-360-partnership-2019.md
+## [2026-11-22] ingest | 360数字安全-202001-202009_088 -> 360-baoshan-technical-school-talent-base.md

@@ -1518,3 +1518,4 @@
 ## [2026-11-22] ingest | 360数字安全-202001-202009_040 -> isc-2020-conference-overview.md, 360-enterprise-security-wechat-archive-2020.md, 360-secure-browser-xinchuang-edition.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_041 -> isc-2020-isc-talk-qin-an-new-infrastructure-security.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_042 -> isc-2020-isc-talk-qin-an-new-infrastructure-security.md
+## [2026-11-22] ingest | 360数字安全-202001-202009_043 -> isc-2020-conference-overview.md, 360-attack-defense-strategy-cyber-range.md

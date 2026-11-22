@@ -1572,3 +1572,4 @@
 ## [2026-11-22] ingest | 360数字安全-202001-202009_094 -> 360-cert-wechat-archive-201408-202303.md, cve-2020-3432-cisco-anyconnect-macos-file-corruption.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_095 -> 360-alpha-lab-pixel-tiyunzong-exploit-chain.md, xinchuang-security-framework.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_096 -> us-cyber-command-cyber-range-upgrade.md, 360-attack-defense-strategy-cyber-range.md
+## [2026-11-22] ingest | 360数字安全-202001-202009_097 -> 360-enterprise-security-wechat-archive-2019.md

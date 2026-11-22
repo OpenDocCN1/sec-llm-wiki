@@ -1604,3 +1604,4 @@
 ## [2026-11-22] ingest | 360数字安全-202001-202009_126 -> 360-liewang-platform-cybercrime-investigation.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_127 -> 360-tianyu-mobile-security-brand.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_128 -> 360-real-combat-exercise-case-study.md, 360-digital-security-wechat-archive-202001-202009.md
+## [2026-11-22] ingest | 360数字安全-202001-202009_129 -> critical-infrastructure-cyber-attack-trends.md, 360-new-generation-security-capability-framework.md

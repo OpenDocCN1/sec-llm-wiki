@@ -1,6 +1,8 @@
 ---
 title: MITRE ATT&CK框架在企业防护中的应用实践
-description: 基于安全客2019年第四季度季刊《ATT&CK与企业防护》专题内容，系统梳理MITRE ATT&CK框架在企业防护中的核心方法论：对抗性分析、自适应防御体系落地、数据驱动安全运营等实战应用，汇聚安恒AiLPHA实验室、工业互联网安全应急响应中心、星云实验室、TSRC、ASRC等20余家安全平台的优质技术实践。
+description: 基于安全客2019年第四季度季刊《ATT&CK与企业防护》专题内容，系统梳理MITRE ATT&CK框架在企业防护中的核心方法论：对抗性分析、自适应防御体系落地、数据驱动安全运营等实战应用，汇聚安恒AiLPHA实验室、工业互联网安全应急响应中心、星云实验室、TSRC、ASRC等20余家安全平台的优质技术实践。补充ISC
+  2020青藤云安全COO程度关于ATT&CK高频攻击技术（Valid Account、PowerShell、Masquerading、Credential Dumping、Scheduled
+  Task）的入侵分析与检测数据源深度解析。
 category: program-analysis
 tags:
 - MITRE ATT&CK
@@ -11,8 +13,15 @@ tags:
 - 威胁情报
 - 红蓝对抗
 - 安全客季刊
+- ISC 2020
+- 青藤云安全
+- Valid Account
+- PowerShell
+- Masquerading
+- Credential Dumping
+- Scheduled Task
 date: '2020-01-07'
-updated: '2026-11-19'
+updated: '2026-11-22'
 ---
 
 ## 概述
@@ -80,7 +89,7 @@ MITRE ATT&CK（Adversarial Tactics, Techniques, and Common Knowledge）是一个
 ```
 威胁情报平台 → ATT&CK标签化 → 检测规则引擎 → SOAR编排响应 → 效果度量反馈 → 规则迭代优化
      ↑                                                                        ↓
-     ←←←←←←←←←←←←←←←←←←←←←←←←← 闭环 ←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←
+     ←←←←←←←←←←←←←←←←←←←←←←←←← 闭环 ←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←
 ```
 
 ### 数据驱动安全运营
@@ -100,6 +109,111 @@ MITRE ATT&CK（Adversarial Tactics, Techniques, and Common Knowledge）是一个
 3. **差距量化** - 输出ATT&CK热力图，标识高风险未覆盖技术
 4. **优先级排序** - 结合威胁情报（如[[0x6270-hvv-vulnerability-threat-intelligence]]HVV漏洞威胁情报）、资产关键性、攻击可能性，制定规则开发迭代计划
 5. **效果复盘** - 定期产出安全运营周报/月报，关联[[security-writeup-digest-curation-practices]]知识沉淀框架
+
+## ISC 2020 青藤云安全 ATT&CK 高频攻击技术深度分析
+
+### 背景
+
+2020年8月13-16日，第八届互联网安全大会（ISC 2020）技术日期间，青藤云安全COO 程度以“ATT&CK高频攻击技术的分析与检测”为议题，围绕ATT&CK技术使用频率、攻击技术检测分析框架、ATT&CK技术需要收集的数据类型频率分布、ATT&CK数据源与事件日志，对**Valid Account、PowerShell、Masquerading、Credential Dumping、Scheduled Task**五大高频攻击技术进行了深度探讨。该分享基于真实攻击观测数据，将ATT&CK框架与检测工程化落地相结合，为企业构建威胁检测体系提供了实战化参考。
+
+### Valid Account 攻击 (T1078)
+
+**ATT&CK映射**：初始访问、持久化、权限提升、防御规避
+
+#### 入侵分析
+攻击者通过以下方式获取有效账户凭证：
+- 利用漏洞获取凭证访问权限
+- 社会工程学侦查获取用户名/密码/证书
+- 目标账户分类：**默认账户**、**本地账户**、**域账户**
+
+攻击者常将获取的邮箱账号作为持久化手段，直接登录系统后创建隐藏账号维持长期访问。
+
+#### 检测数据源与分析
+| 检测维度 | 关键数据源 | 说明 |
+|---------|-----------|------|
+| **异常登录** | 账号变更事件、异常登录事件 | 监测非正常时间/地点登录 |
+| **账号变更** | 账号变更事件 | 监测账号新增、修改操作 |
+| **进程行为** | 进程监控、进程命令行参数、API监控、PowerShell日志 | Windows监控LSASS.exe创建日志、PowerSploit Invoke-Mimikatz模块、域控制器DCSync复制请求、网络协议异常复制请求；Linux监控/proc/maps文件访问、AuditD进程监控 |
+
+**关联页面**：[[credential-stuffing-password-hygiene]] 凭证填撞攻击链、[[windows-scheduled-task-persistence-techniques]] Windows计划任务持久化、[[schtask-persistence-tool]] SchTask持久化工具
+
+### PowerShell 攻击 (T1059.001)
+
+**ATT&CK映射**：执行、防御规避
+
+#### 入侵分析
+攻击者利用PowerShell执行信息发现、恶意代码执行等操作，主要三种绕过方式：
+1. **本地执行**：上传 `.ps1` 脚本，在cmd环境下本地执行
+2. **隐藏执行**：本地隐藏绕过权限执行脚本
+3. **远程下载**：使用 `IEX (New-Object Net.WebClient).DownloadString('URL')` 下载远程脚本绕过执行策略
+
+#### 检测数据源与分析
+| 检测维度 | 关键数据源 | 说明 |
+|---------|-----------|------|
+| **执行策略篡改** | PowerShell日志、Windows注册表、文件监控 | 监控攻击者通过注册表/命令行自定义执行策略 |
+| **程序集加载** | 加载的DLL、DLL监控、进程监控、进程命令行参数 | 监控 `System.Management.Automation.dll` 等PowerShell核心程序集的异常加载（异常进程名/路径） |
+| **脚本执行细节** | PowerShell日志、进程命令行参数 | 记录脚本块日志、模块日志、转录日志，补充数据分析平台 |
+
+**关联页面**：[[argument-spoofing-edr-evasion]] 参数欺骗对抗EDR、[[inceptor-av-edr-evasion-framework]] Inceptor免杀框架、[[shellcode-analysis-techniques]] Shellcode分析技术、[[cobalt-strike-powershell-stager-analysis]] Cobalt Strike PowerShell Stager分析
+
+### Masquerading 伪装攻击 (T1036)
+
+**ATT&CK映射**：防御规避
+
+#### 入侵分析
+攻击者通过操纵合法或恶意可执行文件的名称/位置逃避防御监控。典型手法：
+- 将恶意exe重命名为 `svchost.exe` 并放置在非系统目录运行
+- 利用RTLO（Right-to-Left Override）字符欺骗文件名显示
+
+#### 检测数据源与分析
+| 检测维度 | 关键数据源 | 说明 |
+|---------|-----------|------|
+| **文件完整性** | 文件监控、二进制文件元数据 | 收集文件哈希对比预期值；监控已知名称文件出现在异常路径；补丁/更新外的文件修改 |
+| **PE元数据一致性** | 二进制文件元数据、进程监控 | 对比磁盘文件名与PE元数据（InternalName、OriginalFilename、ProductName）是否匹配 |
+| **RTLO检测** | 文件监控 | 检测文件名中的RTLO字符（`\u202E`、`[U+202E]`、`%E2%80%AE`），确保分析工具不解释RTLO而打印真实文件名 |
+
+**关联页面**：[[phantom-dll-hollowing-technique]] 幽灵DLL空洞化、[[process-injection-tampering-techniques]] 进程注入篡改技术、[[aceldr-technical-analysis]] PE内存执行技术
+
+### Credential Dumping 凭证转储 (T1003)
+
+**ATT&CK映射**：凭证获取
+
+#### 入侵分析
+攻击者转储LSASS.exe内存进行离线凭证窃取，常用工具：
+- **系统工具**：Windows任务管理器、ProcDump
+- **专用工具**：Mimikatz、Cain、creddump7（处理SAM数据库提取哈希）
+
+#### 检测数据源与分析
+| 检测维度 | 关键数据源 | 说明 |
+|---------|-----------|------|
+| **PowerShell特征** | PowerShell日志、进程命令行参数、进程监控、API监控 | 强特征：PowerShell执行时使用 `-execbypass` 绕过执行策略 |
+| **命令行特征** | 进程监控、进程命令行参数 | 监控 `mimikatz`、`reg save HKLM\sam sam`、`reg save HKLM\system system`、`reg save HKLM\security security` 等特征命令 |
+
+**关联页面**：[[mimikatz-sekurlsa-pth-internals]] Mimikatz Pass-the-Hash内存补丁、[[mimikatz-source-code-architecture-golden-ticket-audit]] Mimikatz源码架构、[[ppl-injection-createprocess-bof-fix]] PPL注入、[[windows-token-nerfing-pplguard-trusted-labels]] Windows Token Nerfing、[[memory-scanning-tools-evasion-techniques]] 内存扫描对抗
+
+### Scheduled Task 计划任务 (T1053.005)
+
+**ATT&CK映射**：持久化、权限提升、执行
+
+#### 入侵分析
+攻击者使用 `at`、`schtasks`、Windows任务计划程序在指定时间执行程序/脚本：
+- 支持RPC远程执行（需文件和打印机共享开放、目标为Administrators组成员）
+- 可实现持久化、获取SYSTEM权限、在指定账户上下文运行进程
+- Windows下管理员权限创建计划任务的典型命令特征
+
+#### 检测数据源与分析
+| 检测维度 | 关键数据源 | 说明 |
+|---------|-----------|------|
+| **任务创建事件** | Windows事件日志 | 监控事件ID 4698（计划任务创建）、4699/4700/4701/4702（任务删除/启用/禁用/更新） |
+| **进程命令行** | 进程监控、进程命令行参数 | 监控 `schtasks.exe /create`、`at.exe` 等创建任务的操作命令 |
+
+**关联页面**：[[windows-scheduled-task-persistence-techniques]] Windows计划任务持久化高阶技巧、[[schtask-persistence-tool]] 0x727 SchTask工具、[[jumbo-internal-penetration-cheatsheet]] 内网渗透备忘录（含at/schtasks横向移动）
+
+### 总结：威胁狩猎系统工程化公式
+
+程度总结：**威胁狩猎系统 = 高质量数据 + 异构数据源的连接 + 强大的分析引擎 + 灵活的分析语言**
+
+这五大高频技术的检测数据源覆盖了：**Windows事件日志、Sysmon、PowerShell日志、ETW、EDR遥测、网络流量、文件系统审计、注册表监控、API调用监控、Linux AuditD**等核心数据平面。工程化落地需解决数据标准化、关联分析、规则全生命周期管理等问题。
 
 ## 典型应用场景与案例引用
 
@@ -195,17 +309,36 @@ MITRE ATT&CK（Adversarial Tactics, Techniques, and Common Knowledge）是一个
 - [[listed-company-penetration-test-case-study]] - 房地产公司内网渗透（Web入口→C2对接→IoT/OT设备失陷）
 - [[loan-company-penetration-test-case-study]] - 贷款公司堡垒机漏洞到管控906台服务器
 
+### ISC 2020 五大高频技术关联页面
+- [[credential-stuffing-password-hygiene]] - 凭证填撞/Valid Account相关
+- [[windows-scheduled-task-persistence-techniques]] - Scheduled Task持久化
+- [[schtask-persistence-tool]] - SchTask工具实现
+- [[argument-spoofing-edr-evasion]] - PowerShell参数欺骗对抗
+- [[inceptor-av-edr-evasion-framework]] - 免杀框架含PowerShell利用
+- [[cobalt-strike-powershell-stager-analysis]] - CS PowerShell Stager分析
+- [[phantom-dll-hollowing-technique]] - Masquerading相关DLL空洞化
+- [[process-injection-tampering-techniques]] - 进程注入篡改含伪装技术
+- [[aceldr-technical-analysis]] - PE内存执行含伪装加载
+- [[mimikatz-sekurlsa-pth-internals]] - Credential Dumping核心工具Mimikatz原理
+- [[mimikatz-source-code-architecture-golden-ticket-audit]] - Mimikatz源码深度
+- [[ppl-injection-createprocess-bof-fix]] - PPL注入绕过凭证保护
+- [[windows-token-nerfing-pplguard-trusted-labels]] - Token Nerfing对抗凭证保护
+- [[memory-scanning-tools-evasion-techniques]] - 内存扫描对抗含凭证转储检测
+- [[shellcode-analysis-techniques]] - Shellcode分析含凭证窃取载荷
+
 ## 版本演进与维护
 
 | 版本 | 日期 | 核心更新 | 维护人 |
 |-----|------|---------|-------|
 | 1.0 | 2020-01-07 | 基于安全客2019 Q4季刊《ATT&CK与企业防护》专题创建，沉淀六大专题方向、五大热点领域、20+平台优质内容 | 知识库策展人 |
 | 1.1 | 2024-XX-XX | 补充对抗性分析/自适应防御/数据驱动运营三大方法论、交叉引用现有100+技术页面、增加工程化落地建议与常见误区 | 知识库策展人 |
+| 1.2 | 2025-XX-XX | **新增ISC 2020青藤云安全COO程度专题**：Valid Account、PowerShell、Masquerading、Credential Dumping、Scheduled Task五大高频攻击技术入侵分析与检测数据源深度解析，补充威胁狩猎系统工程化公式，完善五大技术的关联页面交叉引用 | 知识库策展人 |
 
 ---
 
-> **延伸阅读**：安全客2019 Q4季刊原文可通过安全客APP下载阅读，季刊收录安恒AiLPHA实验室、工业互联网安全应急响应中心、星云实验室、TSRC、ASRC等20余家安全平台优质文章。2020年1月7日晚20:00，360灵腾安全实验室成员daiker在B站直播「域渗透之域内结构与概念」，配合季刊内容系统讲解域内结构概念、adfind查询、BloodHound使用等实战技术。
+> **延伸阅读**：安全客2019 Q4季刊原文可通过安全客APP下载阅读，季刊收录安恒AiLPHA实验室、工业互联网安全应急响应中心、星云实验室、TSRC、ASRC等20余家安全平台优质文章。2020年1月7日晚20:00，360灵腾安全实验室成员daiker在B站直播「域渗透之域内结构与概念」，配合季刊内容系统讲解域内结构概念、adfind查询、BloodHound使用等实战技术。ISC 2020大会更多技术日内容包括网络空间测绘（邓焕/华顺信安）、安全分析技术（杜元正/绿盟科技伏影实验室）、等保2.0与可信计算3.0（沈昌祥院士）等专题。
 
 ## 来源
 
 - [360安全应急响应中心-201408-202303_096](../sources/360安全应急响应中心-201408-202303_096.md)
+- [360数字安全-202001-202009_047](../sources/360数字安全-202001-202009_047.md)

@@ -1543,3 +1543,4 @@
 ## [2026-11-22] ingest | 360数字安全-202001-202009_065 -> isc-2020-bigdata-security-forum-multi-perspective.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_066 -> isc-2020-conference-overview.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_067 -> isc-2020-new-infrastructure-day.md
+## [2026-11-22] ingest | 360数字安全-202001-202009_068 -> isc-2020-critical-infrastructure-forum.md, isc-2020-conference-overview.md, isc-2020-mlps20-forum.md

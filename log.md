@@ -1526,3 +1526,4 @@
 ## [2026-11-22] ingest | 360数字安全-202001-202009_048 -> isc-2020-threat-intelligence-forum.md, isc-2020-vulnerability-research-forum.md, isc-2020-cyber-range-forum.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_049 -> isc-2020-vulnerability-research-forum.md, 360-vulcan-team-vulnerability-research.md, cve-2019-5544-vmware-openslp-rce.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_050 -> 360-alpha-lab-pixel-tiyunzong-exploit-chain.md, isc-2020-mobile-security-forum.md
+## [2026-11-22] ingest | 360数字安全-202001-202009_051 -> isc-2020-mlps20-forum.md

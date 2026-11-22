@@ -1535,3 +1535,4 @@
 ## [2026-11-22] ingest | 360数字安全-202001-202009_057 -> isc-2020-xinchuang-security-forum.md, xinchuang-security-framework.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_058 -> isc-2020-electric-power-security-forum.md, 360-industrial-internet-security-brain-electric-power.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_059 -> isc-2020-industrial-internet-security-forum.md, 360-industrial-internet-security-brain.md
+## [2026-11-22] ingest | 360数字安全-202001-202009_060 -> isc-2020-intelligent-connected-vehicle-security-forum.md, isc-2020-conference-overview.md, automotive-security-fundamentals.md

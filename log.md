@@ -1619,3 +1619,4 @@
 ## [2026-11-23] ingest | 360数字安全-202001-202009_141 -> daily-security-digest-20200519.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_142 -> 360-enterprise-security-wechat-archive-2020.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_143 -> ai-security-offense-defense-overview.md, 360-financial-security-solution.md, european-hpc-cryptojacking-campaign-2020.md
+## [2026-11-23] ingest | 360数字安全-202001-202009_144 -> 360-enterprise-security-wechat-archive-2020.md, 360-medical-cybersecurity-new-normal-strategy.md

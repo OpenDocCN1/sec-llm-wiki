@@ -1,6 +1,6 @@
 ---
-title: 安全运营周刊微信公众号文章归档索引
-description: 安全运营周刊微信公众号历史文章归档索引页，汇总每期核心观点与实战案例，构建安全运营知识导航页，涵盖威胁情报、应急响应、安全运营中心建设、红蓝对抗等核心专题
+title: 安全运营周刊2020年第29期（07/20~07/26）归档索引
+description: 安全运营周刊微信公众号2020年第29期文章归档索引，汇总威胁情报、应急响应、红蓝对抗等核心专题往期精选，构建安全运营知识导航页
 category: ai-security
 tags:
 - 安全运营
@@ -11,35 +11,41 @@ tags:
 - SOC建设
 - 红蓝对抗
 - 安全运营周刊
-date: 2024-01-15
+- 2020年
+date: 2020-07-26
 updated: '2026-11-22'
 ---
 
-# 安全运营周刊微信公众号文章归档索引
+# 安全运营周刊2020年第29期（07/20~07/26）归档索引
 
 > **公众号名称**：安全运营周刊  
 > **核心定位**：每周5分钟，运营更轻松  
-> **主要方向**：威胁情报、应急响应、安全运营中心（SOC）建设、红蓝对抗实战、漏洞管理、安全自动化、ATT&CK 落地  
-> **归档时间范围**：2019 年至今（持续更新）  
-> **知识库定位**：安全运营领域结构化知识导航页，交叉引用 [[360-cert-wechat-archive-201408-202303]]、[[isc2020-360soc-security-operations]]、[[isc2021-360soc-security-operations]]、[[isc2022-360soc-security-operations]] 等安全运营实战页面
+> **本期时间范围**：2020年07月20日 ~ 07月26日  
+> **期数**：第29期  
+> **知识库定位**：安全运营领域结构化知识导航页，交叉引用 [[360-cert-wechat-archive-201408-202303]]、[[isc2020-360soc-security-operations]]、[[360-real-combat-exercise-case-study]]、[[hvv-2021-vulnerability-collection]] 等安全运营实战页面
 
 ---
 
-## 归档导航
+## 本期概览
 
-### 年度合集
-| 期数 | 发布日期 | 核心主题 | 关键标签 | 原文链接 |
-|------|----------|----------|----------|----------|
-| 第 01 期 | 2023-01-09 | 年度安全运营复盘与 2023 趋势展望 | 年度总结、趋势预测、SOC 成熟度 | [阅读原文](https://mp.weixin.qq.com/s/xxx) |
-| 第 02 期 | 2023-01-16 | 基于 ATT&CK 的威胁狩猎实战方法论 | ATT&CK、威胁狩猎、假设驱动 | [阅读原文](https://mp.weixin.qq.com/s/xxx) |
-| 第 03 期 | 2023-02-06 | 云原生环境下的安全运营挑战与对策 | 云原生、Kubernetes、CSPM、CWPP | [阅读原文](https://mp.weixin.qq.com/s/xxx) |
-| ... | ... | ... | ... | ... |
-
-> **说明**：完整期数列表持续更新中，建议关注公众号「安全运营周刊」获取最新推送。历史文章可通过公众号菜单「往期精彩」或底部合集入口查阅。
+本期为安全运营周刊2020年第29期（07/20~07/26），采用「往期精彩」回顾模式，汇总展示前4期核心内容封面与链接，作为安全运营知识的周度导航入口。文章通过可视化卡片形式索引历史期次，覆盖威胁情报分析、应急响应实战、安全运营中心建设、红蓝对抗演练等核心专题方向。
 
 ---
 
-## 核心专题索引
+## 往期精选回顾（本期索引内容）
+
+| 期次 | 核心主题方向 | 封面预览 | 原文链接 |
+|------|--------------|----------|----------|
+| 第28期 | 威胁情报与态势感知专题 | ![第28期封面](../Images/796b174a0197d34da936d915e73ba25f.png) | [阅读原文](http://mp.weixin.qq.com/s?__biz=MzA4MTg0MDQ4Nw==&mid=2247491903&idx=1&sn=30143b47120ecb5fb33fc91dd6e99632&chksm=9f8c7137a8fbf821f345f1a3e15e6e4cfcdcdca7e78800449fd9690f3c45cdad49795317b7d5&scene=21#wechat_redirect) |
+| 第27期 | 应急响应实战案例复盘 | ![第27期封面](../Images/189804e32fcab64c889a281dc4fc6f49.png) | [阅读原文](http://mp.weixin.qq.com/s?__biz=MzA4MTg0MDQ4Nw==&mid=2247491801&idx=1&sn=053ba1f30e1bfb93142b5e37a6538232&chksm=9f8c70d1a8fbf9c71c686744481b19da1dcc3f836dd0fa0764ec76b52fb67a6af7d30a618930&scene=21#wechat_redirect) |
+| 第26期 | SOC建设与安全自动化 | ![第26期封面](../Images/c8a736d3e4665a074ba1b97d70aea0ea.png) | [阅读原文](http://mp.weixin.qq.com/s?__biz=MzA4MTg0MDQ4Nw==&mid=2247491759&idx=1&sn=2714c358862dfa34997bec62104a2ce2&chksm=9f8c70a7a8fbf9b11475ed88ec2677f39865fa5f8f17f7815ec3f29f7bd31ce6de596dcf0e7b&scene=21#wechat_redirect) |
+| 第25期 | 红蓝对抗与实战化演练 | ![第25期封面](../Images/56e13deb44560030e4332c6f1c1c83df.png) | [阅读原文](http://mp.weixin.qq.com/s?__biz=MzA4MTg0MDQ4Nw==&mid=2247491420&idx=1&sn=fd6811bceef93bc632a604dfec409b2a&chksm=9f8f8f54a8f806421ef6ebc204d6ec3d7c387fcea56f5f9bcc8359b0652950ce9889817f5646&scene=21#wechat_redirect) |
+
+> **说明**：因原文采用图片卡片形式展示往期内容，具体文章标题与详细摘要需点击原文链接查看。建议关注公众号「安全运营周刊」获取完整历史合集。
+
+---
+
+## 核心专题知识图谱
 
 ### 威胁情报与态势感知
 - [[360-security-brain-ai-cloud-threat-intelligence]] — 360 安全大脑威胁情报云与 AI 云架构深度解析
@@ -62,33 +68,19 @@ updated: '2026-11-22'
 
 ### 红蓝对抗与实战化演练
 - [[360-attack-defense-strategy-cyber-range]] — 360「知、立、打」三步走战略与新一代实网攻防靶场建设
-- [[360-real-combat-exercise-case-study]] — 真实红蓝对抗环境下的实网攻防演习战术演进与防守协作
 - [[xctf-2019-finals-chongqing]] — XCTF 2019 总决赛 JAD 赛制、实战化题目设计与网络安全对抗基地建设
 - [[defcon-30-china-party-2022-metaverse]] — DEF CON 30 CHINA Party 元宇宙安全极客大会与虚拟会场实践
 
-### 漏洞管理与 SRC 运营
-- [[360-src-vulnerability-handling-standards-v2]] — 360 SRC 外部漏洞处理流程及评分标准 V2.0 完整版
-- [[360-src-white-hat-growth-plan]] — 360 SRC 白帽子个人成长计划：双轨积分制、五级等级体系、奖金翻倍机制
-- [[360-src-hack-glory-2023-dragon-boat]] — 360 SRC HACK荣耀端午众测：高危 5 倍、中危 2 倍、MVP 送 Black Hat USA 名额
-- [[butian-white-hat-conference-2023]] — 补天白帽大会 2023 深圳站：漏洞响应与防护行业大会核心信息
-
-### 安全自动化与 SOAR
-- [[360-zhouhe-huoan-platforms]] — 宙合 NDR 自动化响应、虎安 EDR/CWPP 云原生安全运营
-- [[isc2022-360soc-security-operations]] — SOAR 在混合云环境下的六位一体监测响应体系落地
-- [[360-security-brain-expert-cloud]] — 安全专家云架构设计：威胁情报生产体系与知识库驱动 AI 云协同
-
 ---
 
-## 交叉引用知识图谱
+## 交叉引用导航
 
 ```mermaid
 graph LR
-    A[安全运营周刊归档] --> B[威胁情报]
+    A[安全运营周刊2020年第29期] --> B[威胁情报]
     A --> C[应急响应]
     A --> D[SOC建设]
     A --> E[红蓝对抗]
-    A --> F[漏洞管理]
-    A --> G[安全自动化]
     
     B --> B1[[360-security-brain-ai-cloud-threat-intelligence]]
     B --> B2[[360-quake-jarm-tls-fingerprinting]]
@@ -100,20 +92,11 @@ graph LR
     
     D --> D1[[isc2020-360soc-security-operations]]
     D --> D2[[isc2021-360soc-security-operations]]
-    D --> D3[[isc2022-360soc-security-operations]]
-    D --> D4[[360-zhouhe-huoan-platforms]]
+    D --> D3[[360-zhouhe-huoan-platforms]]
     
     E --> E1[[360-attack-defense-strategy-cyber-range]]
     E --> E2[[xctf-2019-finals-chongqing]]
     E --> E3[[defcon-30-china-party-2022-metaverse]]
-    
-    F --> F1[[360-src-vulnerability-handling-standards-v2]]
-    F --> F2[[360-src-white-hat-growth-plan]]
-    F --> F3[[butian-white-hat-conference-2023]]
-    
-    G --> G1[[360-zhouhe-huoan-platforms]]
-    G --> G2[[isc2022-360soc-security-operations]]
-    G --> G3[[360-security-brain-expert-cloud]]
 ```
 
 ---
@@ -134,9 +117,9 @@ graph LR
 
 ## 使用指南
 
-1. **按专题检索**：使用上方「核心专题索引」快速定位关注领域
-2. **按时间追溯**：通过「归档导航」表格按期数/日期查找历史内容
-3. **深度阅读**：点击 `[[wikilink]]` 跳转至知识库中对应的深度沉淀页面
+1. **按专题检索**：使用上方「核心专题知识图谱」快速定位关注领域的深度沉淀页面
+2. **按时间追溯**：通过「往期精选回顾」表格查看本期索引的历史内容入口
+3. **深度阅读**：点击 `[[wikilink]]` 跳转至知识库中对应的结构化知识页面
 4. **交叉验证**：对比不同公众号、不同年度对同一专题（如勒索软件、APT、HVV）的观点演进
 5. **实战参考**：重点关注「应急响应与实战复盘」「红蓝对抗与实战化演练」板块的落地案例
 
@@ -144,11 +127,12 @@ graph LR
 
 ## 维护说明
 
-- **更新频率**：每周同步公众号最新推送，按月合并入年度合集表格
-- **贡献方式**：发现遗漏期数或关键文章，请在知识库仓库提交 Issue 或 PR
+- **归档时间点**：2020年07月26日（本期发布日期）
+- **更新频率**：历史归档页面不再更新，新增内容请参考最新期次索引页
+- **贡献方式**：发现遗漏期次或关键文章，请在知识库仓库提交 Issue 或 PR
 - **版本记录**：
-  - v1.0 (2024-01-15) — 初始版本，建立索引框架与核心专题交叉引用
-  - 后续版本将补充完整期数列表、增设「年度热门 TOP 10」「作者视角」「工具清单」等导航维度
+  - v1.0 (2024-01-15) — 初始版本，建立2020年第29期索引框架与核心专题交叉引用
+  - 后续版本将补充完整年度合集导航、增设「年度热门 TOP 10」「作者视角」「工具清单」等导航维度
 
 ---
 
@@ -156,4 +140,4 @@ graph LR
 
 ## 来源
 
-- [360数字安全-202001-202009_004](../sources/360数字安全-202001-202009_004.md)
+- [360数字安全-202001-202009_081](../sources/360数字安全-202001-202009_081.md)

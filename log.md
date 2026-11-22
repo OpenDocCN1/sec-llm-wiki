@@ -1556,3 +1556,4 @@
 ## [2026-11-22] ingest | 360数字安全-202001-202009_078 -> isc-2020-conference-overview.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_079 -> cve-2020-1350-windows-dns-server-analysis.md, 360-digital-security-wechat-archive-202001-202009.md, 360-cert-wechat-archive-201408-202303.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_080 -> 360bugcloud-vulnerability-response-platform.md
+## [2026-11-22] ingest | 360数字安全-202001-202009_081 -> security-operations-weekly-wechat-archive.md

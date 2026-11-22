@@ -1587,3 +1587,4 @@
 ## [2026-11-22] ingest | 360数字安全-202001-202009_109 -> 360企业安全-wechat-archive-2020.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_110 -> 360-secure-browser-xinchuang-edition.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_111 -> 360-vision-facial-recognition-security-ecosystem.md
+## [2026-11-22] ingest | 360数字安全-202001-202009_112 -> 360-digital-security-wechat-archive-202001-202009.md

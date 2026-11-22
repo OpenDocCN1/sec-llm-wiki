@@ -5,7 +5,8 @@ description: 360安全应急响应中心（360-CERT）微信公众号2014年8月
   Team 补丁提交记录及 PoC 链接）、2019年下半年 Buran 勒索病毒技术分析文章条目（含 RDP 爆破手动投毒、RSA+RC4 混合加密、注册表持久化、卷影删除、日志清理等完整攻击链分析）、2019年10月
   360 CERT 研究员获苹果官方致谢因发现 iTunes 安装程序动态库劫持漏洞 (CVE-2019-8801)、2019年10月微软补丁日安全更新预警条目（涵盖
   59 个 CVE、脚本引擎/Excel/RDP 客户端远程代码执行漏洞等）、2020年7月 360 CERT 连续发布 Windows DNS Server 漏洞
-  (CVE-2020-1350) 通告、PoC 分析及漏洞分析报告、360安全大脑检测拦截方案条目、2020年8月英特尔官方致谢360-CERT发现并协助修复OpenVINO工具包特权升级漏洞CVE-2020-12287条目。
+  (CVE-2020-1350) 通告、PoC 分析及漏洞分析报告、360安全大脑检测拦截方案条目、**2020年7月 思科官方致谢 360-CERT 发现 Cisco
+  AnyConnect Mac 客户端卸载组件文件损坏漏洞 (CVE-2020-3432) 条目**、2020年8月英特尔官方致谢360-CERT发现并协助修复OpenVINO工具包特权升级漏洞CVE-2020-12287条目。
 category: ai-security
 tags:
 - 360-CERT
@@ -56,6 +57,11 @@ tags:
 - 360 AISA
 - 360终端安全管理系统
 - Win7盾甲
+- CVE-2020-3432
+- Cisco AnyConnect
+- 思科致谢
+- 文件损坏漏洞
+- 符号链接
 date: '2014-08-01'
 updated: '2026-11-22'
 ---
@@ -119,7 +125,7 @@ updated: '2026-11-22'
 - [ ] **2017年**：WannaCry/NotPetya/BadRabbit 全球勒索爆发期，永恒之蓝利用链深度复盘，APT 组织溯源报告密集发布
 - [ ] **2018年**：GDPR 生效合规解读、Spectre/Meltdown 侧信道漏洞、供应链攻击（Event-Stream、Drupalgeddon2）、IoT 僵尸网络演进、**ZipperDown 漏洞预警（5月盘古团队披露）、ZipArchive 库软链接路径穿越漏洞跟进分析（8月 Nirvan Team 披露 PoC 与补丁记录）**
 - [ ] **2019年**：BlueKeep (CVE-2019-0708) RDP 蠕虫预警、ThinkPHP/Struts2/Shiro 反序列化高频爆发、APT-C-35/APT-C-06 等组织画像、**Buran 勒索病毒通过 RDP 爆破手动投毒、RSA+RC4 混合加密技术分析、360安全大脑查杀能力跟进**、[[360-2019-ransomware-annual-review]] 发布、**360 CERT 高级安全研究员 Hou JingYI 发现 iTunes 安装程序动态库劫持漏洞 (CVE-2019-8801) 获苹果官方致谢**、**微软 2019 年 10 月补丁日安全更新预警（59 个 CVE、脚本引擎/Excel/RDP 客户端远程代码执行漏洞、Azure App Service/IIS 提权漏洞等）**
-- [ ] **2020年**：COVID-19 期间网络攻击激增、[[360-cert-2020-annual-vulnerability-report]] 发布、Exchange/VPN/零信任专题、红队基建对抗、**360 CERT 连续发布 Windows DNS Server 漏洞 (CVE-2020-1350) 通告、PoC 分析、漏洞分析报告及 360安全大脑检测拦截方案 (7月)、**英特尔官方致谢 360-CERT 发现并协助修复 OpenVINO 工具包特权升级漏洞 CVE-2020-12287 (8月)**
+- [ ] **2020年**：COVID-19 期间网络攻击激增、[[360-cert-2020-annual-vulnerability-report]] 发布、Exchange/VPN/零信任专题、红队基建对抗、**360 CERT 连续发布 Windows DNS Server 漏洞 (CVE-2020-1350) 通告、PoC 分析、漏洞分析报告及 360安全大脑检测拦截方案 (7月)、**思科官方致谢 360-CERT 发现 Cisco AnyConnect Mac 客户端卸载组件文件损坏漏洞 (CVE-2020-3432) (7月)、**英特尔官方致谢 360-CERT 发现并协助修复 OpenVINO 工具包特权升级漏洞 CVE-2020-12287 (8月)**
 - [ ] **2021年**：Log4j2 (CVE-2021-44228) 全网应急、ProxyLogon/ProxyShell Exchange 漏洞链、[[deep-protocol-analysis-automated-vulnerability-discovery]] 方法论落地、[[http3-quic-protocol-security-analysis]] 协议安全
 - [ ] **2022年**：Spring4Shell、Follina (CVE-2022-30190)、Confluence/Atlassian 系列漏洞、[[quake-cobaltstrike-clone-site-phishing-detection]] 主动测绘实战、数据安全法落地、**ISC 2022 亿级流量元宇宙大会安全运营保障实战 ([[isc2022-360soc-security-operations]]、[[isc2022-hackingclub-whitehat-summit]])**
 - [ ] **2023年**（1月-3月）：早期漏洞通告、年度威胁趋势预测、重保/护网（HVV）蓝队指引
@@ -203,6 +209,18 @@ updated: '2026-11-22'
   - **关联标签**：`CVE-2020-1350` `Windows DNS Server` `蠕虫漏洞` `360 AISA` `360终端安全管理系统` `Win7盾甲` `360安全大脑` `无补丁拦截` `应急响应`  
   - **交叉引用**：[[360-digital-security-wechat-archive-202001-202009]]（2020年360数字安全公众号归档，含同期文章）、[[360-local-security-brain]]（本地安全大脑/360 AISA 架构）、[[360-cert-2020-annual-vulnerability-report]]（2020年度漏洞态势回顾视角）
 
+- **思科发布安全公告，公开致谢360发现Cisco AnyConnect文件损坏漏洞 (CVE-2020-3432)**  
+  - **发布时间**：2020-07-01  
+  - **核心内容**：2020年7月1日，思科在官网发布安全公告，公开致谢 360 网络安全响应中心（360-CERT）团队协助发现了存在于 Cisco AnyConnect Secure Mobility Client Mac OS 客户端卸载程序组件中的文件损坏漏洞 **CVE-2020-3432**。  
+  - **漏洞详情**：该漏洞源于 Mac OS 版 Cisco AnyConnect 卸载程序组件对目录路径处理不当。攻击者可在特定路径创建指向目标文件的符号链接，利用卸载程序以高权限运行的特性，破坏系统中任意目标文件内容。若攻击目标为关键系统文件，将导致服务瘫痪甚至设备死机。  
+  - **影响范围**：Cisco AnyConnect Mac OS 4.9.00086 之前的所有版本。暂无有效缓解措施，建议用户通过软件更新升级修复。  
+  - **响应过程**：360-CERT 在确认漏洞第一时间向思科官方提交漏洞信息，并积极协助思科开展研究修复工作，助力思科全球用户及时规避安全威胁。  
+  - **研究员**：360-CERT 高级安全研究员 **侯敬宜** 获思科官方致谢。  
+  - **团队背景**：360漏洞研究团队累计发现包括苹果、Google、微软、华为、高通、VMware 等主流厂商 CVE 漏洞超 2000 个，获致谢次数居全球安全厂商首位。360-CERT 坚守“协同联动、主动发现、快速响应”准则，长期聚焦应急响应、威胁情报、漏洞挖掘研究。  
+  - **参考链接**：[原文微信文章](http://mp.weixin.qq.com/s?__biz=MzA4MTg0MDQ4Nw==&mid=2247491801&idx=3&sn=297848cdb1944256a003c8dce8ad3743&chksm=9f8c70d1a8fbf9c71040381dd1362320444518691b59f29b87fcc0f91b190a54a0c7b9e7a859&scene=126&sessionid=1681364927#rd)、思科官方安全公告（可通过文中“阅读原文”跳转）  
+  - **关联标签**：`CVE-2020-3432` `Cisco AnyConnect` `思科致谢` `文件损坏漏洞` `符号链接` `侯敬宜` `360-CERT` `Mac安全` `负责任披露` `VPN客户端安全`  
+  - **交叉引用**：[[360-infosec-department-recruitment-2023]]（360 信息安全部团队背景）、[[360-cert-2020-annual-vulnerability-report]]（2020年度漏洞态势回顾视角）
+
 ### 2020年8月
 - **再下一城！英特尔官方致谢360-CERT发现并协助修复OpenVINO工具包漏洞！**  
   - **发布时间**：2020-08-12  
@@ -247,10 +265,10 @@ updated: '2026-11-22'
 
 ---
 
-> **最后更新**：2025-01（知识库结构化整理版本，新增 ISC 2022 安全运营实战条目、2018年8月 ZipperDown 后续漏洞预警条目、2019年下半年 Buran 勒索病毒技术分析条目、2019年10月 360 CERT 获苹果官方致谢条目、2019年10月微软补丁日安全更新预警条目、**2020年7月 360 CERT 连续发布 Windows DNS Server 漏洞 (CVE-2020-1350) 通告、PoC 分析、漏洞分析报告及 360安全大脑检测拦截方案条目**、2020年8月英特尔官方致谢360-CERT发现并协助修复OpenVINO工具包漏洞CVE-2020-12287条目）  
+> **最后更新**：2025-01（知识库结构化整理版本，新增 ISC 2022 安全运营实战条目、2018年8月 ZipperDown 后续漏洞预警条目、2019年下半年 Buran 勒索病毒技术分析条目、2019年10月 360 CERT 获苹果官方致谢条目、2019年10月微软补丁日安全更新预警条目、**2020年7月 360 CERT 连续发布 Windows DNS Server 漏洞 (CVE-2020-1350) 通告、PoC 分析、漏洞分析报告及 360安全大脑检测拦截方案条目**、**2020年7月 思科官方致谢 360-CERT 发现 Cisco AnyConnect Mac 客户端卸载组件文件损坏漏洞 (CVE-2020-3432) 条目**、2020年8月英特尔官方致谢360-CERT发现并协助修复OpenVINO工具包漏洞CVE-2020-12287条目）  
 > **维护者**：数字知识库策展人  
 > **数据源**：360安全应急响应中心微信公众号历史消息（2014-08 至 2023-03）
 
 ## 来源
 
-- [360数字安全-202001-202009_079](../sources/360数字安全-202001-202009_079.md)
+- [360数字安全-202001-202009_094](../sources/360数字安全-202001-202009_094.md)

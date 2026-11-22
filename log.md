@@ -1575,3 +1575,4 @@
 ## [2026-11-22] ingest | 360数字安全-202001-202009_097 -> 360-enterprise-security-wechat-archive-2019.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_098 -> citrix-cve-2020-8193-auth-bypass-rce-analysis.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_099 -> 360企业安全-wechat-archive-2020.md, 360-local-security-brain.md
+## [2026-11-22] ingest | 360数字安全-202001-202009_100 -> 360-enterprise-security-wechat-archive-2020.md, 360-china-israel-innovation-park-digital-security-center.md

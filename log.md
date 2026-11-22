@@ -1549,3 +1549,4 @@
 ## [2026-11-22] ingest | 360数字安全-202001-202009_071 -> isc-2020-conference-overview.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_072 -> isc-2020-new-infrastructure-day.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_073 -> isc-innovation-unicorn-sandbox-competition.md
+## [2026-11-22] ingest | 360数字安全-202001-202009_074 -> kedutech-anti-fraud-ai-bigdata.md, isc-innovation-unicorn-sandbox-competition.md

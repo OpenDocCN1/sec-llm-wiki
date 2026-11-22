@@ -1520,3 +1520,4 @@
 ## [2026-11-22] ingest | 360数字安全-202001-202009_042 -> isc-2020-isc-talk-qin-an-new-infrastructure-security.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_043 -> isc-2020-conference-overview.md, 360-attack-defense-strategy-cyber-range.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_044 -> isc-2020-xdr-analysis-detection-forum.md
+## [2026-11-22] ingest | 360数字安全-202001-202009_045 -> isc-2020-cyberspace-mapping-forum.md, isc-2020-conference-overview.md, 360-digital-security-wechat-archive-202001-202009.md

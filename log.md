@@ -1570,3 +1570,4 @@
 ## [2026-11-22] ingest | 360数字安全-202001-202009_092 -> 360-vulcan-team-vulnerability-research.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_093 -> 360-quake-oracle-cve-2020-5902-case-study.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_094 -> 360-cert-wechat-archive-201408-202303.md, cve-2020-3432-cisco-anyconnect-macos-file-corruption.md
+## [2026-11-22] ingest | 360数字安全-202001-202009_095 -> 360-alpha-lab-pixel-tiyunzong-exploit-chain.md, xinchuang-security-framework.md

@@ -1580,3 +1580,4 @@
 ## [2026-11-22] ingest | 360数字安全-202001-202009_102 -> cve-2020-5902-f5-big-ip-rce.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_103 -> xinchuang-office-security-ecology-seminar.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_104 -> 360-enterprise-security-wechat-archive-2020.md, 360-financial-security-solution.md, 360-security-brain-ai-cloud-threat-intelligence.md
+## [2026-11-22] ingest | 360数字安全-202001-202009_105 -> xinchuang-office-security-ecology-seminar.md, xinchuang-security-framework.md

@@ -1640,3 +1640,4 @@
 ## [2026-11-23] ingest | 360数字安全-202001-202009_162 -> daily-security-digest-20200506.md, synopsys-ossra-2020-report.md, draytek-vigor-zero-day-command-injection-analysis.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_163 -> 360-secure-browser-xinchuang-edition.md, xinchuang-security-framework.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_164 -> 360-mobile-security-statistical-overview.md
+## [2026-11-23] ingest | 360数字安全-202001-202009_165 -> 2020-financial-technology-security-forum.md

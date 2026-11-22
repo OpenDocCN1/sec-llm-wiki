@@ -1623,3 +1623,4 @@
 ## [2026-11-23] ingest | 360数字安全-202001-202009_145 -> 360-iflytek-ai-security-strategic-partnership.md, 360-digital-security-wechat-archive-202001-202009.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_146 -> thunderspy-thunderbolt-vulnerability-analysis.md, vulnerability-platform-strategic-shift.md, iiot-smart-factory-lateral-movement-case-study.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_147 -> daily-security-digest-20200508.md, remote-work-security-covid19-20200210.md, apt-c-42-wellmess-magic-mouse.md
+## [2026-11-23] ingest | 360数字安全-202001-202009_148 -> 301-data-security-internet-finance.md

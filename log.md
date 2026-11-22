@@ -1554,3 +1554,4 @@
 ## [2026-11-22] ingest | 360数字安全-202001-202009_076 -> deshengmen-lecture-27-big-data-opportunities-challenges.md, xinchuang-security-framework.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_077 -> 360-northeastern-university-talent-base.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_078 -> isc-2020-conference-overview.md
+## [2026-11-22] ingest | 360数字安全-202001-202009_079 -> cve-2020-1350-windows-dns-server-analysis.md, 360-digital-security-wechat-archive-202001-202009.md, 360-cert-wechat-archive-201408-202303.md

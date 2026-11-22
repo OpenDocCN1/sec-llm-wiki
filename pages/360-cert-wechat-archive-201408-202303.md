@@ -4,7 +4,8 @@ description: 360安全应急响应中心（360-CERT）微信公众号2014年8月
   ISC 2022 亿级流量元宇宙大会安全运营保障实战案例条目、2018年8月 ZipperDown 漏洞预警文章条目（含 ZipArchive 库软链接路径穿越技术细节、Nirvan
   Team 补丁提交记录及 PoC 链接）、2019年下半年 Buran 勒索病毒技术分析文章条目（含 RDP 爆破手动投毒、RSA+RC4 混合加密、注册表持久化、卷影删除、日志清理等完整攻击链分析）、2019年10月
   360 CERT 研究员获苹果官方致谢因发现 iTunes 安装程序动态库劫持漏洞 (CVE-2019-8801)、2019年10月微软补丁日安全更新预警条目（涵盖
-  59 个 CVE、脚本引擎/Excel/RDP 客户端远程代码执行漏洞等）、2020年8月英特尔官方致谢360-CERT发现并协助修复OpenVINO工具包特权升级漏洞CVE-2020-12287条目。
+  59 个 CVE、脚本引擎/Excel/RDP 客户端远程代码执行漏洞等）、2020年7月 360 CERT 连续发布 Windows DNS Server 漏洞
+  (CVE-2020-1350) 通告、PoC 分析及漏洞分析报告、360安全大脑检测拦截方案条目、2020年8月英特尔官方致谢360-CERT发现并协助修复OpenVINO工具包特权升级漏洞CVE-2020-12287条目。
 category: ai-security
 tags:
 - 360-CERT
@@ -49,6 +50,12 @@ tags:
 - 英特尔致谢
 - 特权升级
 - 侯敬宜
+- CVE-2020-1350
+- Windows DNS Server
+- 蠕虫漏洞
+- 360 AISA
+- 360终端安全管理系统
+- Win7盾甲
 date: '2014-08-01'
 updated: '2026-11-22'
 ---
@@ -96,6 +103,8 @@ updated: '2026-11-22'
 | [[isc2022-hackingclub-whitehat-summit]] | ISC 2022 双视角知识页：HackingClub 白帽峰会议题全景与 360 SOC 大会整体安全运营保障实战，形成「白帽峰会议题」与「大会安全底座」双索引 | 2022-07 |
 | [[360-2019-ransomware-annual-review]] | 基于360安全大脑发布的《2019年勒索病毒疫情分析报告》，全景复盘2019年度勒索病毒攻击趋势、家族分布、地域行业画像、典型事件及解密对抗成果 | 2019 全年 |
 | [[buran-ransomware-technical-analysis]] | 详细记录 Buran 勒索病毒的技术分析：通过 RDP 爆破手动投毒、多参数启动行为（-start/-agent）、RSA+RC4 混合加密机制、注册表持久化、卷影删除、日志清理等完整攻击链 | 2019 下半年 |
+| [[360-digital-security-wechat-archive-202001-202009]] | 360数字安全微信公众号2020年1月至9月文章汇总，含 Windows DNS Server 漏洞 (CVE-2020-1350) 危机响应文章 | 2020-01 至 2020-09 |
+| [[360-local-security-brain]] | 360本地安全大脑核心架构、全视之眼-0day漏洞雷达、自动化响应编排能力及实战案例 | 持续更新 |
 
 > **注**：上表仅列出已结构化入库的关联页面。本归档索引的完整文章清单需进一步按年/月/专题展开，建议后续按「年度→月度→专题」三级目录逐步补全。
 
@@ -110,7 +119,7 @@ updated: '2026-11-22'
 - [ ] **2017年**：WannaCry/NotPetya/BadRabbit 全球勒索爆发期，永恒之蓝利用链深度复盘，APT 组织溯源报告密集发布
 - [ ] **2018年**：GDPR 生效合规解读、Spectre/Meltdown 侧信道漏洞、供应链攻击（Event-Stream、Drupalgeddon2）、IoT 僵尸网络演进、**ZipperDown 漏洞预警（5月盘古团队披露）、ZipArchive 库软链接路径穿越漏洞跟进分析（8月 Nirvan Team 披露 PoC 与补丁记录）**
 - [ ] **2019年**：BlueKeep (CVE-2019-0708) RDP 蠕虫预警、ThinkPHP/Struts2/Shiro 反序列化高频爆发、APT-C-35/APT-C-06 等组织画像、**Buran 勒索病毒通过 RDP 爆破手动投毒、RSA+RC4 混合加密技术分析、360安全大脑查杀能力跟进**、[[360-2019-ransomware-annual-review]] 发布、**360 CERT 高级安全研究员 Hou JingYI 发现 iTunes 安装程序动态库劫持漏洞 (CVE-2019-8801) 获苹果官方致谢**、**微软 2019 年 10 月补丁日安全更新预警（59 个 CVE、脚本引擎/Excel/RDP 客户端远程代码执行漏洞、Azure App Service/IIS 提权漏洞等）**
-- [ ] **2020年**：COVID-19 期间网络攻击激增、[[360-cert-2020-annual-vulnerability-report]] 发布、Exchange/VPN/零信任专题、红队基建对抗、**英特尔官方致谢 360-CERT 发现并协助修复 OpenVINO 工具包特权升级漏洞 CVE-2020-12287**
+- [ ] **2020年**：COVID-19 期间网络攻击激增、[[360-cert-2020-annual-vulnerability-report]] 发布、Exchange/VPN/零信任专题、红队基建对抗、**360 CERT 连续发布 Windows DNS Server 漏洞 (CVE-2020-1350) 通告、PoC 分析、漏洞分析报告及 360安全大脑检测拦截方案 (7月)、**英特尔官方致谢 360-CERT 发现并协助修复 OpenVINO 工具包特权升级漏洞 CVE-2020-12287 (8月)**
 - [ ] **2021年**：Log4j2 (CVE-2021-44228) 全网应急、ProxyLogon/ProxyShell Exchange 漏洞链、[[deep-protocol-analysis-automated-vulnerability-discovery]] 方法论落地、[[http3-quic-protocol-security-analysis]] 协议安全
 - [ ] **2022年**：Spring4Shell、Follina (CVE-2022-30190)、Confluence/Atlassian 系列漏洞、[[quake-cobaltstrike-clone-site-phishing-detection]] 主动测绘实战、数据安全法落地、**ISC 2022 亿级流量元宇宙大会安全运营保障实战 ([[isc2022-360soc-security-operations]]、[[isc2022-hackingclub-whitehat-summit]])**
 - [ ] **2023年**（1月-3月）：早期漏洞通告、年度威胁趋势预测、重保/护网（HVV）蓝队指引
@@ -175,6 +184,25 @@ updated: '2026-11-22'
   - **关联标签**：`微软补丁日` `Patch Tuesday` `CVE-2019-1372` `CVE-2019-1465` `CVE-2019-1333` `脚本引擎` `ChakraCore` `Excel漏洞` `RDP客户端` `信息泄漏` `Azure App Service` `IIS提权`  
   - **交叉引用**：[[360-cert-2020-annual-vulnerability-report]]（2020 年度漏洞态势回顾视角）、[[badtunnel-vulnerability-analysis]]（协议层漏洞应急响应对比）
 
+### 2020年7月
+- **直击 Windows DNS Server 漏洞危机，360安全大脑独家发布无损检测拦截方案！**  
+  - **发布时间**：2020-07-28（360数字安全公众号同步发布，内容源自 360-CERT 系列响应）  
+  - **核心内容**：针对微软于 2020-07-14 修复的 Windows DNS Server 远程代码执行漏洞 **CVE-2020-1350**（CVSS 10.0 满分，蠕虫级），360安全大脑第一时间推出「无损检测 + 无补丁拦截」双管齐下方案：  
+    1. **检测侧**：360全流量威胁分析系统（[[360-local-security-brain]] 核心组件 **360 AISA**）上线流量规则检测，精准识别攻击行为并告警。  
+    2. **防护侧**：360终端安全管理系统发布无补丁拦截防御，覆盖含已停服的 Windows Server 2008（通过 **360 Win7盾甲** 企业版提供防护）。  
+    3. **定级研判**：360安全大脑将该漏洞定级为“蠕虫级”高危，指出其可基于默认配置无交互触发，利用门槛低、影响面广（Server 2008-2019 全版本），风险远超“永恒之蓝”(CVE-2017-0144, CVSS 8.5)。  
+  - **完整响应时间线**（文中披露）：  
+    - **2020-07-14** 微软发布安全更新公告  
+    - **2020-07-15** 360 CERT 发布漏洞通告  
+    - **2020-07-16** FSecureLabs 发布漏洞 PoC；360 CERT 更新漏洞通告  
+    - **2020-07-17** 360 CERT 发布漏洞分析报告  
+    - **2020-07-28** 360安全大脑检测拦截方案同步上线（360 AISA 检测 + 终端安全管理系统拦截 + Win7盾甲覆盖 Server 2008）  
+  - **技术要点**：漏洞位于 DNS 服务器处理 SIG 查询响应的代码逻辑中，攻击者可构造恶意 DNS 响应触发基于栈的缓冲区溢出，进而以 SYSTEM 权限执行代码，并可制作蠕虫实现自传播。  
+  - **安全建议**：部署 360 AISA 全网排查；部署 360 终端安全管理系统/Win7盾甲 拦截利用；重要数据定期备份；提高安全意识，及时打补丁。  
+  - **参考链接**：[原文微信文章 (360数字安全)](http://mp.weixin.qq.com/s?__biz=MzA4MTg0MDQ4Nw==&mid=2247492075&idx=1&sn=bf0a7c2bbf1e71696dc5516b0afcbd9c&chksm=9f8c71e3a8fbf8f5364cf851cfcd6ee50ff3d7da1c4c06ac727a5340e900ba71b33cff48ab14&scene=126&sessionid=1681364922#rd)  
+  - **关联标签**：`CVE-2020-1350` `Windows DNS Server` `蠕虫漏洞` `360 AISA` `360终端安全管理系统` `Win7盾甲` `360安全大脑` `无补丁拦截` `应急响应`  
+  - **交叉引用**：[[360-digital-security-wechat-archive-202001-202009]]（2020年360数字安全公众号归档，含同期文章）、[[360-local-security-brain]]（本地安全大脑/360 AISA 架构）、[[360-cert-2020-annual-vulnerability-report]]（2020年度漏洞态势回顾视角）
+
 ### 2020年8月
 - **再下一城！英特尔官方致谢360-CERT发现并协助修复OpenVINO工具包漏洞！**  
   - **发布时间**：2020-08-12  
@@ -219,10 +247,10 @@ updated: '2026-11-22'
 
 ---
 
-> **最后更新**：2025-01（知识库结构化整理版本，新增 ISC 2022 安全运营实战条目、2018年8月 ZipperDown 后续漏洞预警条目、2019年下半年 Buran 勒索病毒技术分析条目、2019年10月 360 CERT 获苹果官方致谢条目、2019年10月微软补丁日安全更新预警条目、**2020年8月英特尔官方致谢360-CERT发现并协助修复OpenVINO工具包漏洞CVE-2020-12287条目**）  
+> **最后更新**：2025-01（知识库结构化整理版本，新增 ISC 2022 安全运营实战条目、2018年8月 ZipperDown 后续漏洞预警条目、2019年下半年 Buran 勒索病毒技术分析条目、2019年10月 360 CERT 获苹果官方致谢条目、2019年10月微软补丁日安全更新预警条目、**2020年7月 360 CERT 连续发布 Windows DNS Server 漏洞 (CVE-2020-1350) 通告、PoC 分析、漏洞分析报告及 360安全大脑检测拦截方案条目**、2020年8月英特尔官方致谢360-CERT发现并协助修复OpenVINO工具包漏洞CVE-2020-12287条目）  
 > **维护者**：数字知识库策展人  
 > **数据源**：360安全应急响应中心微信公众号历史消息（2014-08 至 2023-03）
 
 ## 来源
 
-- [360数字安全-202001-202009_056](../sources/360数字安全-202001-202009_056.md)
+- [360数字安全-202001-202009_079](../sources/360数字安全-202001-202009_079.md)

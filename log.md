@@ -1523,3 +1523,4 @@
 ## [2026-11-22] ingest | 360数字安全-202001-202009_045 -> isc-2020-cyberspace-mapping-forum.md, isc-2020-conference-overview.md, 360-digital-security-wechat-archive-202001-202009.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_046 -> xinchuang-security-framework.md, isc-2020-xinchuang-security-forum.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_047 -> isc-2020-cyberspace-mapping-forum.md, isc-2020-security-analysis-forum.md, attck-framework-enterprise-defense.md
+## [2026-11-22] ingest | 360数字安全-202001-202009_048 -> isc-2020-threat-intelligence-forum.md, isc-2020-vulnerability-research-forum.md, isc-2020-cyber-range-forum.md

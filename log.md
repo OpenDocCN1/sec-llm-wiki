@@ -1506,3 +1506,4 @@
 ## [2026-11-22] ingest | 360数字安全-202001-202009_028 -> isc-2020-conference-overview.md, 360-new-generation-security-capability-framework.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_029 -> 360-new-generation-security-capability-framework.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_030 -> isc-2020-financial-security-forum.md, 360-financial-security-solution.md, isc-2020-conference-overview.md
+## [2026-11-22] ingest | 360数字安全-202001-202009_031 -> 360-industrial-internet-security-brain.md, critical-infrastructure-cyber-attack-trends.md

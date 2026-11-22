@@ -1648,3 +1648,4 @@
 ## [2026-11-23] ingest | 360数字安全-202001-202009_170 -> 360-hospital-network-security-lecture-series-2020.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_171 -> 360-enterprise-security-wechat-archive-2020.md, xinchuang-security-framework.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_172 -> daily-security-digest-20200509.md, remote-work-security-covid19-20200210.md, insider-threat-courier-waybill-data-leakage.md
+## [2026-11-23] ingest | 360数字安全-202001-202009_173 -> 360bugcloud-vulnerability-response-platform.md

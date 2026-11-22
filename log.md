@@ -1621,3 +1621,4 @@
 ## [2026-11-23] ingest | 360数字安全-202001-202009_143 -> ai-security-offense-defense-overview.md, 360-financial-security-solution.md, european-hpc-cryptojacking-campaign-2020.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_144 -> 360-enterprise-security-wechat-archive-2020.md, 360-medical-cybersecurity-new-normal-strategy.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_145 -> 360-iflytek-ai-security-strategic-partnership.md, 360-digital-security-wechat-archive-202001-202009.md
+## [2026-11-23] ingest | 360数字安全-202001-202009_146 -> thunderspy-thunderbolt-vulnerability-analysis.md, vulnerability-platform-strategic-shift.md, iiot-smart-factory-lateral-movement-case-study.md

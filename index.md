@@ -177,6 +177,7 @@
 - [[anquanke-2023-q2-quarterly]] `安全客` `季刊` `2023年` `技术直播` `白帽子社群` `网络安全生态` `抽奖活动` — 安全客2023年Q2季刊预告：两场技术直播配合三天抽奖活动，汇聚头部安全实验室技术文章合集
 - [[apache-flink-unauthenticated-jar-upload-rce]] `Apache Flink` `远程代码执行` `未授权访问` `JAR 包上传` `漏洞分析` `安全运维` — 记录 Apache Flink Dashboard 默认无需授权即可访问，攻击者可上传恶意 JAR 包实现远程代码执行的漏洞技术细节、影响范围及缓解措施。
 - [[apt-c-08-mobile-attack-analysis]] `APT-C-08` `蔓灵花` `移动端安全` `APT攻击` `恶意样本分析` `C2基础设施` `威胁情报` — 深度解析蔓灵花（APT-C-08）组织针对移动平台的攻击活动，涵盖恶意样本特征、C2基础设施、攻击链条及归因分析，基于360威胁情报中心披露的技术报告整理。
+- [[apt-c-42-wellmess-magic-mouse]] `APT-C-42` `WellMess` `魔鼠` `APT攻击` `供应链攻击` `VPN客户端0day` `威胁情报` `归因分析` `360安全大脑` `CISA` `NCSC` `APT29` `新冠疫苗攻击` `Go语言恶意软件` `.NET后门` `UTC+3时区` — 沉淀360安全大脑首披露的APT-C-42（WellMess/魔鼠）组织完整攻击画像：供应链入侵（VPN客户端0day）、边界渗透、内网后渗透三阶段战术、Go/.NET双平台武器库、UTC+3时区归因分析，关联CISA/NCSC联合公报中APT29复用该工具集攻击疫苗研发机构的情报线索。
 - [[apt-detection-deployment-strategy]] `APT检测` `安全建设` `沙箱技术` `威胁感知` `选型指南` `安全成熟度` — 梳理组织部署APT检测能力的适用性判断标准、选型关键因素及沙箱技术局限性，形成APT检测建设决策参考框架。
 - [[apt33-elfin-iranian-apt-ics-targeting]] `APT33` `Elfin` `Refined Kitten` `Holmium` `伊朗APT` `工控安全` `ICS供应链攻击` `密码喷洒` `关键基础设施` `威胁情报` `网络战` `物理破坏性攻击` — 基于2019年11月伊朗断网事件后披露的威胁情报，分析伊朗国家级APT组织APT33将攻击重心转向工业控制系统（ICS）供应链，通过定向密码喷洒攻击瞄准工控设备制造商、供应商及维护商，疑似为发动物理破坏性攻击铺垫立足点。
 - [[ar-drone-2.0-penetration-testing]] `AR Drone 2.0` `无人机安全` `渗透测试` `Telnet` `中间人攻击` `ARP 欺骗` `UDP 序列号伪造` `AT Commands` `BusyBox` `IoT 安全` — 深度分析 Parrot AR Drone 2.0 无人机的安全漏洞，涵盖无认证 Telnet 后门、视频流 ARP 欺骗中间人攻击、UDP 控制协议序列号伪造劫持等实战渗透技术，附完整攻击链复现代码与防御对策。

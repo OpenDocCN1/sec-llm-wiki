@@ -1565,3 +1565,4 @@
 ## [2026-11-22] ingest | 360数字安全-202001-202009_087 -> mercedes-benz-360-partnership-2019.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_088 -> 360-baoshan-technical-school-talent-base.md
 ## [2026-11-22] ingest | 360数字安全-202001-202009_089 -> 360-tianyu-mobile-security-brand.md
+## [2026-11-22] ingest | 360数字安全-202001-202009_090 -> 360-2020-h1-pc-threat-top10.md, badusb-hid-attack-arduino-leonardo.md, supply-chain-attack-fundamentals.md

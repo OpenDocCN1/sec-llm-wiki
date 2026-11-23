@@ -1746,3 +1746,4 @@
 ## [2026-11-24] ingest | 360数字安全-202001-202009_268 -> github-jd-mitm-attack-2020.md, zoom-security-incidents-2020.md, darkhotel-apt-c-06-group-profile.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_269 -> covid19-pandemic-fraud-schemes.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_270 -> covid19-pandemic-fraud-schemes.md, 360-digital-security-wechat-archive-202001-202009.md
+## [2026-11-24] ingest | 360数字安全-202001-202009_271 -> covid19-pandemic-fraud-schemes.md, 360-liewang-platform-cybercrime-investigation.md, sha-zhu-pan-fraud-analysis.md

@@ -1678,3 +1678,4 @@
 ## [2026-11-23] ingest | 360数字安全-202001-202009_200 -> 360-enterprise-security-wechat-archive-2020.md, 360-attack-defense-exercise-service.md, 360-yifangyun-acquisition.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_201 -> 360-tianyu-mobile-security-brand.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_202 -> anubis-banking-trojan-maas-ecosystem.md, ios-mail-zero-day-vulnerability-2020.md, foxit-reader-phantompdf-rce-vulnerabilities-2020.md
+## [2026-11-23] ingest | 360数字安全-202001-202009_203 -> cve-2020-1967-openssl-dos.md, daily-security-digest-20200424.md, blockchain-cryptocurrency-scams-prevention.md

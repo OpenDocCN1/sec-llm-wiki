@@ -1732,3 +1732,4 @@
 ## [2026-11-24] ingest | 360数字安全-202001-202009_254 -> 360企业安全-wechat-archive-2020.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_255 -> mongodb-security-hardening-360-dba-guide.md, openwrt-http-update-rce-vulnerability.md, ransomware-history-30-year-evolution.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_256 -> remote-work-security-covid19-20200210.md, 360-spring-plowing-action-2020.md
+## [2026-11-24] ingest | 360数字安全-202001-202009_257 -> daily-security-digest-20200407.md

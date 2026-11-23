@@ -1719,3 +1719,4 @@
 ## [2026-11-23] ingest | 360数字安全-202001-202009_241 -> 360-spring-plowing-action-2020.md, 360-digital-security-wechat-archive-202001-202009.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_242 -> 360-digital-security-wechat-archive-202001-202009.md, 360-city-security-group-new-infrastructure-strategy.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_243 -> remote-work-security-covid19-20200210.md
+## [2026-11-23] ingest | 360数字安全-202001-202009_244 -> daily-security-digest-20200410.md, elasticsearch-nightlionsecurity-wiping-campaign-2020.md, bgp-hijack-rotelecom-2020.md

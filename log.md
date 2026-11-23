@@ -1741,3 +1741,4 @@
 ## [2026-11-24] ingest | 360数字安全-202001-202009_263 -> badusb-hid-attack-arduino-leonardo.md, zoom-security-incidents-2020.md, contact-tracing-app-privacy-risks.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_264 -> rsac-2020-cybersecurity-trends-analysis.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_265 -> 360-enterprise-security-wechat-archive-2020.md
+## [2026-11-24] ingest | 360数字安全-202001-202009_266 -> ss7-vulnerability-threat-intelligence.md, cve-2020-10245-codesys-web-server-rce.md, badusb-hid-attack-arduino-leonardo.md

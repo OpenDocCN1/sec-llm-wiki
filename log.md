@@ -1681,3 +1681,4 @@
 ## [2026-11-23] ingest | 360数字安全-202001-202009_203 -> cve-2020-1967-openssl-dos.md, daily-security-digest-20200424.md, blockchain-cryptocurrency-scams-prevention.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_204 -> ios-mail-zero-day-vulnerability-2020.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_205 -> daily-security-digest-20200421.md
+## [2026-11-23] ingest | 360数字安全-202001-202009_206 -> social-engineering-attack-techniques.md

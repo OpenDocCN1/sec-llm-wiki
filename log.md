@@ -1723,3 +1723,4 @@
 ## [2026-11-23] ingest | 360数字安全-202001-202009_245 -> 360-spring-plowing-action-2020.md, remote-work-security-covid19-20200210.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_246 -> 360-spring-plowing-action-2020.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_247 -> 360-enterprise-security-wechat-archive-2020.md, remote-work-security-covid19-20200210.md
+## [2026-11-23] ingest | 360数字安全-202001-202009_248 -> daily-security-digest-20200409.md, zoom-security-incidents-2020.md, firefox-zero-day-march-2020.md

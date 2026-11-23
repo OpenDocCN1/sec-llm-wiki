@@ -1662,3 +1662,4 @@
 ## [2026-11-23] ingest | 360数字安全-202001-202009_184 -> critical-infrastructure-cyber-attack-trends.md, gaza-cybergang-threat-actor-profile.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_185 -> privacy-data-leakage-blackmarket-analysis.md, zoom-security-incidents-2020.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_186 -> 360-enterprise-security-wechat-archive-2020.md, 360-vulcan-team-vulnerability-research.md
+## [2026-11-23] ingest | 360数字安全-202001-202009_187 -> shuadan-fraud-evolution-analysis.md, 360-liewang-platform-cybercrime-investigation.md, 360-2019-network-fraud-trend-report.md

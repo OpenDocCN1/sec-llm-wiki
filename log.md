@@ -1650,3 +1650,4 @@
 ## [2026-11-23] ingest | 360数字安全-202001-202009_172 -> daily-security-digest-20200509.md, remote-work-security-covid19-20200210.md, insider-threat-courier-waybill-data-leakage.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_173 -> 360bugcloud-vulnerability-response-platform.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_174 -> privacy-data-leakage-blackmarket-analysis.md, automotive-owner-data-underground-market.md, contact-tracing-app-privacy-risks.md
+## [2026-11-23] ingest | 360数字安全-202001-202009_175 -> daily-security-digest-20200508.md, remote-work-security-covid19-20200210.md, cve-2020-6081-codesys-softplc-rce.md

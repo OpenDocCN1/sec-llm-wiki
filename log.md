@@ -1697,3 +1697,4 @@
 ## [2026-11-23] ingest | 360数字安全-202001-202009_219 -> 360-spring-plowing-action-2020.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_220 -> 360-spring-plowing-action-2020.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_221 -> daily-security-digest-20200414.md, zoom-security-incidents-2020.md, contact-tracing-app-privacy-risks.md
+## [2026-11-23] ingest | 360数字安全-202001-202009_222 -> 360-vision-facial-recognition-security-ecosystem.md

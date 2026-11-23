@@ -1735,3 +1735,4 @@
 ## [2026-11-24] ingest | 360数字安全-202001-202009_257 -> daily-security-digest-20200407.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_258 -> critical-infrastructure-cyber-attack-trends.md, supply-chain-attack-fundamentals.md, fsb-contractor-fronton-botnet-case-2019.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_259 -> 360-industrial-internet-security-brain.md, 360-enterprise-security-wechat-archive-2020.md
+## [2026-11-24] ingest | 360数字安全-202001-202009_260 -> 360-industrial-internet-security-brain.md

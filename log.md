@@ -1658,3 +1658,4 @@
 ## [2026-11-23] ingest | 360数字安全-202001-202009_180 -> ginp-android-banking-malware-analysis.md, 360-security-brain-ai-cloud-threat-intelligence.md, anubis-banking-trojan-maas-ecosystem.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_181 -> 360-mobile-security-statistical-overview.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_182 -> (无沉淀)
+## [2026-11-23] ingest | 360数字安全-202001-202009_183 -> 301-zai-lushang-wechat-archive-201508-202308.md

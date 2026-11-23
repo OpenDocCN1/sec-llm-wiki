@@ -95,7 +95,6 @@ RSA Conference 2020（RSAC 2020）作为全球网络安全领域风向标大会�
 - [[isc-2020-cloud-security-forum]]：360 濮灿发布「连接云生态战略」，联通周凯阐述安全岛链建设，腾讯云吴洪声剖析 DNS 安全挑战
 - [[docker-api-unauthorized-access-cryptojacking-campaign]]：Docker API 未授权访问大规模挖矿攻击活动细节、应急响应指引
 - [[apache-flink-unauthenticated-jar-upload-rce]]：Apache Flink Dashboard 未授权上传 JAR 实现 RCE 漏洞分析
-- [[kubernetes-security-best-practices]]（待建立）：K8s 安全最佳实践、RBAC 配置、网络策略、运行时保护
 
 ### 云原生安全能力矩阵
 | 生命周期阶段 | 核心风险 | 防护能力 | 典型工具/方案 |
@@ -297,4 +296,4 @@ graph TD
 
 ## 来源
 
-- [360数字安全-202001-202009_264](../sources/360数字安全-202001-202009_264.md)
+- [360数字安全-202001-202009_273](../sources/360数字安全-202001-202009_273.md)

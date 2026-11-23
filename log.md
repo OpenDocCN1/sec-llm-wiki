@@ -1670,3 +1670,4 @@
 ## [2026-11-23] ingest | 360数字安全-202001-202009_192 -> buran-ransomware-technical-analysis.md, medical-data-security-breaches.md, 2019-apt-annual-review.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_193 -> 360-liewang-platform-cybercrime-investigation.md, 360-mobile-security-statistical-overview.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_194 -> 360-liewang-platform-cybercrime-investigation.md, 360-digital-security-wechat-archive-202001-202009.md
+## [2026-11-23] ingest | 360数字安全-202001-202009_195 -> cybersecurity-review-measures-interpretation.md, contact-tracing-app-privacy-risks.md, automotive-security-fundamentals.md

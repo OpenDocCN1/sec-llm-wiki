@@ -1709,3 +1709,4 @@
 ## [2026-11-23] ingest | 360数字安全-202001-202009_231 -> 360-enterprise-security-wechat-archive-2020.md, 360-spring-plowing-action-2020.md, 360-public-security-anti-fraud-cooperation.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_232 -> 360-spring-plowing-action-2020.md, xinchuang-security-framework.md, 360-quanshizhiyan-0day-radar-system.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_233 -> 360-security-brain-ai-cloud-threat-intelligence.md, 360-big-security-gov-enterprise-strategy-2019.md
+## [2026-11-23] ingest | 360数字安全-202001-202009_234 -> android-security-bulletin-2020-04.md, xhelper-android-malware-analysis.md, cisa-ncsc-joint-alert-covid19-2020.md

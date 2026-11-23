@@ -1705,3 +1705,4 @@
 ## [2026-11-23] ingest | 360数字安全-202001-202009_227 -> 5g-mobile-communication-security-challenges.md, supervpn-hardcoded-key-mitm-vulnerability.md, ios-fleeceware-scam-sophos-report.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_228 -> 360-industrial-internet-security-brain.md, 360-enterprise-security-wechat-archive-2020.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_229 -> 360-fenghuo-lab-fake-loan-app-fraud-analysis.md
+## [2026-11-23] ingest | 360数字安全-202001-202009_230 -> shuadan-fraud-evolution-analysis.md

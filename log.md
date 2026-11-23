@@ -1707,3 +1707,4 @@
 ## [2026-11-23] ingest | 360数字安全-202001-202009_229 -> 360-fenghuo-lab-fake-loan-app-fraud-analysis.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_230 -> shuadan-fraud-evolution-analysis.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_231 -> 360-enterprise-security-wechat-archive-2020.md, 360-spring-plowing-action-2020.md, 360-public-security-anti-fraud-cooperation.md
+## [2026-11-23] ingest | 360数字安全-202001-202009_232 -> 360-spring-plowing-action-2020.md, xinchuang-security-framework.md, 360-quanshizhiyan-0day-radar-system.md

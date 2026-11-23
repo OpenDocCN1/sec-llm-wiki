@@ -1672,3 +1672,4 @@
 ## [2026-11-23] ingest | 360数字安全-202001-202009_194 -> 360-liewang-platform-cybercrime-investigation.md, 360-digital-security-wechat-archive-202001-202009.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_195 -> cybersecurity-review-measures-interpretation.md, contact-tracing-app-privacy-risks.md, automotive-security-fundamentals.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_196 -> 360-main-wechat-archive-2023.md
+## [2026-11-23] ingest | 360数字安全-202001-202009_197 -> daily-security-digest-20200426.md, critical-infrastructure-cyber-attack-trends.md

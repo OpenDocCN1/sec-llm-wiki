@@ -1667,3 +1667,4 @@
 ## [2026-11-23] ingest | 360数字安全-202001-202009_189 -> cybersecurity-review-measures-interpretation.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_190 -> 360-enterprise-security-wechat-archive-2020.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_191 -> apple-imageio-zero-click-vulnerability-2020.md, supply-chain-attack-fundamentals.md, microsoft-vulnerability-prioritization-ml.md
+## [2026-11-23] ingest | 360数字安全-202001-202009_192 -> buran-ransomware-technical-analysis.md, medical-data-security-breaches.md, 2019-apt-annual-review.md

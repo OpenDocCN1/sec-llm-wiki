@@ -1758,3 +1758,4 @@
 ## [2026-11-24] ingest | 360数字安全-202001-202009_280 -> 360-automotive-security-strategy.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_281 -> tesla-model3-dos-cve-2020-10558.md, miit-sina-weibo-data-leak-2020.md, darkhotel-apt-c-06-group-profile.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_282 -> private-currency-exchange-fraud-case-study.md
+## [2026-11-24] ingest | 360数字安全-202001-202009_283 -> covid19-pandemic-fraud-schemes.md, sha-zhu-pan-fraud-analysis.md, 360-liewang-platform-cybercrime-investigation.md

@@ -1683,3 +1683,4 @@
 ## [2026-11-23] ingest | 360数字安全-202001-202009_205 -> daily-security-digest-20200421.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_206 -> social-engineering-attack-techniques.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_207 -> daily-security-digest-20200420.md, contact-tracing-app-privacy-risks.md, critical-infrastructure-cyber-attack-trends.md
+## [2026-11-23] ingest | 360数字安全-202001-202009_208 -> blockchain-cryptocurrency-scams-prevention.md

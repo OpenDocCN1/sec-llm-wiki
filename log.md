@@ -1715,3 +1715,4 @@
 ## [2026-11-23] ingest | 360数字安全-202001-202009_237 -> wannaren-ransomware-analysis.md, 360-security-awareness-ransomware.md, domain-registrar-security-guide.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_238 -> 360-enterprise-security-wechat-archive-2020.md, zhongguancun-cybersecurity-alliance-orange-book.md, 360-main-wechat-archive-2020.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_239 -> 360-city-security-group-new-infrastructure-strategy.md
+## [2026-11-23] ingest | 360数字安全-202001-202009_240 -> darkhotel-apt-c-06-group-profile.md, zoom-security-incidents-2020.md, 360-local-security-brain.md

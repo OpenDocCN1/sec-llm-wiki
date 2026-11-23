@@ -1730,3 +1730,4 @@
 ## [2026-11-24] ingest | 360数字安全-202001-202009_252 -> 360-spring-plowing-action-2020.md, 360-industrial-internet-security-brain.md, 360-enterprise-security-wechat-archive-2020.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_253 -> 360-2019-mobile-security-annual-report.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_254 -> 360企业安全-wechat-archive-2020.md
+## [2026-11-24] ingest | 360数字安全-202001-202009_255 -> mongodb-security-hardening-360-dba-guide.md, openwrt-http-update-rce-vulnerability.md, ransomware-history-30-year-evolution.md

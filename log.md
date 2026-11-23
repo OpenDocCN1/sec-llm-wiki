@@ -1765,3 +1765,4 @@
 ## [2026-11-24] ingest | 360数字安全-202001-202009_287 -> (无沉淀)
 ## [2026-11-24] ingest | 360数字安全-202001-202009_288 -> 360-city-security-group-three-brains.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_289 -> fsb-contractor-fronton-botnet-case-2019.md, weibo-538m-user-data-sale-2020.md, ransomware-history-30-year-evolution.md
+## [2026-11-24] ingest | 360数字安全-202001-202009_290 -> 360-tianshu-new-infrastructure-security-practice.md

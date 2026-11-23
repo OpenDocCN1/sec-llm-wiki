@@ -1747,3 +1747,4 @@
 ## [2026-11-24] ingest | 360数字安全-202001-202009_269 -> covid19-pandemic-fraud-schemes.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_270 -> covid19-pandemic-fraud-schemes.md, 360-digital-security-wechat-archive-202001-202009.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_271 -> covid19-pandemic-fraud-schemes.md, 360-liewang-platform-cybercrime-investigation.md, sha-zhu-pan-fraud-analysis.md
+## [2026-11-24] ingest | 360数字安全-202001-202009_272 -> 360-enterprise-security-wechat-archive-2020.md, 360-city-security-group-three-brains.md, 360-spring-plowing-action-2020.md

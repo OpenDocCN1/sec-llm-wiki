@@ -1744,3 +1744,4 @@
 ## [2026-11-24] ingest | 360数字安全-202001-202009_266 -> ss7-vulnerability-threat-intelligence.md, cve-2020-10245-codesys-web-server-rce.md, badusb-hid-attack-arduino-leonardo.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_267 -> game-account-trading-fraud-analysis.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_268 -> github-jd-mitm-attack-2020.md, zoom-security-incidents-2020.md, darkhotel-apt-c-06-group-profile.md
+## [2026-11-24] ingest | 360数字安全-202001-202009_269 -> covid19-pandemic-fraud-schemes.md

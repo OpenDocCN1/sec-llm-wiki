@@ -1754,3 +1754,4 @@
 ## [2026-11-24] ingest | 360数字安全-202001-202009_276 -> 360-spring-plowing-action-2020.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_277 -> 301-zai-lushang-wechat-archive-201508-202308.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_278 -> daily-security-digest-20200326.md, wpvivid-backup-plugin-csrf-vulnerability.md, hpe-sas-ssd-40000-hour-firmware-bug.md
+## [2026-11-24] ingest | 360数字安全-202001-202009_279 -> 360-main-wechat-archive-2019.md

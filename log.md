@@ -1717,3 +1717,4 @@
 ## [2026-11-23] ingest | 360数字安全-202001-202009_239 -> 360-city-security-group-new-infrastructure-strategy.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_240 -> darkhotel-apt-c-06-group-profile.md, zoom-security-incidents-2020.md, 360-local-security-brain.md
 ## [2026-11-23] ingest | 360数字安全-202001-202009_241 -> 360-spring-plowing-action-2020.md, 360-digital-security-wechat-archive-202001-202009.md
+## [2026-11-23] ingest | 360数字安全-202001-202009_242 -> 360-digital-security-wechat-archive-202001-202009.md, 360-city-security-group-new-infrastructure-strategy.md

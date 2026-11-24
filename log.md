@@ -1849,3 +1849,4 @@
 ## [2026-11-25] ingest | 360数字安全-202001-202009_371 -> rsac-2020-cybersecurity-trends-analysis.md, 360-main-wechat-archive-2020.md, isc-2020-conference-overview.md
 ## [2026-11-25] ingest | 360数字安全-202001-202009_372 -> russia-georgia-cyber-conflict-case-study-2008-2019.md, critical-infrastructure-cyber-attack-trends.md, open-cybersecurity-alliance-opendxl.md
 ## [2026-11-25] ingest | 360数字安全-202001-202009_373 -> rsac-2020-cybersecurity-trends-analysis.md, 360-main-wechat-archive-2020.md
+## [2026-11-25] ingest | 360数字安全-202001-202009_374 -> 360-enterprise-security-wechat-archive-2020.md, 360-main-wechat-archive-2020.md

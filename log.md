@@ -1782,3 +1782,4 @@
 ## [2026-11-24] ingest | 360数字安全-202001-202009_304 -> 360-tianshu-new-infrastructure-security-practice.md, 360-city-security-group-three-brains.md, 360-automotive-security-strategy.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_305 -> daily-security-digest-20200325.md, social-engineering-attack-techniques.md, ransomware-history-30-year-evolution.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_306 -> 360-tianshu-new-infrastructure-security-interpretation.md
+## [2026-11-24] ingest | 360数字安全-202001-202009_307 -> daily-security-digest-20200324.md, 301-zai-lushang-wechat-archive-201508-202308.md, cve-2020-0796-smbghost-analysis.md

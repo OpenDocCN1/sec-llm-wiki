@@ -1825,3 +1825,4 @@
 ## [2026-11-24] ingest | 360数字安全-202001-202009_347 -> oilrig-apt-poison-frog-backdoor.md, mediatek-su-vulnerability-cve-2020-0069.md, surfingattack-ultrasonic-voice-assistant.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_348 -> holiday-fraud-schemes.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_349 -> 360-cyberspace-security-education-cloud-platform.md
+## [2026-11-24] ingest | 360数字安全-202001-202009_350 -> apt-c-39-cia-vault7-attribution.md

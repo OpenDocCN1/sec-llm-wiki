@@ -1805,3 +1805,4 @@
 ## [2026-11-24] ingest | 360数字安全-202001-202009_327 -> 360-fenghuo-lab-fake-loan-app-fraud-analysis.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_328 -> anubis-banking-trojan-maas-ecosystem.md, software-download-station-supply-chain-attacks.md, dst80-immobilizer-key-cloning-vulnerability.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_329 -> microsoft-azure-subdomain-takeover-analysis.md, intel-csme-hardware-vulnerability-analysis.md, social-engineering-attack-techniques.md
+## [2026-11-24] ingest | 360数字安全-202001-202009_330 -> covid19-enterprise-security-awareness-education.md, 360-digital-security-wechat-archive-202001-202009.md

@@ -1842,3 +1842,4 @@
 ## [2026-11-25] ingest | 360数字安全-202001-202009_364 -> ios-clipboard-privacy-universal-clipboard-risk.md, 360-security-awareness-ransomware.md, anubis-banking-trojan-maas-ecosystem.md
 ## [2026-11-25] ingest | 360数字安全-202001-202009_365 -> 360-main-wechat-archive-2020.md, rsac-2020-cybersecurity-trends-analysis.md
 ## [2026-11-25] ingest | 360数字安全-202001-202009_366 -> daily-security-digest-20200229.md, kr00k-wifi-vulnerability-analysis.md, cve-2020-8794-opensmtpd-rce-analysis.md
+## [2026-11-25] ingest | 360数字安全-202001-202009_367 -> 360-automotive-security-strategy.md, rsac-2020-cybersecurity-trends-analysis.md, mercedes-benz-360-partnership-2019.md

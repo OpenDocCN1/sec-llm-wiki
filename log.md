@@ -1803,3 +1803,4 @@
 ## [2026-11-24] ingest | 360数字安全-202001-202009_325 -> 360-spring-plowing-action-2020.md, 360-digital-security-wechat-archive-202001-202009.md, 360-tianshu-new-infrastructure-security-practice.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_326 -> covid19-enterprise-security-awareness-education.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_327 -> 360-fenghuo-lab-fake-loan-app-fraud-analysis.md
+## [2026-11-24] ingest | 360数字安全-202001-202009_328 -> anubis-banking-trojan-maas-ecosystem.md, software-download-station-supply-chain-attacks.md, dst80-immobilizer-key-cloning-vulnerability.md

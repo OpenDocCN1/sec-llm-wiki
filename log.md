@@ -1792,3 +1792,4 @@
 ## [2026-11-24] ingest | 360数字安全-202001-202009_314 -> cve-2020-0796-smbghost-analysis.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_315 -> 360-security-brain-ai-cloud-threat-intelligence.md, 360-automotive-security-strategy.md, 360-city-security-group-new-infrastructure-strategy.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_316 -> 360-enterprise-security-wechat-archive-2020.md, 360-security-services-forum.md, 360-code-audit-master-teaching-platform.md
+## [2026-11-24] ingest | 360数字安全-202001-202009_317 -> critical-infrastructure-cyber-attack-trends.md, covid19-pandemic-fraud-schemes.md, sap-solution-manager-cve-2020-6207-analysis.md

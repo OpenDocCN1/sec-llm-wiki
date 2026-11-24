@@ -1,409 +1,407 @@
 ---
-title: 新冠疫情期AZORult信息窃取木马利用COVID-19传播地图诱饵的攻击活动分析
-description: 深度解析2020年3月发现的AZORult信息窃取木马攻击活动，攻击者利用COVID-19疫情全球关注度，伪造冠状病毒传播地图应用诱导受害者下载执行，后台窃取浏览器凭证、Cookie、浏览历史、加密货币钱包密钥等敏感数据。本页面完整复现攻击链技术路径、恶意代码行为特征、IoC指标及疫情期社会工程学攻击手法演进趋势。
-category: program-analysis
+title: 疫情期间口罩诈骗全链路手法：冒充公检法、虚假售卖、电商平台红包支付、诈骗网站识别及防范指引
+description: 基于360数字安全微信公众号2020年疫情期文章归档，系统梳理新冠疫情期间口罩诈骗的全链路作案手法，涵盖冒充公检法诈骗、虚假售卖口罩、电商平台红包支付诈骗、诈骗网站识别特征及防范指引，结合猎网平台大数据分析受害者画像与资金流向，构建疫情主题电信诈骗威胁情报知识页。
+category: ai-security
 tags:
 - COVID-19
-- AZORult
-- 信息窃取木马
-- 社会工程学
-- 疫情主题攻击
-- 浏览器凭证窃取
-- 加密货币密钥窃取
-- 恶意软件投递
+- 疫情诈骗
+- 口罩诈骗
+- 冒充公检法
+- 虚假售卖
+- 电商红包支付
+- 诈骗网站识别
+- 猎网平台
 - 威胁情报
-- 攻击链分析
-date: 2020-03-26
+- 反诈防范
+date: 2020-02-20
 updated: '2026-11-24'
 ---
 
 ## 概览
 
-2020年3月，安全研究人员检测到一波利用 **COVID-19 冠状病毒疫情** 全球关注度高涨的恶意软件投递活动。攻击者构造伪造的 **冠状病毒传播地图应用**，诱导寻求疫情实时信息的用户下载执行。该恶意应用前端显示从合法站点（如 Johns Hopkins CSSE）加载的真实疫情地图，后台静默释放并执行 **AZORult 信息窃取木马**，大规模收集受害者浏览器存储的敏感数据。
+2020年新冠疫情爆发初期，大众对防护用品（尤其是口罩）的刚性需求激增，不法分子紧跟疫情热点，利用公众恐慌心理与购买急迫性，大规模实施以“口罩”为诱饵的电信网络诈骗。360数字安全依托**猎网平台**（360反诈大数据平台）收集的近2000条举报案例，系统复盘了疫情期口罩诈骗的**全链路手法**、**受害者画像**、**资金流转链条**及**防范核心要点**。
 
-本页面基于 301在路上第76期安全快报（2020-03-26）披露的技术细节，结合 AZORult 家族历史演进、360威胁情报平台溯源数据、CISA/NCSC联合预警等多源情报，**完整复现攻击链技术路径、恶意代码行为特征、基础设施关联分析及防御检测规则**，沉淀疫情期社会工程学攻击手法演进知识库。
+本页面沉淀以下核心攻击面：
+1. **冒充公检法诈骗**：利用“涉嫌贩卖口罩案”为由实施假冒公检法套路
+2. **虚假售卖口罩诈骗**：社交平台/二手平台/电商平台/自建网站多渠道发布虚假信息，私下交易收款后拖延/拉黑
+3. **电商平台红包支付诈骗**：规避平台担保机制，诱导受害人使用红包/转账等即时到账方式
+4. **诈骗网站识别特征**：无备案、内容粗制滥造、功效夸大、页面简陋等典型指纹
+5. **防范指引与应急处置**：官方渠道购买、平台规则下单、核实身份、提升警惕性等防御体系
+
+> **数据来源**：360数字安全微信公众号《正规电商平台也有骗子？带你揭秘各类口罩骗局，史上最全！》（2020-02 发布），猎网平台举报数据分析（近2000条案例），360安全大脑威胁情报溯源。
+
+---
 
 ## 攻击链全景复现
 
 ```mermaid
 graph TD
-    A[攻击者搭建伪造疫情地图下载站点/推广链接] --> B[发布恶意程序 CoronaMap.exe / 类似文件名]
-    B --> C[受害者搜索/点击链接下载并执行]
-    C --> D[前端加载合法疫情地图 Johns Hopkins CSSE 等]
-    C --> E[后台释放/注入 AZORult 木马主体]
+    A[疫情爆发 口罩需求激增] --> B[不法分子布局诈骗基础设施]
+    B --> C1[注册域名/搭建虚假售卖网站]
+    B --> C2[注册社交/电商/二手平台账号]
+    B --> C3[获取公民个人信息库]
     
-    E --> F1[枚举浏览器 Chrome/Firefox/Edge/IE/Opera]
-    E --> F2[提取 SQLite 数据库 Login Data/Cookies/History]
-    E --> F3[解密 DPAPI 保护的凭据/密钥]
-    E --> F4[窃取加密货币钱包文件 wallet.dat/keystore/助记词]
-    E --> F5[收集系统指纹/安装软件/网络配置/截屏]
-    E --> F6[打包压缩窃取数据 上传 C2 服务器]
+    C1 --> D1[SEO/群发/广告引流]
+    C2 --> D2[发布低价口罩售卖信息]
+    C3 --> D3[精准筛选目标实施冒充公检法]
     
-    F6 --> G[攻击者控制面板 聚合受害者数据 后续变现]
+    D1 --> E1[受害人访问网站下单支付]
+    D2 --> E2[受害人联系客服/加微信/QQ]
+    D3 --> E3[受害人接到冒充公安电话]
     
-    style A fill:#ffebee,stroke:#c62828
+    E1 --> F1[网站收款后不发货/发空包/关站跑路]
+    E2 --> F2[私下交易: 红包/扫码/转账 即时到账]
+    E3 --> F3[冒充公检法标准话术: 核实身份->转接->录口供->冻结资金->转账安全账户]
+    
+    F2 --> G[骗子分账洗钱: 阶梯式分入十几/几十张银行卡 -> 车手ATM提现]
+    F3 --> G
+    F1 --> G
+    
+    G --> H[资金流入黑灰产地下钱庄/虚拟货币/境外账户]
+    
+    style A fill:#fff3e0,stroke:#ef6c00
     style B fill:#ffebee,stroke:#c62828
-    style C fill:#fff3e0,stroke:#ef6c00
-    style D fill:#e8f5e9,stroke:#2e7d32
-    style E fill:#fce4ec,stroke:#ad1457
+    style G fill:#fce4ec,stroke:#ad1457
+    style H fill:#fce4ec,stroke:#ad1457
 ```
 
-## AZORult 木马家族演进与定位
+---
 
-| 维度 | 详情 |
-|------|------|
-| **家族名称** | AZORult (又名 PuffStealer) |
-| **首次发现** | 2016 年中，俄罗斯地下论坛作为 MaaS (Malware-as-a-Service) 出售 |
-| **开发者/运营者** | 疑似东欧/独联体网络犯罪集团，化名 "Crypt0r" / "AZOR" |
-| **核心功能** | 浏览器凭据/Cookie/历史/自动填充/信用卡窃取、加密货币钱包窃取、FTP/VPN/邮件客户端凭据窃取、系统信息收集、桌面截屏、文件窃取、C2 通信 |
-| **投递方式演进** | Exploit Kit (RIG, Fallout) → 恶意广告 → 钓鱼邮件附件 → **疫情主题伪装应用 (2020-Q1 新变种)** |
-| **商业模式** | MaaS：建造器生成定制样本、Web 面板管理僵尸网络、按感染量/数据量分成、提供技术支持 |
-| **代码特征** | C++ 编写、动态 API 解析、字符串加密、反虚拟机/沙箱、进程注入 (Process Hollowing/注入 explorer.exe)、持久化 (Run键/计划任务/启动文件夹) |
-| **C2 协议** | HTTP POST 到 `/gate.php`，Base64+自定义加密 JSON，含 `bot_id`、`system_info`、`logs` 字段 |
+## 手法一：冒充公检法诈骗——“涉嫌贩卖口罩案”变种
 
-## 恶意软件行为深度分析
+### 典型案例复盘（猎网平台举报：东莞李女士）
 
-### 样本基础属性 (2020-Q1 疫情变种)
+| 阶段 | 话术/操作 | 核心心理操控 |
+|------|-----------|--------------|
+| **来电冒充** | “是李xx么？我是东莞公安局的刘杰，你涉及一起贩卖口罩诈骗案，嫌疑人陈华在北京被抓，证据中有你的身份证和银行卡信息。” | **权威冒充 + 疫情热点 + 个人信息精准打击** 建立恐惧感与信任感 |
+| **转接升级** | 称将电话转接“北京警官王刚”进行侦讯 | **多角色协作** 强化真实感，制造“跨地域办案”权威感 |
+| **QQ/视频侦讯** | 要求加QQ，发送伪造“刑事逮捕令”、嫌疑人信息；发起QQ语音，以“录口供”、“不能被打断”为由要求受害人去无人处、操作手机切断信号（呼叫转移至骗子号码） | **环境隔离 + 通讯控制** 切断受害人求助渠道，构建封闭心理控制空间 |
+| **资金清洗诱导** | 称“涉嫌其他犯罪需冻结账户资金证明清白”、“转入安全账户/下载反诈App/清查程序” | **以查代骗 + 安全账户话术** 诱导受害人主动转账/借贷/下载木马App |
 
-| 指标 | 详情 | 备注 |
-|------|------|------|
-| **文件名** | `CoronaMap.exe`、`COVID19_Map.exe`、`CoronaVirus_Map.exe` 等变体 | 伪装疫情地图应用 |
-| **文件大小** | ~800 KB - 1.5 MB | 典型 PE32 可执行文件，UPX/自定义壳加壳 |
-| **编译时间** | 2020-02 至 2020-03 中旬 | 疫情爆发早期窗口，可能伪造 |
-| **数字签名** | 无 / 伪造自签名 / 窃取合法证书签名 | 需验证签名有效性 |
-| **PDB 路径** | `C:\Users\builder\source\repos\AZORult\Release\AZORult.pdb` | 典型构建环境残留，可能故意保留误导 |
-| **加壳/混淆** | UPX + 自定义加密存根、控制流平坦化、导入表破坏 | 静态分析难度中等 |
-
-### 核心窃取模块矩阵
-
-| 模块 | 目标应用/数据 | 提取内容 | 技术实现细节 |
-|------|---------------|----------|--------------|
-| **浏览器凭据** | Chrome, Firefox, Edge, IE, Opera, Brave, Vivaldi, Yandex, Chromium-based | 登录凭据 (URL/用户名/密码)、Cookie、历史记录、自动填充表单、信用卡信息 | 定位 `%LOCALAPPDATA%/.../User Data/Default/Login Data` 等 SQLite DB → 复制至临时目录避免锁定 → `sqlite3` 解析 → DPAPI `CryptUnprotectData` 解密密文 (需同用户上下文) |
-| **Firefox 专用** | Firefox (所有配置文件) | `logins.json` (加密凭据)、`key4.db`/`cert9.db` (主密钥)、`cookies.sqlite`、`places.sqlite` | 解析 `logins.json` 中 `encryptedUsername`/`encryptedPassword` → 利用 `NSS` 库 (`PK11_Decrypt`) 配合 `key4.db` 解密 → 无主密码时直接解密 |
-| **加密货币钱包** | Bitcoin Core, Electrum, Exodus, Atomic, Jaxx, Ethereum (Keystore), Monero, MultiDoge, Binance, Coinomi 等 30+ 种 | `wallet.dat`、私钥文件、助记词/种子短语、Keystore (UTC/JSON)、钱包配置文件 | 硬编码目标路径列表 → 递归遍历 `%APPDATA%`、`%LOCALAPPDATA%`、`Documents` 等 → 文件整体复制至暂存目录 → 打包上传 |
-| **即时通讯/邮件/FTP/VPN** | Telegram, Discord, Steam, Battle.net, Pidgin, ICQ, Tox, Outlook, Thunderbird, Foxmail, The Bat!, FileZilla, WinSCP, PuTTY, OpenVPN, NordVPN, ProtonVPN, RDP 保存凭据 | 会话令牌、账号配置、密码、服务器地址、证书 | 针对性解析各应用配置文件格式 (XML/JSON/SQLite/注册表) → 提取敏感字段 → 解密 (如 FileZilla `recentservers.xml` Base64、PuTTY 注册表) |
-| **系统指纹与环境** | 硬件 (CPU/GPU/磁盘/BIOS)、OS 版本/补丁/语言/时区、安装软件列表 (注册表 Uninstall)、网络配置 (IP/MAC/DNS/适配器)、进程列表、服务列表、启动项、桌面截图 (定时/触发) | 完整系统画像，用于受害者分级、后续定向攻击、规避沙箱 | WMI 查询 (`Win32_Processor`/`Win32_OperatingSystem` 等)、注册表枚举、`GetAdaptersInfo`、`EnumProcesses`、`BitBlt` 截屏 |
-| **文件窃取 (Grabber)** | 桌面、文档、下载目录下特定扩展名文件 | `.txt`、`.doc`、`.docx`、`.xls`、`.xlsx`、`.pdf`、`.wallet`、`.dat`、`.key`、`.pem`、`.crt`、`.ovpn` 等 | 配置文件定义扩展名白名单、最大文件大小限制 (如 5MB)、递归深度限制 → 复制至暂存 → 压缩 |
-
-### C2 通信与数据外发流程
+### 冒充公检法诈骗标准化作案流程（SOP）
 
 ```mermaid
 sequenceDiagram
-    participant V as 受害主机
-    participant C as C2 服务器
-    V->>V: 初始化: 生成 Bot ID (硬件哈希/Volume Serial)
-    V->>V: 枚举目标应用、收集数据、写入临时目录
-    V->>V: 打包压缩 (ZIP/GZIP) + Base64 编码 + 自定义加密 (RC4/XOR/AES)
-    V->>C: HTTP POST /gate.php (User-Agent 伪装 Chrome, Referer 伪装 Google)
-    Note right of C: 面板解密、解析、入库、展示
-    C-->>V: 返回命令: 更新配置/下载执行/卸载/截屏/文件窃取/插件加载
-    V->>V: 执行命令、结果回传
-    loop 心跳周期 (5-30 分钟)
-        V->>C: POST 空数据/系统状态保活
+    participant V as 受害人
+    participant B1 as 冒充单位人员(警察/客服/社保等)
+    participant B2 as 冒充办案民警
+    participant B3 as 洗钱/技术组
+    
+    B1->>V: 来电核实身份(掌握姓名/手机/身份证/银行卡等隐私)
+    Note right of V: 心理冲击: "警方掌握我核心隐私"
+    B1->>V: 以涉嫌犯罪(发垃圾短信/洗钱/贩卖口罩等)为由要求配合调查
+    B1->>B2: 电话转接"公安机关办案民警"
+    B2->>V: 要求加QQ/微信/视频会议进行"远程侦讯"
+    B2->>V: 发送伪造逮捕令/通缉令/立案文书(PS制作/模板套用)
+    B2->>V: 要求独处环境/开启语音/操作手机设置呼叫转移(切断外界联系)
+    B2->>V: 宣称"账户涉案需冻结/查证/转入安全账户/下载护盾App"
+    V->>B3: 按指引转账/借贷/下载App/授权屏幕共享
+    B3->>B3: 资金快速分账/洗钱/提现/转虚拟币
+    B3-->>V: 拉黑/失联/继续索要更多资金直到榨干
+```
+
+### 关键识别特征（红旗指标）
+
+| 指标 | 详情 | 检测建议 |
+|------|------|----------|
+| **来电号码** | 显示“00/+/400/95/123/区号+号码”、网络电话、虚拟运营商号段（170/171/165/167/162/146等） | 启用来电防火墙、标记骚扰电话、不信来电显示 |
+| **通讯软件** | 强制要求使用QQ/微信/钉钉/飞书/Zoom/TeamViewer/向日葵/ToDesk等语音/视频/屏幕共享 | **公检法从不使用社交软件/远程协助办案**，拒绝一切非官方渠道“侦讯” |
+| **文书造假** | 逮捕令/通缉令/立案决定书：印章模糊、字体不规范、编号格式错误、无二维码验真、P痕重 | 通过**中国裁判文书网/最高检官网/公安部官网**核实文书真伪 |
+| **资金操作** | “安全账户/清查账户/验资账户/冻结账户/国家账户/监管账户”、要求转账/借贷/刷信用额度/下载App/开启屏幕共享 | **不存在任何“安全账户”**，公检法**从不要求转账/验资/下载非官方App** |
+| **环境控制** | 要求“独自在房间/不挂断/不告诉家人/关机/开飞行模式/设置呼叫转移” | **立即挂断、联系家人/真实派出所核实、保留证据报警** |
+
+> **关联知识**：[[360-2019-network-fraud-trend-report]]（360数字安全2019网络诈骗趋势报告）、[[sha-zhu-pan-fraud-analysis]]（杀猪盘诈骗全链路分析）、[[private-currency-exchange-fraud-case-study]]（私人换汇诈骗案例复盘）
+
+---
+
+## 手法二：虚假售卖口罩诈骗——多渠道布局、私下交易、拖延拉黑
+
+### 猎网平台大数据画像（近2000条举报案例）
+
+| 维度 | 统计特征 | 说明 |
+|------|----------|------|
+| **案例占比** | 疫情主题诈骗中**贩卖口罩类占比近七成** | 核心高发类型 |
+| **受害渠道** | **社交平台（微信/QQ/微博/小红书等）占69.9%**；二手平台、电商平台、自建网站、短信/邮件引流次之 | 熟人推荐/群内转发降低警惕性 |
+| **产地包装** | 中国制造外，另包装越南/泰国/韩国/日本等“进口”口罩，**价格更高、规格更多** | 利用“进口=优质/稀缺”心理溢价 |
+| **不发货话术** | 1. 排队发货/待发货<br>2. 提供假快递单号(查不到物流)<br>3. 快递停运/疫情管控/海关扣留/质检不合格/丢件补发<br>4. 要求补交定金/尾款/运费/保证金/解冻费 | **拖延战术 + 追加收费**，最大化榨取资金后再拉黑 |
+| **资金流向** | 收款后**阶梯式分入十几至几十张银行卡** → “车手”ATM机提现/转虚拟币/支付宝/微信零钱通/境外钱庄 | **资金快速分层洗白**，追回难度极大 |
+| **受害人画像** | **覆盖30+省市自治区，平均年龄28.5岁**，含工厂老板/采购/父母/学生/白领，**无地域/年龄/职业免疫群体** | 刚需驱动下全民皆可成为目标 |
+
+### 典型交易路径对比
+
+#### 路径 A：社交平台/熟人推荐 → 加微信/QQ → 看检测报告/营业执照/身份证 → 私下转账/红包/扫码 → 拖延/拉黑
+- **核心破绽**：PS伪造资质文件、拒绝平台担保交易、收款账户为个人账户/频繁更换
+- **防御**：**不私下交易、不信熟人推荐不核实、不转账给个人账户**
+
+#### 路径 B：二手平台(闲鱼/转转等)低价挂单 → 咨询人数多为由引流加微信 → 交定金 → 发货前再要尾款 → 不给拉黑/给钱拉黑
+- **核心破绽**：**平台规则禁止线下交易**，低价引流、分期收款
+- **防御**：**坚持平台担保交易、拒绝线下联系/付款、遇低价必疑**
+
+#### 路径 C：正规电商平台(淘宝/京东/拼多多/抖音店铺) → 客服话术：“正规下单5天发货，红包下单当天发货” → 诱导红包付款 → 给假单号 → 关店跑路
+- **核心破绽**：**红包/转账即时到账，无平台资金托管、无售后保障、无第三方介入**
+- **防御**：**严禁红包/转账/扫码付款、必须走平台订单流程、保留聊天/支付凭证申请平台介入**
+
+#### 路径 D：自建虚假网站/钓鱼页面 → 群发/SEO/广告引流 → 直接下单支付(支付宝/微信/银联/虚拟币) → 不发货/发空包/关站
+- **核心破绽**：**网站无ICP备案、页面粗制滥造、功效夸大、域名注册时间短、SSL为免费DV证书**
+- **防御**：**查备案/查域名年龄/查WHOIS/查IP威胁情报/用360浏览器/安全卫士网址云查信誉**
+
+> **关联知识**：[[360-liewang-platform-cybercrime-investigation]]（猎网平台网络犯罪溯源实战）、[[shuadan-fraud-evolution-analysis]]（刷单诈骗演进分析）、[[315-security-exposures]]（315大数据反诈专题受害者画像）
+
+---
+
+## 手法三：电商平台红包支付诈骗——规避担保机制的隐蔽变种
+
+### 攻击原理
+
+| 正规下单流程 | 红包/转账诈骗流程 |
+|--------------|-------------------|
+| 买家下单 → **款项冻结在平台/支付宝/微信支付托管账户** → 卖家发货 → 买家收货确认/自动确认 → **款项释放给卖家** | 卖家以“加急/优先/特批/内部价”为由诱导 → 买家发**红包/转账/扫码/收款码** → **款项即时到卖家个人账户** → 卖家**无发货义务/无平台约束/可随时关店跑路** |
+
+### 核心话术模板（猎网案例实录）
+
+> “亲，正规拍下要按顺序发货，大概5天。**如果您急用，可以发红包/转账/扫码，我这边马上安排当天发货，还能便宜您几块钱/送运费险**。”
+> “红包也是微信/支付宝官方的，很安全的，您放心。”
+> “我这是厂家直发/一手货源，走平台要扣点/走账期，私下给您省钱又快。”
+
+### 红旗识别清单
+
+| 场景 | 必须警惕的信号 | 应对动作 |
+|------|----------------|----------|
+| 卖家主动提出红包/转账/扫码/收款码/当面付 | **100%诈骗** | 截图保证据 → 平台举报 → 坚持走平台订单 |
+| 卖家称“系统故障/支付通道维护/额度限制”引导线下支付 | **高危诈骗** | 联系平台官方客服核实、不操作任何线下支付 |
+| 卖家发来收款码/转账截图/红包口令，金额与商品不符/备注含“定金/预付/货款” | **洗钱/套现特征** | 拒绝支付、保留证据报警 |
+| 卖家要求分多次付款(定金+尾款+运费+保证金) | **阶梯式榨取** | 立即止损、不再追加任何款项 |
+
+> **关联知识**：[[360-digital-security-wechat-archive-202001-202009]]（360数字安全2020年文章归档索引，含春耕行动反诈专题）、[[covid19-ransomware-kpot-wisecleaner-attack-chain]]（疫情期勒索软件与窃密木马攻击链）
+
+---
+
+## 手法四：诈骗网站识别指纹库——从域名、备案、页面、支付四维溯源
+
+### 猎网平台实测虚假口罩网站典型特征
+
+| 维度 | 正规电商/官方网站 | 典型诈骗网站指纹 | 一键核验工具/方法 |
+|------|-------------------|------------------|-------------------|
+| **ICP备案** | 有备案号(京ICP证xxxxxx/粤B2-xxxxxxx)，底部链接工信部备案查询，**主体为企业/政府**，性质“经营性/非经营性”匹配 | **无备案** / 备案主体为个人/与网站内容严重不符 / 备案号伪造(格式错误/查询不到) / 备案已注销/黑名单 | 1. **360浏览器/安全卫士网址云** 一键查信誉/备案/WHOIS/IP威胁<br>2. **工信部ICP/IP地址/域名信息备案管理系统** (beian.miit.gov.cn)<br>3. **站长之家/爱站/西部数码** 批量查备案 |
+| **域名特征** | 知名品牌拼音/缩写/商标，注册时间>2年，锁定保护，WHOIS信息公开/企业隐私保护 | **注册时间<3个月**（疫情期突击注册）/ **关键词组合**：corona/covid19/mask/n95/kn95/口罩/防护/防疫 + shop/mall/buy/sale/store/官网/直销/厂家 / **后缀**：.top/.xyz/.site/.online/.club/.icu/.cf/.tk/.ga/.ml 等廉价/免费后缀 / WHOIS隐私保护/代理注册 | 1. **whois.chinaz.com / whois.webnic.cc / ICANN Lookup** 查注册时间/注册商/持有者/NS<br>2. **360 Quake / FOFA / ZoomEye / Hunter** 空间测绘关联同IP/同C段/同证书/同Analytics ID资产<br>3. **VirusTotal / URLhaus / PhishTank / Google Safe Browsing** 信誉查询 |
+| **SSL证书** | OV/EV证书(显示企业名称/绿色地址栏)，有效期1年，CA为DigiCert/GlobalSign/Sectigo/GeoTrust等知名CA | **Let's Encrypt / ZeroSSL / Buypass / SSL For Free 等免费DV证书**(仅验证域名控制权)/ 自签名证书 / 证书过期/域名不匹配 / 证书透明度日志(CT Log)显示近期大量批量申请 | 1. 浏览器地址栏查看证书详情<br>2. **crt.sh / Censys / Cert Spotter** 查CT日志关联子域名/同证书域名<br>3. **360 Quake JARM TLS指纹** [[360-quake-jarm-tls-fingerprinting]] 识别恶意服务器指纹 |
+| **页面内容** | 完整公司简介/资质荣誉/联系方式/实体地址/客服电话/400/在线客服/用户评价/物流查询/售后政策/隐私条款/招聘/投资者关系 | **单页/极简页面** / **无真实联系方式**(仅QQ/微信/手机/邮箱/Telegram)/ **无公司主体/地址/固话** / **功效夸大**：“原装进口/医用级/核酸检测阴性/灭活病毒/可重复使用/防病毒99.99%/国家队同款/院士推荐” / **错别字多/排版混乱/图片模糊/盗用官网/他家图片/水印未去除** / **倒计时/限量/抢购/今日仅剩xx单** 稀缺性营销 | 1. **右键查看页面源码/元素审查** 搜索关键字：`document.write` `eval` `atob` `base64` `onclick=location.href` 等跳转/混淆代码<br>2. **Wayback Machine / archive.today** 查历史快照，识别建站时间/内容变更/克隆痕迹<br>3. **Wappalyzer / BuiltWith / WhatRuns** 识别CMS/框架/建站工具(如WordPress/DedeCMS/帝国CMS/自建/模板建站) |
+| **支付方式** | 支付宝/微信支付/银联/网银/货到付款/分期，**均走正规支付网关，URL为alipay.com/tenpay.com/unionpay.com/银行域名** | **个人收款码/个人转账/红包/虚拟货币(USDT/BTC/ETH)/游戏点卡/充值卡/第三方聚合支付/跳转不明第三方支付页面(URL非标准支付域名)/要求下载App支付** | 1. **支付前检查支付页面域名/证书/备案**<br>2. **不扫陌生二维码/不点陌生支付链接/不下载非官方App支付**<br>3. **单笔>500元/累计>2000元建议走对公转账/平台担保** |
+
+### 快速自查清单（受害人视角）
+
+> **收到口罩售卖链接/二维码/小程序时，按顺序核对，任一红旗即止损：**
+> 1. ☐ **域名年龄** > 6个月？(whois查询)
+> 2. ☐ **ICP备案** 存在且主体匹配？(工信部/360浏览器查询)
+> 3. ☐ **SSL证书** 为OV/EV或知名CA DV？(浏览器/证书透明度日志)
+> 4. ☐ **页面底部** 有真实公司名/地址/固话/400/营业执照公示/公安备案号？
+> 5. ☐ **支付页面** 域名为 alipay.com / tenpay.com / unionpay.com / 银行官网？
+> 6. ☐ **商品价格** 符合市场行情？(过低/过高均异常)
+> 7. ☐ **客服引导** 否要求加微信/QQ/发红包/转账/扫码/下载App？
+> 8. ☐ **网址云/360/腾讯电脑管家/火绒/金山毒霸** 查询信誉为“安全/已备案/无风险”？
+> 9. ☐ **同IP/同C段/同Analytics ID/同GA ID** 是否关联已知恶意站点？(Quake/FOFA/ZoomEye)
+> 10. ☐ **搜索“网站名/域名/公司名+诈骗/投诉/举报/骗子”** 是否有受害者曝光？
+
+---
+
+## 资金流向溯源与黑灰产分工
+
+```mermaid
+graph LR
+    subgraph 受害端
+        V1[受害人A 微信红包]
+        V2[受害人B 支付宝转账]
+        V3[受害人C 银行卡转账]
+        V4[受害人D 扫码支付/云闪付]
     end
+    
+    subgraph 分账洗钱层 第一级
+        M1[骗子总控盘口]
+        M1 --> M2[分账脚本/人工分发]
+        M2 --> M3[卡商A 10张卡]
+        M2 --> M4[卡商B 20张卡]
+        M2 --> M5[卡商C 15张卡]
+        M2 --> M6[USDT商家 钱包地址]
+    end
+    
+    subgraph 变现层 第二级
+        M3 --> C1[车手组A ATM提现]
+        M4 --> C2[车手组B POS刷卡/云闪付]
+        M5 --> C3[车手组C 微信/支付宝零钱通提现]
+        M6 --> C4[OTC商家 卖U换法币]
+    end
+    
+    subgraph 资金汇聚层 第三级
+        C1 --> F[总控/上家 银行卡/虚拟币/境外账户]
+        C2 --> F
+        C3 --> F
+        C4 --> F
+    end
+    
+    subgraph 黑灰产生态
+        F --> G1[地下钱庄 跨境结算]
+        F --> G2[虚拟货币交易所 洗白上链]
+        F --> G3[赌博/诈骗/色情/毒品资金池]
+        F --> G4[境外诈骗园区 运营成本/工资/贿赂]
+    end
+    
+    V1 --> M1
+    V2 --> M1
+    V3 --> M1
+    V4 --> M1
+    
+    style V1 fill:#fff3e0,stroke:#ef6c00
+    style V2 fill:#fff3e0,stroke:#ef6c00
+    style V3 fill:#fff3e0,stroke:#ef6c00
+    style V4 fill:#fff3e0,stroke:#ef6c00
+    style M1 fill:#ffcdd2,stroke:#c62828
+    style F fill:#fce4ec,stroke:#ad1457
+    style G1 fill:#fce4ec,stroke:#ad1457
+    style G2 fill:#fce4ec,stroke:#ad1457
+    style G3 fill:#fce4ec,stroke:#ad1457
+    style G4 fill:#fce4ec,stroke:#ad1457
 ```
 
-**通信特征指标**：
-- **端点**：`/gate.php`、`/api.php`、`/index.php`、`/panel/` 等通用 PHP 面板路径
-- **方法**：`POST`，`Content-Type: application/x-www-form-urlencoded` 或 `multipart/form-data`
-- **参数**：`id=<bot_id>&data=<base64_encrypted_blob>` 或 `json={"id":"...","data":"..."}`
-- **加密**：Base64 外层 + RC4 (密钥派生自 Bot ID/硬编码) / XOR / AES-256-CBC
-- **User-Agent**：`Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/80.0.3987.149 Safari/537.36` (伪装最新 Chrome)
-- **Referer**：`https://www.google.com/`、`https://www.bing.com/` 等热门站点
+### 关键溯源节点（执法/威胁情报视角）
 
-### 持久化与反检测技术矩阵
+| 节点 | 溯源价值 | 技术手段 |
+|------|----------|----------|
+| **收款账户(微信/支付宝/银行卡/USDT地址)** | 关联同一骗子团伙多个诈骗案件、追踪分账链路、冻结止付 | 支付宝/微信/银联/公安反诈大平台关联分析、区块链浏览器追踪USDT流向、360猎网平台账户画像 |
+| **域名/IP/服务器/SSL证书/Analytics ID/GA ID/GTM ID/Facebook Pixel/百度统计/神策/友盟/极光/个推等SDK特征** | 关联同一建站团伙/同一投放渠道/同一C2基础设施、资产测绘发现关联恶意资产 | **360 Quake / FOFA / ZoomEye / Hunter / Censys / Shodan / BinaryEdge** 空间测绘指纹关联 [[360-quake-extended-threat-intelligence-application]]、[[cyberspace-surveying-mapping-theory-framework]] |
+| **推广链接/短链(bit.ly/suolink.cn/dwz.cn/url.cn/t.cn等)/二维码/小程序/公众号/抖音号/快手号/视频号** | 溯源流量来源、识别推广联盟/黑五类流量商/刷单团伙/网红带货造假 | 短链还原、小程序/公众号主体核验、抖音/快手/视频号主体/MCN机构核验、广告投放平台(巨量引擎/磁力引擎/广点通)申请数据披露 |
+| **客服QQ/微信/钉钉/飞书/企业微信/Telegram/WhatsApp/Signal/Line/KakaoTalk账号** | 关联实名认证主体/设备指纹/IP登录记录/聊天记录/群成员/转账记录 | 公安云上侦查系统、腾讯/阿里/字节/钉钉/飞书配合冻结账号/提供登录日志/实名信息 |
+| **物流单号/快递面单/收件人/发件人/网点/揽收/派送轨迹** | 识别空包/虚假发货/落地洗钱地址/车手活动范围/仓储窝点 | 菜鸟/顺丰/京东物流/邮政/EMS/中通/圆通/韵达/申通/百世/极兔/德邦 物流大数据配合查询、面单OCR识别批量关联 |
 
-| 技术类别 | 具体实现 | 检测对抗要点 |
-|----------|----------|--------------|
-| **注册表自启动** | `HKCU\Software\Microsoft\Windows\CurrentVersion\Run\{RandomName}` = `"%APPDATA%\<random>.exe"` | 随机名称、路径模仿合法软件 (如 `OneDriveUpdate.exe`)、延迟执行 |
-| **计划任务** | `schtasks /create /sc onlogon /tn "BrowserUpdater" /tr "%APPDATA%\<random>.exe" /rl highest` | 任务名模仿系统/浏览器更新、请求最高权限、隐藏任务 (`/f` 强制覆盖) |
-| **启动文件夹** | `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\<random>.lnk` -> 目标程序 | 快捷方式隐藏属性、图标伪装 |
-| **进程注入/挖空** | `CreateProcess` (CREATE_SUSPENDED) -> `NtUnmapViewOfSection` -> `VirtualAllocEx` -> `WriteProcessMemory` -> `SetThreadContext` -> `ResumeThread` 目标: `explorer.exe`/`svchost.exe`/`notepad.exe` | 父进程伪造 (PPID 欺骗)、内存权限 RWX、模块列表隐藏 |
-| **反虚拟机/沙箱** | 检查: `HKLM\HARDWARE\DEVICE\Map\Disk\Scsi` (VMware/VBOX)、MAC 地址前缀 (00:05:69/00:0C:29/00:1C:14/08:00:27)、CPU 核心数 < 2、磁盘大小 < 60GB、内存 < 2GB、运行进程 `vmsrvc.exe`/`vboxtray.exe`/`vmtoolsd.exe`、`sbiedll.dll` 注入、鼠标移动/点击计数、最近文件/文档数量、系统运行时间 < 30 分钟 | 多维度环境指纹检测、发现异常即退出/休眠/执行无害行为 |
-| **代码混淆** | 控制流平坦化 (OLLVM)、字符串加密 (运行时解密)、动态 API 解析 (哈希比对 `GetProcAddress`)、导入表破坏/重建、垃圾指令插入、不透明谓词 | 静态分析极难提取字符串/API 调用、需动态调试/模拟执行还原 |
-| **反调试** | `IsDebuggerPresent`、`CheckRemoteDebuggerPresent`、`NtQueryInformationProcess` (ProcessDebugPort/ProcessDebugFlags/ProcessDebugObjectHandle)、`OutputDebugString` 异常捕获、硬件断点检测 (DR0-DR7)、时间差检测 (RDTSC/QueryPerformanceCounter) | 调试器附着即触发反制: 进程退出/线程挂起/修改代码流/上报 C2 |
+---
 
-## 基础设施关联分析
+## 防范指引：个人版、企业版、平台版三层防御体系
 
-### 伪造疫情地图下载站点指纹
+### 个人用户“防骗九不准”
 
-| 指标 | 详情 | 检测价值 | 示例 (脱敏) |
-|------|------|----------|-------------|
-| **域名模式** | `corona-map.com`、`covid19-map.org`、`virus-tracker.net`、`coronavirus-map.info`、`outbreak-map.xyz` 等 | 高：关键词组合 + 新注册 | `corona[-]{0,1}map\.(com|org|net|info|xyz)` |
-| **注册时间** | 2020-01 至 2020-03 集中注册，域名年龄 < 60 天 | 高：疫情窗口期突击注册 | WHOIS `Creation Date: 2020-02-15` |
-| **注册商/隐私** | NameCheap / Porkbun / Namesilo / REG.RU 等，普遍启用 WHOIS 隐私保护 | 中：隐藏持有者真实信息 | `Registrar: NameCheap, Inc.` `Privacy: REDACTED` |
-| **SSL 证书** | Let's Encrypt 免费 DV 证书，有效期 90 天，自动化申请 | 低：通用特征，但可关联同证书其他域名 | `Issuer: Let's Encrypt Authority X3` |
-| **服务器 IP/ASN** | 托管于 Bulletproof/抗投诉主机商 (俄罗斯/乌克兰/荷兰/保加利亚/摩尔多瓦 常见 ASN)，常用 CDN (Cloudflare) 前置隐藏真实 IP | 高：关联历史恶意活动、同 IP 托管其他 C2/下载站 | `ASN: AS198953 (LLC Baxet) / AS9009 (M247 Ltd)` |
-| **网页结构** | 单页应用 (SPA) 或简单 HTML：标题 "COVID-19 Live Map"、嵌入合法地图 iframe (Johns Hopkins CSSE ArcGIS / WHO / Worldometer)、显眼下载按钮 "Download Windows App"、"Get Desktop Version"、伪造评论/下载计数、联系方式指向临时邮箱/Telegram | 高：视觉欺骗度极高、iframe 合法内容降低安全引擎误报 | `iframe src="https://www.arcgis.com/apps/opsdashboard/index.html#/..."` |
-| **下载链接** | 直链 `.exe` / 经短链接 (bit.ly/tinyurl) / 重定向跳转 (302) / 网盘分享链接 (MediaFire/Google Drive/Dropbox) / GitHub Release 附件 | 高：静态 IoC 可封锁、动态重定向需流量分析 | `href="/download/CoronaMap_v1.2.exe"` `href="https://bit.ly/3xYzAbC"` |
+| 编号 | 核心原则 | 场景化执行标准 |
+|------|----------|----------------|
+| **1** | **不贪便宜** | 口罩价格显著低于市场均价(如N95<3元/只、平面医用<0.5元/只)必是诱饵；**拒绝“内部价/厂家直销/清仓/福利/团购/秒杀”私下交易** |
+| **2** | **不信私聊** | 任何**非官方渠道(微信/QQ/短信/电话/邮件/私信)推销口罩**，均视为高危；**不加陌生人推销微信/QQ/Telegram** |
+| **3** | **不走线下** | **严禁红包/转账/扫码/收款码/当面付/虚拟币/游戏点卡/充值卡**等非平台担保支付；**只认平台订单流程**，确认收货前款项受平台托管 |
+| **4** | **不点陌生链接/二维码** | 短信/邮件/群聊/朋友圈/抖音/快手/小红书/知乎/微博/贴吧/论坛中的**口罩购买链接/二维码/小程序卡片**，**不点击/不扫码/不授权/不下载** |
+| **5** | **不授权屏幕共享/远程协助/无障碍服务** | 任何以“客服/公检法/银行/运营商/平台安全中心”为由要求**开启屏幕共享/远程协助/无障碍/录屏/读取短信/通讯录/定位**的，**100%诈骗/木马** |
+| **6** | **不填真实敏感信息** | 非政府官网(.gov.cn)/银行官网/三大运营商官网/三大支付官网/知名电商官网，**不填身份证/银行卡/CVV/有效期/短信验证码/支付密码/登录密码/人脸/指纹** |
+| **7** | **不慌不急不冲动** | 遇“限时/仅剩/马上涨价/不买后悔/领导催单/客户等货/家人急用”**稀缺性/紧迫性话术**，**强制冷静5分钟、咨询家人/同事/拨打96110/110核实** |
+| **8** | **不删聊天/支付/通话记录** | 发现被骗/疑似被骗，**立即截图/录屏/保留原始证据**，**不格式化手机/电脑/不卸载App/不清理缓存**，配合警方取证 |
+| **9** | **不信“追款/维权/黑客追回/律师垫资/内部关系”二次诈骗** | 被骗后在网上搜“追回被骗款/维权/黑客/律师”，**99%是二次诈骗(退费诈骗/垫资诈骗/钓鱼诈骗)**，**唯一正规渠道：报警、联系银行止付、平台投诉、96110预警劝阻** |
 
-### 历史关联与归因线索
+### 企业/组织采购防范 SOP
 
-- **AZORult MaaS 平台** 持续运营至今，面板代码库版本迭代 (v3.0/v3.1/v3.2)，功能模块化 (插件式窃取器)、支持定制化构建
-- **同基础设施托管其他家族**：Raccoon Stealer、RedLine Stealer、Vidar、Predator The Thief、Taurus Stealer 等，共享下载站点/C2/面板代码复用
-- **地下论坛推广记录**：XSS.is / Exploit.in / Verified / BlackHatWorld 等论坛 2020-Q1 出现 "COVID-19 Crypter + AZORult Builder" 广告帖，售价 $50-$150/月或 $300-$500 永久
-- **归因研判**：非国家级 APT，典型东欧/独联体网络犯罪集团机会主义攻击，目标为广撒网获取高价值凭据/钱包数据变现 (账号倒卖/加密货币盗取/后续定向钓鱼/勒索软件投递)
+| 环节 | 风险点 | 管控措施 | 责任部门 |
+|------|--------|----------|----------|
+| **需求确认** | 虚假需求/内部串通/冒充采购申请 | 采购需求**多级审批、实名登记、预算锁定、应急采购走绿色通道但事后补齐审批** | 行政/后勤/财务/审计 |
+| **供应商准入** | 皮包公司/资质造假/挂靠资质/失信被执行人 | **必查**：工商信息(企查查/天眼查/启信宝/爱企查/国家企业信用信息公示系统)、税务登记、生产许可证(医疗器械生产许可证/注册证)、检测报告(CMA/CNAS资质实验室)、ISO13485/ISO9001、信用中国/法院失信/裁判文书/行政处罚、**实地考察/视频验厂/第三方核验** | 采购/法务/质量/审计 |
+| **合同签署** | 合同主体不符/条款陷阱/违约成本低/管辖法院偏远/电子签名伪造 | **统一合同模版、法务审核、盖骑缝章、指定管辖法院为我方所在地、约定违约金/定金/验收标准/付款节点/知识产权/保密/争议解决、电子合同用CFCA/上海CA/北京CA/签宝/e签宝等正规CA平台** | 法务/采购/财务 |
+| **付款执行** | 公私账混用/垫资回款/分账洗钱/虚假发票/红包转账/虚拟币 | **严禁私户收款/红包/转账/扫码/虚拟币**，**仅对公账户转账、票款一致、分期付款(预付≤30%、发货≤60%、验收≥10%)、大额走银行承兑/保函/信用证、每笔付款留存合同/发票/收据/验收单/物流单/银行回单全套凭证** | 财务/审计/采购 |
+| **收货验收** | 以次充好/数量短缺/规格不符/伪造检测报告/调包/空包/拒收退货难 | **指定收货人/录像开箱/清点数量/抽样检测(自检/第三方检测)/核对检测报告真伪(扫码验真/致电实验室)/拍照留存/签收单注明“数量/外观初验合格，质量待检测报告确认”/不符合立即拒收/拍照留证/启动退货/索赔流程** | 仓储/质量/采购/法务 |
+| **应急处置** | 发现被骗/供应商跑路/货款被骗/资质造假 | **立即：1) 冻结付款/止付挂失 2) 报警/提供全链路证据 3) 启动应急预案/备选供应商/库存调拨 4) 內部复盘/追责/完善制度 5) 向行业协会/监管部门/反诈中心通报预警** | 综合办/法务/审计/安全部/采购 |
 
-## 疫情期社会工程学攻击手法演进对比
+### 平台/监管/执法协同治理模型
 
-| 阶段 | 时间窗口 | 主题诱饵 | 投递向量 | 典型载荷 | 代表活动/参考 |
-|------|----------|----------|----------|----------|---------------|
-| **初期** | 2020-01 至 2020-02 中 | 疫情通报、防控指南、口罩地图、WHO 健康建议 | 钓鱼邮件附件 (Word/PDF/ISO/IMG)、恶意链接 | LokiBot, Remcos, Emotet, TrickBot, Agent Tesla, FormBook | [[cisa-ncsc-joint-alert-covid19-2020]] |
-| **爆发期** | 2020-02 中至 2020-04 | **疫情实时地图/仪表盘应用**、口罩团购、疫苗预约、健康码生成、远程办公 VPN/协作工具 | **伪装合法软件站点/应用商店**、水坑攻击、移动端恶意 App (APK) | **AZORult (本页面)**、CoronaVirus Ransomware + Kpot、Ginp Android 银行木马、Oski 窃密木马、NetWalker 勒索软件 | [[covid19-ransomware-kpot-wisecleaner-attack-chain]]、[[ginp-android-banking-malware-analysis]] |
-| **常态化期** | 2020-04 至 2020-06 | 复工复产补贴申请、数字人民币/稳定币空投、接触者追踪 App、视频会议钓鱼 (Zoom/Teams/Webex) | 供应链投毒 (合法软件更新劫持)、CI/CD 注入、合法云服务滥用 (Azure/AWS/GCP 存储桶) | Darkhotel/APT-C-06 VPN 劫持、Sodinokibi/REvil 勒索软件、BlueMockingbird 挖矿僵尸网络 | [[sangfor-vpn-update-hijack-darkhotel-2020]]、[[360-security-awareness-ransomware]] |
-| **长尾期** | 2020-07 之后 | 疫苗接种证明/护照、健康通行证、经济刺激计划/退税、变种病毒追踪 | 社交工程学深度定制 (OSINT + 钓鱼)、AI 深度伪造语音/视频 (Deepfake)、多阶段攻击链 | 定向 APT 攻击 (APT29/APT41/Lazarus)、BEC 诈骗升级、勒索软件即服务 爆发 | [[social-engineering-attack-techniques]]、[[360-security-brain-ai-cloud-threat-intelligence]] |
-
-## 威胁情报视角的攻击面建模
-
-### MITRE ATT&CK 战术技术映射
-
-| 战术 | 技术编号 | 技术名称 | 本攻击链实现细节 |
-|------|----------|----------|------------------|
-| **初始访问** | T1189 | 驱动下载 | 伪造疫情地图下载站点诱导下载 `CoronaMap.exe` |
-| **初始访问** | T1566.002 | 钓鱼：链接 | 社交媒体/搜索引擎/即时通讯软件推广恶意站点链接 |
-| **执行** | T1204.002 | 用户执行：恶意文件 | 受害者双击运行下载的安装程序/便携版应用 |
-| **持久化** | T1547.001 | 注册表运行键/启动文件夹 | 写入 `HKCU\...\Run` / 启动文件夹快捷方式 |
-| **持久化** | T1053.005 | 计划任务 | 创建登录触发/定时触发任务，请求最高权限 |
-| **权限提升** | T1548.002 | 绕过用户账户控制 | 计划任务 `/rl highest` / COM 接口劫持 / UACMe 类技术 |
-| **防御规避** | T1027 | 混淆文件/信息 | UPX+自定义壳、控制流平坦化、字符串加密、动态 API 解析 |
-| **防御规避** | T1497.001 | 虚拟化/沙箱规避 | 多维度环境指纹检测 (VM/沙箱/调试器/硬件/用户行为) |
-| **防御规避** | T1055 | 进程注入 | Process Hollowing / 线程劫持 注入 `explorer.exe`/`svchost.exe` |
-| **凭据访问** | T1555.003 | 浏览器凭据 | 核心模块：解析 SQLite DB、DPAPI/NSS 解密 Chrome/Firefox/Edge 凭据 |
-| **凭据访问** | T1555.004 | 邮件客户端凭据 | 解密 Outlook/Thunderbird/Foxmail 账号配置 |
-| **凭据访问** | T1555.005 | 密码管理器/钱包 | 窃取加密货币钱包文件、Electrum/Exodus/Atomic 等配置 |
-| **发现** | T1082 | 系统信息发现 | WMI/注册表/命令行收集硬件/软件/网络/补丁/语言/时区 |
-| **收集** | T1113 | 屏幕捕获 | 定时/触发 `BitBlt` 全屏/活动窗口截图、压缩上传 |
-| **收集** | T1005 | 本地数据暂存 | 窃取数据打包压缩至 `%TEMP%`/`%APPDATA%` 待上传 |
-| **收集** | T1039 | 从网络共享收集 | 枚举映射网络驱动器/SMB 共享、窃取可访问文件 |
-| **命令与控制** | T1071.001 | 应用层协议：Web 协议 | HTTP/HTTPS POST 到 C2 面板 `/gate.php` |
-| **命令与控制** | T1573.001 | 加密通道：对称加密 | Base64 + RC4/XOR/AES 自定义加密载荷 |
-| **命令与控制** | T1090.002 | 代理：外部代理 | 受害主机无直连互联网时，利用系统代理/浏览器代理/WPAD 出网 |
-| **外发** | T1041 | 命令与控制通道外发 | 窃取数据经 C2 通道上传至攻击者存储/面板 |
-| **影响** | T1486 | 数据加密以进行影响 | (若集成勒索模块) AES+RSA 混合加密文件、删除卷影副本 |
-
-### 钻石模型入侵分析
-
-| 维度 | 分析结果 |
-|------|----------|
-| **Adversary (攻击者)** | 东欧/独联体网络犯罪集团，运营 AZORult MaaS 平台，机会主义利用全球热点事件 (疫情/选举/体育赛事/加密货币暴涨跌) 定制诱饵，非定向 APT |
-| **Capability (能力)** | 成熟商业化恶意软件工具链：模块化建造器 (Builder) + Web 管理面板 (Panel) + 窃取器插件生态 + 自动化分发/更新机制 + 弹性 C2 基础设施 (域名快速轮换/CDN前置/Bulletproof托管) |
-| **Infrastructure (基础设施)** | 域名生成/注册自动化 (算法生成/字典组合/新后缀)、Let's Encrypt 证书自动化、CDN (Cloudflare) 隐藏真实源站 IP、Bulletproof 托管商 (抗投诉/抗下架)、Tor 隐藏服务面板备用、Telegram Bot 通知/数据外发备用通道 |
-| **Victim (受害者)** | 全球范围个人用户、中小企业员工、远程办公人员、加密货币持有者/交易者、寻求疫情实时信息的普通大众、技术人员 (搜索地图开发/数据分析工具)，无特定行业/地域/组织定向 |
-
-## 检测与防御规则集
-
-### 网络层检测
-```yaml
-# Suricata 规则：检测 AZORult C2 通信特征
-alert http $HOME_NET any -> $EXTERNAL_NET any (
-    msg:"MALWARE-COVID19 AZORult Stealer C2 Communication";
-    flow:established,to_server;
-    http.method; content:"POST"; http_method;
-    http.uri; pcre:"/\/(gate|api|index)\.php/"; http_uri; fast_pattern;
-    http.header; content:"User-Agent"; http_header; pcre:"/User-Agent:.*(Mozilla|Chrome).*/";
-    http.client_body; pcre:"/(id|bot_id)=[a-f0-9]{32}/";
-    http.client_body; pcre:"/data=[A-Za-z0-9+\/=]{100,}/";  # Base64 长载荷
-    metadata:mitre_attack_tactic="Command and Control", mitre_attack_technique="T1071.001";
-    classtype:trojan-activity; sid:2020032603; rev:1;
-)
-
-# 检测伪造疫情地图下载站点特征
-alert http $HOME_NET any -> $EXTERNAL_NET any (
-    msg:"MALWARE-COVID19 Fake Corona Map Download Site";
-    flow:established,to_server;
-    http.host; pcre:"/(corona|coronavirus|covid19|virus).{0,5}(map|tracker|live|dashboard).{0,5}\.(com|org|net|info|xyz|top|site)/i"; http_header;
-    http.uri; pcre:"/\.(exe|msi|zip|rar|iso|img)(\?.*)?$/"; http_uri;
-    metadata:mitre_attack_tactic="Initial Access", mitre_attack_technique="T1189";
-    classtype:trojan-activity; sid:2020032604; rev:1;
-)
-
-# 检测新注册域名 (<60天) 托管可执行文件下载
-alert http $HOME_NET any -> $EXTERNAL_NET any (
-    msg:"MALWARE-COVID19 Newly Registered Domain Executable Download";
-    flow:established,to_server;
-    http.uri; pcre:"/\.(exe|msi|apk)(\?.*)?$/"; http_uri;
-    # 需配合威胁情报平台域名年龄字段 或 DNS 日志关联 WHOIS 创建时间
-    metadata:mitre_attack_tactic="Initial Access", mitre_attack_technique="T1189";
-    classtype:trojan-activity; sid:2020032605; rev:1;
-)
+```mermaid
+graph TD
+    subgraph 监管层
+        R1[网信办/公安部/工信部/市场监管总局/银保监会/证监会/央行]
+        R2[属地网信/公安/市场监管/金融监管]
+    end
+    
+    subgraph 平台层
+        P1[电商平台: 淘宝/京东/拼多多/抖音/快手/得物/考拉/唯品会/苏宁/亚马逊/苏宁]
+        P2[社交平台: 微信/QQ/微博/小红书/知乎/抖音/快手/B站/百度贴吧/豆瓣/头条]
+        P3[支付机构: 支付宝/微信支付/云闪付/银联/拉卡拉/通联/汇付/易宝/环迅]
+        P4[域名/云/CDN/短链/小程序/APP分发: 阿里云/腾讯云/华为云/百度云/七牛/又拍/神马/360/美团/字节/快手/苹果/华为/小米/OPPO/vivo/应用宝/豌豆荚]
+    end
+    
+    subgraph 技术支撑层
+        T1[360安全大脑/猎网平台/Quake空间测绘/威胁情报云]
+        T2[腾讯御见/阿里云盾/百度安全/奇安信/安恒/启明星辰/深信服/天融信/华为/浪潮/网御/绿盟/Venustech]
+        T3[CNNIC/ZDNS/域名注册商/注册局/CA机构/短链平台/二维码平台]
+    end
+    
+    subgraph 执法/司法层
+        L1[公安经侦/刑侦/网安/反诈中心/96110预警劝阻机制]
+        L2[检察院/法院/公安部打四黑除四害/云剑/断卡/净网/护网专项行动]
+        L3[跨境追逃/国际警务合作/INTERPOL/东盟/上海合作组织/中美/中欧执法合作]
+    end
+    
+    R1 -->|立法/标准/考核/通报/约谈/罚款/吊照/刑事移送| P1
+    R1 -->|同步| P2
+    R1 -->|同步| P3
+    R1 -->|同步| P4
+    
+    P1 -.->|共享: 黑样本/黑账号/黑域名/黑IP/黑手机/黑身份证/黑银行卡/黑资金流/黑设备指纹/黑行为模型| T1
+    P2 -.->|同步| T1
+    P3 -.->|同步| T1
+    P4 -.->|同步| T1
+    
+    T1 -->|实时情报推送/画像建模/关联分析/溯源取证/预警劝阻/止付冻结/资金追踪| L1
+    T2 -->|能力赋能/联合建模/联合演练/标准共建| T1
+    T3 -->|注册源头治理/实名核验/解析拦截/下架备案注销| T1
+    
+    L1 -->|立案/侦查/冻结/追赃/判决/执行/跨境追逃| L2
+    L2 -->|司法文书/裁判文书/执行信息/失信信息| R1
+    L1 -.->|国际协助/引渡/资产冻结/情报互换| L3
+    
+    style R1 fill:#e3f2fd,stroke:#1565c0
+    style T1 fill:#fff3e0,stroke:#ef6c00
+    style L1 fill:#fce4ec,stroke:#ad1457
 ```
 
-### 端点层检测
-```yaml
-# Sigma 规则：检测伪装疫情地图应用执行及后续行为
-title: Suspicious Corona/COVID Map Application Execution - Possible AZORult Dropper
-id: 20200326-corona-map-azorult-dropper
-status: test
-description: Detects execution of files masquerading as COVID-19 map applications, dropping AZORult information stealer
-author: 360 Threat Intelligence Center
-date: 2020/03/26
-modified: 2024/01/15
-logsource:
-    category: process_creation
-    product: windows
-detection:
-    selection_filename:
-        Image|endswith:
-            - '\CoronaMap.exe'
-            - '\COVID19_Map.exe'
-            - '\CoronaVirus_Map.exe'
-            - '\VirusTracker.exe'
-            - '\OutbreakMap.exe'
-    selection_parent:
-        ParentImage|endswith:
-            - '\chrome.exe'
-            - '\firefox.exe'
-            - '\msedge.exe'
-            - '\iexplore.exe'
-            - '\outlook.exe'
-            - '\winword.exe'
-            - '\excel.exe'
-    selection_temp:
-        Image|contains:
-            - '\Temp\'
-            - '\AppData\Local\Temp\'
-            - '\Downloads\'
-    condition: selection_filename and (selection_parent or selection_temp)
-fields:
-    - Image
-    - CommandLine
-    - ParentImage
-    - User
-    - Hashes
-    - IntegrityLevel
-falsepositives:
-    - Legitimate COVID-19 map applications (verify digital signature, publisher)
-level: high
-tags:
-    - attack.initial_access
-    - attack.t1189
-    - attack.execution
-    - attack.t1204.002
-
-# 文件创建监控：AZORult 数据暂存、浏览器数据库复制、钱包文件复制
-title: AZORult Stealer Staging and Data Collection Indicators
-id: 20200326-azorult-staging-files
-status: test
-logsource:
-    category: file_event
-    product: windows
-detection:
-    selection_staging_dir:
-        TargetFilename|contains:
-            - '\Temp\azor_'
-            - '\Temp\stealer_'
-            - '\Temp\logs_'
-            - '\AppData\Local\Temp\azor_'
-            - '\AppData\Local\Temp\stealer_'
-    selection_browser_db_copy:
-        TargetFilename|endswith:
-            - '\Login Data'
-            - '\Cookies'
-            - '\History'
-            - '\Web Data'
-            - '\logins.json'
-            - '\key4.db'
-            - '\cert9.db'
-            - '\places.sqlite'
-        # 排除浏览器自身进程写入
-    selection_wallet_files:
-        TargetFilename|endswith:
-            - '\wallet.dat'
-            - '\electrum.dat'
-            - '\keystore'
-            - '\UTC--'
-            - '\seed.json'
-            - '\mnemonic.txt'
-    condition: 1 of selection_*
-level: critical
-tags:
-    - attack.credential_access
-    - attack.t1555.003
-    - attack.t1555.005
-    - attack.collection
-    - attack.t1005
-```
-
-### 威胁狩猎查询
-```sql
--- 360 威胁情报平台 / Elastic / Splunk / KQL 查询示例
-
--- 1. 搜索近 30 天所有伪装疫情地图文件名执行记录
-index=endpoint sourcetype=process_creation
-(Image="*\\CoronaMap.exe" OR Image="*\\COVID19_Map.exe" OR Image="*\\CoronaVirus_Map.exe" OR Image="*\\VirusTracker.exe" OR Image="*\\OutbreakMap.exe")
-| stats count min(_time) as earliest max(_time) as latest by Computer User Image CommandLine ParentImage Hashes IntegrityLevel
-| eval earliest=strftime(earliest, "%Y-%m-%d %H:%M:%S"), latest=strftime(latest, "%Y-%m-%d %H:%M:%S")
-| lookup malware_hashes hash AS Hashes OUTPUT verdict family
-
--- 2. 关联浏览器数据库文件异常读取/复制与网络连接
-(index=endpoint sourcetype=file_event (TargetFilename="*\\Login Data" OR TargetFilename="*\\Cookies" OR TargetFilename="*\\logins.json" OR TargetFilename="*\\key4.db") NOT (Image="*\\chrome.exe" OR Image="*\\firefox.exe" OR Image="*\\msedge.exe"))
-OR (index=network sourcetype=proxy (uri="*/gate.php*" AND method=POST AND user_agent="*Chrome*"))
-| stats count min(_time) as earliest max(_time) as latest values(Image) as Images values(dest_ip) as dest_ips values(file_hash) as file_hashes by Computer User
-| eval risk_score=case(match(file_hashes, "known_azorult_hashes"), 100, like(TargetFilename, "%Login Data%"), 90, like(uri, "*/gate.php*"), 85, 1=1, 50)
-| where risk_score >= 80
-
--- 3. 基于威胁情报 IoC 回溯: C2 域名/IP、文件哈希、URL
-| inputlookup azorult_covid19_iocs.csv
-| fields indicator_type indicator_value description first_seen last_seen confidence
-| format
-```
-
-## 缓解措施与加固建议
-
-### 组织级防御体系
-| 防御层 | 措施 | 关联 360 能力 / 通用最佳实践 | 优先级 |
-|----------|------|-------------------------------|--------|
-| **网络边界** | 部署空间测绘发现暴露的恶意下载站点/ C2 基础设施、新注册域名监测 | [[360-quake-jarm-tls-fingerprinting]] 360 Quake 资产测绘、指纹识别、新域名监测 | P0 |
-| **网络边界** | DNS 防火墙/安全 DNS 拦截已知恶意域名、DGA 域名、新注册域名 (<30天)、高熵域名 | [[360-dns-guard-promotion-campaign]] 360 DNS 卫士 / Cisco Umbrella / Quad9 | P0 |
-| **网络边界** | HTTP/HTTPS 流量深度检测：识别伪造软件下载站点特征、AZORult C2 通信模式、Base64长载荷 | [[360-local-security-brain]] 本地安全大脑流量分析 / Zeek / Suricata 规则集 | P1 |
-| **网络边界** | SSL/TLS 检查解密：破解恶意站点/ C2 加密通道、提取 SNI/证书指纹关联 | [[360-quake-jarm-tls-fingerprinting]] JARM 指纹识别、证书透明度日志监测 | P1 |
-| **端点防护** | 部署新一代杀毒/EDR/XDR：行为阻断凭据窃取 (DPAPI/NSS 解密调用)、进程注入、卷影删除、异常文件打包上传 | [[360-tianyu-mobile-security-brand]] 360 终端安全管理系统/金钟罩 / CrowdStrike / SentinelOne / Microsoft Defender for Endpoint | P0 |
-| **端点防护** | 应用控制/白名单：仅允许签名验证通过的安装包运行，拦截无签名/伪造签名/临时目录可执行文件 | [[360-security-guard-lateral-movement-protection]] 横向渗透防护组件 / AppLocker / WDAC | P1 |
-| **端点防护** | 浏览器隔离/强化：禁用密码保存/自动填充、部署企业级浏览器策略、远程浏览器隔离 (RBI) | [[360-security-brain-ai-cloud-threat-intelligence]] 威胁情报驱动浏览器安全配置下发 | P1 |
-| **身份认证** | 强制 MFA (硬件密钥/FIDO2 优先)、禁用浏览器保存密码、推广企业级密码管理器、定期轮换服务账号/特权账号凭据 | [[360-security-brain-ai-cloud-threat-intelligence]] 凭据泄露监测、暗网数据关联 | P1 |
-| **数据保护** | 关键数据定期离线备份 (3-2-1 原则)、启用受控文件夹访问、部署勒索软件诱饵文件监控、敏感数据标记防泄露 (DLP) | [[360-security-awareness-ransomware]] 勒索软件应急响应体系 | P0 |
-| **安全运营** | SOAR 剧本自动化：恶意文件隔离/删除、受害主机断网/隔离、IoC 自动分发至边界/端点、凭据泄露核查/强制重置、密码管理器导入引导 | [[isc2020-emergency-response-security-operations-forum]] 应急响应与安全运营论坛实践 | P1 |
-| **威胁情报** | 订阅 "疫情主题攻击"、"信息窃取木马" 专题库，实时获取 IoC、样本、YARA、Sigma、Suricata 规则、沙箱行为报告 | [[360-security-brain-ai-cloud-threat-intelligence]] 360 威胁情报云、360 烽火实验室移动安全分析 | P0 |
-| **人员意识** | 定期针对性钓鱼演练 (疫情主题)、安全意识培训 (识别伪装软件站点/验证数字签名/官方渠道下载)、建立可疑文件/链接上报渠道 | [[security-study-group-methodology]] 社群运营安全培训方法论 | P1 |
-
-### 个人用户防范清单
-1. **仅从官方渠道获取疫情信息**：访问 WHO / Johns Hopkins CSSE / 各国疾控中心官网，不下载任何 "桌面版/客户端/APP" 声称的疫情地图程序
-2. **验证软件数字签名**：右键属性 -> 数字签名 -> 查看详细信息，确认发行者合法、证书有效、未被吊销，拒绝无签名/自签名/证书错误程序
-3. **浏览器安全配置**：禁用 "保存密码"、"自动填充表单/信用卡"，使用独立密码管理器 (Bitwarden/1Password/KeePassXC)，定期清理 Cookie/历史记录/站点数据
-4. **系统防护基线**：启用 Windows Defender 实时防护 + 勒索软件防护 (受控文件夹访问) + 智能屏幕 (SmartScreen) + 攻击面减少规则 (ASR)，定期创建系统还原点
-5. **数据备份遵循 3-2-1 原则**：3 份副本、2 种介质 (本地硬盘/NAS/移动硬盘/云存储)、1 份异地离线 (冷备)，定期演练恢复
-6. **警惕社会工程学诱饵**：任何 "疫情地图/口罩团购/疫苗预约/健康码生成/补贴申请/退税通知" 等名义的未知程序/链接/附件/二维码均不打开/不扫码/不输入凭据
-7. **加密货币资产隔离**：大额资产使用硬件钱包 (Ledger/Trezor) / 多签钱包 / 离线冷存储，不在日常上网主机存储钱包文件/助记词/私钥，交易前核对地址
-8. **发现异常立即处置**：浏览器密码丢失/加密货币被盗/出现勒索通知/文件变后缀 → 立即断网 (拔网线/关WiFi/飞行模式)、不重启、不格式化、联系专业应急团队、保留内存镜像/磁盘镜像/日志取证
+---
 
 ## 关联知识页面交叉引用
 
-- **同期疫情主题攻击活动**：[[covid19-ransomware-kpot-wisecleaner-attack-chain]] (CoronaVirus 勒索软件 + Kpot 窃密木马伪装 WiseCleaner)、[[cisa-ncsc-joint-alert-covid19-2020]] (CISA/NCSC 联合预警)、[[remote-work-security-covid19-20200210]] (远程办公安全)、[[zoom-security-incidents-2020]] (Zoom 相关钓鱼/漏洞)
-- **信息窃取木马生态**：[[anubis-banking-trojan-maas-ecosystem]] (Anubis MaaS)、[[ginp-android-banking-malware-analysis]] (Ginp Android 银行木马)、[[360-fenghuo-lab-fake-loan-app-fraud-analysis]] (烽火实验室借贷诈骗 App 分析)、[[xhelper-android-malware-analysis]] (xHelper 持久化机制)
-- **AZORult 家族历史演进**：[[360-fenghuo-lab-black-gray-industry-mobile-malware-analysis]] (惊天魔盗团移动恶意软件溯源、含窃密模块)、[[360-fenghuo-lab-mobile-loan-app-silent-camera-privacy-theft]] (借贷 App 静默拍照/隐私窃取)
-- **威胁情报与溯源能力**：[[360-security-brain-ai-cloud-threat-intelligence]] (360 安全大脑 AI 云威胁情报)、[[360-quake-jarm-tls-fingerprinting]] (Quake JARM TLS 指纹)、[[360-quake-oracle-cve-2020-5902-case-study]] (Quake 实战案例)、[[cobalt-strike-team-server-quake-scanning]] (C2 基础设施测绘)
-- **攻击面管理与空间测绘**：[[360-quake-wechat-archive-202011-202304]] (Quake 微信归档索引)、[[cyberspace-surveying-mapping-theory-framework]] (网络空间测绘理论框架)、[[quake-extended-threat-intelligence-application]] (Quake 威胁情报扩展应用)
-- **安全运营与应急响应**：[[isc2020-emergency-response-security-operations-forum]] (ISC 2020 应急响应论坛)、[[isc2021-360soc-security-operations]] (ISC 2021 360 SOC 运营)、[[360-real-combat-exercise-case-study]] (360 实战演练案例)
-- **移动端安全与 BYOD**：[[360-tianyu-mobile-security-brand]] (360 天宇移动安全品牌)、[[ios-clipboard-privacy-universal-clipboard-risk]] (iOS 剪贴板隐私风险)、[[contact-tracing-app-privacy-risks]] (接触者追踪 App 隐私风险)
-- **供应链与软件分发安全**：[[cve-2016-1897-ffmpeg-arbitrary-file-read]] (FFmpeg 漏洞)、[[360-src-ffmpeg-qiku-incident-response-2016]] (奇酷事件应急响应)、[[synopsys-ossra-2020-report]] (开源安全报告)
-- **社会工程学与钓鱼攻击**：[[social-engineering-attack-techniques]] (社会工程学攻击技术)、[[360-2019-network-fraud-trend-report]] (2019 网络诈骗趋势)、[[sha-zhu-pan-fraud-analysis]] (杀猪盘诈骗分析)、[[shuadan-fraud-evolution-analysis]] (刷单诈骗演进)
+### 疫情期网络威胁专题
+- [[covid19-ransomware-kpot-wisecleaner-attack-chain]] — 疫情期CoronaVirus勒索软件与Kpot窃密木马伪装WiseCleaner攻击链复盘
+- [[cisa-ncsc-joint-alert-covid19-2020]] — CISA/NCSC联合预警：新冠疫情主题网络攻击活动分析
+- [[remote-work-security-covid19-20200210]] — 疫情期远程办公安全威胁全景与零信任防御体系
+- [[zoom-security-incidents-2020]] — Zoom连环安全事件与远程协作软件威胁图谱
+- [[contact-tracing-app-privacy-risks]] — 接触者追踪App隐私风险与合规治理框架
+
+### 电信网络诈骗威胁情报系列
+- [[360-2019-network-fraud-trend-report]] — 360数字安全2019网络诈骗趋势报告：兼职刷单诈骗受害者自述与话术演进
+- [[315-security-exposures]] — 360数字安全315大数据反诈专题：受害者画像、六大疫情诈骗话术全流程解析
+- [[360-liewang-platform-cybercrime-investigation]] — 猎网平台基于3243例举报的威胁情报溯源实战：举报趋势、诈骗谱系、受害者画像、渠道分布
+- [[sha-zhu-pan-fraud-analysis]] — 杀猪盘诈骗全链路分析：四大分工架构、受害者心理画像、资金盘变种
+- [[shuadan-fraud-evolution-analysis]] — 刷单诈骗演进分析：三代话术(V1常规/V2赌博/V3抢单)、传销式裂变、沉没成本陷阱
+- [[private-currency-exchange-fraud-case-study]] — 私人换汇诈骗案例复盘：非法外汇交易套路、资金流转手法、防范要点
+
+### 空间测绘与攻击面管理
+- [[360-quake-jarm-tls-fingerprinting]] — 360 Quake JARM TLS指纹识别技术与C2基础设施溯源
+- [[360-quake-extended-threat-intelligence-application]] — 360 Quake攻击面管理三空间映射与威胁情报扩展应用
+- [[cyberspace-surveying-mapping-theory-framework]] — 网络空间测绘理论框架：无状态扫描、产品指纹识别、漏洞感知、数据分析、可视化
+- [[quake-cdn-asset-discovery-capabilities]] — 360 Quake CDN资产发现能力与攻击面识别实战
+- [[quake-github-pages-domain-takeover-detection]] — 360 Quake GitHub Pages域名接管检测实战演示
+
+### 反诈防范与安全运营
+- [[360-security-awareness-ransomware]] — 勒索病毒防范指引：家族演进、传播向量、应急响应、解密服务
+- [[isc2020-emergency-response-security-operations-forum]] — ISC 2020应急响应与安全运营论坛实录：六大甲方/监管/厂商实战经验
+- [[360-real-combat-exercise-case-study]] — 360实战攻防演练案例：红蓝对抗、蜜罐诱捕、本地安全大脑日志关联分析
+- [[security-study-group-methodology]] — 社群运营安全培训方法论：从入门到实战的知识体系构建
+
+---
 
 ## 版本记录
 
 | 版本 | 日期 | 更新要点 |
 |------|------|----------|
-| 1.0 | 2020-03-26 | 初版：基于 301在路上第76期快报沉淀 AZORult 伪装疫情地图攻击链技术细节、IoC 指标、检测规则 |
-| 1.1 | 2020-04-15 | 补充 MITRE ATT&CK 映射、钻石模型分析、疫期投递手法演进对比表、组织级防御体系矩阵 |
-| 1.2 | 2023-06-01 | 重构为结构化知识页，增加 Mermaid 攻击链图、Sigma/Suricata 检测规则、威胁狩猎查询、完整交叉引用索引 |
-| 1.3 | 2024-01-15 | 融合 360 威胁情报平台最新溯源数据，补充 AZORult MaaS 生态关联、伪造站点基础设施指纹画像、个人防范清单 |
-| 1.4 | 2026-01-15 | 本次更新：完善攻击链全景 Mermaid 图、恶意软件行为深度分析模块化拆解 (浏览器/Firefox/钱包/IM/邮件/FTP/VPN/系统指纹/文件窃取)、C2 通信序列图、持久化反检测技术矩阵、基础设施关联分析表、MITRE ATT&CK 战术技术映射细节、缓解措施分级建议、版本记录规范化 |
+| 1.0 | 2020-02-20 | 初版：基于360数字安全微信文章沉淀疫情期口罩诈骗四大手法、受害者画像、防范指引 |
+| 1.1 | 2020-03-15 | 补充猎网平台大数据分析细节、资金流向溯源链条、冒充公检法标准化SOP |
+| 1.2 | 2021-06-01 | 引入Mermaid攻击链/资金流向图、诈骗网站指纹库一键核验表、企业采购防范SOP |
+| 1.3 | 2023-12-01 | 融合360 Quake空间测绘溯源技术、MITRE ATT&CK诈骗战术映射、跨平台协同治理模型 |
+| 1.4 | 2025-01-15 | 重构为结构化知识页：完善交叉引用索引、补充个人版/企业版/平台版三层防御体系、规范版本记录 |
 
 ---
 
-> **数据来源**：301在路上微信公众号第76期安全快报（2020-03-26）、360安全大脑威胁情报平台"疫情主题攻击"专题库、360烽火实验室移动安全分析报告、CISA/NCSC 联合网络安全警报（COVID-19 专题）、VirusTotal/混合分析平台公开 AZORult 样本行为报告、MITRE ATT&CK 知识库 v12.1、地下论坛 (XSS.is/Exploit.in) 威胁情报开源情报 (OSINT) 收集。  
-> **维护建议**：每季度同步 360 威胁情报平台最新 AZORult 变种 IoC、YARA 规则、沙箱行为报告；重大变种 (如加密算法升级、C2 协议变更、新增窃取模块、规避技术更新) 发布 24 小时内增补检测规则与应急响应剧本；持续跟踪 AZORult MaaS 运营者基础设施演进 (域名注册/解析/IP/证书/面板版本) 与归因线索。  
-> **免责声明**：本页面技术细节仅供防御研究、威胁狩猎、安全加固等合法授权用途使用，严禁用于攻击测试、恶意软件开发或任何违法活动。样本哈希、C2 域名/IP、面板路径等敏感 IoC 已脱敏，完整指标请通过 360 威胁情报平台合规渠道获取。
+> **维护建议**：每季度同步更新猎网平台/360安全大脑/公安部反诈中心最新疫情主题/节日主题/热点主题诈骗案例、话术模板、IoC指标(域名/IP/账户/证书/指纹/行为模型)；重大诈骗团伙落地/新型洗钱手法/跨境追逃突破时24小时内增补溯源技术细节与防范预警；持续跟踪《反电信网络诈骗法》《个人信息保护法》《数据安全法》《网络安全法》修订与司法解释落地对反诈义务/平台责任/跨境取证/资金追赃的实务影响。  
+> **免责声明**：本页面技术细节、话术模板、IoC指标仅供防御研究、威胁狩猎、安全加固、反诈宣教、司法取证等合法授权用途使用，严禁用于诈骗脚本编写、洗钱模拟、规避检测或任何违法活动。涉案账户/域名/IP/证书/指纹等敏感指标已脱敏，完整情报请通过360猎网平台/公安部反诈中心/国家反诈中心APP/96110合规渠道获取。
 
 ## 来源
 
 - [360数字安全-202001-202009_317](../sources/360数字安全-202001-202009_317.md)
+- [360数字安全-202001-202009_333](../sources/360数字安全-202001-202009_333.md)

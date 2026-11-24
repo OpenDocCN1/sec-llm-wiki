@@ -1819,3 +1819,4 @@
 ## [2026-11-24] ingest | 360数字安全-202001-202009_341 -> 360-2019-mobile-security-annual-report.md, 360-mobile-security-statistical-overview.md, sidewinder-apt-android-exploitation-cve-2019-2215.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_342 -> pandemic-fraud-fake-epidemic-supplies.md, social-engineering-attack-techniques.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_343 -> 360企业安全-wechat-archive-2020.md
+## [2026-11-24] ingest | 360数字安全-202001-202009_344 -> daily-security-digest-20200304.md, privacy-data-leakage-blackmarket-analysis.md, ransomware-history-30-year-evolution.md

@@ -1796,3 +1796,4 @@
 ## [2026-11-24] ingest | 360数字安全-202001-202009_318 -> social-engineering-attack-techniques.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_319 -> 360-tianshu-new-infrastructure-security-interpretation.md, 360-tianshu-new-infrastructure-security-practice.md, 360-new-generation-security-capability-framework.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_320 -> 360-spring-plowing-action-2020.md, 360-tianshu-new-infrastructure-security-practice.md
+## [2026-11-24] ingest | 360数字安全-202001-202009_321 -> necurs-botnet-takedown-2020.md, intel-lvi-vulnerability-analysis.md, ransomware-history-30-year-evolution.md

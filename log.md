@@ -1827,3 +1827,4 @@
 ## [2026-11-24] ingest | 360数字安全-202001-202009_349 -> 360-cyberspace-security-education-cloud-platform.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_350 -> apt-c-39-cia-vault7-attribution.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_351 -> cve-2020-1938-ghostcat-tomcat-analysis.md, elasticsearch-straffic-data-leak-2020.md, wordpress-plugin-zero-day-vulnerabilities-2020.md
+## [2026-11-24] ingest | 360数字安全-202001-202009_352 -> 360-city-security-group-three-brains.md

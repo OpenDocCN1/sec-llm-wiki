@@ -1777,3 +1777,4 @@
 ## [2026-11-24] ingest | 360数字安全-202001-202009_299 -> 360-spring-plowing-action-2020.md, 360-city-security-group-three-brains.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_300 -> 360-spring-plowing-action-2020.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_301 -> daily-security-digest-20200326.md, covid19-pandemic-fraud-schemes.md, contact-tracing-app-privacy-risks.md
+## [2026-11-24] ingest | 360数字安全-202001-202009_302 -> 360-spring-plowing-action-2020.md, 360-industrial-internet-security-brain.md, industrial-internet-security-risk-framework.md

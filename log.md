@@ -1769,3 +1769,4 @@
 ## [2026-11-24] ingest | 360数字安全-202001-202009_291 -> 360-automotive-security-strategy.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_292 -> 360-tianshu-new-infrastructure-security-practice.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_293 -> 360-2019-network-fraud-trend-report.md
+## [2026-11-24] ingest | 360数字安全-202001-202009_294 -> 360-spring-plowing-action-2020.md, 360-security-brain-bigdata-cloud.md, 360-education-security-solution.md

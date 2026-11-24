@@ -1780,3 +1780,4 @@
 ## [2026-11-24] ingest | 360数字安全-202001-202009_302 -> 360-spring-plowing-action-2020.md, 360-industrial-internet-security-brain.md, industrial-internet-security-risk-framework.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_303 -> 360-spring-plowing-action-2020.md, 360-industrial-internet-security-brain.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_304 -> 360-tianshu-new-infrastructure-security-practice.md, 360-city-security-group-three-brains.md, 360-automotive-security-strategy.md
+## [2026-11-24] ingest | 360数字安全-202001-202009_305 -> daily-security-digest-20200325.md, social-engineering-attack-techniques.md, ransomware-history-30-year-evolution.md

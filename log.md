@@ -1774,3 +1774,4 @@
 ## [2026-11-24] ingest | 360数字安全-202001-202009_296 -> daily-security-digest-20200330.md, covid19-pandemic-fraud-schemes.md, ios-clipboard-privacy-universal-clipboard-risk.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_297 -> 360企业安全-wechat-archive-2020.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_298 -> 360-education-security-solution.md, 360-spring-plowing-action-2020.md, 360-enterprise-security-wechat-archive-2020.md
+## [2026-11-24] ingest | 360数字安全-202001-202009_299 -> 360-spring-plowing-action-2020.md, 360-city-security-group-three-brains.md

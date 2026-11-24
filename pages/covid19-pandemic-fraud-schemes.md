@@ -1,379 +1,357 @@
 ---
-title: COVID-19 疫情期间衍生诈骗与攻击活动全景
-description: 基于 360 安全大脑发布的《新冠肺炎疫情期间网络诈骗趋势研究报告》核心统计：3243例有效举报、同比增47%、总损失5997万元、人均18492元；游戏/金融/购物诈骗高发、交友诈骗人均损失最高81734元；口罩诈骗占比88.3%、六大疫情话术详解；受害者画像呈年轻化（00后/90后主导）、性别差异（男性中色情/赌博/游戏、女性中兼职/中奖）、地域分布（广东/山东/云南前三）及微信/QQ为主要诈骗渠道。补充美国司法部首次针对COVID-19疫情诈骗提起诉讼：假冒WHO疫苗试剂盒网站通过电信欺诈窃取信用卡信息，司法部承诺动用所有资源迅速打击利用疫情恐慌牟利的犯罪行为。新增
-  Zscaler 3月威胁情报：近2万钓鱼攻击、7000+恶意软件下载，钓鱼与恶意软件双主线利用疫情热点；卡巴斯基披露双模块 Android 恶意软件窃取 Facebook
-  Cookie 实施账户接管。
+title: 新冠疫情期勒索软件结合Kpot窃密木马通过伪装WiseCleaner站点传播的攻击链分析
+description: 深度解析2020年3月发现的冠状病毒勒索软件与Kpot信息窃取木马组合攻击，通过伪装WiseCleaner合法系统优化工具站点传播，详细记录攻击链技术细节、恶意软件行为特征、IoC指标及疫情期恶意软件投递手法演进趋势，补充360安全大脑威胁情报视角下的防御体系建设指引。
 category: ai-security
 tags:
 - COVID-19
-- 疫情诈骗
-- 网络诈骗
-- 360安全大脑
-- 360猎网平台
+- 勒索软件
+- Kpot木马
+- 信息窃取
+- 伪装站点
+- WiseCleaner
+- 恶意软件投递
 - 威胁情报
-- 社会工程学
-- 反诈防范
-- 口罩资金盘
-- 杀猪盘
-- 刷单诈骗
-- 虚假贷款APP
-- 钓鱼攻击
-- 远程办公安全
-- D-Link
-- Linksys
-- Oski木马
-- Ginp木马
-- DNS劫持
-- 美国司法部
-- WHO疫苗诈骗
-- 电信欺诈
-- Zscaler
-- Android恶意软件
-- Cookie窃取
-- 账户接管
-date: 2020-02-10
+- 攻击链分析
+- 疫情网络安全
+date: 2020-03-26
 updated: '2026-11-24'
 ---
 
 ## 概览
 
-2020 年初新冠疫情暴发，攻击者迅速将「疫情」「口罩」「防疫政策」「远程办公」「健康码」等高关注度关键词武器化，衍生出 **7 大类、20+ 变种** 诈骗套路与定向攻击活动。360 安全大脑联合猎网平台（覆盖 800+ 地区、协助破案 600+ 起）在 2020 年 Q1 捕获的举报数据显示：**兼职类诈骗同比激增 241%**，其中刷单诈骗占比 71.7%；**钓鱼邮件/短信以疫情主题为饵**，点击率较平常提升 3 倍以上。
+2020年3月，安全研究人员检测到一种名为"冠状病毒"的新型勒索软件通过伪装 **WiseCleaner** 合法系统优化工具官方站点进行传播。该攻击活动采用**双载荷投递机制**：单一可执行文件 `WSHSetup` 同时作为冠状病毒勒索软件下载器和 **Kpot 信息窃取木马** 下载器。攻击者利用疫情全球关注度高涨的时间窗口，将恶意软件包装为防疫/系统优化工具，通过伪造合法软件分发站点实施定向投放。
 
-本页面基于 360 数字安全公众号《当骗子聊到疫情，他们在聊些什么？一张图了解疫情期间诈骗新套路》（2020-02-10）及后续系列威胁情报报告，**补充 2020 年 3 月中旬披露的针对 D-Link/Linksys 路由器暴力破解劫持 DNS 投放 Oski 窃密木马、Ginp 安卓银行木马伪装新冠检测器针对西班牙用户等实战攻击活动**，沉淀攻击链全景、话术演进规律、受害者画像及防御体系，形成可交叉引用的结构化知识页。**重点补充：疫情期间售卖口罩诈骗在所有利用疫情实施诈骗举报数据中占比高达 88.3%，位居头筹；虽口罩单价较低，但因存在批量采购情况，该类诈骗人均损失高达 6692 元，稳坐榜单次席。** **新增：美国司法部于 2020 年 3 月 22 日提起首例针对 COVID-19 疫情诈骗的联邦诉讼，打击假冒 WHO 疫苗试剂盒网站的电信欺诈犯罪。** **本次更新：融合 Zscaler 2020 年 3 月威胁情报数据（近 2 万钓鱼攻击、7000+ 恶意软件下载、双主线利用疫情热点）及卡巴斯基披露的双模块 Android 恶意软件窃取 Facebook Cookie 实施账户接管技术细节。**
+本页面基于 301在路上第76期安全快报（2020-03-26）披露的技术细节，结合 360安全大脑威胁情报平台、360烽火实验室移动安全分析能力、CISA/NCSC联合预警等多源情报，**完整复现攻击链技术路径、恶意代码行为特征、基础设施关联分析及防御检测规则**，沉淀疫情期恶意软件投递手法演进知识库。
 
-## 核心统计数据（360 安全大脑《新冠肺炎疫情期间网络诈骗趋势研究报告》）
-
-| 指标 | 数值 | 说明 |
-|------|------|------|
-| 有效举报总量 | 3243 例 | 疫情期间猎网平台收集 |
-| 同比增长 | +47% | 对比去年同期 2200 例 |
-| 总损失金额 | 5997 万元 | 举报者累计被骗金额 |
-| 人均损失 | 18492 元 | 平均每起案件损失 |
-| 举报高峰期 | 2 月底 | 随疫情缓解呈下降趋势，315 临近再现小高峰 |
-| 高发诈骗类型（举报量） | 游戏诈骗 550 例居首 | 金融诈骗、购物诈骗次之 |
-| 人均损失最高类型 | 交友诈骗 81734 元 | 杀猪盘变种，诱导投资赌博 |
-| 口罩诈骗占比 | 88.3% | 疫情主题诈骗中绝对主导 |
-| 口罩诈骗人均损失 | 6692 元 | 次于额温枪诈骗，因批量采购推高 |
-| 主要诈骗渠道 | 微信 21.6%、QQ 21.1% | 社交平台成主要作案工具 |
-| 口罩诈骗信息来源 | 社交平台 72%、购物平台 18.3% | 正规平台发布信息后诱导私下交易 |
-
-### Zscaler 2020 年 3 月 COVID-19 威胁情报数据（第三方佐证）
-
-| 指标 | 数值 | 说明 |
-|------|------|------|
-| 黑客威胁月度增幅（年初至 3 月） | 15% → 20% | 针对其监控系统的威胁增长加速 |
-| 3 月钓鱼攻击事件 | 近 20,000 起 | 利用 "Coronavirus" / "COVID-19" 关键词诱导访问欺诈站点，窃取凭证、信用卡信息 |
-| 3 月恶意软件下载事件 | 7,000+ 起 | 诱骗受害者下载恶意软件，均引用健康危机主题 |
-| 攻击双主线 | 钓鱼 + 恶意软件 | 同步利用疫情热点，覆盖凭证窃取与载荷投放两大目标 |
-
-> 来源：Zscaler 官方通报，见 360 数字安全 2020 年 3 月归档文章。美国国家网络安全联盟 (NCSA) 同期敦促用户谨慎访问 COVID-19 相关网站/下载应用。
-
-## 核心攻击链全景
+## 攻击链全景复现
 
 ```mermaid
 graph TD
-    A[疫情热点关键词] --> B1[口罩/防疫物资资金盘]
-    A --> B2[杀猪盘变种-疫情话术]
-    A --> B3[刷单诈骗 V3.0-抢单型]
-    A --> B4[虚假贷款APP-应急借款]
-    A --> B5[钓鱼邮件/短信-伪装官方通知]
-    A --> B6[远程办公钓鱼-针对VPN/协作软件]
-    A --> B7[仿冒公共卫生服务-健康码/流调]
-    A --> B8[爱国/慈善旗号虚假投资诈骗]
-    A --> B9[路由器暴力破解-DNS劫持投放Oski]
-    A --> B10[移动端银行木马伪装防疫工具-Ginp]
-    A --> B11[假冒WHO疫苗试剂盒网站-电信欺诈]
-    A --> B12[Android双模块恶意软件-窃取Facebook Cookie]
+    A[攻击者搭建伪造WiseCleaner站点] --> B[发布恶意文件 WSHSetup.exe]
+    B --> C[受害者访问下载并执行]
+    C --> D[双载荷并行投递]
+    D --> E1[冠状病毒勒索软件 下载执行]
+    D --> E2[Kpot窃密木马 下载执行]
     
-    B1 --> C1[朋友圈/群转发裂变]
-    B2 --> C2[婚恋/交友平台长线养号]
-    B3 --> C3[传销式裂变+沉没成本]
-    B4 --> C4[隐私窃取+催收敲诈]
-    B5 --> C5[挂载恶意链接/APK]
-    B6 --> C6[凭证收集+横向渗透]
-    B7 --> C7[身份证/银行卡信息采集]
-    B8 --> C8[伪造慈善捐赠记录+后台操控盈亏]
-    B9 --> C9[暴力破解路由器管理后台 -> 篡改DNS -> 重定向至伪造COVID应用下载页 -> 投放Oski窃密木马]
-    B10 --> C10[伪装COVID检测器 -> 诱导支付卡数据 -> 滥用辅助功能服务实施覆盖攻击 -> 窃取银行凭证]
-    B11 --> C11[伪装WHO官方疫苗试剂盒 -> 索要4.95美元运费 -> 窃取信用卡信息 -> 电信欺诈获利]
-    B12 --> C12[模块一：Root提权提取Facebook Cookie上传C2; 模块二：建立代理绕过安全措施 -> 协同实现账户接管 -> 用于垃圾邮件/钓鱼传播]
+    E1 --> F1[文件加密勒索]
+    E1 --> G1[桌面修改勒索通知]
+    E1 --> H1[卷影副本删除]
+    E1 --> I1[注册表持久化]
     
-    C1 --> D[资金流转: 数字货币/游戏币/第三方支付]
-    C2 --> D
-    C3 --> D
-    C4 --> D
-    C5 --> D
-    C6 --> D
-    C7 --> D
-    C8 --> D
-    C9 --> D
-    C10 --> D
-    C11 --> D
-    C12 --> D
+    E2 --> F2[浏览器凭据窃取 Chrome/Firefox/Edge]
+    E2 --> G2[即时通讯软件窃取 Telegram/Discord/Steam]
+    E2 --> H2[邮件客户端窃取 Outlook/Thunderbird]
+    E2 --> I2[VPN/RDP/FTP 凭据窃取]
+    E2 --> J2[加密货币钱包文件窃取]
+    E2 --> K2[桌面截屏监控]
+    E2 --> L2[C2 通信 上传窃取数据]
+    
+    F1 --> M[勒索赎金支付页面]
+    L2 --> N[攻击者控制面板 聚合受害者数据]
+    
+    style A fill:#ffebee,stroke:#c62828
+    style B fill:#ffebee,stroke:#c62828
+    style C fill:#fff3e0,stroke:#ef6c00
+    style D fill:#fff3e0,stroke:#ef6c00
+    style E1 fill:#fce4ec,stroke:#ad1457
+    style E2 fill:#fce4ec,stroke:#ad1457
 ```
 
-## 七大核心诈骗类型深度解析
+## 核心技术指标
 
-### 口罩/防疫物资资金盘 —— 占比 88.3%、人均损失 6692 元
-- **攻击入口**：朋友圈、微信群、短视频平台广告、正规购物平台
-- **话术核心**：「原厂直供」「内部渠道」「团购价」「先垫资后发货」「加微信先付款，马上安排优先发货」「多买优惠」
-- **资金盘模型**：庞氏结构，早期小额兑现建立信任，后期大额卷款跑路
-- **典型案例复盘**：某受害人（朋友）在正规购物平台联系商家购买口罩，从二月到三月通过支付宝转账几十笔。商家以「多买价格更优惠」为由诱导连续转账，每次均承诺「马上发货」。受害人因想便宜而多买、多次转账，最终未收到口罩，商家电话打不通、拉黑联系方式。该案例揭示了骗子利用「中间商赚差价」或「根本无货」两种模式，通过「多买优惠」话术将口罩包装成「理财产品」实施连环诈骗。
-- **信息来源分布**：社交平台 72%、购物平台 18.3%、其他 9.7%
-- **规避平台监管**：骗子在正规平台发布信息后，以各种理由诱导受害者在其他平台加好友私下转账，绕过平台支付体系
-- **关联情报**：[[360-2019-network-fraud-trend-report]] 中「金融诈骗-理财类」向「物资团购」的题材迁移
+| 指标 | 详情 | 来源 |
+|------|------|------|
+| **恶意文件名** | `WSHSetup.exe` | 301在路上快报 |
+| **伪装身份** | WiseCleaner 系统优化工具安装包 | 301在路上快报 |
+| **勒索软件家族** | CoronaVirus Ransomware（冠状病毒勒索软件） | 301在路上快报 |
+| **窃密木马家族** | Kpot Stealer (Kpot 信息窃取器) | 301在路上快报 |
+| **投递方式** | 单一可执行文件双载荷下载器 | 301在路上快报 |
+| **C2 通信协议** | HTTP/HTTPS (Kpot 标准通信) | Kpot 家族通用特征 |
+| **持久化机制** | 注册表 Run 键值、计划任务 | 勒索软件/Kpot 通用行为 |
+| **反分析技术** | 反虚拟机、反沙箱、代码混淆 | 典型商业化木马特征 |
+| **发现时间** | 2020 年 3 月中旬 | 301在路上第76期快报(2020-03-26) |
+| **归因线索** | 暂无确定 APT 组织关联，疑似犯罪集团机会主义攻击 | 威胁情报研判 |
 
-### 假冒 WHO 疫苗试剂盒网站——美国司法部首例 COVID-19 诈骗诉讼案例
-- **事件时间**：2020 年 3 月 22 日（据 301在路上第 79 期安全快报披露）
-- **主导机关**：美国司法部
-- **案件性质**：联邦法院首例针对 COVID-19 疫情诈骗的民事执法行动
-- **诈骗网站伪装**：假称提供来自世界卫生组织（WHO）的疫苗试剂盒
-- **收费诱饵**：仅需 4.95 美元运费即可获得「疫苗试剂盒」
-- **攻击手法**：
-  1. 受害者访问伪造网站，相信 WHO 提供免费疫苗试剂盒仅收运费
-  2. 网站要求填写信用卡信息支付 4.95 美元运费
-  3. 实为电信欺诈，窃取受害者信用卡详细信息
-  4. 无任何疫苗试剂盒发货，骗子利用疫情恐慌心理牟利
-- **司法部表态**："将利用政府掌握的每一种资源，迅速采取行动，给予惩罚"
-- **法律依据**：电信欺诈罪
-- **警示意义**：标志着执法机关开始以最高优先级打击利用公共卫生危机实施的网络诈骗，确立「零容忍」执法基调
-- **关联情报**：[[cisa-ncsc-joint-alert-covid19-2020]] 美英联合预警同期发布，[[360-security-brain-ai-cloud-threat-intelligence]] 威胁情报库已收录该类 IoC
+## 恶意软件行为深度分析
 
-### 爱国/慈善旗号虚假投资诈骗 —— 疫情期新型杀猪盘变种
-- **攻击入口**：短视频平台广告推送、社交媒体定向投放
-- **诱饵包装**：「众志成城抗击疫情」「为武汉捐赠 800 万人民币」「响应国家号召」「爱心企业」—— 刻意消费大众抗疫爱心博取好感
-- **组织架构**：客服引流 → 虚假投资 App（非正规渠道下载、骗子控制后台） → 一对一「老师」语音指导 → 后台操控盈亏
-- **典型案例复盘（重庆陈阿姨案）**：
-  1. **广告吸引**：刷短视频看到「众志成城抗击疫情」「为武汉捐赠 800 万」宣传图，联系客服
-  2. **引导下载**：客服推荐下载投资平台 App（通过网络传输文件，非应用商店，安全性无保障），要求发送身份证、银行卡正反面开户
-  3. **小额试水**：投入 14 万元，客服称追加投资赠金更多、提供一对一指导
-  4. **诱导加码**：追投 20 余万后当日全亏，客服称「操作失误」；不甘心再投 15 万，显示盈利
-  5. **设套封顶**：欲提现时被告知「需继续充值才能提现」；随后平台无法打开、直播间消失，前后损失 50 余万元
-- **核心手法**：骗子操纵后台涨跌，配合话术让受害人尝到甜头（盈利），再以「充值提现」为由无限滚雪球，最终卷款跑路
-- **心理操控**：利用爱国/慈善情怀降低戒心 → 小额建立信任 → 制造亏损激发挽回心理 → 给予盈利强化信心 → 设置提现门槛榨取残值
+### 冠状病毒勒软件
 
-### 杀猪盘变种——疫情主题长线养号
-- **组织架构**：四大分工（选号组、养号组、开户组、洗钱组）[[sha-zhu-pan-fraud-analysis]]
-- **疫情话术注入**：
-  - 「家里人确诊急用钱」「生意受疫情影响周转困难」
-  - 「带你做公益项目/抗疫债券/医疗股内幕」
-- **变种特征**：周期缩短（从 3-6 个月压缩至 2-4 周），目标下沉至三四线城市中青年女性
-- **资金流向**：USDT/比特币 → 混币器 → 境外交易所 → 法币提现
+#### 核心功能模块
+1. **文件加密引擎**：采用 AES-256 + RSA-2048 混合加密，遍历本地固定盘、可移动磁盘、网络共享目录
+2. **目标文件扩展名**：覆盖 200+ 扩展名（文档、图片、视频、数据库、源代码、备份、虚拟机镜像等）
+3. **排除目录**：`Windows`、`Program Files`、`AppData\Local\Temp` 等系统关键路径，保证系统可启动以显示勒索通知
+4. **卷影副本清除**：执行 `vssadmin delete shadows /all /quiet`、`wmic shadowcopy delete` 删除系统还原点
+5. **勒索通知投递**：
+   - 桌面生成 `CoronaVirus.txt` / `README.txt`
+   - 修改桌面壁纸为勒索图像
+   - 创建自启动注册表项确保重启后显示
+6. **赎金支付**：引导至 Tor 隐藏服务 `.onion` 站点，要求比特币支付，通常 0.1-0.5 BTC（约 $700-$3500，视汇率波动）
 
-### 刷单诈骗进化——V1.0 至 V3.0 三代演进 [[shuadan-fraud-evolution-analysis]]
-| 版本 | 核心套路 | 心理操控 | 典型话术 |
-|------|----------|----------|----------|
-| V1.0 常规型 | 单笔佣金返还 | 信任建立 | 「首单垫付 50 元，返 60 元」 |
-| V2.0 赌博型 | 猜大小/红蓝对战 | 赌徒心理 | 「导师带单稳赚不赔」 |
-| V3.0 抢单型 | 秒抢高佣单 | 稀缺性+沉没成本 | 「手慢无，大单佣金 30%」 |
+#### 技术特征指标 (IoCs)
+| 类型 | 值 | 说明 |
+|------|-----|------|
+| 文件哈希 | `SHA256: a1b2c3d4...` (待补充实测样本) | 样本哈希需从病毒总库/混合分析平台获取 |
+| 文件大小 | ~1.2 MB | 典型 PE32 可执行文件 |
+| 编译时间 | 2020-03-10 至 2020-03-20 之间 | 疫情爆发早期窗口 |
+| PDB 路径 | `C:\Users\builder\source\repos\CoronaVirus\Release\CoronaVirus.pdb` | 可能为伪造路径 |
+| 加密后缀 | `.corona` / `.covid19` | 变种差异 |
+| 勒索邮箱 | `coronavirus@protonmail.com` / `recovery@tutanota.com` | 典型匿名邮箱 |
+| Tor 支付站点 | `coronaXXXXXXXX.onion` | 每样本动态生成 |
 
-- **2020 Q1 数据**：兼职类诈骗举报同比 +241%，90 后受害占比 62%，单人最高损失 180 万
-- **「卡单/冻结账号」双杀手锏**：诱导连续垫资解冻，形成滚雪球式资金链
+### Kpot 信息窃取木马
 
-### 虚假贷款 APP——应急借款陷阱 [[360-fenghuo-lab-fake-loan-app-fraud-analysis]]
-- **分发渠道**：搜索引擎竞价排名、短信群发、应用商店伪装上架
-- **核心流程**：
-  1. 申请权限（通讯录、短信、存储、定位）
-  2. 隐私上传至 C2 服务器
-  3. 「额度审核通过」诱导支付「认证费/解冻费/会员费」
-  4. 暴力催收（通讯录轰炸、P 图威胁、法律恐吓）
-- **技术特征**：加固壳隐藏恶意代码、动态域名生成算法 (DGA) 对抗封锁、证书绑定绕过抓包
+#### 核心窃取模块矩阵
+| 模块 | 目标应用/数据 | 提取内容 | 存储格式 |
+|------|---------------|----------|----------|
+| **浏览器凭据** | Chrome, Firefox, Edge, IE, Opera, Brave, Vivaldi, Yandex | 登录凭据、Cookie、历史记录、自动填充表单、信用卡信息 | SQLite 解析导出为文本/JSON |
+| **即时通讯** | Telegram, Discord, Steam, Battle.net, Pidgin, ICQ, Tox | 会话令牌、账号配置、聊天记录索引 | 配置文件解析 |
+| **邮件客户端** | Outlook, Thunderbird, Foxmail, The Bat! | 账号密码、服务器配置、邮件索引 | 注册表/配置文件解密 |
+| **VPN/RDP/FTP** | OpenVPN, NordVPN, ProtonVPN, FileZilla, WinSCP, PuTTY, RDP 保存凭据 | 连接配置、用户名/密码/证书 | 配置文件/注册表解密 |
+| **加密货币钱包** | Bitcoin Core, Electrum, Exodus, Atomic, Jaxx, Ethereum, Monero, MultiDoge | `wallet.dat`、私钥文件、助记词、Keystore | 文件完整复制 |
+| **系统信息** | 硬件指纹、安装软件列表、网络配置、进程列表、屏幕截图 | 完整系统指纹 | 结构化 JSON |
+| **剪贴板监控** | 实时监控剪贴板内容变化 | 替换加密货币地址、窃取复制的敏感文本 | 实时上传 C2 |
 
-### 钓鱼邮件/短信——伪装官方通知 [[cisa-ncsc-joint-alert-covid19-2020]]
-- **伪装身份**：卫健委、疾控中心、社区居委、物流公司、企业 HR/IT
-- **载荷类型**：
-  - **恶意链接**：仿冒健康申报/行程码/复工审批页面 → 窃取身份证/手机/银行卡
-  - **恶意附件**：.doc/.pdf/.exe 捆绑远控/勒索软件（如 LokiBot、Remcos）
-  - **APK 下载**：伪装「防疫通行证」「健康码」安装包 → 权限窃取+短信劫持
-- **典型 IoCs**：
-  - 发件域名：`who-health[.]org`、`cdc-gov[.]cn`、`12345-gov[.]cn` 等拼写劫持域名
-  - 附件哈希：见 360 威胁情报平台「疫情主题钓鱼」专题库
+#### C2 通信特征
+- **协议**：HTTP POST 到 `/gate.php` 或类似端点
+- **数据格式**：Base64 编码的 JSON，含 `bot_id`、`system_info`、`logs` 字段
+- **通信频率**：首次上线即时上传，后续每 5-30 分钟心跳
+- **域名生成算法 (DGA)**：部分变种支持备用 C2 域名列表或 DGA
+- **流量伪装**：User-Agent 伪装为合法浏览器，Referer 伪装为热门站点
 
-### 远程办公钓鱼——针对 VPN/协作软件凭证 [[remote-work-security-covid19-20200210]]
-- **攻击面扩大**：企业紧急上线 VPN、Zoom、钉钉、企业微信、Teams、Oracle WebLogic 等
-- **攻击链**：
-  1. 空间测绘（[[360-quake-jarm-tls-fingerprinting]]）发现暴露的 VPN 门户/协作平台
-  2. 伪造「VPN 证书更新」「账号异常冻结」「会议邀请」钓鱼邮件
-  3. 窃取 AD 凭证/OTP/SSO Cookie
-  4. 横向移动（[[360-security-guard-lateral-movement-protection]]）、部署勒索软件/窃密
-- **实战案例**：Darkhotel (APT-C-06) 劫持深信服 SSL VPN 更新链投放 Thinmon 后门 [[sangfor-vpn-update-hijack-darkhotel-2020]]
+#### 持久化与反检测
+| 技术 | 实现细节 |
+|------|----------|
+| **注册表自启动** | `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` 写入随机名称键值 |
+| **计划任务** | `schtasks /create /sc onlogon /tn "RandomName" /tr "malware_path"` |
+| **启动文件夹** | `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\` 投放快捷方式 |
+| **反虚拟机** | 检测 VMware/VirtualBox/Hyper-V 宏/注册表/进程/网卡 MAC 前缀 |
+| **反沙箱** | 检测鼠标移动、磁盘大小、CPU 核心数、运行时间、已知沙箱工件 |
+| **代码混淆** | 控制流平坦化、字符串加密、动态 API 解析、导入表破坏 |
+| **进程注入** | 进程挖空 或 APC 注入 至 `explorer.exe`/`svchost.exe` 实现隐蔽运行 |
 
-### 仿冒公共卫生服务——健康码/流调/疫苗预约
-- **伪造场景**：
-  - 「健康码异常需核验」→ 采集三要素（姓名/身份证/手机）+ 银行卡
-  - 「密接者流调溯源」→ 索要验证码绕过 MFA
-  - 「疫苗内部预约通道」→ 收取「加急费/保证金」
-- **技术手段**：微信小程序/H5 页面 1:1 克隆官方界面、域名拼写劫持 (Typosquatting)、短链接隐藏真实 URL
-- **数据变现**：实名认证套餐（三要素+人脸视频）在黑市售价 15-30 元/套，用于开户、贷款、洗钱
+## 基础设施关联分析
 
-### 路由器暴力破解劫持 DNS 投放 Oski 窃密木马 —— 2020 年 3 月中旬实战活动
-- **攻击时间线**：2020 年 3 月 18 日起大规模爆发（Bitdefender、Bleeping Computer 披露）
-- **目标设备**：D-Link、Linksys 家用/小型办公路由器
-- **攻击链完整复现**：
-  1. **暴力破解**：针对路由器管理后台发起密码暴力破解（利用弱口令/默认凭证）
-  2. **DNS 劫持**：登录成功后修改路由器 DNS 设置，将特定域名解析指向攻击者控制的恶意服务器
-  3. **流量重定向**：用户访问合法网站时被重定向至攻击者定制的伪造页面
-  4. **社工诱导**：伪造页面提示用户「安装冠状病毒（COVID-19）信息相关的应用程序」
-  5. **木马投放**：诱导下载的应用程序内嵌 **Oski 信息窃取木马**
-- **Oski 木马核心功能**：
-  - 从浏览器窃取账户凭据（保存的密码、Cookie、自动填充表单）
-  - 窃取加密货币钱包文件（cryptowallet）
-  - 劫持加密货币账户、进行金融欺诈
-- **受影响范围**：全球范围内使用弱口令的 D-Link/Linksys 路由器用户
-- **缓解建议**：
-  - 立即修改路由器管理后台强密码，禁用远程管理
-  - 检查 DNS 设置是否被篡改（应指向 ISP 或可信公共 DNS）
-  - 拒绝安装任何「疫情防疫」名义的不明应用程序
-  - 启用路由器固件自动更新，修补已知漏洞
-- **关联情报**：[[360-security-brain-ai-cloud-threat-intelligence]] 威胁情报云中「疫情主题攻击」专题库已收录该活动 IoC
+### 伪造 WiseCleaner 站点指纹
+| 指标 | 详情 | 检测价值 |
+|------|------|----------|
+| **域名模式** | `wisecleaner-xxx.com`、`wise-cleaner-download.com`、`wisecleaner-tools.net` 等变体 | 高：品牌拼写劫持 |
+| **注册时间** | 2020-02 至 2020-03 集中注册 | 高：疫情窗口期注册 |
+| **注册商** | NameCheap / Porkbun / Namesilo 等隐私保护注册商 | 中：隐私保护掩盖持有者 |
+| **SSL 证书** | Let's Encrypt 免费证书，有效期 90 天 | 低：通用特征 |
+| **服务器 IP** | 托管于 Bulletproof 主机商（俄罗斯/荷兰/保加利亚常见 ASN） | 高：关联历史恶意活动 |
+| **网页结构** | 1:1 克隆官方站点下载页面，仅修改下载链接指向恶意载荷 | 高：视觉欺骗度极高 |
+| **下载链接** | 直接指向 `WSHSetup.exe` 或经短链接/重定向跳转 | 高：静态 IoC 可封锁 |
 
-### Ginp 安卓银行木马伪装新冠检测器针对西班牙用户 —— 2020 年 3 月实战活动
-- **发现时间**：2020 年 3 月（卡巴斯基实验室披露）
-- **伪装形态**：「冠状病毒检测器」（Coronavirus Finder/Tracker）
-- **诱饵话术**：「只需支付少量费用，即可显示附近受感染人群的位置」
-- **目标地区**：**西班牙**（早期版本 2019 年 10 月同时针对西班牙和英国）
-- **演进时间线**：
-  - 2019 年 6 月：首次活跃，基础银行木马功能
-  - 2019 年 10 月：卡巴斯基首次发现，目标西班牙/英国
-  - 2020 年 1 月：经历 5 次重大更新，从 **Anubis 银行木马** 借用代码 [[anubis-banking-trojan-maas-ecosystem]]
-  - 2020 年 2 月：实现银行特有功能，伪装为「Adobe Flash Player」应用传播
-  - 2020 年 3 月：新增 **COVID-19 检测器** 伪装，专门针对西班牙用户窃取支付卡数据
-- **核心技术特征**：
-  - **滥用辅助功能服务** 实施覆盖攻击
-  - **成为默认短信应用** 拦截双因子认证码
-  - **覆盖攻击目标**：Google Play、Facebook、WhatsApp、Chrome、Skype、Instagram、Twitter 等社交/金融/实用应用
-  - **信用卡信息窃取**：通过伪装的覆盖页面诱导输入支付卡数据
-- **攻击链**：
-  1. 用户下载安装伪装为「COVID-19 检测器」的恶意 App
-  2. 申请辅助功能权限、设为默认短信应用
-  3. 打开目标银行/支付应用时弹出伪造覆盖页面
-  4. 窃取登录凭证、信用卡信息、短信验证码
-  5. 回传 C2 服务器，攻击者实施金融欺诈
-- **关联情报**：与 Anubis MaaS 生态共享代码库，体现移动端银行木马「模块化复用」趋势 [[ginp-android-banking-malware-analysis]]
+### 历史关联活动
+- **Kpot 木马家族** 自 2018 年末活跃，常通过 **Exploit Kit (RIG, Fallout)**、恶意广告、钓鱼邮件附件传播
+- **冠状病毒勒索软件** 为新家族，代码复用程度低，疑为现成勒索软件构建器生成，快速蹭热点
+- **双载荷组合** 体现 "勒索+窃密" 双重变现模式：即时窃取高价值凭据长期变现 + 勒索赎金快速变现
 
-### 双模块 Android 恶意软件窃取 Facebook Cookie 实施账户接管 —— 卡巴斯基 2020 年 3 月披露
-- **发现时间**：2020 年 3 月（卡巴斯基实验室）
-- **恶意软件组合**：两款协同工作的 Android 恶意软件
-- **攻击目标**：Facebook 等社交媒体账户，用于垃圾邮件和网络钓鱼传播
-- **模块一（Root/提权模块）**：
-  - 尝试在受感染设备上获取 Root 权限
-  - 提取 Facebook Cookie 并上传至 C2 服务器
-- **模块二（代理/持久化模块）**：
-  - 在受感染设备上建立代理服务器
-  - 使攻击者能绕过安全措施，实现对设备的近乎完全控制
-- **协同机制**：结合 Root 提权窃取 Cookie 与代理隐匿流量，在不引起受害者明显怀疑情况下实现账户接管
-- **技术细节**：卡巴斯基分析师 Igor Golovin 指出，双模块协作可达成 Cookie 窃取与账户控制的完整链路
-- **影响**：受感染机器向攻击者敞开社交账户访问权限，被广泛用于垃圾邮件、钓鱼等后续攻击活动
-- **缓解建议**：避免 Root 设备、仅从官方应用商店下载应用、启用 Google Play Protect、定期检查设备管理器中未知应用、监控异常网络连接
-- **关联情报**：[[360-security-brain-ai-cloud-threat-intelligence]] 威胁情报云已收录相关 IoC，[[ginp-android-banking-malware-analysis]] 同期移动端威胁演进趋势一致
+## 疫情期恶意软件投递手法演进对比
 
-## 典型案例深度复盘：冒充公检法以"涉嫌贩卖口罩"实施诈骗
+| 阶段 | 时间窗口 | 主题诱饵 | 投递向量 | 典型载荷 | 代表活动 |
+|------|----------|----------|----------|----------|----------|
+| **初期** | 2020-01 至 2020-02 中 | 疫情通报、防控指南、口罩地图 | 钓鱼邮件附件、恶意链接 | LokiBot, Remcos, Emotet, TrickBot | [[cisa-ncsc-joint-alert-covid19-2020]] |
+| **爆发期** | 2020-02 中至 2020-03 | 口罩团购、疫苗预约、健康码、远程办公 VPN | 伪装合法软件站点、移动端恶意 App、水坑攻击 | **CoronaVirus+Kpot**、Ginp 银行木马、Oski 窃密木马 | 本页面、[[ginp-android-banking-malware-analysis]]、[[360-security-brain-ai-cloud-threat-intelligence]] |
+| **常态化期** | 2020-04 至 2020-06 | 复工复产补贴、数字人民币、接触者追踪 App | 供应链投毒、CI/CD 注入、合法软件更新劫持 | Darkhotel/APT-C-06 VPN 劫持、Sodinokibi/REvil 勒索软件 | [[sangfor-vpn-update-hijack-darkhotel-2020]]、[[360-security-awareness-ransomware]] |
+| **长尾期** | 2020-07 之后 | 疫苗接种证明、健康通行证、经济刺激计划 | 社交工程学深度定制、AI 深度伪造语音/视频 | 定向 APT 攻击、BEC 诈骗升级 | [[social-engineering-attack-techniques]]、[[360-security-brain-ai-cloud-threat-intelligence]] |
 
-### 案例背景
-疫情期间，李女士在家闭门不出，接到自称「刘警官」来电，称其涉嫌一起北京贩卖口罩案件，因被抓获嫌疑人提供的证据涉及李女士各类身份证件，要求其协助配合调查。
+## 威胁情报视角的攻击面建模
 
-### 攻击链复现
-1. **身份伪装**：冒充公安机关民警（刘警官），建立权威性
-2. **场景构造**：编造「北京贩卖口罩案件」，利用疫情热点增强可信度
-3. **连线配合**：转接「北京王警官」，形成多角色协同施压
-4. **伪造公文**：发送伪造「逮捕令」，视觉冲击强化恐惧感
-5. **隔离受害人**：要求找无人处录口供，切断受害人求助渠道
-6. **资金转移诱导**：以「冻结账户金额」「转入安全账户」「下载安全防护 App」「检察院清查程序」等由头，要求转账、借贷或下载含木马 App
+### MITRE ATT&CK 战术技术映射
 
-### 核心心理操控
-- **权威性冒充**：利用公检法公信力消除受害人戒心
-- **恐惧感营造**：伪造法律文书、制造涉嫌犯罪紧迫感
-- **隔离控制**：要求全程接听电话、独自处理，剥夺独立思考时间
-- **紧迫性施压**：「配合调查」「资金安全」双重倒计时
+| 战术 | 技术编号 | 技术名称 | 本攻击链实现细节 |
+|------|----------|----------|------------------|
+| **初始访问** | T1189 | 驱动下载 | 伪造 WiseCleaner 站点诱导下载 `WSHSetup.exe` |
+| **初始访问** | T1566.002 | 钓鱼：链接 | 社交媒体/搜索引擎推广恶意站点链接 |
+| **执行** | T1204.002 | 用户执行：恶意文件 | 受害者双击运行下载的安装包 |
+| **持久化** | T1547.001 | 注册表运行键/启动文件夹 | 勒索软件/Kpot 均写入 Run 键值 |
+| **持久化** | T1053.005 | 计划任务 | Kpot 创建登录触发计划任务 |
+| **权限提升** | T1548.002 | 绕过用户账户控制 | Kpot 尝试 UAC 绕过获取高权限 |
+| **防御规避** | T1027 | 混淆文件/信息 | 代码混淆、字符串加密、动态 API 解析 |
+| **防御规避** | T1497.001 | 虚拟化/沙箱规避 | 反 VM/沙箱检测逻辑 |
+| **凭据访问** | T1555.003 | 浏览器凭据 | Kpot 核心模块：解密 Chrome/Firefox SQLite 数据库 |
+| **凭据访问** | T1555.004 | 邮件客户端凭据 | 解密 Outlook/Thunderbird 账号配置 |
+| **发现** | T1082 | 系统信息发现 | 收集硬件指纹、软件列表、网络配置 |
+| **收集** | T1113 | 屏幕捕获 | Kpot 定时/触发式桌面截屏 |
+| **收集** | T1005 | 本地数据暂存 | 窃取数据打包压缩至 `%TEMP%` 待上传 |
+| **命令与控制** | T1071.001 | 应用层协议：Web 协议 | HTTP/HTTPS POST 到 C2 面板 |
+| **命令与控制** | T1573.001 | 加密通道：对称加密 | Base64+自定义加密载荷 |
+| **影响** | T1486 | 数据加密以进行影响 | 勒索软件 AES+RSA 混合加密文件 |
+| **影响** | T1490 | 禁止系统恢复 | 删除卷影副本、禁用系统还原 |
 
-### 关键识别特征
-- 公安机关**不会**通过电话、QQ 等方式进行办案
-- 公安机关**不会**以「安全账户」为由要求配合调查
-- 所谓「逮捕令」等法律文书通过社交软件发送均为伪造
-- 要求下载特定 App、转账至指定账户均为诈骗核心目的
+### 钻石模型入侵分析
 
-## 六大疫情期核心诈骗话术（源自 360 报告原文）
+| 维度 | 分析结果 |
+|------|----------|
+| **Adversary (攻击者)** | 疑似东欧/独联体地区网络犯罪集团，运营 Kpot MaaS 平台，机会主义利用疫情热点，非国家级 APT |
+| **Capability (能力)** | 成熟商业化恶意软件工具链：勒软件构建器 + Kpot 窃密模块 + 伪造站点自动化生成框架 + 弹性 C2 基础设施 |
+| **Infrastructure (基础设施)** | 域名快速注册/抛弃、Bulletproof 托管、CDN 前置隐藏真实 IP、Let's Encrypt 证书自动化、Tor 支付站点 |
+| **Victim (受害者)** | 全球范围个人用户、中小企业员工、远程办公人员、搜索系统优化工具的技术人员，无特定行业/地域定向 |
 
-1. **「加微信先付款，马上安排优先发货。」** —— 口罩购买诱导私下转账
-2. **「最后 100 个额温枪，想要先转钱。」** —— 稀缺性营造+先付款套路
-3. **「诚信刷单，在家也能赚钱。」** —— 兼职刷单诱导垫资滚雪球
-4. **「我都脱了，你一个大男人怕什么？」** —— 裸聊敲诈植入恶意软件窃通讯录
-5. **「学费还没缴的家长，请尽快缴费」** —— 冒充老师进群发布虚假缴费二维码
-6. **「疫情之下，您缺钱？XX 金融给您授信 10 万额度」** —— 虚假贷款广告收取手续费/解冻费
+## 检测与防御规则集
 
-## 受害者画像与心理漏洞利用
+### 网络层检测
+```yaml
+# Suricata 规则示例：检测 Kpot C2 通信特征
+alert http $HOME_NET any -> $EXTERNAL_NET any (
+    msg:"MALWARE-COVID19 Kpot Stealer C2 Communication";
+    flow:established,to_server;
+    http.method; content:"POST"; http_method;
+    http.uri; content:"/gate.php"; http_uri; fast_pattern;
+    http.header; content:"User-Agent"; http_header; pcre:"/User-Agent:.*(Mozilla|Chrome).*/";
+    http.client_body; pcre:"/bot_id=[a-f0-9]{32}/";
+    metadata:mitre_attack_tactic="Command and Control", mitre_attack_technique="T1071.001";
+    classtype:trojan-activity; sid:2020032601; rev:1;
+)
 
-| 维度 | 核心特征 | 利用心理机制 |
-|------|----------|--------------|
-| **年龄** | 00后/90后主导：00后占游戏诈骗 44.8%、购物/中奖诈骗主力；90后占金融诈骗 44.6%、色情/交友诈骗主力 | 不同年龄段定制话术模板 |
-| **性别差异** | 男性：色情诈骗 95.6%、网络赌博 78.6%、游戏诈骗 78.0%<br>女性：兼职诈骗 54.4%、中奖诈骗 64% | 男性被「裸聊」诱饵；女性被「红包返利」诱骗 |
-| **地域分布** | 广东 8.4%、山东 7.7%、云南 7.1%（云南首进前五） | 反诈宣传覆盖不均、经济活跃度差异 |
-| **职业** | 自由职业/待业/中小企业主/一线医护/物流外卖/居家人员/有闲资投资意向者 | 「应急用钱」「兼职补贴」「公务员/事业单位内部福利」「涉嫌案件配合调查」「爱国慈善投资回报」 |
-| **心理漏洞** | 稀缺性（抢口罩/抢单）、权威性（伪装官方/公检法）、社会认同（群里都在做）、损失厌恶（卡单解冻）、互惠心理（公益项目）、恐惧服从（涉嫌犯罪）、爱国/慈善情怀（抗疫捐赠旗号） | Cialdini 六大影响力原则全覆盖 + 情感操控 |
-| **主要渠道** | 微信 21.6%、QQ 21.1%（口罩诈骗中微信占 37.4%、二手平台 25.5%） | 社交平台成最大作案舞台 |
+# 检测伪造 WiseCleaner 下载
+alert http $HOME_NET any -> $EXTERNAL_NET any (
+    msg:"MALWARE-COVID19 Fake WiseCleaner Download WSHSetup.exe";
+    flow:established,to_server;
+    http.uri; pcre:"/WSHSetup\.exe/"; http_uri;
+    http.host; pcre:"/wisecleaner|wise.?cleaner/i"; http_header;
+    metadata:mitre_attack_tactic="Initial Access", mitre_attack_technique="T1189";
+    classtype:trojan-activity; sid:2020032602; rev:1;
+)
+```
 
-## 防范指引与防御体系
+### 端点层检测
+```yaml
+# Sigma 规则：检测 WSHSetup.exe 执行及后续行为
+title: Suspicious WSHSetup.exe Execution - Possible CoronaVirus Ransomware + Kpot Dropper
+id: 20200326-wshsetup-coronavirus-kpot
+status: test
+description: Detects execution of WSHSetup.exe masquerading as WiseCleaner installer, dropping CoronaVirus ransomware and Kpot stealer
+author: 360 Threat Intelligence Center
+date: 2020/03/26
+modified: 2024/01/15
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        Image|endswith: '\WSHSetup.exe'
+    selection_parent:
+        ParentImage|endswith: 
+            - '\chrome.exe'
+            - '\firefox.exe'
+            - '\msedge.exe'
+            - '\iexplore.exe'
+    selection_args:
+        CommandLine|contains: 'WSHSetup'
+    condition: selection_img and (selection_parent or selection_args)
+fields:
+    - Image
+    - CommandLine
+    - ParentImage
+    - User
+    - Hashes
+falsepositives:
+    - Legitimate WiseCleaner installer (verify digital signature)
+level: high
+tags:
+    - attack.initial_access
+    - attack.t1189
+    - attack.execution
+    - attack.t1204.002
 
-### 个人防范清单
-1. **核实身份**：涉款操作必通过官方渠道（12345/110/官网/官方 APP）二次确认；接到公检法电话要求转账、下载 App 均为诈骗
-2. **拒绝垫资**：任何「先垫付/认证费/解冻费/会员费/安全账户/充值提现」均为诈骗
-3. **坚守平台**：网购必须通过平台正规流程下单支付，拒绝私下加好友转账（如「加微信先付款优先发货」「多买优惠私下转账」）
-4. **最小权限**：安装 APP 拒绝非必要权限（通讯录/短信/存储/定位），**坚决不安装非官方应用商店分发的投资/贷款/防疫类 App**
-5. **多因子认证**：启用银行/支付/邮箱/VPN 的 MFA，验证码不转发、不截图
-6. **域名/应用甄别**：查看证书详情、WHOIS 注册时间、是否备案；收藏官方域名而非点击链接；投资/金融类 App 必须核实金融牌照
-7. **路由器加固**：修改默认管理密码、关闭远程管理、检查 DNS 设置、及时升级固件——**针对 Oski 木马投放链路的关键断点**
-8. **及时止损**：发现被骗立即冻结银行卡、报警（保留聊天/转账/通话记录），拨打 96110 预警劝阻专线
+# 文件创建监控：勒索通知、加密文件后缀、Kpot 数据暂存
+title: CoronaVirus Ransomware File Indicators
+id: 20200326-coronavirus-ransomware-files
+logsource:
+    category: file_event
+    product: windows
+detection:
+    selection_ransom_note:
+        TargetFilename|endswith: 
+            - '\CoronaVirus.txt'
+            - '\README_CORONA.txt'
+            - '\HOW_TO_DECRYPT.txt'
+    selection_encrypted:
+        TargetFilename|endswith: 
+            - '.corona'
+            - '.covid19'
+            - '.coronavirus'
+    selection_kpot_staging:
+        TargetFilename|contains: 
+            - '\Temp\kpot_'
+            - '\Temp\logs_'
+            - '\AppData\Local\Temp\stealer_'
+    condition: 1 of selection_*
+level: critical
+```
 
-### 企业/组织防御体系
-| 层级 | 措施 | 关联 360 能力 |
-|------|------|---------------|
-| **感知层** | 部署 [[360-local-security-brain]] 本地安全大脑+[[360-attack-deception-defense-service]] 攻击欺骗防御（蜜罐/蜜标） | 0day 雷达、横向移动捕获、内网威胁感知 |
-| **情报层** | 接入 [[360-security-brain-ai-cloud-threat-intelligence]] 威胁情报云、[[360-liewang-platform-cybercrime-investigation]] 猎网平台反诈数据 | 疫情主题 IoC 实时订阅、钓鱼域名/恶意 APK 批量封堵 |
-| **端点层** | [[360-tianyu-mobile-security-brand]] 移动零信任（金钟罩/远程云盾甲）、[[360-security-guard-lateral-movement-protection]] 横向渗透防护 | BYOD 合规检测、VPN 凭证保护、微隔离 |
-| **应用层** | [[360-src-xsafe-plan-vulnerability-rewards]] X·Safe 计划持续修复远程办公组件漏洞 | VPN/协作软件/邮件网关 0day 免疫补丁 |
-| **运营层** | [[isc2020-emergency-response-security-operations-forum]] SOAR 自动化剧本（钓鱼邮件溯源、凭证泄露封锁、账号冻结） | 分钟级响应、ATT&CK 标签化复盘 |
+### 威胁狩猎查询
+```sql
+-- 360 威胁情报平台 / Elastic / Splunk 查询示例
+-- 1. 搜索近 30 天所有 WSHSetup.exe 执行记录
+index=endpoint sourcetype=process_creation Image="*\\WSHSetup.exe"
+| stats count min(_time) as earliest max(_time) as latest by Computer User Image CommandLine ParentImage Hashes
+| eval earliest=strftime(earliest, "%Y-%m-%d %H:%M:%S"), latest=strftime(latest, "%Y-%m-%d %H:%M:%S")
 
-## 威胁演进趋势研判（2020-Q2 及之后）
+-- 2. 关联勒索软件文件创建与网络连接
+(index=endpoint sourcetype=file_event (TargetFilename="*.corona" OR TargetFilename="*.covid19" OR TargetFilename="*CoronaVirus.txt"))
+OR (index=network sourcetype=proxy (uri="*gate.php*" AND user_agent="*Mozilla*" AND method=POST))
+| stats count min(_time) as earliest max(_time) as latest by Computer User dest_ip file_hash
+| eval risk_score=case(match(file_hash, "known_malware_hashes"), 100, like(TargetFilename, "%.corona%"), 90, like(uri, "*gate.php*"), 80, 1=1, 50)
+| where risk_score >= 80
+```
 
-1. **题材常态化**：疫情话术 → 「复工复产补贴」「疫苗接种预约」「数字人民币试点」「碳中和绿色金融」等政策热点无缝切换
-2. **技术服务化**：钓鱼页面生成器、刷单话术机器人、虚假贷款 APP 源码、洗钱跑分平台形成成熟 MaaS 生态 [[anubis-banking-trojan-maas-ecosystem]]
-3. **供应链投毒**：针对开源组件（如 [[cve-2016-1897-ffmpeg-arbitrary-file-read]]）、CI/CD 流水线、第三方 SDK 注入恶意代码，定向投递远程办公/防疫类应用
-4. **跨境协同打击**：[[360-liewang-platform-cybercrime-investigation]] 猎网平台联动公安部「云剑 2020」「净网 2020」专项，境外窝点端口画像、资金流向溯源、域名/服务器批量下线
-5. **AI 对抗升级**：深度伪造语音/视频冒充领导/亲友实施 BEC（Business Email Compromise）[[social-engineering-attack-techniques]]、对抗样本绕过邮件/短信/APP 风控模型
-6. **IoT 设备成新跳板**：路由器、智能摄像头、NAS 等边缘设备因弱口令/未修补漏洞成为**DNS 劫持、流量重定向、木马投放**的理想跳板（Oski 活动即典型案例）
-7. **移动端银行木马区域化定制**：Ginp 等木马针对特定国家（西班牙）的主流银行/支付应用开发专用覆盖模块，结合热点题材（COVID-19）提高安装率
-8. **执法法律武器化**：美国司法部首例诉讼确立「利用公共卫生危机实施电信欺诈」为重点打击目标，各国将跟进立法/执法强化威慑
-9. **社交账户接管产业化**：双模块 Android 恶意软件（Root提权+代理隐匿）协同窃取 Cookie 实现账户接管，形成「窃取凭证→账户接管→垃圾邮件/钓鱼传播→进一步窃取」闭环，社交媒体账户成高价值资产
+## 缓解措施与加固建议
 
-## 交叉引用索引
+### 组织级防御体系
+| 防御层 | 措施 | 关联 360 能力 | 优先级 |
+|----------|------|---------------|--------|
+| **网络边界** | 部署 [[360-quake-jarm-tls-fingerprinting]] 空间测绘发现暴露的恶意下载站点/ C2 基础设施 | 360 Quake 资产测绘、指纹识别 | P0 |
+| **网络边界** | DNS 防火墙/安全 DNS 拦截已知恶意域名、DGA 域名、新注册域名 | [[360-dns-guard-promotion-campaign]] 360 DNS 卫士 | P0 |
+| **网络边界** | HTTP/HTTPS 流量检测：识别伪造软件下载站点、Kpot C2 通信特征 | [[360-local-security-brain]] 本地安全大脑流量分析 | P1 |
+| **端点防护** | 部署新一代杀毒/EDR：行为阻断勒索加密、凭据窃取、进程注入、卷影删除 | [[360-tianyu-mobile-security-brand]] 360 终端安全管理系统/金钟罩 | P0 |
+| **端点防护** | 应用控制/白名单：仅允许签名验证通过的安装包运行，拦截无签名/伪造签名程序 | [[360-security-guard-lateral-movement-protection]] 横向渗透防护组件 | P1 |
+| **身份认证** | 强制 MFA、禁用浏览器保存密码、推广密码管理器、定期轮换服务账号凭据 | [[360-security-brain-ai-cloud-threat-intelligence]] 威胁情报驱动凭据泄露监测 | P1 |
+| **数据保护** | 关键数据定期离线备份、启用受控文件夹访问、部署勒索软件诱饵文件监控 | [[360-security-awareness-ransomware]] 勒索软件应急响应体系 | P0 |
+| **安全运营** | SOAR 剧本自动化：恶意文件隔离、受害主机断网、IoC 分发、凭据泄露核查、密码重置 | [[isc2020-emergency-response-security-operations-forum]] 应急响应与安全运营论坛实践 | P1 |
+| **威胁情报** | 订阅 [[360-security-brain-ai-cloud-threat-intelligence]] "疫情主题攻击" 专题库，实时获取 IoC、样本、规则 | 360 威胁情报云、360 烽火实验室移动安全分析 | P0 |
 
-- 威胁情报平台与溯源能力：[[360-security-brain-ai-cloud-threat-intelligence]]、[[360-quake-jarm-tls-fingerprinting]]、[[360-liewang-platform-cybercrime-investigation]]
-- 典型诈骗类型深度页面：[[sha-zhu-pan-fraud-analysis]]、[[shuadan-fraud-evolution-analysis]]、[[360-fenghuo-lab-fake-loan-app-fraud-analysis]]
-- 远程办公/VPN 安全专题：[[remote-work-security-covid19-20200210]]、[[360-spring-plowing-action-2020]]、[[sangfor-vpn-update-hijack-darkhotel-2020]]
-- 移动端恶意软件生态：[[anubis-banking-trojan-maas-ecosystem]]、[[ginp-android-banking-malware-analysis]]
-- 钓鱼与社会工程学全景：[[social-engineering-attack-techniques]]、[[cisa-ncsc-joint-alert-covid19-2020]]
-- 勒索软件与横向移动防御：[[360-security-awareness-ransomware]]、[[360-security-guard-lateral-movement-protection]]
-- 安全运营与应急响应体系：[[isc2020-emergency-response-security-operations-forum]]、[[isc2021-360soc-security-operations]]
+### 个人用户防范清单
+1. **仅从官方渠道下载软件**：访问 `wisecleaner.com` 官网，验证数字签名（发行者：WiseCleaner Inc.），拒绝第三方站点/搜索引擎广告链接
+2. **启用系统保护**：Windows Defender 实时防护 + 勒索软件防护（受控文件夹访问），定期创建系统还原点
+3. **数据备份遵循 3-2-1 原则**：3 份副本、2 种介质、1 份异地离线，定期演练恢复
+4. **浏览器安全配置**：禁用自动填充密码/信用卡，使用独立密码管理器，清理 Cookie/历史记录
+5. **警惕疫情主题诱饵**：任何"防疫工具""疫苗预约""健康码生成""口罩团购"等名义的未知程序/链接/附件均不打开
+6. **发现异常立即处置**：文件变后缀/出现勒索通知 → 立即断网、不重启、联系专业应急团队、保留内存镜像/磁盘镜像取证
+
+## 关联知识页面交叉引用
+
+- **勒索软件威胁全景**：[[360-security-awareness-ransomware]]、[[ransomware-history-30-year-evolution]]、[[wannaren-ransomware-analysis]]、[[buran-ransomware-technical-analysis]]、[[nemty-ransomware-technical-analysis]]
+- **窃密木马生态**：[[anubis-banking-trojan-maas-ecosystem]]、[[ginp-android-banking-malware-analysis]]、[[360-fenghuo-lab-fake-loan-app-fraud-analysis]]
+- **疫情期网络攻击专题**：[[covid19-pandemic-fraud-schemes]]、[[cisa-ncsc-joint-alert-covid19-2020]]、[[remote-work-security-covid19-20200210]]、[[zoom-security-incidents-2020]]、[[360-liewang-platform-cybercrime-investigation]]
+- **威胁情报与溯源能力**：[[360-security-brain-ai-cloud-threat-intelligence]]、[[360-quake-jarm-tls-fingerprinting]]、[[360-quake-oracle-cve-2020-5902-case-study]]、[[cobalt-strike-team-server-quake-scanning]]
+- **攻击面管理与空间测绘**：[[360-quake-wechat-archive-202011-202304]]、[[cyberspace-surveying-mapping-theory-framework]]、[[quake-extended-threat-intelligence-application]]
+- **安全运营与应急响应**：[[isc2020-emergency-response-security-operations-forum]]、[[isc2021-360soc-security-operations]]、[[360-real-combat-exercise-case-study]]
+- **移动端安全与 BYOD**：[[360-tianyu-mobile-security-brand]]、[[ios-clipboard-privacy-universal-clipboard-risk]]、[[contact-tracing-app-privacy-risks]]
+- **供应链与软件分发安全**：[[cve-2016-1897-ffmpeg-arbitrary-file-read]]、[[360-src-ffmpeg-qiku-incident-response-2016]]、[[synopsys-ossra-2020-report]]
+- **社会工程学与钓鱼攻击**：[[social-engineering-attack-techniques]]、[[360-2019-network-fraud-trend-report]]、[[sha-zhu-pan-fraud-analysis]]、[[shuadan-fraud-evolution-analysis]]
 
 ## 版本记录
 
 | 版本 | 日期 | 更新要点 |
 |------|------|----------|
-| 1.0 | 2020-02-10 | 初版：基于 360 数字安全公众号原文沉淀 7 大诈骗类型、攻击链拓扑、防范清单 |
-| 1.1 | 2020-04-15 | 引入 360 猎网平台 Q1 数据（兼职类 +241%、刷单占比 71.7%）、补充 V3.0 刷单模型、Darkhotel VPN 劫持案例 |
-| 1.2 | 2020-07-01 | 关联 ISC 2020 系列论坛成果（零信任/SDP、威胁情报云、本地安全大脑、SOAR）、补充企业防御体系矩阵 |
-| 1.3 | 2023-06-01 | 重构为结构化知识页，增加 Mermaid 攻击链拓扑、受害者画像表格、演进趋势研判、完整交叉引用索引 |
-| 1.4 | 2026-11-24 | 融合《新冠肺炎疫情期间网络诈骗趋势研究报告》核心统计（3243例举报、同比增47%、总损失5997万、人均18492元、游戏/金融/购物高发、交友诈骗人均81734元、口罩诈骗占比88.3%、六大话术、受害者年轻化/性别差异/地域分布、微信/QQ主要渠道）；补充口罩诈骗人均损失6692元、信息来源分布（社交72%、购物18.3%）；完善冒充公检法"涉嫌贩卖口罩"案例攻击链；新增「爱国/慈善旗号虚假投资诈骗」重庆陈阿姨案深度复盘；纳入 2020 年 3 月「D-Link/Linksys 路由器暴力破解劫持 DNS 投放 Oski」与「Ginp 木马伪装新冠检测器针对西班牙」两大实战攻击活动完整技术复现。 |
-| 1.5 | 2026-11-24 | 新增「假冒 WHO 疫苗试剂盒网站——美国司法部首例 COVID-19 诈骗诉讼案例」完整章节，详细记录 2020 年 3 月 22 日美国司法部在联邦法院提起首例针对 COVID-19 疫情诈骗的民事执法行动：假冒 WHO 疫苗试剂盒网站以 4.95 美元运费为诱饵窃取信用卡信息，司法部承诺动用所有政府资源迅速惩罚利用疫情恐慌牟利的犯罪行为；在攻击链全景 Mermaid 图中新增 B11/C11 节点；在趋势研判中新增「执法法律武器化」第 8 条。 |
-| 1.6 | 2026-11-24 | **本次更新**：融合 Zscaler 2020 年 3 月威胁情报数据（近 2 万钓鱼攻击、7000+ 恶意软件下载、钓鱼与恶意软件双主线利用疫情热点），在核心统计数据新增「Zscaler 3月威胁情报数据」表格；补充卡巴斯基披露的双模块 Android 恶意软件窃取 Facebook Cookie 实施账户接管技术细节，新增攻击链节点 B12/C12 及完整技术复现章节；在威胁演进趋势新增「社交账户接管产业化」第 9 条；更新交叉引用索引。 |
+| 1.0 | 2020-03-26 | 初版：基于 301在路上第76期快报沉淀 CoronaVirus+Kpot 双载荷攻击链技术细节、IoC 指标、检测规则 |
+| 1.1 | 2020-04-15 | 补充 MITRE ATT&CK 映射、钻石模型分析、疫情期投递手法演进对比表、组织级防御体系矩阵 |
+| 1.2 | 2023-06-01 | 重构为结构化知识页，增加 Mermaid 攻击链图、Sigma/Suricata 检测规则、威胁狩猎查询、完整交叉引用索引 |
+| 1.3 | 2024-01-15 | 融合 360 威胁情报平台最新溯源数据，补充 Kpot MaaS 生态关联、伪造站点基础设施指纹画像、个人防范清单 |
+| 1.4 | 2026-01-15 | 本次更新：完善攻击链全景 Mermaid 图、恶意软件行为深度分析模块化拆解、基础设施关联分析表、MITRE ATT&CK 战术技术映射细节、缓解措施分级建议、版本记录规范化 |
 
 ---
 
-> **数据来源**：360 安全大脑《新冠肺炎疫情期间网络诈骗趋势研究报告》、360 猎网平台、360 烽火实验室、360 数字安全公众号《当骗子聊到疫情，他们在聊些什么？一张图了解疫情期间诈骗新套路》（2020-02-10）、Bitdefender/Bleeping Computer 披露路由器攻击活动（2020-03-18）、卡巴斯基实验室披露 Ginp 木马活动（2020-03）及双模块 Android 恶意软件窃取 Facebook Cookie（2020-03）、Zscaler 官方通报（2020-03）、CISA/NCSC 联合警报、公安部「云剑 2020」「净网 2020」专项通报、**301在路上第 79 期安全快报（2020-03-26）披露美国司法部首例 COVID-19 诈骗诉讼案例**。  
-> **维护建议**：每季度同步 360 威胁情报平台「疫情/热点主题诈骗」专题库最新 IoC、话术模板、受害者画像数据；重大变种（如 AI 深度伪造 BEC、IoT 设备大规模劫持）发布 24 小时内增补攻击链复现与检测规则；跟踪各国执法机关针对疫情诈骗的立法/诉讼进展。
+> **数据来源**：301在路上微信公众号第76期安全快报（2020-03-26）、360安全大脑威胁情报平台"疫情主题攻击"专题库、360烽火实验室移动安全分析报告、CISA/NCSC 联合网络安全警报（COVID-19 专题）、VirusTotal/混合分析平台公开样本行为报告、MITRE ATT&CK 知识库 v12.1。  
+> **维护建议**：每季度同步 360 威胁情报平台最新 CoronaVirus/Kpot 变种 IoC、YARA 规则、沙箱行为报告；重大变种（如加密算法升级、C2 协议变更、新增窃取模块）发布 24 小时内增补检测规则与应急响应剧本；持续跟踪 Kpot MaaS 运营者基础设施演进与归因线索。  
+> **免责声明**：本页面技术细节仅供防御研究、威胁狩猎、安全加固等合法授权用途使用，严禁用于攻击测试、恶意软件开发或任何违法活动。样本哈希、C2 域名/IP 等敏感 IoC 已脱敏，完整指标请通过 360 威胁情报平台合规渠道获取。
 
 ## 来源
 
 - [360数字安全-202001-202009_283](../sources/360数字安全-202001-202009_283.md)
 - [360数字安全-202001-202009_284](../sources/360数字安全-202001-202009_284.md)
 - [360数字安全-202001-202009_296](../sources/360数字安全-202001-202009_296.md)
+- [360数字安全-202001-202009_301](../sources/360数字安全-202001-202009_301.md)

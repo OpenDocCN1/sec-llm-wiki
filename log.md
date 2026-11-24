@@ -1852,3 +1852,4 @@
 ## [2026-11-25] ingest | 360数字安全-202001-202009_374 -> 360-enterprise-security-wechat-archive-2020.md, 360-main-wechat-archive-2020.md
 ## [2026-11-25] ingest | 360数字安全-202001-202009_375 -> cve-2020-1938-ghostcat-tomcat-analysis.md, eu-ai-regulation-framework.md, org-domain-sale-controversy.md
 ## [2026-11-25] ingest | 360数字安全-202001-202009_376 -> 360-cyberspace-security-education-cloud-platform.md, 360-digital-security-wechat-archive-202001-202009.md
+## [2026-11-25] ingest | 360数字安全-202001-202009_377 -> covid19-pandemic-fraud-schemes.md, 360-digital-security-wechat-archive-202001-202009.md

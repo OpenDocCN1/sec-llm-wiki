@@ -1799,3 +1799,4 @@
 ## [2026-11-24] ingest | 360数字安全-202001-202009_321 -> necurs-botnet-takedown-2020.md, intel-lvi-vulnerability-analysis.md, ransomware-history-30-year-evolution.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_322 -> 360-security-awareness-ransomware.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_323 -> 360-2019-mobile-security-annual-report.md
+## [2026-11-24] ingest | 360数字安全-202001-202009_324 -> trojanized-hacker-tools-njrat-campaign.md, firefox-74-tls-deprecation.md, uk-university-cryptojacking-incident.md

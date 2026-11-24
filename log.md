@@ -1790,3 +1790,4 @@
 ## [2026-11-24] ingest | 360数字安全-202001-202009_312 -> 360-digital-security-wechat-archive-202001-202009.md, social-engineering-attack-techniques.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_313 -> 360-spring-plowing-action-2020.md, 360-enterprise-security-wechat-archive-2020.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_314 -> cve-2020-0796-smbghost-analysis.md
+## [2026-11-24] ingest | 360数字安全-202001-202009_315 -> 360-security-brain-ai-cloud-threat-intelligence.md, 360-automotive-security-strategy.md, 360-city-security-group-new-infrastructure-strategy.md

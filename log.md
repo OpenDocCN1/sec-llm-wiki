@@ -1786,3 +1786,4 @@
 ## [2026-11-24] ingest | 360数字安全-202001-202009_308 -> 360-security-awareness-ransomware.md, 360-digital-security-wechat-archive-202001-202009.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_309 -> 360-spring-plowing-action-2020.md
 ## [2026-11-24] ingest | 360数字安全-202001-202009_310 -> daily-security-digest-20200322.md, 301-zai-lushang-wechat-archive-201508-202308.md, critical-infrastructure-cyber-attack-trends.md
+## [2026-11-24] ingest | 360数字安全-202001-202009_311 -> lnk-shortcut-phishing-techniques.md, social-engineering-attack-techniques.md

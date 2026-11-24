@@ -1838,3 +1838,4 @@
 ## [2026-11-25] ingest | 360数字安全-202001-202009_360 -> 360-digital-security-wechat-archive-202001-202009.md, covid19-pandemic-fraud-schemes.md
 ## [2026-11-25] ingest | 360数字安全-202001-202009_361 -> 360-main-wechat-archive-2020.md, rsac-2020-cybersecurity-trends-analysis.md
 ## [2026-11-25] ingest | 360数字安全-202001-202009_362 -> 360-security-services-forum.md, 360-network-security-university-talent-cultivation.md, 360-local-security-brain.md
+## [2026-11-25] ingest | 360数字安全-202001-202009_363 -> 360-pandemic-cybersecurity-protection-guide.md, covid19-pandemic-fraud-schemes.md

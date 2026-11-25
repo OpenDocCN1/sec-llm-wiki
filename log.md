@@ -1874,3 +1874,4 @@
 ## [2026-11-25] ingest | 360数字安全-202001-202009_396 -> daily-security-digest-20200114.md, wordpress-plugin-zero-day-vulnerabilities-2020.md, safari-itp-vulnerabilities-2020.md
 ## [2026-11-25] ingest | 360数字安全-202001-202009_397 -> 360-hundred-cities-anti-epidemic.md
 ## [2026-11-25] ingest | 360数字安全-202001-202009_398 -> 360-hundred-cities-anti-epidemic.md, 360-financial-security-solution.md
+## [2026-11-25] ingest | 360数字安全-202001-202009_399 -> 360-hundred-cities-anti-epidemic.md, 360-city-security-group-three-brains.md, 360-liewang-platform-cybercrime-investigation.md

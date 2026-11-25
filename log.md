@@ -1863,3 +1863,4 @@
 ## [2026-11-25] ingest | 360数字安全-202001-202009_385 -> 360-hundred-cities-anti-epidemic.md, 360-city-security-group-three-brains.md, 360-financial-security-solution.md
 ## [2026-11-25] ingest | 360数字安全-202001-202009_386 -> 360-cyberspace-security-education-cloud-platform.md, remote-work-security-covid19-20200210.md, communication-tool-security-remote-work.md
 ## [2026-11-25] ingest | 360数字安全-202001-202009_387 -> 360-mobile-security-statistical-overview.md, 360-digital-security-wechat-archive-202001-202009.md
+## [2026-11-25] ingest | 360数字安全-202001-202009_388 -> 360-hundred-cities-anti-epidemic.md, 360-education-security-solution.md

@@ -1905,3 +1905,4 @@
 ## [2026-11-26] ingest | 360数字安全-202001-202009_427 -> daily-security-digest-20200119.md, supply-chain-attack-fundamentals.md, critical-infrastructure-cyber-attack-trends.md
 ## [2026-11-26] ingest | 360数字安全-202001-202009_428 -> 360-hundred-cities-anti-epidemic.md, 360-mobile-security-statistical-overview.md
 ## [2026-11-26] ingest | 360数字安全-202001-202009_429 -> pandemic-telecom-fraud-schemes.md
+## [2026-11-26] ingest | 360数字安全-202001-202009_430 -> 360-hundred-cities-anti-epidemic.md, 360-main-wechat-archive-2020.md

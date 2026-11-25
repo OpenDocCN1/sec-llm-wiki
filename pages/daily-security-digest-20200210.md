@@ -1,164 +1,276 @@
 ---
-title: 每日安全看点 2020-02-10
-description: 汇总 2020 年 2 月 10 日每日安全看点，涵盖 ATT&CK 渗透手册、智能合约审计系列、游戏漏洞挖掘、ysoserial C3P0
-  利用链、.NET C2 框架、机器学习代码相似性分析、x86 指令混淆技术，以及疫情背景下的远程办公/教育安全专题实战建议。
+title: 360安全快报 2020-02-10
+description: 360安全快报2020年2月10日刊，涵盖中央网信办疫情个人信息保护通知、WHO面临网络攻击、美空军区块链合作、Android蓝牙漏洞CVE-2020-0022、Wacom隐私追踪、RobbinHood勒索软件利用技嘉驱动、人为错误导致90%数据泄露、屏幕亮度隐蔽通道等核心安全资讯。
 category: ai-security
 tags:
+- 360安全快报
 - 每日安全看点
-- ATT&CK
-- 渗透测试
-- 智能合约审计
-- 游戏安全
-- Java反序列化
-- ysoserial
-- C3P0
-- C2框架
-- Covenant
-- 机器学习
-- 代码相似性
-- 逆向工程
-- x86混淆
-- 远程办公安全
 - 疫情网络安全
-- 网络钓鱼
-- DDoS攻击
-- XRed病毒
+- 个人信息保护
+- WHO网络攻击
+- 区块链安全
+- Android漏洞
+- CVE-2020-0022
+- 蓝牙安全
+- 隐私追踪
+- 勒索软件
+- RobbinHood
+- 技嘉驱动漏洞
+- 数据泄露
+- 人为错误
+- 隐蔽通道
+- 屏幕亮度攻击
 - 2020年2月
 date: 2020-02-10
-updated: '2026-11-12'
+updated: '2026-11-26'
 ---
 
 ## 概述
 
-本期每日安全看点收录了 7 个技术方向的优质资源：基于 ATT&CK 知识体系的 400 页渗透测试手册、三篇智能合约审计系列文章、两篇游戏漏洞挖掘实战分享、ysoserial C3P0 利用链深度分析、.NET 跨平台 C2 框架 Covenant、机器学习在代码相似性分析中的应用综述，以及 x86 指令混淆中的函数分析与代码块粉碎技术。
+本期 **360安全快报**（第58期）发布于 2020 年 2 月 10 日，正值新冠疫情暴发初期，全国大规模启动远程办公与在线教育。快报聚焦 **疫情背景下的个人信息保护合规**、**国际组织面临的网络威胁**、**新兴技术安全应用**、**移动端关键漏洞**、**供应链攻击利用合法驱动**、**数据泄露成因分析** 及 **物理侧信道新型攻击** 八大核心议题，体现了疫情期网络安全威胁的多样化与复杂化趋势。
 
-**补充专题**：针对 2020 年 2 月疫情爆发初期大规模远程办公/教育场景，新增远程办公安全事件复盘与八条实战防护建议，详见 [[remote-work-security-covid19-20200210]] 专题页面。
-
----
-
-## ATT&CK 渗透测试手册
-
-> **资源链接**：[ATTCK-PenTester-Book：根据 ATT&CK 知识体系编制的长达 400 页的渗透手册](https://www.freebuf.com/articles/system/226119.html)
-
-该手册依据 MITRE ATT&CK 矩阵系统梳理渗透测试全流程，覆盖初始访问、执行、持久化、权限提升、防御规避、凭证获取、发现、横向移动、收集、命令与控制、渗出、影响等 12 个战术阶段，每个技术附带实操命令、检测建议与缓解措施，适合红队人员按图索骥开展实战演练。
+> **关联专题**：疫情期间远程办公/教育安全实战建议详见 [[remote-work-security-covid19-20200210]]；360 百城战疫公益行动全景详见 [[360-hundred-cities-anti-epidemic]]。
 
 ---
 
-## 智能合约审计系列
+## 核心资讯
 
-> **资源链接**：
-> - [智能合约审计系列（一）](https://xz.aliyun.com/t/4145)
-> - [智能合约审计系列（二）](https://xz.aliyun.com/t/4416)
-> - [智能合约审计系列（三）](https://xz.aliyun.com/t/7152)
+### 中央网信办发布疫情个人信息保护通知
 
-系列文章从 Solidity 语言特性、常见漏洞模式（重入、整数溢出、访问控制缺陷、tx.origin 认证绕过、随机数可预测、时间戳依赖、短地址攻击等）入手，结合真实案例（DAO、Parity 等）演示静态分析工具（Slither、Mythril、Oyente、Securify）与人工审计相结合的完整方法论。
+**来源**：中央网络安全和信息化委员会办公室  
+**日期**：2020-02-09
 
----
+通知明确 **疫情防控收集的个人信息不得用于其他用途**，任何单位和个人未经同意不得公开姓名、身份证号、电话、家庭住址等敏感信息（因联防联控且经脱敏处理除外）。收集机构需承担安全保护主体责任，采取严格管理与技术防护措施，防止信息被窃取、泄露。除卫生部门依法授权外，禁止借疫情防控名义未经同意收集个人信息。
 
-## 游戏漏洞挖掘实战
+**核心合规要点**：
+- **目的限制**：仅限疫情防控、疾病防治使用
+- **最小化收集**：非授权机构不得收集
+- **安全保护义务**：收集方承担主体责任
+- **脱敏公开**：联防联控需求下需脱敏处理
+- **禁止挪用**：严禁用于商业推广、舆论管控等非防疫目的
 
-> **资源链接**：
-> - [挖游戏漏洞的文章（一）](https://mp.weixin.qq.com/s/6QYQ4z4T6SI8N88kf-DYwA)
-> - [挖游戏漏洞的文章（二）](https://mp.weixin.qq.com/s/CvzfpfS1Bg6DLY1k1_uNsA)
-
-两篇文章分别从客户端协议逆向、内存篡改、逻辑漏洞（刷金币、刷道具、越权操作）、Unity/Unreal 引擎特定攻击面、反作弊绕过（Hook 检测、内存扫描对抗、驱动级保护分析）等角度，分享实战挖掘思路与工具链（Cheat Engine、IDA Pro、Frida、x64dbg、Process Hacker）。
-
----
-
-## ysoserial C3P0 利用链分析
-
-> **资源链接**：[ysoserial 的 C3P0 利用链分析](https://mp.weixin.qq.com/s/T3MCFpv7z4Li6UReCPBTFw)
-
-文章深度剖析 ysoserial 中 `CommonsBeanutils1`、`CommonsCollections*` 之外的 **C3P0** 利用链（`PoolBackedDataSourceBase` → `Referenceable` → `JNDI` → `RCE`），梳理 `javax.naming.Reference` 与 `javax.sql.DataSource` 接口交互细节，说明为何高版本 JDK（`com.sun.jndi.ldap.object.trustURLCodebase=false`）下仍可通过 `classFactory`/`classFactoryLocation` 绕过限制。相关基础机制可参考 [[java-deserialization-fundamentals]]、[[spring-boot-devtools-deserialization-rce]]、[[h2-console-jndi注入rce利用]]。
+**关联知识**：
+- [[contact-tracing-app-privacy-risks]] — 接触者追踪应用隐私风险与合规基线
+- [[privacy-data-leakage-blackmarket-analysis]] — 隐私泄露黑产链条与三方协同治理框架
+- [[cybersecurity-review-measures-interpretation]] — 网络安全审查办法与关键信息基础设施保护
+- [[china-cryptography-law-2019]] — 密码法对个人信息保护的支撑作用
 
 ---
 
-## .NET 跨平台 C2 框架：Covenant
+### 世界卫生组织（WHO）面临大规模网络攻击与虚假信息攻势
 
-> **资源链接**：[Covenant - GitHub](https://github.com/cobbr/Covenant)
+**来源**：外媒综合报道  
+**背景**：新型冠状病毒全球蔓延期间
 
-Covenant 是基于 .NET Core 开发的协作型 C2 框架，支持 Windows/Linux/macOS 跨平台运行，具备以下特性：
-- **多监听器**：HTTP/HTTPS、DNS、SMB、WebSocket 等多种通信通道
-- **任务并发**：异步任务队列，支持长时间后台作业
-- **插件化 Grunt**：通过 `Yara`、`SharpSploit`、`Seatbelt`、`Rubeus` 等内置/外部程序集动态扩展功能
-- **协作界面**：基于 ASP.NET Core + Vue 的 Web 管理端，支持多操作员实时协作、会话记录回放
-- **配置文件驱动**：`Covenant.yaml` 统一定义监听器、Grunt 模板、用户权限、数据库连接等
+WHO 除协调全球抗疫外，还需应对 **多源网络威胁**：
+- **针对性网络攻击**：黑客组织利用疫情诱饵发起定向钓鱼、恶意软件投递
+- **虚假信息泛滥**：伪造 WHO 名义传播谣言制造恐慌，社交平台治理效果有限
+- **数字威胁升级**：攻击手法结合社会工程学，利用公众对疫情信息的焦虑心理
 
-适合红队在域环境中进行隐蔽持久化与横向移动演练。
-
----
-
-## 机器学习在代码相似性分析中的应用
-
-> **资源链接**：[【程序分析】机器学习在代码相似性分析中的应用](https://mp.weixin.qq.com/s/QGhA2LanCq5KSUYT5uBf9A)
-
-文章综述了基于 **AST/CPG/PDG** 图结构嵌入（Graph Neural Network、code2vec、code2seq）、**Token 序列建模**（Transformer、BERT、RoBERTa）、**语义特征工程**（API 调用序列、控制流/数据流切片）的主流方案，对比了 **BCB（Big Clone Bench）**、**POJ-104**、**Google Code Jam** 等基准数据集上的检测效果（Precision/Recall/F1），并指出跨语言、跨编译优化等级、混淆代码下的泛化难点。
+**威胁情报关联**：
+- [[covid19-pandemic-fraud-schemes]] — 疫情主题 APT 定向攻击与分级防护方案
+- [[social-engineering-attack-techniques]] — 社会工程学攻击手法全景库（含疫情诱饵 BEC、钓鱼页面、即时通讯冒充等 11 大场景）
+- [[hawkeye-keylogger-covid19-shipping-phishing]] — 360安全大脑首拦截疫情主题钓鱼投递 HawkEye Keylogger 攻击链溯源
+- [[pandemic-telecom-fraud-schemes]] — 疫情期电信网络诈骗核心类型与防范知识库
 
 ---
 
-## x86 指令混淆：函数分析与代码块粉碎
+### 美国空军与区块链公司 Fluree 合作保障数据共享安全
 
-> **资源链接**：[【逆向】x86 指令混淆之函数分析和代码块粉碎](https://mp.weixin.qq.com/s/zFkv6WPCzJtuCN_QNaJJEw)
+**来源**：外媒报道  
+**合作方**：Fluree（区块链数据管理初创公司）
 
-文章从编译器视角拆解两类主动混淆技术：
-1. **函数分析混淆**：通过 **控制流扁平化**、**不透明谓词**、**虚假控制流**、**函数内联/外联**、**栈帧伪装** 破坏 IDA/Ghidra 的函数识别与边界划分。
-2. **代码块粉碎**：将基本块拆分为微指令序列，配合 **指令替换**、**寄存器重分配**、**跳转指令加密**、**自修改代码** 使静态反汇编器无法还原原始 CFG。
+美空军采用 Fluree 去中心化数据库实现 **军方内部及盟国间的安全、快速信息共享**，核心能力：
+- **数据溯源**：追踪信息录入来源与访问权限变更
+- **完整性验证**：快速确认数据库中任意记录的真实性与未篡改状态
+- **跨域协作**：支撑美军各部门及海外盟军的安全数据互操作
 
-文中给出基于 **Capstone/Keystone/Unicorn** 的原型实现思路，并讨论动态执行追踪（Intel PT、DynamoRIO、Frida Stalker）对抗混淆的可行性。
+**技术启示**：区块链在 **关键基础设施数据确权、审计溯源、多方可信协作** 场景的落地潜力。
 
----
-
-## 远程办公/教育安全专题（疫情背景实战建议）
-
-> **专题页面**：[[remote-work-security-covid19-20200210]]
-
-2020 年 2 月 10 日正值新冠疫情爆发初期，全国大规模启动远程办公与在线教育。当日观测到三类典型安全事件：
-
-| 事件类型 | 典型案例 | 攻击向量 |
-|---------|---------|---------|
-| **恶意软件攻击** | 某企业远程办公环境遭遇 **XRed 病毒** 入侵 | 利用弱口令/未授权访问的远程桌面、VPN 凭证撞库 |
-| **网络钓鱼** | 以“新型冠状病毒防疫通知”、“健康打卡”、“口罩采购”为诱饵的钓鱼邮件/微信消息 | 社会工程学、恶意附件、钓鱼链接窃取凭证 |
-| **DDoS 攻击** | 某远程教育直播平台遭受大流量 DDoS 攻击导致服务中断 | 反射放大攻击、应用层 CC 攻击 |
-
-### 八条面向企业与个人的远程办公安全最佳实践
-
-1. **提高安全意识**：不点击不明链接/邮件，警惕以“疫情防控”、“健康打卡”为诱饵的钓鱼攻击。
-2. **官方渠道获取工具**：远程控制、视频会议、VPN 客户端等仅从官网下载，防止供应链投毒（重打包木马）。
-3. **强化远程访问凭证**：开放远程端口前严格核查，启用 MFA，设置高强度密码，定期轮换。
-4. **文件加密共享**：敏感文件通过压缩加密（AES-256）传输，避免明文在公共网盘/IM 中流转。
-5. **最小权限原则**：收敛文件共享、远程桌面、数据库等服务的暴露面，禁用默认共享，配置 ACL 访问控制。
-6. **疫情主题威胁专项防护**：
-   - 涉疫邮件附件（.exe、.zip、.scr 等）禁止直接打开，先沙箱/杀毒引擎检测；
-   - 仅信任权威媒体（央视、卫健委官网、主流门户）发布的疫情资料，不转发未经核实链接。
-7. **禁用 Office 宏**：除非文档来源可信且经过数字签名验证，否则禁用宏执行。
-8. **基线加固**：终端部署最新版杀毒/EDR，及时安装系统补丁（重点关注 RDP、SMB、VPN 组件漏洞），开启防火墙出站管控。
-
-### 关联技术资源
-
-- [[remote-work-security-covid19-20200210]] — 完整专题页面，含事件详情、防护清单、参考链接
-- [[daily-security-digest-20200214]] — 后续看点涵盖工信部涉疫情网络安全风险提示、分布式暴力破解工具 Kraken
-- [[daily-security-digest-20200217]] — 涵盖新冠病毒主题钓鱼攻击分析、云环境 SSRF 检测防御（以 AWS 为例）
-- [[daily-security-digest-20200224]] — 涵盖手机定位追踪冠状病毒患者轨迹隐私安全讨论
+**关联知识**：
+- [[blockchain-security-fundamentals]] — 区块链安全基础与共识层/合约层/应用层威胁模型（待建立）
+- [[critical-infrastructure-cyber-attack-trends]] — 关键基础设施攻击趋势与供应链投毒、IT/OT融合安全
+- [[360-security-brain-ai-cloud-threat-intelligence]] — 360安全大脑威胁情报云与知识驱动决策
 
 ---
 
-## 关联页面
+### Android 蓝牙组件关键漏洞 CVE-2020-0022
 
-- [[daily-security-digest-20200211]] — 翌日安全看点，延续关注 JavaScript 原型链污染、RSA 2020 创新沙盒、AWS Lambda Serverless 安全等内容
-- [[daily-security-digest-20200212]] — 涵盖机器学习对抗样本、Darkhotel APT 双 0day、Windows Defender 驱动分析、Chrome 漏洞分析等
-- [[java-deserialization-fundamentals]] — Java 序列化/反序列化核心机制，为理解 ysoserial 利用链提供基础
-- [[spring-boot-devtools-deserialization-rce]] — Spring Boot DevTools 弱默认密钥导致的反序列化 RCE 利用链
-- [[h2-console-jndi注入rce利用]] — H2 Database 控制台 JNDI 注入 RCE 实战攻击链
-- [[cve-digest-20200426]] — 2020 年 4 月 CVE 漏洞聚合，含 Windows 内核提权、Chrome V8 堆溢出等
-- [[remote-work-security-covid19-20200210]] — 疫情背景下远程办公/教育安全专题，含八条实战防护建议与事件复盘
+**来源**：外媒报道，德国 ERNW 研究团队发现，Google 2 月修复
+
+**漏洞详情**：
+- **编号**：CVE-2020-0022
+- **影响版本**：Android 8.0/9.0 经确认可利用，早期版本疑似受影响
+- **攻击向量**：**零交互**（无需用户干预），攻击者可在蓝牙范围内远程触发
+- **潜在后果**：任意代码执行、构建 **蓝牙蠕虫** 实现自我传播
+- **修复状态**：Google 已在 2 月安全补丁中修复
+
+**技术关联**：
+- [[knob-bluetooth-bredr-key-negotiation-vulnerability]] — KNOB 攻击（CVE-2019-9506）强制降级蓝牙加密熵至 1 字节
+- [[kr00k-wifi-vulnerability-analysis]] — Kr00k (CVE-2019-15126) 导致数十亿 Wi-Fi 设备流量可被解密
+- [[5g-mobile-communication-security-challenges]] — 5G/物联网时代无线协议栈攻击面扩大
+- [[iot-device-security-myth-ghost-lab]] — IoT 设备安全检测方法论与硬件/固件/协议三维攻击面
+
+---
+
+### Wacom 绘图板驱动隐私追踪：记录用户全量应用启停行为
+
+**来源**：软件工程师 Robert Heaton 披露
+
+**发现细节**：
+- **数据范围**：用户打开/关闭的 **每个应用程序** 名称、时间戳
+- **收集机制**：官方驱动程序内嵌 Google Analytics 埋点
+- **隐私政策**：模糊措辞，用户安装时可选择拒绝（非强制同意）
+- **风险定性**：超出驱动功能必要范围的行为画像采集，属于 **过度收集**、**缺乏透明度**
+
+**合规参考**：
+- [[personal-information-protection-law-compliance]] — 个人信息保护法合规要点与最小化原则（待建立）
+- [[ai-security-offense-defense-overview]] — 生物识别/行为数据不可撤销性带来的系统性风险
+- [[contact-tracing-app-privacy-risks]] — 敏感行为数据采集的合规边界
+
+---
+
+### RobbinHood 勒索软件利用技嘉合法驱动 GDRV.SYS 实现内核级防御绕过
+
+**来源**：外媒技术分析
+
+**攻击链复盘**：
+1. **初始立足**：攻击者进入受害网络内部
+2. **合法驱动滥用**：部署技嘉主板合法驱动 `GDRV.SYS`（存在已知漏洞）
+3. **内核提权**：利用驱动漏洞获取 **内核访问权限**
+4. **禁用强制签名**：临时关闭 Windows 驱动签名强制策略
+5. **加载恶意驱动**：安装自研恶意内核驱动 `RBNL.SYS`
+6. **终结安全软件**：通过恶意驱动关闭杀毒软件/EDR 进程
+7. **执行加密**：释放 RobbinHood 勒索模块加密文件
+
+**核心启示**：**带签名的合法易受攻击驱动** 成为高级威胁绕过内核防护的“通行证”，需建立 **驱动信誉库**、**内核回调监控**、**易受攻击驱动封锁** 机制。
+
+**关联知识**：
+- [[buran-ransomware-technical-analysis]] — Buran 勒索病毒 RDP 爆破+RSA/RC4混合加密+卷影删除完整链
+- [[nemty-ransomware-technical-analysis]] — Nemty RaaS 模式与 RDP/EK 双传播链
+- [[wannaren-ransomware-analysis]] — WannaRen 勒索病毒应急响应与匿影团伙溯源
+- [[360-security-awareness-ransomware]] — 勒索病毒家族演进、传播向量、应急处置、防御体系全景
+- [[revil-sodinokibi-pulse-secure-vpn-campaign-2020]] — REvil/Sodinokibi 利用 Pulse Secure VPN (CVE-2019-11510) 定向攻击
+
+---
+
+### 英国 CybSafe 分析：2019 年 90% 数据泄露源于人为错误
+
+**来源**：CybSafe 对英国信息专员办公室 (ICO) 数据分析
+
+**关键数据**：
+- **总计上报**：2,376 起网络违规事件
+- **人为错误占比**：**90%**（较前两年 61%、87% 显著上升）
+- **首因向量**：**网络钓鱼** 占 45%，为最大单一原因
+- **趋势研判**：远程办公普及、社工手法精细化、员工安全意识滞后于威胁演进
+
+**防范建议**：
+- 持续开展 **实战化钓鱼演练** 与 **情境化安全意识培训**
+- 部署 **邮件安全网关**、**反钓鱼浏览器插件**、**MFA 强制认证**
+- 建立 **数据分级分类** 与 **最小权限访问控制**，降低单点失误影响面
+
+**关联知识**：
+- [[315-security-exposures]] — 360数字安全3·15大数据反诈专题：受害者画像、疫情诈骗话术、渠道分布
+- [[360-2019-network-fraud-trend-report]] — 兼职刷单诈骗受害者第一人称自述与心理变化轨迹
+- [[shuadan-fraud-evolution-analysis]] — 刷单诈骗三代话术演进与传销式裂变机制
+- [[sha-zhu-pan-fraud-analysis]] — 杀猪盘博士生被骗 25.7 万全过程复盘与四阶段手法拆解
+
+---
+
+### 屏幕亮度调制隐蔽通道：物理隔离环境数据窃取新技术
+
+**来源**：《黑客新闻》报道，以色列本·古里安大学 Mordechai Guri 博士团队研究
+
+**技术原理**：
+1. **前置条件**：目标主机已植入恶意软件（供应链/物理/远程投递）
+2. **编码调制**：恶意代码将敏感数据编码为字节流，通过 **微调屏幕亮度**（人眼不可见幅度）进行光学调制
+3. **信号接收**：攻击者利用 **摄像头**（监控/手机/无人机）录制屏幕画面
+4. **解码还原**：图像处理算法提取亮度时序信号，还原数据
+
+**攻击特征**：
+- **无需网络/物理接触**：突破气隙网络隔离
+- **隐蔽性极强**：用户正常工作时亦不可察觉
+- **带宽受限**：适用于密钥、凭证、少量文本等高价值小数据
+
+**防御对策**：
+- 物理遮挡/屏幕隐私滤光片
+- 关键区域禁用摄像头设备
+- 亮度异常波动监测软件（研究阶段）
+- 严格的供应链/终端准入管控防恶意代码植入
+
+**关联知识**：
+- [[ramsay-malware-airgap-framework]] — Ramsay 恶意框架“跳跃气隙”能力归因 Darkhotel (APT-C-06)
+- [[darkhotel-apt-c-06-group-profile]] — Darkhotel 十余年演进、供应链劫持、双星 0day、WPAD 提权全画像
+- [[apt-c-06-darkhotel-group-profile]] — APT-C-06 核心武器库与典型攻击战役
+- [[critical-infrastructure-cyber-attack-trends]] — 物理隔离网络突破、震网病毒、奥林匹克行动内鬼投递案例
+
+---
+
+## 趋势研判与防御启示
+
+| 维度 | 观测信号 | 防御建议 |
+|------|----------|----------|
+| **合规与隐私** | 疫情催生大规模个人信息收集，监管明确目的限制与安全责任 | 落实最小化收集、脱敏处理、存储加密、访问审计、定期清理 |
+| **社会工程学** | 疫情主题成钓鱼/诈骗/APT 通用诱饵，成功率显著提升 | 情境化意识培训+技术拦截（邮件/网页/IM 多层防御） |
+| **供应链攻击** | 合法驱动/软件更新/硬件固件成高级威胁载体 | 建立软件物料清单 (SBOM)、驱动信誉库、更新完整性验证 |
+| **勒索软件进化** | 内核级绕过、双重勒索、RaaS 产业化、定向高价值目标 | 纵深防御：边界/终端/网络/数据/备份/应急六层闭环 |
+| **侧信道/物理攻击** | 光学/声学/电磁/热学隐蔽通道突破气隙隔离 | 关键区域物理管控、TEMPEST 标准、异常信号监测 |
+| **移动/物联网漏洞** | 零交互蓝牙/基带/Wi-Fi 漏洞影响数十亿设备 | 自动化补丁推送、协议栈加固、设备全生命周期管理 |
+
+---
+
+## 关联页面索引
+
+### 疫情网络安全专题
+- [[remote-work-security-covid19-20200210]] — 远程办公/教育安全八条实战建议与事件复盘
+- [[360-hundred-cities-anti-epidemic]] — 360 百城战疫公益行动全景（疫点通、战疫号码通、巡天平台等）
+- [[covid19-pandemic-fraud-schemes]] — 疫情主题 APT/钓鱼/诈骗分级防护方案
+- [[pandemic-telecom-fraud-schemes]] — 防疫用品虚假销售/虚假贷款/杀猪盘核心手法库
+- [[pandemic-fraud-fake-epidemic-supplies]] — 网站克隆/钓鱼链接分发/社交平台传播攻击链复盘
+- [[pandemic-charity-donation-fraud]] — 慈善诈骗手法、核查渠道、法律责任依据
+
+### 漏洞与威胁情报
+- [[cve-2020-0796-smbghost-analysis]] — SMBv3 蠕虫漏洞 (CVE-2020-0796) 深度分析
+- [[cve-2020-5902-f5-big-ip-rce]] — F5 BIG-IP TMUI RCE (CVE-2020-5902) 技术细节
+- [[knob-bluetooth-bredr-key-negotiation-vulnerability]] — KNOB 蓝牙密钥协商攻击 (CVE-2019-9506)
+- [[kr00k-wifi-vulnerability-analysis]] — Kr00k Wi-Fi 流量解密 (CVE-2019-15126)
+- [[apt-c-06-darkhotel-group-profile]] — Darkhotel (APT-C-06) 组织全画像与双星 0day 攻击链
+- [[thinmon-backdoor-framework-technical-analysis]] — Thinmon 后门框架技术分析（深信服 VPN 供应链劫持）
+
+### 勒索软件与数据泄露
+- [[360-security-awareness-ransomware]] — 勒索病毒家族演进、传播向量、应急处置、防御体系全景
+- [[buran-ransomware-technical-analysis]] — Buran 勒索病毒技术分析与内容创作者 NAS 实战案例
+- [[nemty-ransomware-technical-analysis]] — Nemty RaaS 模式与 RDP/EK 双传播链
+- [[wannaren-ransomware-analysis]] — WannaRen 勒索病毒应急响应与匿影团伙溯源
+- [[privacy-data-leakage-blackmarket-analysis]] — 全球数据泄露态势、黑产链条、三方协同治理框架
+
+### 社会工程学与反诈
+- [[social-engineering-attack-techniques]] — 11 大场景社会工程学攻击手法全景库
+- [[315-security-exposures]] — 3·15 大数据反诈：受害者画像、疫情诈骗话术、渠道分布
+- [[shuadan-fraud-evolution-analysis]] — 刷单诈骗三代话术演进与传销式裂变机制
+- [[sha-zhu-pan-fraud-analysis]] — 杀猪盘博士生被骗全过程复盘与四阶段手法拆解
+
+### 关键基础设施与物理安全
+- [[critical-infrastructure-cyber-attack-trends]] — 关键基础设施攻击趋势：隐蔽化、国家级对抗、太空/5G 蔓延
+- [[ramsay-malware-airgap-framework]] — Ramsay 跳跃气隙能力归因 Darkhotel
+- [[satellite-communication-security-threats-analysis]] — 卫星通信三大安全隐患与 Comtech/BlockStream 实战利用
+
+---
+
+## 同期安全快报导航
+
+- [[daily-security-digest-20200118]] — 360安全快报 2020-01-18（机场网站漏洞、IE 0day、Emotet、Google Play 广告欺诈等）
+- [[daily-security-digest-20200214]] — 每日安全看点 2020-02-14（Android 逆向、angr 自动化利用、工信部涉疫风险提示、Safari RCE、Kraken 分布式暴破）
+- [[daily-security-digest-20200217]] — 每日安全看点 2020-02-17（疫情钓鱼分析、开源十大漏洞、ARM ROP、云环境 SSRF 防御）
+- [[daily-security-digest-20200224]] — 每日安全看点 2020-02-24（Android 厂商漏洞披露对比、APT TTPs 分析、Linux SUID 提权、手机定位追踪隐私）
 
 ---
 
 ## 小结
 
-本期看点覆盖 **红队实战手册**、**区块链审计**、**客户端游戏安全**、**Java 反序列化高阶利用链**、**跨平台 C2 基础设施**、**AI 辅助程序分析**、**二进制混淆对抗** 七大技术领域，并针对疫情特殊背景新增 **远程办公/教育安全专题**。整体体现了 2020 年初安全研究从单一漏洞利用向 **体系化、自动化、智能化** 演进，同时快速响应重大社会事件衍生的网络安全挑战的趋势。
+本期快报呈现 **疫情期网络威胁的立体图谱**：从 **政策合规**（个人信息保护通知）到 **实战攻防**（WHO 被攻击、RobbinHood 内核绕过、屏幕亮度隐蔽通道），从 **供应链风险**（合法驱动滥用、Wacom 过度采集）到 **人为因素**（90% 泄露源于错误、钓鱼占 45%）。防御侧需构建 **「合规为基、情报为眼、技术为盾、演练为刃、人员为本」** 的动态安全运营体系，重点补齐 **远程办公边界防护**、**供应链完整性验证**、**内核级威胁感知**、**物理侧信道监测** 等新型能力短板。
 
 ## 来源
 
-- [0th3rs安全团队-201911-202204_085](../sources/0th3rs安全团队-201911-202204_085.md)
-- [0th3rs安全团队-201911-202204_086](../sources/0th3rs安全团队-201911-202204_086.md)
+- 360安全快报 2020-02-10 期微信公众号原文归档
+- [360数字安全-202001-202009_431](../sources/360数字安全-202001-202009_431.md)

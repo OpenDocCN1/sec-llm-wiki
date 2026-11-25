@@ -1868,3 +1868,4 @@
 ## [2026-11-25] ingest | 360数字安全-202001-202009_390 -> daily-security-digest-20200116.md, 301-zai-lushang-wechat-archive-201508-202308.md, microsoft-subdomain-hijacking-gaschet-research.md
 ## [2026-11-25] ingest | 360数字安全-202001-202009_391 -> 360-cyberspace-security-education-cloud-platform.md
 ## [2026-11-25] ingest | 360数字安全-202001-202009_392 -> sha-zhu-pan-fraud-analysis.md, 360-liewang-platform-cybercrime-investigation.md
+## [2026-11-25] ingest | 360数字安全-202001-202009_393 -> cve-2017-11882-rtf-exploitation-shellcode-extraction.md, 360-security-brain-ai-cloud-threat-intelligence.md, hawkeye-keylogger-covid19-shipping-phishing.md

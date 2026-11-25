@@ -1911,3 +1911,4 @@
 ## [2026-11-26] ingest | 360数字安全-202001-202009_433 -> 360-hundred-cities-anti-epidemic.md
 ## [2026-11-26] ingest | 360数字安全-202001-202009_434 -> 360-iot-security-wechat-archive-201908-202107.md, 2020-foreign-hacker-threat-video-surveillance-360-iot-response.md
 ## [2026-11-26] ingest | 360数字安全-202001-202009_435 -> 360-2020-foreign-hacker-threat-video-surveillance-360-iot-response.md
+## [2026-11-26] ingest | 360数字安全-202001-202009_436 -> 360-enterprise-security-wechat-archive-2020.md, 360-hundred-cities-anti-epidemic.md, 360-tianyu-mobile-security-brand.md

@@ -1872,3 +1872,4 @@
 ## [2026-11-25] ingest | 360数字安全-202001-202009_394 -> daily-security-digest-20200116.md, credential-stuffing-password-hygiene.md, cve-2020-2100-jenkins-ddos-amplification.md
 ## [2026-11-25] ingest | 360数字安全-202001-202009_395 -> 360-hundred-cities-anti-epidemic.md, 360-main-wechat-archive-2020.md
 ## [2026-11-25] ingest | 360数字安全-202001-202009_396 -> daily-security-digest-20200114.md, wordpress-plugin-zero-day-vulnerabilities-2020.md, safari-itp-vulnerabilities-2020.md
+## [2026-11-25] ingest | 360数字安全-202001-202009_397 -> 360-hundred-cities-anti-epidemic.md

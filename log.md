@@ -1909,3 +1909,4 @@
 ## [2026-11-26] ingest | 360数字安全-202001-202009_431 -> daily-security-digest-20200210.md, robbinhood-ransomware-gigabyte-driver-exploit.md, screen-brightness-optical-covert-channel.md
 ## [2026-11-26] ingest | 360数字安全-202001-202009_432 -> 360-hundred-cities-anti-epidemic.md
 ## [2026-11-26] ingest | 360数字安全-202001-202009_433 -> 360-hundred-cities-anti-epidemic.md
+## [2026-11-26] ingest | 360数字安全-202001-202009_434 -> 360-iot-security-wechat-archive-201908-202107.md, 2020-foreign-hacker-threat-video-surveillance-360-iot-response.md

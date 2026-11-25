@@ -1858,3 +1858,4 @@
 ## [2026-11-25] ingest | 360数字安全-202001-202009_380 -> rsac-2020-cybersecurity-trends-analysis.md
 ## [2026-11-25] ingest | 360数字安全-202001-202009_381 -> 360-cyberspace-security-education-cloud-platform.md
 ## [2026-11-25] ingest | 360数字安全-202001-202009_382 -> 360-automotive-security-strategy.md, mercedes-benz-360-partnership-2019.md
+## [2026-11-25] ingest | 360数字安全-202001-202009_383 -> 360-cyberspace-security-education-cloud-platform.md, covid19-enterprise-security-awareness-education.md, social-engineering-attack-techniques.md

@@ -1977,3 +1977,4 @@
 ## [2026-11-27] ingest | 360数字安全-202001-202009_499 -> 360-security-awareness-ransomware.md, 360-2019-ransomware-annual-review.md
 ## [2026-11-27] ingest | 360数字安全-202001-202009_500 -> 360-2019-network-fraud-trend-report.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_000 -> 360-digital-security-wechat-archive-202009-202112.md
+## [2026-11-27] ingest | 360数字安全-202009-202112_001 -> 360-vulnerability-cloud-cappvd-support-unit.md

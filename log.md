@@ -1973,3 +1973,4 @@
 ## [2026-11-26] ingest | 360数字安全-202001-202009_495 -> ccf-computer-security-committee-zhou-hongyi-appointment.md
 ## [2026-11-26] ingest | 360数字安全-202001-202009_496 -> firefox-zero-day-march-2020.md, 2019-cybersecurity-ma-ipo-review.md, blockchain-cryptocurrency-scams-prevention.md
 ## [2026-11-26] ingest | 360数字安全-202001-202009_497 -> 360-digital-security-wechat-archive-202001-202009.md, 360-local-security-brain.md
+## [2026-11-26] ingest | 360数字安全-202001-202009_498 -> 360-akeodi-industrial-internet-security-cooperation.md, 360-industrial-internet-security-brain.md, 360-enterprise-security-wechat-archive-2020.md

@@ -1921,3 +1921,4 @@
 ## [2026-11-26] ingest | 360数字安全-202001-202009_443 -> sidewinder-apt-android-exploitation-cve-2019-2215.md, social-engineering-attack-techniques.md
 ## [2026-11-26] ingest | 360数字安全-202001-202009_444 -> 0w1club-wechat-archive-202208-202312.md
 ## [2026-11-26] ingest | 360数字安全-202001-202009_445 -> 360-hundred-cities-anti-epidemic.md, 360-enterprise-security-wechat-archive-2020.md
+## [2026-11-26] ingest | 360数字安全-202001-202009_446 -> daily-security-digest-20200124.md, openwrt-http-update-rce-vulnerability.md, intel-mds-load-port-sniffing-side-channel.md

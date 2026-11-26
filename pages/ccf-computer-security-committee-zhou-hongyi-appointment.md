@@ -1,141 +1,183 @@
 ---
-title: 周鸿祎当选中国计算机学会计算机安全专委会副主任
-description: 记录2019年9月周鸿祎当选CCF计算机安全专委会副主任，及其关于360安全大数据共享、人才培养、ISC大会及政企安全战略3.0的表态
-category: ai-security
+title: CCF计算机安全专委会2020年常务委员会会议——周鸿祎阐述万物互联时代网络安全战略定位
+description: 记录2020年伊始CCF计算机安全专业委员会常务委员会会议，周鸿祎作为副主任阐述万物互联时代网络安全战略定位，提出产学研融合四大建议，并聘任五位院士级专家为荣誉主任
+category: agent-engineering
 tags:
-- 周鸿祎
-- '360'
+- CCF
 - 中国计算机学会
-- 计算机安全专委会
-- 网络安全大数据
-- 人才培养
-- ISC大会
-- 政企安全战略3.0
-- 安全生态
-- 2019年
-date: '2019-09-24'
-updated: '2026-11-21'
+- 计算机安全专业委员会
+- 周鸿祎
+- 360
+- 万物互联
+- 网络安全战略
+- 产学研融合
+- 关键基础设施安全
+- 荣誉主任
+- 2020年
+date: '2020-01-01'
+updated: '2026-11-26'
 ---
 
 ## 事件概况
 
-2019年9月24日，中国计算机学会（CCF）计算机安全专业委员会换届大会在北京召开。经现场参会领导集体投票表决：
+2020年伊始，中国计算机学会（CCF）计算机安全专业委员会常务委员会会议在北京召开。会议由主任于锐主持，副主任周鸿祎、金波、荆继武，秘书长唐前临及全体常委出席，重点围绕**2019年工作总结**与**2020年工作计划**展开汇报讨论。
 
-| 职位 | 当选人 | 单位 |
-|------|--------|------|
+| 角色 | 人员 | 单位/职务 |
+|------|------|-----------|
 | **主任** | 于锐 | 公安部第一研究所副所长 |
-| **副主任** | **周鸿祎** | 360公司董事长兼CEO |
-| **副主任** | 荆继武 | 中国科学院大学教授 |
+| **副主任** | **周鸿祎** | 360集团董事长兼CEO |
 | **副主任** | 金波 | 公安部第三研究所所长助理 |
+| **副主任** | 荆继武 | 中国科学院大学教授 |
+| **秘书长** | 唐前临 | 公安部网络安全保卫局处长 |
 
-CCF计算机安全专委会作为网络安全行业重要的协会组织，旨在以**产学研融合**方式，整合优质资源，深入对接产学研各方，构建信息互通、人才交流和联合攻关的平台。
+> **于锐主任定调2020年**：网络安全已提升至国家战略层面，专委会面临机遇与挑战并存，须"不忘初心，牢记使命，推动计算行业和安全行业的技术进步、人才建设和产业发展。"
 
-## 周鸿祎核心表态
+## 周鸿祎核心论述：万物互联时代的网络安全战略重定位
 
-### 开放安全大数据，支撑前沿研究
+### 安全内涵的根本性拓展
 
-> "360愿意做产业界和学术界的桥梁，将多年积累的网络安全大数据贡献出来，供专委会的专家学者和科研机构使用，以研究更加前沿的技术。"
+> "**万物互联时代，物理与虚拟的边界正在消融，网络安全已不再是信息安全，而是与国家安全、国防安全、关键基础设施安全、社会安全、金融安全乃至人身安全紧密相关。**"
 
-- 360作为业界首家发起杀毒软件免费的公司，十年积累海量用户与**网络安全大数据**
-- 致力于将网络安全产业推向新高度，替国家解决安全问题
-- 相关技术体系详见：[[360-security-brain-bigdata-cloud]]、[[360-security-brain-ai-cloud-threat-intelligence]]
+这一论述标志着网络安全定位从传统"信息安全"向**全域安全**跃迁，核心变化体现在：
 
-### 引入国际顶级会议资源
+| 传统视角 | 万物互联时代新视角 |
+|----------|-------------------|
+| 保护数据机密性/完整性/可用性 | 保障物理世界运行安全（电力、交通、工控、医疗等） |
+| 边界防护、终端防毒 | 物理与虚拟融合环境下的**攻击面无边界化** |
+| 事后响应、合规驱动 | **实战化、智能化、体系化**的主动防御 |
+| 单一企业/机构视角 | **国家级、城市级、行业级**的协同防御 |
 
-> "360将利用自身的海外资源，把RSA及国际网络安全界其他四大顶尖会议S&P(Oakland)、CCS、NDSS、USENIX的内容合法地带到中国来，为无法走出国门的专家学者提供学习机会。"
+### 专委会定位：四大平台功能
 
-- 打破地理限制，促进国内学术界与国际前沿同步
-- 此前360已通过[[syscan360-2017-seattle-conference]]等国际会议布局全球生态
+周鸿祎明确专委会应发挥以下四大平台作用：
 
-### 重视实战型人才培养
+1. **学术交流平台** —— 连接基础研究与前沿技术
+2. **创新赋能平台** —— 推动科技成果转化与产业化
+3. **科普教育平台** —— 提升全民网络安全意识与技能
+4. **政府智库平台** —— 为国家战略决策提供专业支撑
 
-> "实战是解决网络安全的唯一标准，目前网络安全行业人才十分匮乏。"
+## 产学研融合四大建议
 
-关键实践与成果：
-- **Black Hat全球黑客大会**：360团队包揽冠亚军，10人上榜，中国12年来首次封神，成亚洲首冠、全球第一
-- **ISC互联网安全大会**：已连续举办七届，吸引全球百余位顶级嘉宾，成为**东半球规格最高、影响力最深远**的网络安全盛会
-  - 详见：[[isc-2017-360src-booth-activities]]、[[isc-2018-conference-overview]]、[[isc-2020-conference-overview]]、[[isc2021-hackingclub-whitehat-summit]]、[[isc2022-hackingclub-whitehat-summit]]
-- **政策推动**：通过九三学社中央委员会，将"建立网络安全专业"写入给总书记的提议
-- **校企合作**：[[360-network-security-university-talent-cultivation]]、[[360-k12-cybersecurity-talent-cultivation]]、[[360-iot-security-talent-training-program]]
-- **SRC白帽子生态**：[[360-src-white-hat-growth-plan]]、[[360-src-hack-glory-2019-team-competition]]、[[360src-2021-white-hat-hero-ranking]]
+周鸿祎针对专委会如何深化产学研融合提出具体建议：
 
-### 政企安全战略3.0 全面升级
+### "走出去"与"引进来"并重，国际化交流升级
 
-> "360政企战略3.0将为党政军企基于360安全大脑服务体系，提供大安全解决方案，提升其'看见'APT的能力。同时，用'共建、分享、赋能、投资、培训'的新战略，真正打造好产业生态，提升国家的网络安全实力。"
+> "**不仅要'走出去'学习，也要'引进来'，可以把RSA热点交流会的交流范围扩大到国际层面。**"
 
-#### 战略3.0 五大支柱
+- **现状**：360已通过[[syscan360-2017-seattle-conference]]等国际会议布局全球生态
+- **建议**：专委会主导引入RSA、Black Hat、S&P(Oakland)、CCS、NDSS、USENIX等国际顶会资源，打破地理限制
+- **关联实践**：[[isc-2020-conference-overview]]、[[isc2021-hackingclub-whitehat-summit]]、[[isc2022-hackingclub-whitehat-summit]]
 
-| 维度 | 核心内容 | 关联实践 |
-|------|----------|----------|
-| **共建** | 分布式安全大脑 | [[360-cloud-security-brain-pengcheng-summit-2019]]、[[360-big-security-gov-enterprise-strategy-2019]] |
-| **分享** | 威胁情报知识库 | [[360-security-brain-ai-cloud-threat-intelligence]]、[[360-security-brain-expert-cloud]] |
-| **赋能** | 高级安全服务 | [[360-financial-security-solution]]、[[360-public-security-big-data-conference-2019]] |
-| **投资** | 中小安全企业 | [[360-entity-list-designation-2023]]（逆境中坚持自主研发） |
-| **培训** | 本地化高级人才 | [[360-network-security-university-talent-cultivation]]、[[360-src-xman-summer-camp-visit-2018]] |
+### 调动成员单位优势互补，构建协同创新网络
 
-#### 核心技术底座：360安全大脑
+- **产业界**：360等头部企业贡献**安全大数据、实战攻防经验、工程化平台能力**
+- **学术界**：高校与研究所贡献**基础理论、前沿算法、人才培养体系**
+- **政府端**：公安部一所、三所等贡献**政策标准、实战需求、关基保护场景**
+- **目标**：形成"信息互通、人才交流、联合攻关"的常态化机制
 
-- **四朵云架构 + 神经元系统**：[[360-security-brain-bigdata-cloud]]
-- **本地安全大脑 + 云上安全大脑**：构建分布式安全大脑
-- **全视之眼 0day漏洞雷达**：[[360-enterprise-security-wechat-archive-2019]]
-- **实战化攻防演练**：[[360-attack-defense-strategy-cyber-range]]、[[360-real-combat-exercise-case-study]]
-- **关键基础设施防护**：[[360-industrial-internet-security-brain]]、[[360-industrial-internet-security-brain-electric-power]]
+### 强化品牌建设，确立专业性与权威性
+
+- 打造专委会在**标准制定、人才认证、技术评测、舆论引导**四大维度的权威声量
+- 依托CCF品牌，推动网络安全学科体系建设与专业学位授权点增设
+- 关联政策推动：[[360-network-security-university-talent-cultivation]]（通过九三学社中央提案推动"建立网络安全专业"）
+
+### 360作为桥梁，释放"共建、赋能、投资、培训"新战略
+
+> "**360愿意做产业界和学术界的桥梁，继续释放自身在人才、技术、品牌上的力量，以'共建、赋能、投资、培训'新战略，真正打造好产业生态，提升国家的网络安全实力。**"
+
+| 战略支柱 | 核心内容 | 关联落地页面 |
+|----------|----------|--------------|
+| **共建** | 分布式安全大脑、城市安全大脑、行业安全大脑 | [[360-cloud-security-brain-pengcheng-summit-2019]]、[[360-local-security-brain]]、[[360-city-security-group-three-brains]] |
+| **赋能** | 高级安全服务、威胁情报共享、应急响应支撑 | [[360-security-brain-ai-cloud-threat-intelligence]]、[[360-financial-security-solution]]、[[360-attack-defense-strategy-cyber-range]] |
+| **投资** | 战略投资中小安全企业，补全生态拼图 | [[360-entity-list-designation-2023]]（实体清单逆境下坚持自主生态建设） |
+| **培训** | 本地化高级人才培养、白帽子成长计划、K12启蒙 | [[360-network-security-university-talent-cultivation]]、[[360-src-white-hat-growth-plan]]、[[360-k12-cybersecurity-talent-cultivation]] |
+
+## 荣誉主任聘任：传承学术权威与实战经验
+
+会议聘任五位资深专家为**荣誉主任**，以顾问委员身份参与2020年专委会工作（学术/技术交流、发展战略研究、专业技术标准制定、学术活动）：
+
+| 荣誉主任 | 核心身份 | 代表性贡献 |
+|----------|----------|------------|
+| **沈昌祥** | 中国工程院院士 | 可信计算奠基人、国家网络空间安全战略研究专家 |
+| **方滨兴** | 中国工程院院士 | "中国防火墙之父"、下一代互联网安全专家 |
+| **顾建国** | 公安部网络安全保卫局原局长 | 公安机关网络安全监管体系建设奠基者 |
+| **严明** | 公安部第一研究所原所长 | 公安刑侦技术信息化转型领军者 |
+| **程琳** | 中国人民公安大学原校长 | 公安高等教育与警务实战人才培养专家 |
+
+> **意义**：将**国家战略层面的顶层设计能力**、**公安实战监管经验**、**学术前沿理论深度**融入专委会治理结构，确保专委会工作既仰望星空又脚踏实地。
 
 ## 历史脉络与关联事件
 
-### 2019年关键节点
+### 周鸿祎在CCF专委会的履职轨迹
 
 | 时间 | 事件 | 关联页面 |
 |------|------|----------|
-| 2019年 | 世界互联网大会乌镇峰会演讲 | [[zhou-hongyi-wuzhen-informatization-security-speech]] |
-| 2019年 | 中国国际数字经济博览会对话 | [[zhou-hongyi-2019-digital-economy-expo-speech]] |
-| 2019年 | 360政企安全战略升级 | [[360-big-security-gov-enterprise-strategy-2019]] |
-| 2019年 | 网络安全人才缺口140万预警 | [[360-network-security-university-talent-cultivation]] |
-| 2019年 | 360城市/家庭三大安全大脑发布 | [[360-city-security-group-three-brains]] |
+| **2019年9月** | 当选CCF计算机安全专委会副主任 | [[zhou-hongyi-ccf-computer-security-committee-vice-chair]] |
+| **2020年1月** | 出席常务委员会，阐述万物互联时代安全战略（本页面） | — |
+| **2019-2020** | 推动ISC大会、SRC生态、人才培养、政企安全3.0等落地 | [[360-big-security-gov-enterprise-strategy-2019]]、[[360-enterprise-security-wechat-archive-2020]] |
 
-### 周鸿祎"老周话安全"系列观点
+### 2020年专委会重点工作方向（会议纪要推演）
 
-- **大安全时代**：WannaCry为分水岭，网络安全上升至国家战略高度 [[2019-cybersecurity-year-review]]
-- **APT攻击常态化**：国家级APT组织成主要对手，需协同防御 [[2019-apt-annual-review]]
-- **网络空间命运共同体**：无幸存者论，行业协同唯一出路 [[world-5g-conference-2019-security-expert-consensus]]
+1. **标准体系建设** —— 牵头制定关键基础设施安全防护、工控安全、数据安全等系列标准
+2. **人才认证体系** —— 推动网络安全工程师、渗透测试师等职业资格认证国家级备案
+3. **国际交流品牌** —— 主办/承办高水平国际学术会议，提升中国声音
+4. **产学研联合攻关** —— 围绕APT防御、工控安全、AI安全等方向组织揭榜挂帅
+5. **科普教育下沉** —— 面向政府、企业、学校、社区、农村"五进"活动
 
 ## 交叉引用知识图谱
 
-### 360核心技术体系
-- [[360-security-brain-bigdata-cloud]] - 大数据云架构
-- [[360-security-brain-ai-cloud-threat-intelligence]] - AI云威胁情报
-- [[360-security-brain-expert-cloud]] - 安全专家云
-- [[360-quake-wechat-archive-202011-202304]] - 网络空间测绘Quake
+### 360核心技术与战略体系
+- [[360-security-brain-bigdata-cloud]] —— 大数据云架构底座
+- [[360-security-brain-ai-cloud-threat-intelligence]] —— AI云威胁情报
+- [[360-security-brain-expert-cloud]] —— 安全专家云
+- [[360-quake-wechat-archive-202011-202304]] —— 网络空间测绘Quake
+- [[360-local-security-brain]] —— 本地安全大脑与0day漏洞雷达
+- [[360-industrial-internet-security-brain]] —— 工业互联网安全大脑双轨策略
 
-### 人才培养生态
-- [[360-src-white-hat-growth-plan]] - 白帽子成长计划
-- [[360-src-hack-glory-2019-team-competition]] - HACK荣耀团队赛
-- [[360-iot-security-talent-training-program]] - IoT人才培养
-- [[360-k12-cybersecurity-talent-cultivation]] - K12青少年培养
+### 人才培养生态闭环
+- [[360-network-security-university-talent-cultivation]] —— 高校网安学科建设
+- [[360-src-white-hat-growth-plan]] —— 白帽子成长计划
+- [[360-src-hack-glory-2019-team-competition]] —— HACK荣耀团队赛
+- [[360-iot-security-talent-training-program]] —— IoT安全人才培养
+- [[360-k12-cybersecurity-talent-cultivation]] —— K12青少年安全启蒙
 
-### 实战化攻防演练
-- [[360-attack-defense-strategy-cyber-range]] - 知立打战略
-- [[360-real-combat-exercise-case-study]] - 实网攻防案例
-- [[isc2022-360soc-security-operations]] - ISC亿级流量保障
+### 实战化攻防演练体系
+- [[360-attack-defense-strategy-cyber-range]] —— 知立打战略与靶场建设
+- [[360-real-combat-exercise-case-study]] —— 实网攻防实战案例
+- [[isc2022-360soc-security-operations]] —— ISC亿级流量保障实录
+- [[360-cybersecurity-competition-platform]] —— XCTF国际攻防联赛基地
 
-### 政企安全落地
-- [[360-financial-security-solution]] - 金融安全方案
-- [[360-public-security-big-data-conference-2019]] - 智慧警务
-- [[360-industrial-internet-security-brain]] - 工业互联网安全
-- [[360-automotive-security-strategy]] - 车联网安全
+### 政企安全落地标杆
+- [[360-financial-security-solution]] —— 金融行业安全方案
+- [[360-public-security-big-data-conference-2019]] —— 智慧警务与公安大数据
+- [[360-industrial-internet-security-brain-electric-power]] —— 电力行业工控安全落地
+- [[360-akeodi-industrial-internet-security-cooperation]] —— 爱柯迪5G+工业互联网安全试点
+- [[360-ping-an-smart-city-strategic-cooperation]] —— 平安智慧城市战略合作
+
+### 周鸿祎公开演讲与战略观点系列
+- [[zhou-hongyi-wuzhen-informatization-security-speech]] —— 乌镇峰会：信息化安全演讲
+- [[zhou-hongyi-2019-digital-economy-expo-speech]] —— 数字经济博览会对话
+- [[360-big-security-gov-enterprise-strategy-2019]] —— 政企安全3.0战略全景
+- [[world-5g-conference-2019-security-expert-consensus]] —— 世界5G大会专家共识
 
 ## 结语
 
-周鸿祎当选CCF计算机安全专委会副主任，标志着**产业界头部企业深度参与学术治理**的新阶段。其提出的"共建、分享、赋能、投资、培训"五大战略支柱，结合360安全大脑技术底座与ISC大会生态影响力，构建了**大安全时代的产学研协同新范式**。这一布局不仅回应了网络空间命运共同体的战略号召，更为解决中国网络安全人才缺口、提升关键基础设施APT防御能力提供了可落地的路径。
+本次常务委员会会议是CCF计算机安全专委会新一届领导班子**正式履职后的首次亮相**，具有承上启下的关键意义：
+
+1. **战略定位校准**：周鸿祎将网络安全重新定义为"物理与虚拟融合世界的生存基石"，为专委会2020年及未来工作确立了**大安全、大协同、大生态**的宏观坐标。
+2. **机制创新破题**："走出去+引进来"国际化路径、"共建/赋能/投资/培训"四位一体产业生态战略、荣誉主任顾问制引入，三大机制创新直击产学研融合痛点。
+3. **资源整合实效**：依托360安全大脑大数据底座、ISC大会国际品牌、SRC白帽生态、政企安服实战经验，专委会获得了**可落地、可复制、可规模化**的产业界资源支撑。
+
+这一会议纪要不仅记录了一个学术组织的年度规划，更折射出**中国网络安全产业从"单点技术突围"向"体系化国家战略支撑"跨越**的关键历史切片。
 
 ---
 
 **相关核心页面索引**：
-- 人物：[[zhou-hongyi-wuzhen-informatization-security-speech]]、[[zhou-hongyi-2019-digital-economy-expo-speech]]
-- 战略：[[360-big-security-gov-enterprise-strategy-2019]]、[[360-attack-defense-strategy-cyber-range]]
-- 生态：[[isc-2020-conference-overview]]、[[360-src-white-hat-growth-plan]]
-- 技术：[[360-security-brain-bigdata-cloud]]、[[360-quake-wechat-archive-202011-202304]]
+- 事件源头：[[zhou-hongyi-ccf-computer-security-committee-vice-chair]]（2019年当选副主任）
+- 战略延伸：[[360-enterprise-security-wechat-archive-2020]]（2020年首期周报六大核心事件含本会议）
+- 技术底座：[[360-local-security-brain]]（本地安全大脑与CCF专委会多次联动）
+- 生态全景：[[360-big-security-gov-enterprise-strategy-2019]]（政企安全3.0战略详解）
 
 ## 来源
 
-- [360数字安全-201909-202001_236](../sources/360数字安全-201909-202001_236.md)
+- [360数字安全-202001-202009_495](../sources/360数字安全-202001-202009_495.md)

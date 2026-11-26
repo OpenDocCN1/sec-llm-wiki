@@ -1970,3 +1970,4 @@
 ## [2026-11-26] ingest | 360数字安全-202001-202009_492 -> 301-zai-lushang-wechat-archive-201508-202308.md, magecart-group-profile.md, cable-haunt-vulnerability-analysis.md
 ## [2026-11-26] ingest | 360数字安全-202001-202009_493 -> 360-enterprise-security-wechat-archive-2020.md, 360-2019-network-fraud-trend-report.md, 360-akeodi-industrial-internet-security-cooperation.md
 ## [2026-11-26] ingest | 360数字安全-202001-202009_494 -> 2019-cybersecurity-year-review.md, critical-infrastructure-cyber-attack-trends.md, vulnerability-platform-strategic-shift.md
+## [2026-11-26] ingest | 360数字安全-202001-202009_495 -> ccf-computer-security-committee-zhou-hongyi-appointment.md

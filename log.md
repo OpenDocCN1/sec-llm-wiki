@@ -1981,3 +1981,4 @@
 ## [2026-11-27] ingest | 360数字安全-202009-202112_002 -> 360-local-security-brain.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_003 -> 360-automotive-security-strategy.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_004 -> cybersecurity-monthly-report-wechat-archive.md
+## [2026-11-27] ingest | 360数字安全-202009-202112_005 -> 360-minieye-strategic-cooperation-2023.md, 360-automotive-security-strategy.md

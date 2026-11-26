@@ -1950,3 +1950,4 @@
 ## [2026-11-26] ingest | 360数字安全-202001-202009_472 -> holiday-fraud-schemes.md
 ## [2026-11-26] ingest | 360数字安全-202001-202009_473 -> telnet-credential-leak-515k-iot-devices.md, cve-2020-0601-curveball-windows-cryptapi-spoofing.md, iranian-apt-pulse-secure-vpn-campaign-2020.md
 ## [2026-11-26] ingest | 360数字安全-202001-202009_474 -> 360-miit-ai-innovation-key-tasks-selection.md, 360-security-brain-ai-cloud-threat-intelligence.md, 360-automotive-security-strategy.md
+## [2026-11-26] ingest | 360数字安全-202001-202009_475 -> 360-secure-browser-xinchuang-edition.md

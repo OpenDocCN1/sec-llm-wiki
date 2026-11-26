@@ -1957,3 +1957,4 @@
 ## [2026-11-26] ingest | 360数字安全-202001-202009_479 -> 360-local-security-brain.md, 360-enterprise-security-wechat-archive-2020.md
 ## [2026-11-26] ingest | 360数字安全-202001-202009_480 -> (无沉淀)
 ## [2026-11-26] ingest | 360数字安全-202001-202009_481 -> 360-enterprise-security-wechat-archive-2020.md
+## [2026-11-26] ingest | 360数字安全-202001-202009_482 -> daily-security-digest-20200123.md, privacy-data-leakage-blackmarket-analysis.md, kubernetes-bug-bounty-program-2020.md

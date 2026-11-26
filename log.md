@@ -1996,3 +1996,4 @@
 ## [2026-11-27] ingest | 360数字安全-202009-202112_017 -> 360-local-security-brain.md, 360-new-generation-security-capability-framework.md, 360-gov-enterprise-security-rebranding-2020.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_018 -> 360-new-generation-security-capability-framework.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_019 -> 360-zhouhe-huoan-platforms.md
+## [2026-11-27] ingest | 360数字安全-202009-202112_020 -> 360-enterprise-security-wechat-archive-2021.md, 360-network-security-university-talent-cultivation.md

@@ -1987,3 +1987,4 @@
 ## [2026-11-27] ingest | 360数字安全-202009-202112_008 -> 360-new-generation-mss-security-operations-service.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_009 -> 360-tsm-mining-detection-capability.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_010 -> 360-digital-government-summit-2021.md, 360-gov-enterprise-security-rebranding-2020.md, 360-new-generation-security-capability-framework.md
+## [2026-11-27] ingest | 360数字安全-202009-202112_011 -> 360-wuhan-public-security-strategic-cooperation.md

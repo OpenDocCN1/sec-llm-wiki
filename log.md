@@ -1944,3 +1944,4 @@
 ## [2026-11-26] ingest | 360数字安全-202001-202009_466 -> 360-main-wechat-archive-2019.md, 360-vulcan-team-vulnerability-research.md, 360-quanshizhiyan-0day-radar-system.md
 ## [2026-11-26] ingest | 360数字安全-202001-202009_467 -> citrix-cve-2019-19781-analysis.md
 ## [2026-11-26] ingest | 360数字安全-202001-202009_468 -> 301-zai-lushang-wechat-archive-201508-202308.md
+## [2026-11-26] ingest | 360数字安全-202001-202009_469 -> critical-infrastructure-cyber-attack-trends.md, syrian-electronic-army-golden-rat-papapanda-apt.md

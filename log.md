@@ -1964,3 +1964,4 @@
 ## [2026-11-26] ingest | 360数字安全-202001-202009_486 -> 360-enterprise-security-wechat-archive-2020.md, 360-local-security-brain.md, apt-c-06-darkhotel-group-profile.md
 ## [2026-11-26] ingest | 360数字安全-202001-202009_487 -> daily-security-digest-20200115.md, apt28-fancy-bear-gru-unit-26165-profile.md, supply-chain-attack-fundamentals.md
 ## [2026-11-26] ingest | 360数字安全-202001-202009_488 -> 360-enterprise-security-wechat-archive-2020.md
+## [2026-11-26] ingest | 360数字安全-202001-202009_489 -> daily-security-digest-20200113.md

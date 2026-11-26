@@ -1979,3 +1979,4 @@
 ## [2026-11-27] ingest | 360数字安全-202009-202112_000 -> 360-digital-security-wechat-archive-202009-202112.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_001 -> 360-vulnerability-cloud-cappvd-support-unit.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_002 -> 360-local-security-brain.md
+## [2026-11-27] ingest | 360数字安全-202009-202112_003 -> 360-automotive-security-strategy.md

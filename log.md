@@ -1994,3 +1994,4 @@
 ## [2026-11-27] ingest | 360数字安全-202009-202112_015 -> 360-endpoint-security-xinchuang-compatibility.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_016 -> apt-c-55-kimsuky-group-profile.md, hwp-vulnerability-exploitation-north-korea.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_017 -> 360-local-security-brain.md, 360-new-generation-security-capability-framework.md, 360-gov-enterprise-security-rebranding-2020.md
+## [2026-11-27] ingest | 360数字安全-202009-202112_018 -> 360-new-generation-security-capability-framework.md

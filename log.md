@@ -1990,3 +1990,4 @@
 ## [2026-11-27] ingest | 360数字安全-202009-202112_011 -> 360-wuhan-public-security-strategic-cooperation.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_012 -> 360-industrial-internet-security-brain.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_013 -> 360-yixing-digital-government-security-operations-case.md, 360-local-security-brain.md, 360-new-generation-security-capability-framework.md
+## [2026-11-27] ingest | 360数字安全-202009-202112_014 -> 360-local-security-brain.md

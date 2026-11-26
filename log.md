@@ -1985,3 +1985,4 @@
 ## [2026-11-27] ingest | 360数字安全-202009-202112_006 -> 2021-chrome-vrp-top20-360-achievement.md, 360-vulcan-team-vulnerability-research.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_007 -> javaXminer-cryptojacking-malware-analysis.md, 360-zhouhe-huoan-platforms.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_008 -> 360-new-generation-mss-security-operations-service.md
+## [2026-11-27] ingest | 360数字安全-202009-202112_009 -> 360-tsm-mining-detection-capability.md

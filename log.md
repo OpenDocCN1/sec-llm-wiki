@@ -1953,3 +1953,4 @@
 ## [2026-11-26] ingest | 360数字安全-202001-202009_475 -> 360-secure-browser-xinchuang-edition.md
 ## [2026-11-26] ingest | 360数字安全-202001-202009_476 -> 360-ping-an-smart-city-strategic-cooperation.md, 360-big-security-gov-enterprise-strategy-2019.md
 ## [2026-11-26] ingest | 360数字安全-202001-202009_477 -> 360-yihualu-strategic-cooperation.md
+## [2026-11-26] ingest | 360数字安全-202001-202009_478 -> 360-enterprise-security-wechat-archive-2020.md, 360-local-security-brain.md

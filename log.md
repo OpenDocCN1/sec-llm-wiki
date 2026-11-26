@@ -1941,3 +1941,4 @@
 ## [2026-11-26] ingest | 360数字安全-202001-202009_463 -> 360-src-spring-festival-2023-greeting.md
 ## [2026-11-26] ingest | 360数字安全-202001-202009_464 -> 360-main-wechat-archive-2020.md
 ## [2026-11-26] ingest | 360数字安全-202001-202009_465 -> 360企业安全-wechat-archive-2020.md
+## [2026-11-26] ingest | 360数字安全-202001-202009_466 -> 360-main-wechat-archive-2019.md, 360-vulcan-team-vulnerability-research.md, 360-quanshizhiyan-0day-radar-system.md

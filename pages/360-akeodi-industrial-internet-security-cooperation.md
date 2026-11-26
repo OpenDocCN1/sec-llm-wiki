@@ -159,13 +159,14 @@ updated: '2026-11-26'
 ### 360企业安全集团
 - **战略定位**：[[360-big-security-gov-enterprise-strategy-2019|360大安全战略3.0]]核心载体
 - **核心技术**：[[360-local-security-brain|360本地安全大脑]]、威胁情报、全网安全大数据
-- **生态实践**：[[360-ping-an-smart-city-strategic-cooperation|平安智慧城市合作]]、[[360-yihualu-strategic_cooperation|易华录数据湖合作]]、[[360-cybersecurity-competition-platform|重庆合川网安对抗基地]]
+- **生态实践**：[[360-ping-an-smart-city-strategic-cooperation|平安智慧城市合作]]、[[360-yihualu-strategic-cooperation|易华录数据湖合作]]、[[360-cybersecurity-competition-platform|重庆合川网安对抗基地]]
 
 ## 相关知识关联
 
 - [[360-big-security-gov-enterprise-strategy-2019]] - 360大安全战略3.0整体架构与生态布局
 - [[360-local-security-brain]] - 本地安全大脑核心技术原理与实战能力
 - [[360-enterprise-security-wechat-archive-2020]] - 360企业安全2020年微信公众号内容归档
+- [[360-industrial-internet-security-brain]] - 360工业互联网安全大脑双轨建设策略与落地案例
 - [[360-ping-an-smart-city-strategic-cooperation]] - 360与平安智慧城市战略合作案例
 - [[360-yihualu-strategic-cooperation]] - 360与易华录数据湖安全合作案例
 - [[360-cybersecurity-competition-platform]] - 重庆合川网络安全对抗基地与人才培养
@@ -173,4 +174,4 @@ updated: '2026-11-26'
 
 ## 来源
 
-- [360数字安全-202001-202009_490](../sources/360数字安全-202001-202009_490.md)
+- [360数字安全-202001-202009_493](../sources/360数字安全-202001-202009_493.md)

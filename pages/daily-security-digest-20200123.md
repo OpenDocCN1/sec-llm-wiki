@@ -25,7 +25,7 @@ tags:
 - Chrome
 - 混合内容
 date: '2020-01-23'
-updated: '2026-11-25'
+updated: '2026-11-26'
 ---
 
 ## 概述
@@ -44,70 +44,61 @@ updated: '2026-11-25'
 - **安全启示**：供应链上游核心厂商成为 APT 级攻击重点目标，关键基础设施与国防数据的**供应链安全**防护亟待强化  
   → 关联阅读：[[critical-infrastructure-cyber-attack-trends]]、[[apt-c-06-darkhotel-group-profile]]
 
-### 伊朗通信网络遭 DDoS 攻击导致全国性断网
+### 乌克兰求职门户 Unified Vacancy Portal 发生大规模个人数据泄露
 
-- **攻击类型**：分布式拒绝服务（DDoS）攻击
-- **影响持续**：自当地时间 11:45 起，部分网络 1 小时恢复，部分耗时 7 小时
-- **官方表态**：伊朗信息通信部门称已击退攻击，断网为主动防御措施
-- **趋势意义**：国家级通信基础设施遭受大流量攻击，凸显 **DDoS 防护体系** 与 **网络韧性建设** 的紧迫性  
-  → 关联阅读：[[5g-mobile-communication-security-challenges]]、[[bgp-hijack-rotelecom-2020]]
+- **事件平台**：乌克兰政府求职门户 Unified Vacancy Portal
+- **泄露数据**：求职者上传的护照扫描件、学历证书、其他身份证明文件
+- **发现过程**：通过 Facebook 帖子曝光，乌克兰网络联盟已向监察员办公室投诉
+- **根因分析**：平台访问控制配置缺陷，导致敏感文件可被未授权用户免费访问
+- **合规启示**：政府数字化服务平台需强化**数据分级分类**、**最小权限原则**及**定期渗透测试**  
+  → 关联阅读：[[airport-website-security-report-2020]]、[[privacy-data-leakage-blackmarket-analysis]]
 
-### 马斯特里赫特大学支付 30 枚比特币赎金给 TA505 组织
+### GDPR 实施以来罚款总额达 1.14 亿欧元，执法进入常态化阶段
 
-- **受害机构**：荷兰马斯特里赫特大学
-- **勒索组织**：TA505（长期活跃的网络犯罪集团，擅长勒索软件运营）
-- **赎金金额**：30 BTC（约 20 万欧元，支付时点汇率）
-- **决策考量**：校方权衡后认为支付赎金成本低于从零重建整个 IT 系统（含邮件、终端）的代价
-- **溯源协助**：安全公司 Fox-IT 协助恢复并归因至 TA505
-- **防御启示**：勒索软件攻击呈现**“大猎物捕猎”**趋势，高校、医疗等机构成高价值目标，需建立**离线备份、应急演练、威胁情报订阅**三位一体防御体系  
-  → 关联阅读：[[buran-ransomware-technical-analysis]]、[[wannaren-ransomware-analysis]]、[[360-2019-ransomware-annual-review]]
+- **统计来源**：国际律所 DLA Piper 研究报告
+- **核心数据**：自 2018 年 5 月 GDPR 生效至今，全欧披露数据泄露超 16 万起，累计罚款 1.14 亿欧元
+- **最高罚单**：法国 CNIL 对 Google 处以 5000 万欧元罚款（因透明度违规，非数据泄露）
+- **趋势研判**：监管重心从“立法普及”转向“执法常态化”，企业需建立**持续合规运营体系**而非一次性整改  
+  → 关联阅读: [[china-cryptography-law-2019]], [[eu-ai-regulation-framework]], [[contact-tracing-app-privacy-risks]]
 
-### 万台设备 Telnet 凭证在安全论坛公开泄露
+### 万台设备 Telnet 凭证在黑客论坛公开泄露
 
 - **泄露规模**：515,000+ 台服务器、家庭路由器、IoT 智能设备
 - **泄露字段**：IP 地址、Telnet 用户名、明文密码
-- **成因分析**：设备暴露不安全的 Telnet 端口（23/TCP）至公网，扫描器批量抓取
+- **成因分析**：设备暴露不安全的 Telnet 端口（23/TCP）至公网，扫描器批量抓取出厂默认/弱口令凭证
 - **发布者动机**：DDoS 租赁服务维护者称已转向云服务器高输出模式，故公开僵尸网络列表
 - **安全隐患**：可直接用于组建僵尸网络、发动 DDoS、横向渗透、隐私窃取  
-  → 关联阅读：[[iot-device-security-myth-ghost-lab]]、[[ar-drone-2.0-penetration-testing]]、[[secquan-bugwarning-1071987-device-credential-leak]]
+  → 关联阅读: [[iot-device-security-myth-ghost-lab]], [[ar-drone-2.0-penetration-testing]], [[secquan-bugwarning-1071987-device-credential-leak]], [[telnet-credential-leak-515k-iot-devices]]
 
-### LF Energy 发布开源智能电网平台 GXF
+### 澳大利亚发布 5G 端到端加密技术防设备商窃听
 
-- **项目背景**：Linux 基金会旗下 LF Energy 项目，针对电力供应成为网络战首要目标的现实（乌克兰、美国电网均遭攻击先例）
-- **平台定位**：可扩展、技术无关的工业物联网（IIoT）平台
-- **核心能力**：电网运营商可安全采集数据、监控/控制/管理电网侧智能设备
-- **代码来源**：荷兰配电运营商 Alliander 贡献的开放智能电网平台（OSGP）
-- **战略价值**：推动能源互联网**供应链安全标准化**、**开源协作防御**  
-  → 关联阅读：[[360-industrial-internet-security-brain-electric-power]]、[[industrial-internet-security-risk-framework]]
+- **技术背景**：澳大利亚信号局局长迈克·伯吉斯指出 5G 边缘网络与核心网络边界模糊，潜在威胁将波及全网
+- **解决方案**：命名为“End-to-end”的新型加密技术，旨在防止电信设备制造商窃听通信内容
+- **战略意义**：国家级通信安全从“设备可信”转向“协议层加密保护”，体现**零信任架构**在电信基础设施的落地  
+  → 关联阅读: [[5g-mobile-communication-security-challenges]], [[5g-reasoner-protocol-vulnerability-analysis]], [[national-5g-security-strategy]]
 
-### ICANN 征求 .COM 协议修订第三版公众意见
+### Virsec 与 ProtectedIT 联手推出针对高级定向攻击的内存级防御方案
 
-- **治理主体**：ICANN（互联网名称与数字地址分配机构）
-- **协议对象**：.COM 顶级域名注册管理机构协议拟议修订版本 3
-- **关键角色**：Verisign 为唯一 .COM 注册管理机构
-- **意义**：域名根区治理政策调整直接影响全球域名安全、价格、竞争格局，关注**供应链安全**视角下的域名基础设施可信度  
-  → 关联阅读：[[cybersecurity-review-measures-interpretation]]
+- **核心能力**：Virsec Security Platform 可阻止无文件攻击、内存驻留威胁及零日漏洞利用，弥补传统安全工具检测盲区
+- **合作模式**：ProtectedIT 作为企业安全解决方案集成商，将 Virsec 能力交付给终端客户
+- **技术趋势**：APT 攻击向**无文件、内存级、利用合法工具**方向演进，防御需从“特征匹配”转向**应用运行时行为基线化**  
+  → 关联阅读: [[apt-detection-deployment-strategy]], [[360-security-brain-ai-cloud-threat-intelligence]], [[ramsay-malware-airgap-framework]]
 
-### Edison 邮件应用出售用户收件箱数据牟利
+### Security Compass 获 FTV Capital 增长股权投资，加速 DevSecOps 全球化扩张
 
-- **应用现状**：苹果 App Store 效率榜前 100 名
-- **数据获取范围**：用户电子邮件收件箱完整内容
-- **商业模式**：将衍生数据产品出售给金融、旅游、电商等领域客户（摩根大通文件佐证）
-- **隐私合规缺口**：用户授权界面模糊，未充分告知数据商业化用途
-- **同类案例**：Cleanfox、Slice 亦存在类似数据变现行为
-- **监管启示**：移动应用**数据最小化、目的限制、知情同意**原则落地不力，需强化**个人信息保护法**执法与应用商店审核  
-  → 关联阅读：[[ai-security-offense-defense-overview]]、[[contact-tracing-app-privacy-risks]]
+- **融资主体**：Security Compass（企业 DevSecOps 软件供应商）
+- **投资方**：FTV Capital（行业聚焦型增长股权基金）
+- **资金用途**：增强解决方案组合、加速全球扩张、利用 FTV 合作伙伴网络
+- **行业启示**：DevSecOps 赛道资本关注度持续升温，**“安全左移”**已成软件供应链安全建设核心抓手  
+  → 关联阅读: [[supply-chain-attack-fundamentals]], [[synopsys-ossra-2020-report]], [[360-bugcloud-vulnerability-response-platform]]
 
-### Chrome 开始阻止混合内容下载
+### 密码管理器 LastPass 遭遇大规模服务中断，用户登录与自动填充功能失效
 
-- **推进方**：Google Chrome 安全团队
-- **技术细节**：在“安全页面”（HTTPS）上阻止所有“非安全子资源”（HTTP）的下载，覆盖 Windows、macOS、Chrome OS、Linux 桌面端
-- **分阶段计划**：
-  1. Chrome 81：控制台警告
-  2. Chrome 82：阻止可执行文件/压缩包下载
-  3. Chrome 83：阻止所有混合内容下载
-- **防御价值**：消除 HTTPS 页面中 HTTP 资源被篡改、注入恶意代码的攻击面，推动**全站 HTTPS** 与**内容安全策略（CSP）**落地  
-  → 关联阅读：[[doh-impact-enterprise-dns-security]]、[[communication-tool-security-remote-work]]
+- **故障现象**：用户无法登录账户、自动填充密码失效，错误提示“与 LastPass 服务器联系时发生错误”
+- **影响范围**：家庭版、企业版用户均受影响，持续数天
+- **响应缺失**：官方论坛、Reddit、DownDetector 均有大量投诉，但 LastPass 官方未发布技术通告或恢复时间表
+- **供应链启示**：**关键安全基础设施的单点故障**可造成大面积业务瘫痪，企业需评估核心 SaaS 依赖风险并制定**降级预案**  
+  → 关联阅读: [[zoom-security-incidents-2020]], [[communication-tool-security-remote-work]], [[360-tianyu-mobile-security-brand]]
 
 ---
 
@@ -138,4 +129,4 @@ updated: '2026-11-25'
 
 ## 来源
 
-- [360数字安全-202001-202009_424](../sources/360数字安全-202001-202009_424.md)
+- [360数字安全-202001-202009_471](../sources/360数字安全-202001-202009_471.md)

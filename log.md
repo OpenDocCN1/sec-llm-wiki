@@ -1975,3 +1975,4 @@
 ## [2026-11-26] ingest | 360数字安全-202001-202009_497 -> 360-digital-security-wechat-archive-202001-202009.md, 360-local-security-brain.md
 ## [2026-11-26] ingest | 360数字安全-202001-202009_498 -> 360-akeodi-industrial-internet-security-cooperation.md, 360-industrial-internet-security-brain.md, 360-enterprise-security-wechat-archive-2020.md
 ## [2026-11-27] ingest | 360数字安全-202001-202009_499 -> 360-security-awareness-ransomware.md, 360-2019-ransomware-annual-review.md
+## [2026-11-27] ingest | 360数字安全-202001-202009_500 -> 360-2019-network-fraud-trend-report.md

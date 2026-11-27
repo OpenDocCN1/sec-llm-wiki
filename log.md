@@ -2033,3 +2033,4 @@
 ## [2026-11-27] ingest | 360数字安全-202009-202112_054 -> 360-cyberspace-security-education-cloud-platform.md, 360-cybersecurity-academy-university-collaborations.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_055 -> 360-automotive-security-strategy.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_056 -> 2021-tianfu-cup-anti-cybercrime-forum.md, 360-tianxiang-asset-threat-management.md, 360-quake-city-asset-mapping-regulatory.md
+## [2026-11-27] ingest | 360数字安全-202009-202112_057 -> 360-ai-security-whitepaper-2021-ml-framework-vulnerabilities.md

@@ -2084,3 +2084,4 @@
 ## [2026-11-28] ingest | 360数字安全-202009-202112_105 -> 360-automotive-security-strategy.md
 ## [2026-11-28] ingest | 360数字安全-202009-202112_106 -> 360-tsm-mining-detection-capability.md, 360-local-security-brain.md, sshworm-linux-mining-worm-analysis.md
 ## [2026-11-28] ingest | 360数字安全-202009-202112_107 -> 360-industrial-internet-security-brain.md, 360-new-generation-security-capability-framework.md, 360-enterprise-security-wechat-archive-2021.md
+## [2026-11-28] ingest | 360数字安全-202009-202112_108 -> 360-secure-browser-xinchuang-edition.md

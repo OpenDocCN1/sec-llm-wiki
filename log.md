@@ -2088,3 +2088,4 @@
 ## [2026-11-28] ingest | 360数字安全-202009-202112_109 -> 360-automotive-security-strategy.md
 ## [2026-11-28] ingest | 360数字安全-202009-202112_110 -> 360-big-data-security-framework.md
 ## [2026-11-28] ingest | 360数字安全-202009-202112_111 -> critical-infrastructure-protection-regulations-interpretation.md
+## [2026-11-28] ingest | 360数字安全-202009-202112_112 -> 360-security-awareness-ransomware.md, 360-local-security-brain.md

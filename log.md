@@ -2072,3 +2072,4 @@
 ## [2026-11-28] ingest | 360数字安全-202009-202112_093 -> critical-infrastructure-protection-regulations-interpretation.md
 ## [2026-11-28] ingest | 360数字安全-202009-202112_094 -> critical-infrastructure-protection-regulations-interpretation.md
 ## [2026-11-28] ingest | 360数字安全-202009-202112_095 -> 360-local-security-brain.md, 360-central-gov-procurement-win-2021.md
+## [2026-11-28] ingest | 360数字安全-202009-202112_096 -> critical-infrastructure-protection-regulations-interpretation.md

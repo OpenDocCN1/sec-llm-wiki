@@ -2051,3 +2051,4 @@
 ## [2026-11-27] ingest | 360数字安全-202009-202112_072 -> 2021-tianfu-cup-anti-cybercrime-forum.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_073 -> hebi-cup-ctf-2021-cybersecurity-competition.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_074 -> 360-cncert-emergency-service-support-qualifications.md, 360-local-security-brain.md, 360-new-generation-mss-security-operations-service.md
+## [2026-11-27] ingest | 360数字安全-202009-202112_075 -> 360-new-generation-security-capability-framework.md, 360-digital-security-wechat-archive-202009-202112.md

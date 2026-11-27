@@ -2054,3 +2054,4 @@
 ## [2026-11-27] ingest | 360数字安全-202009-202112_075 -> 360-new-generation-security-capability-framework.md, 360-digital-security-wechat-archive-202009-202112.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_076 -> 360-cybersecurity-academy-university-collaborations.md, 360-network-security-university-talent-cultivation.md, 360-guangdong-education-cybersecurity-seminar-2021.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_077 -> 360-new-generation-security-capability-framework.md, 360-digital-security-wechat-archive-202009-202112.md
+## [2026-11-27] ingest | 360数字安全-202009-202112_078 -> 360-digital-security-wechat-archive-202009-202112.md

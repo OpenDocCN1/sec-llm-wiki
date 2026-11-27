@@ -2095,3 +2095,4 @@
 ## [2026-11-28] ingest | 360数字安全-202009-202112_116 -> 360-alpha-lab-typhoon-mangkhut-android-root-exploit-chain.md
 ## [2026-11-28] ingest | 360数字安全-202009-202112_117 -> party-committee-cybersecurity-responsibility-system-implementation-measures.md
 ## [2026-11-28] ingest | 360数字安全-202009-202112_118 -> cybersecurity-monthly-report-wechat-archive.md
+## [2026-11-28] ingest | 360数字安全-202009-202112_119 -> isc2021-360soc-security-operations.md, 360-local-security-brain.md, 360-zhouhe-huoan-platforms.md

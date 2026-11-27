@@ -2031,3 +2031,4 @@
 ## [2026-11-27] ingest | 360数字安全-202009-202112_052 -> shaanxi-college-cybersec-competition-5th.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_053 -> 360-city-security-group-three-brains.md, 360-new-generation-security-capability-framework.md, 360-quake-city-asset-mapping-regulatory.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_054 -> 360-cyberspace-security-education-cloud-platform.md, 360-cybersecurity-academy-university-collaborations.md
+## [2026-11-27] ingest | 360数字安全-202009-202112_055 -> 360-automotive-security-strategy.md

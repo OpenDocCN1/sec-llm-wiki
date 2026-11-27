@@ -2093,3 +2093,4 @@
 ## [2026-11-28] ingest | 360数字安全-202009-202112_114 -> 360-automotive-security-strategy.md
 ## [2026-11-28] ingest | 360数字安全-202009-202112_115 -> 360-cybersecurity-academy-university-collaborations.md
 ## [2026-11-28] ingest | 360数字安全-202009-202112_116 -> 360-alpha-lab-typhoon-mangkhut-android-root-exploit-chain.md
+## [2026-11-28] ingest | 360数字安全-202009-202112_117 -> party-committee-cybersecurity-responsibility-system-implementation-measures.md

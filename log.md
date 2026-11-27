@@ -2023,3 +2023,4 @@
 ## [2026-11-27] ingest | 360数字安全-202009-202112_044 -> 360-enterprise-security-wechat-archive-2021.md, 360-public-security-anti-fraud-cooperation.md, 2021-tianfu-cup-anti-cybercrime-forum.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_045 -> 360-city-security-group-three-brains.md, 360-network-security-university-talent-cultivation.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_046 -> 360-vulcan-team-vulnerability-research.md
+## [2026-11-27] ingest | 360数字安全-202009-202112_047 -> 360-city-security-group-three-brains.md, 360-network-security-university-talent-cultivation.md, hebi-cup-ctf-2021-cybersecurity-competition.md

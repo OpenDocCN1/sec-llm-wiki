@@ -2070,3 +2070,4 @@
 ## [2026-11-27] ingest | 360数字安全-202009-202112_091 -> 360-automotive-security-strategy.md
 ## [2026-11-28] ingest | 360数字安全-202009-202112_092 -> 360-new-generation-security-capability-framework.md, 360-city-security-group-three-brains.md, 360-digital-security-wechat-archive-202009-202112.md
 ## [2026-11-28] ingest | 360数字安全-202009-202112_093 -> critical-infrastructure-protection-regulations-interpretation.md
+## [2026-11-28] ingest | 360数字安全-202009-202112_094 -> critical-infrastructure-protection-regulations-interpretation.md

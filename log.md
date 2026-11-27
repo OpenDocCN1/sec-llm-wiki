@@ -2082,3 +2082,4 @@
 ## [2026-11-28] ingest | 360数字安全-202009-202112_103 -> automotive-data-security-regulation-2021.md
 ## [2026-11-28] ingest | 360数字安全-202009-202112_104 -> isc-2021-lecture-series-cybersecurity-matrix.md
 ## [2026-11-28] ingest | 360数字安全-202009-202112_105 -> 360-automotive-security-strategy.md
+## [2026-11-28] ingest | 360数字安全-202009-202112_106 -> 360-tsm-mining-detection-capability.md, 360-local-security-brain.md, sshworm-linux-mining-worm-analysis.md

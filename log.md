@@ -2056,3 +2056,4 @@
 ## [2026-11-27] ingest | 360数字安全-202009-202112_077 -> 360-new-generation-security-capability-framework.md, 360-digital-security-wechat-archive-202009-202112.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_078 -> 360-digital-security-wechat-archive-202009-202112.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_079 -> 360-yifangyun-acquisition.md
+## [2026-11-27] ingest | 360数字安全-202009-202112_080 -> 360企业安全-wechat-archive-2021.md

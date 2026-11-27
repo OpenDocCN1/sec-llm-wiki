@@ -2017,3 +2017,5 @@
 ## [2026-11-27] ingest | 360数字安全-202009-202112_038 -> cybersecurity-monthly-report-wechat-archive.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_039 -> 360-city-security-group-three-brains.md, 360-new-generation-security-capability-framework.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_040 -> 360-automotive-security-strategy.md
+## [2026-11-27] ingest | 360数字安全-202009-202112_041 -> 2021-apt-half-year-review.md, apt-c-59-wu-qiong-dong-profile.md, apt-c-60-pseudo-hunter-profile.md
+## [2026-11-27] ingest | 360数字安全-202009-202112_042 -> (无沉淀)

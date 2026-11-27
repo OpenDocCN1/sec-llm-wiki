@@ -2067,3 +2067,4 @@
 ## [2026-11-27] ingest | 360数字安全-202009-202112_088 -> 360-new-generation-security-capability-framework.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_089 -> 360-local-security-brain.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_090 -> 360-cert-wechat-archive-201408-202303.md, 360cert-2021-august-monthly-security-report.md
+## [2026-11-27] ingest | 360数字安全-202009-202112_091 -> 360-automotive-security-strategy.md

@@ -2058,3 +2058,4 @@
 ## [2026-11-27] ingest | 360数字安全-202009-202112_079 -> 360-yifangyun-acquisition.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_080 -> 360企业安全-wechat-archive-2021.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_081 -> 360-medical-cybersecurity-new-normal-strategy.md, 360-new-generation-mss-security-operations-service.md, 360-medical-industry-security-brain.md
+## [2026-11-27] ingest | 360数字安全-202009-202112_082 -> 360-enterprise-security-wechat-archive-2021.md

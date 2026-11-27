@@ -2028,3 +2028,4 @@
 ## [2026-11-27] ingest | 360数字安全-202009-202112_049 -> 360-financial-security-solution.md, 360-enterprise-security-wechat-archive-2021.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_050 -> hebi-cup-ctf-2021-cybersecurity-competition.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_051 -> 360-new-generation-security-capability-framework.md
+## [2026-11-27] ingest | 360数字安全-202009-202112_052 -> shaanxi-college-cybersec-competition-5th.md

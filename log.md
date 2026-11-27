@@ -2049,3 +2049,4 @@
 ## [2026-11-27] ingest | 360数字安全-202009-202112_070 -> 360-src-national-day-greeting-2019.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_071 -> 360-big-data-security-framework.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_072 -> 2021-tianfu-cup-anti-cybercrime-forum.md
+## [2026-11-27] ingest | 360数字安全-202009-202112_073 -> hebi-cup-ctf-2021-cybersecurity-competition.md

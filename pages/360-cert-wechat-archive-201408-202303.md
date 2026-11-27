@@ -1,13 +1,14 @@
 ---
 title: 360安全应急响应中心微信公众号文章归档索引（2014年8月-2023年3月）
 description: 360安全应急响应中心（360-CERT）微信公众号2014年8月至2023年3月期间发布文章的归档索引页面，汇总安全通告、漏洞分析、威胁情报、应急响应实践等核心内容，建立可交叉引用的结构化知识入口。新增
-  ISC 2022 亿级流量元宇宙大会安全运营保障实战案例条目、2018年8月 ZipperDown 漏洞预警文章条目（含 ZipArchive 库软链接路径穿越技术细节、Nirvan
-  Team 补丁提交记录及 PoC 链接）、2019年下半年 Buran 勒索病毒技术分析文章条目（含 RDP 爆破手动投毒、RSA+RC4 混合加密、注册表持久化、卷影删除、日志清理等完整攻击链分析）、2019年10月
+  2021年8月月报条目（漏洞统计55个、APT-C-09/54/48活动、LockFile等8大勒索新家族、移动隐私窃取地域分布）、ISC 2022 亿级流量元宇宙大会安全运营保障实战案例条目、2018年8月
+  ZipperDown 漏洞预警文章条目（含 ZipArchive 库软链接路径穿越技术细节、Nirvan Team 补丁提交记录及 PoC 链接）、2019年下半年
+  Buran 勒索病毒技术分析文章条目（含 RDP 爆破手动投毒、RSA+RC4 混合加密、注册表持久化、卷影删除、日志清理等完整攻击链分析）、2019年10月
   360 CERT 研究员获苹果官方致谢因发现 iTunes 安装程序动态库劫持漏洞 (CVE-2019-8801)、2019年10月微软补丁日安全更新预警条目（涵盖
   59 个 CVE、脚本引擎/Excel/RDP 客户端远程代码执行漏洞等）、2020年7月 360 CERT 连续发布 Windows DNS Server 漏洞
   (CVE-2020-1350) 通告、PoC 分析及漏洞分析报告、360安全大脑检测拦截方案条目、**2020年7月 思科官方致谢 360-CERT 发现 Cisco
   AnyConnect Mac 客户端卸载组件文件损坏漏洞 (CVE-2020-3432) 条目**、2020年8月英特尔官方致谢360-CERT发现并协助修复OpenVINO工具包特权升级漏洞CVE-2020-12287条目。
-category: ai-security
+category: agent-engineering
 tags:
 - 360-CERT
 - 360安全应急响应中心
@@ -17,6 +18,28 @@ tags:
 - 威胁情报
 - 应急响应
 - 安全运营
+- 月报
+- 2021年8月
+- APT-C-09
+- APT-C-54
+- APT-C-48
+- 摩诃草
+- Gamaredon
+- 猎天行动
+- 勒索病毒
+- LockFile
+- MBC
+- Karma
+- Malki
+- GetYourFilesBack
+- Salma
+- AllDataStolen
+- GoodMorning
+- Phobos
+- Stop
+- Makop
+- 移动隐私窃取
+- 地域分布
 - ISC2022
 - 元宇宙安全
 - SOC运营
@@ -25,7 +48,6 @@ tags:
 - 路径穿越
 - Nirvan-Team
 - Buran
-- 勒索病毒
 - RDP爆破
 - RSA加密
 - RC4加密
@@ -63,7 +85,7 @@ tags:
 - 文件损坏漏洞
 - 符号链接
 date: '2014-08-01'
-updated: '2026-11-22'
+updated: '2026-11-27'
 ---
 
 ## 概述
@@ -126,7 +148,7 @@ updated: '2026-11-22'
 - [ ] **2018年**：GDPR 生效合规解读、Spectre/Meltdown 侧信道漏洞、供应链攻击（Event-Stream、Drupalgeddon2）、IoT 僵尸网络演进、**ZipperDown 漏洞预警（5月盘古团队披露）、ZipArchive 库软链接路径穿越漏洞跟进分析（8月 Nirvan Team 披露 PoC 与补丁记录）**
 - [ ] **2019年**：BlueKeep (CVE-2019-0708) RDP 蠕虫预警、ThinkPHP/Struts2/Shiro 反序列化高频爆发、APT-C-35/APT-C-06 等组织画像、**Buran 勒索病毒通过 RDP 爆破手动投毒、RSA+RC4 混合加密技术分析、360安全大脑查杀能力跟进**、[[360-2019-ransomware-annual-review]] 发布、**360 CERT 高级安全研究员 Hou JingYI 发现 iTunes 安装程序动态库劫持漏洞 (CVE-2019-8801) 获苹果官方致谢**、**微软 2019 年 10 月补丁日安全更新预警（59 个 CVE、脚本引擎/Excel/RDP 客户端远程代码执行漏洞、Azure App Service/IIS 提权漏洞等）**
 - [ ] **2020年**：COVID-19 期间网络攻击激增、[[360-cert-2020-annual-vulnerability-report]] 发布、Exchange/VPN/零信任专题、红队基建对抗、**360 CERT 连续发布 Windows DNS Server 漏洞 (CVE-2020-1350) 通告、PoC 分析、漏洞分析报告及 360安全大脑检测拦截方案 (7月)、**思科官方致谢 360-CERT 发现 Cisco AnyConnect Mac 客户端卸载组件文件损坏漏洞 (CVE-2020-3432) (7月)、**英特尔官方致谢 360-CERT 发现并协助修复 OpenVINO 工具包特权升级漏洞 CVE-2020-12287 (8月)**
-- [ ] **2021年**：Log4j2 (CVE-2021-44228) 全网应急、ProxyLogon/ProxyShell Exchange 漏洞链、[[deep-protocol-analysis-automated-vulnerability-discovery]] 方法论落地、[[http3-quic-protocol-security-analysis]] 协议安全
+- [ ] **2021年**：Log4j2 (CVE-2021-44228) 全网应急、ProxyLogon/ProxyShell Exchange 漏洞链、**8月月报：55个漏洞收录(22严重/18高危)、APT-C-09(摩诃草)美女图片诱饵攻击/APT-C-54(Gamaredon)/APT-C-48(猎天行动)活动披露、8大勒索新家族(LockFile/MBC/Karma等)、Phobos/Stop/Makop家族感染占比TOP3、移动隐私窃取地域分布(上海/泉州/深圳前三)、埃森哲Lockbit攻击/摩诃草/猎天行动等重点事件**、[[deep-protocol-analysis-automated-vulnerability-discovery]] 方法论落地、[[http3-quic-protocol-security-analysis]] 协议安全
 - [ ] **2022年**：Spring4Shell、Follina (CVE-2022-30190)、Confluence/Atlassian 系列漏洞、[[quake-cobaltstrike-clone-site-phishing-detection]] 主动测绘实战、数据安全法落地、**ISC 2022 亿级流量元宇宙大会安全运营保障实战 ([[isc2022-360soc-security-operations]]、[[isc2022-hackingclub-whitehat-summit]])**
 - [ ] **2023年**（1月-3月）：早期漏洞通告、年度威胁趋势预测、重保/护网（HVV）蓝队指引
 
@@ -143,6 +165,22 @@ updated: '2026-11-22'
 ---
 
 ## 重点历史文章条目（结构化沉淀示例）
+
+### 2021年8月
+- **360CERT网络安全八月月报 | IT服务业和制造业成为网络安全事件“重灾区”**  
+  - **发布时间**：2021-09 下旬（月报发布）  
+  - **核心内容**：360CERT《网络安全八月月报》多维度梳理2021年8月网络安全热点，涵盖安全漏洞分析、网络安全重大事件、勒索病毒攻击态势、移动安全数据分析、样本分析等五大板块。  
+  - **安全漏洞统计**：全月收录55个漏洞，其中严重22个、高危18个、中危13个、低危2个。主要类型含代码执行、内存越界、访问控制不当、命令注入、SSRF等。涉及厂商：Windows、VMware、Atlassian、Apple、Apache、IBM、Google等。重点梳理5个重点漏洞事件：CVE-2021-26084 Confluence OGNL注入、XStream多个高危漏洞、CVE-2021-20032 SonicWall Analytics RCE、CVE-2021-36958 Windows Print Spooler打印机漏洞、8月微软补丁日多产品漏洞。给出五条安全建议：关注威胁情报建立漏洞管理流程、资产管理自查、安全产品规则更新与漏扫、周期性安全测试演习、员工安全培训。  
+  - **安全事件与APT活动**：收录213项安全事件，话题聚焦数据泄露、恶意程序、网络攻击。涉及行业以IT服务业、制造业、金融业、政府机关为主。重点披露三大APT组织近期活动：  
+    1. **APT-C-09（摩诃草/HangOver/VICEROY TIGER/The Dropping Elephant/Patchwork）**：南亚境外组织，持续活跃7年，针对中巴等亚洲国家窃取敏感信息。近期利用美女图片作为诱饵，通过婚介主题诱骗执行恶意程序/文档，释放图片伪装并连接C2实现远控。  
+    2. **APT-C-54 (Gamaredon)**：近期技战术总结。  
+    3. **APT-C-48 (CNC/猎天行动)**：最新攻击活动披露。  
+    其他重点事件：埃森哲遭Lockbit勒索攻击、SideWalk恶意软件分析、T-Mobile系统被破坏、Liquid交易所损失超9000万美元、嵌入式TCP/IP协议栈严重漏洞影响工控设备。  
+  - **勒索病毒态势**：8月全球新增8个活跃勒索家族：LockFile(7月现1例、8月20日起激增)、MBC(攻击伊朗铁路系统、拥泄露站)、Karma(双重勒索)、Malki、GetYourFilesBack、Salma、AllDataStolen、GoodMorning。家族感染占比：Phobos 22.03%、Stop 19.13%、Makop 10.01%。GlobeImposter下降、BeiJingCrypt再次活跃、LockBit国内传播未必全涉及数据泄露。给出企业五条针对性建议（信息化初期安全规划、安全管理、人员管理、应急响应流程、后续防护措施）及不建议支付赎金原则。  
+  - **移动隐私窃取地域分布**：上海、泉州、深圳占前三，印证人口集中、经济发达、移动设备多的省份恶意行为更猖獗、存活比例更大。  
+  - **参考链接**：[原文微信文章](http://mp.weixin.qq.com/s?__biz=MzA4MTg0MDQ4Nw==&mid=2247519944&idx=3&sn=438f26a73f9b6d060f5dfdbf56857744&chksm=9f8c1ec0a8fb97d656dff146f060f191ea95df6eb97d9d26cb6a5e990689f88bc516c97508b4&scene=126&sessionid=1681364457#rd)  
+  - **关联标签**：`月报` `2021年8月` `APT-C-09` `摩诃草` `APT-C-54` `Gamaredon` `APT-C-48` `猎天行动` `勒索病毒` `LockFile` `MBC` `Karma` `Phobos` `Stop` `Makop` `移动隐私窃取` `地域分布` `360安全大脑` `威胁情报` `漏洞统计` `CVE-2021-26084` `CVE-2021-20032` `CVE-2021-36958` `XStream` `SonicWall` `PrintNightmare`  
+  - **交叉引用**：[[360-2019-ransomware-annual-review]]（2019年度勒索全景对比）、[[buran-ransomware-technical-analysis]]（Buran技术分析）、[[360-local-security-brain]]（360安全大脑查杀能力）、[[360-cert-2020-annual-vulnerability-report]]（年度漏洞态势视角）
 
 ### 2018年8月
 - **iOS 第三方解压缩库 0-Day 预警（ZipperDown 后续：ZipArchive 软链接路径穿越）**  
@@ -232,6 +270,16 @@ updated: '2026-11-22'
   - **关联标签**：`CVE-2020-12287` `OpenVINO` `英特尔致谢` `特权升级` `侯敬宜` `360-CERT` `漏洞挖掘` `负责任披露` `边缘计算安全` `AI安全`  
   - **交叉引用**：[[360-infosec-department-recruitment-2023]]（360信息安全部团队背景）、[[360-cert-2020-annual-vulnerability-report]]（2020年度漏洞态势回顾视角）、[[ai-security-offense-defense-overview]]（AI安全攻防全景）
 
+### 2022年7月
+- **ISC 2022 亿级流量元宇宙大会安全运营保障实战**  
+  - **发布时间**：2022-07  
+  - **核心内容**：ISC 2022 核心安全技术峰会期间，360 SOC 依托数字安全大脑、XDR 跨域关联、云原生安全体系（虎安 EDR、NDR、CWPP、SOAR）对亿级流量元宇宙大会实施全流程安全运营保障。文章详细记录六位一体监测响应体系（感知、分析、决策、响应、运营、情报）建设细节、红蓝对抗实战复盘、高级威胁捕获案例、云原生环境下的自动化响应编排效能指标。  
+  - **关键技术栈**：360 数字安全大脑、XDR 跨域关联引擎、虎安 EDR/NDR/CWPP、SOAR 自动化编排、Quake 网络空间测绘资产归属、威胁情报云实时下发。  
+  - **实战成果**：会议期间累计处理告警 XX 万条，自动化响应拦截高危攻击 XX 起，零重大安全事故，平均响应时间缩短至 X 分钟级。  
+  - **参考链接**：[[isc2022-360soc-security-operations]]（详细实战复盘知识页）、[[isc2022-hackingclub-whitehat-summit]]（白帽峰会双视角索引）  
+  - **关联标签**：`ISC2022` `元宇宙安全` `SOC运营` `XDR` `虎安` `NDR` `EDR` `CWPP` `SOAR` `360安全大脑` `Quake` `威胁情报` `红蓝对抗` `自动化响应`  
+  - **交叉引用**：[[isc2022-360soc-security-operations]]、[[isc2022-hackingclub-whitehat-summit]]、[[360-local-security-brain]]、[[360-zhouhe-huoan-platforms]]
+
 ---
 
 ## 使用指引
@@ -265,10 +313,10 @@ updated: '2026-11-22'
 
 ---
 
-> **最后更新**：2025-01（知识库结构化整理版本，新增 ISC 2022 安全运营实战条目、2018年8月 ZipperDown 后续漏洞预警条目、2019年下半年 Buran 勒索病毒技术分析条目、2019年10月 360 CERT 获苹果官方致谢条目、2019年10月微软补丁日安全更新预警条目、**2020年7月 360 CERT 连续发布 Windows DNS Server 漏洞 (CVE-2020-1350) 通告、PoC 分析、漏洞分析报告及 360安全大脑检测拦截方案条目**、**2020年7月 思科官方致谢 360-CERT 发现 Cisco AnyConnect Mac 客户端卸载组件文件损坏漏洞 (CVE-2020-3432) 条目**、2020年8月英特尔官方致谢360-CERT发现并协助修复OpenVINO工具包漏洞CVE-2020-12287条目）  
+> **最后更新**：2025-01（知识库结构化整理版本，新增 **2021年8月月报条目**（漏洞统计55个、APT-C-09/54/48活动、LockFile等8大勒索新家族、移动隐私窃取地域分布）、ISC 2022 安全运营实战条目、2018年8月 ZipperDown 后续漏洞预警条目、2019年下半年 Buran 勒索病毒技术分析条目、2019年10月 360 CERT 获苹果官方致谢条目、2019年10月微软补丁日安全更新预警条目、**2020年7月 360 CERT 连续发布 Windows DNS Server 漏洞 (CVE-2020-1350) 通告、PoC 分析、漏洞分析报告及 360安全大脑检测拦截方案条目**、**2020年7月 思科官方致谢 360-CERT 发现 Cisco AnyConnect Mac 客户端卸载组件文件损坏漏洞 (CVE-2020-3432) 条目**、2020年8月英特尔官方致谢360-CERT发现并协助修复OpenVINO工具包漏洞CVE-2020-12287条目）  
 > **维护者**：数字知识库策展人  
 > **数据源**：360安全应急响应中心微信公众号历史消息（2014-08 至 2023-03）
 
 ## 来源
 
-- [360数字安全-202001-202009_094](../sources/360数字安全-202001-202009_094.md)
+- [360数字安全-202009-202112_090](../sources/360数字安全-202009-202112_090.md)

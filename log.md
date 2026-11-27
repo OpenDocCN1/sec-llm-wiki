@@ -2039,3 +2039,4 @@
 ## [2026-11-27] ingest | 360数字安全-202009-202112_060 -> 360-medical-cybersecurity-new-normal-strategy.md, national-cybersecurity-publicity-week.md, iot-firmware-security-issue-taxonomy.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_061 -> national-cybersecurity-publicity-week.md, 360-new-generation-security-capability-framework.md, 360-digital-security-wechat-archive-202009-202112.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_062 -> 360-city-security-group-three-brains.md, hebi-cup-ctf-2021-cybersecurity-competition.md, national-cybersecurity-publicity-week.md
+## [2026-11-27] ingest | 360数字安全-202009-202112_063 -> fifth-space-intelligent-security-competition-2020.md, 360-cyberspace-security-education-cloud-platform.md, 360-cybersecurity-academy-university-collaborations.md

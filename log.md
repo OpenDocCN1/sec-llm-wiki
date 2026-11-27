@@ -2065,3 +2065,4 @@
 ## [2026-11-27] ingest | 360数字安全-202009-202112_086 -> 360-financial-security-solution.md, 360-cybersecurity-competition-platform.md, 360-attack-defense-strategy-cyber-range.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_087 -> 360-electronic-city-hightech-strategic-cooperation.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_088 -> 360-new-generation-security-capability-framework.md
+## [2026-11-27] ingest | 360数字安全-202009-202112_089 -> 360-local-security-brain.md

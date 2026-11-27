@@ -2010,3 +2010,4 @@
 ## [2026-11-27] ingest | 360数字安全-202009-202112_031 -> apt-c-59-wu-qiong-dong-profile.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_032 -> 360-vulcan-team-vulnerability-research.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_033 -> 360-dta-dns-threat-analysis-platform.md
+## [2026-11-27] ingest | 360数字安全-202009-202112_034 -> 360-new-generation-security-capability-framework.md, 360-2021-digital-military-industry-summit.md

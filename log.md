@@ -2092,3 +2092,4 @@
 ## [2026-11-28] ingest | 360数字安全-202009-202112_113 -> 360-new-generation-security-capability-framework.md, 360-practical-driven-cybersecurity-methodology.md, 360-cybersecurity-capability-maturity-model.md
 ## [2026-11-28] ingest | 360数字安全-202009-202112_114 -> 360-automotive-security-strategy.md
 ## [2026-11-28] ingest | 360数字安全-202009-202112_115 -> 360-cybersecurity-academy-university-collaborations.md
+## [2026-11-28] ingest | 360数字安全-202009-202112_116 -> 360-alpha-lab-typhoon-mangkhut-android-root-exploit-chain.md

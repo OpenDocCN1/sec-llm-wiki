@@ -2045,3 +2045,4 @@
 ## [2026-11-27] ingest | 360数字安全-202009-202112_066 -> 360-new-generation-security-capability-framework.md, national-cybersecurity-publicity-week.md, 360-city-security-group-three-brains.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_067 -> fifth-space-intelligent-security-competition-2020.md, 360-cybersecurity-competition-platform.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_068 -> 360-tianjin-xinchuang-security-base-project.md, 360-xinchuang-security-framework.md
+## [2026-11-27] ingest | 360数字安全-202009-202112_069 -> wechat-national-day-greeting-video.md

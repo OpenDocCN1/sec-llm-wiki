@@ -2012,3 +2012,4 @@
 ## [2026-11-27] ingest | 360数字安全-202009-202112_033 -> 360-dta-dns-threat-analysis-platform.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_034 -> 360-new-generation-security-capability-framework.md, 360-2021-digital-military-industry-summit.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_035 -> 360-ai-security-whitepaper-2021-ml-framework-vulnerabilities.md
+## [2026-11-27] ingest | 360数字安全-202009-202112_036 -> 360-dta-dns-threat-analysis-platform.md

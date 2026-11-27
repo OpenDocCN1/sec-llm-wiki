@@ -2019,3 +2019,4 @@
 ## [2026-11-27] ingest | 360数字安全-202009-202112_040 -> 360-automotive-security-strategy.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_041 -> 2021-apt-half-year-review.md, apt-c-59-wu-qiong-dong-profile.md, apt-c-60-pseudo-hunter-profile.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_042 -> (无沉淀)
+## [2026-11-27] ingest | 360数字安全-202009-202112_043 -> 360-enterprise-security-wechat-archive-2021.md, 360-tianxiang-asset-threat-management.md, 360-quake-city-asset-mapping-regulatory.md

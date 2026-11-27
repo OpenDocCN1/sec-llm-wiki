@@ -2098,3 +2098,4 @@
 ## [2026-11-28] ingest | 360数字安全-202009-202112_119 -> isc2021-360soc-security-operations.md, 360-local-security-brain.md, 360-zhouhe-huoan-platforms.md
 ## [2026-11-28] ingest | 360数字安全-202009-202112_120 -> isc-2021-cyber-range-forum.md, 360-attack-defense-strategy-cyber-range.md, 360-attack-deception-defense-service.md
 ## [2026-11-28] ingest | 360数字安全-202009-202112_121 -> 360-local-security-brain.md
+## [2026-11-28] ingest | 360数字安全-202009-202112_122 -> 360-medical-cybersecurity-new-normal-strategy.md, 360-medical-industry-security-brain.md

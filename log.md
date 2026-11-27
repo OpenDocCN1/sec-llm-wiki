@@ -2047,3 +2047,4 @@
 ## [2026-11-27] ingest | 360数字安全-202009-202112_068 -> 360-tianjin-xinchuang-security-base-project.md, 360-xinchuang-security-framework.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_069 -> wechat-national-day-greeting-video.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_070 -> 360-src-national-day-greeting-2019.md
+## [2026-11-27] ingest | 360数字安全-202009-202112_071 -> 360-big-data-security-framework.md

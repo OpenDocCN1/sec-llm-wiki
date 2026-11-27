@@ -2062,3 +2062,4 @@
 ## [2026-11-27] ingest | 360数字安全-202009-202112_083 -> 360-national-information-center-strategic-cooperation.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_084 -> isc-2021-cybersecurity-week-campaign.md
 ## [2026-11-27] ingest | 360数字安全-202009-202112_085 -> 360-new-generation-mss-security-operations-service.md, 360-medical-industry-security-brain.md
+## [2026-11-27] ingest | 360数字安全-202009-202112_086 -> 360-financial-security-solution.md, 360-cybersecurity-competition-platform.md, 360-attack-defense-strategy-cyber-range.md

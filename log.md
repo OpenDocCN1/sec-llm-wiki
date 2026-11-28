@@ -2133,3 +2133,4 @@
 ## [2026-11-28] ingest | 360数字安全-202009-202112_154 -> 360-new-generation-security-capability-framework.md, 360-practical-driven-cybersecurity-methodology.md
 ## [2026-11-28] ingest | 360数字安全-202009-202112_155 -> isc-2021-xinchuang-security-summits.md
 ## [2026-11-28] ingest | 360数字安全-202009-202112_156 -> 360-city-security-group-three-brains.md
+## [2026-11-28] ingest | 360数字安全-202009-202112_157 -> 360-cybersecurity-academy-university-collaborations.md, 360-cybersecurity-competition-platform.md

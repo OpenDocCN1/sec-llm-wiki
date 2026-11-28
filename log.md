@@ -2165,3 +2165,4 @@
 ## [2026-11-29] ingest | 360数字安全-202009-202112_186 -> 360-main-wechat-archive-2021.md, 360-new-generation-security-capability-framework.md, 360-city-security-group-three-brains.md
 ## [2026-11-29] ingest | 360数字安全-202009-202112_187 -> 360-miit-ai-innovation-key-tasks-selection.md, 360-main-wechat-archive-2021.md, 360-security-brain-ai-cloud-threat-intelligence.md
 ## [2026-11-29] ingest | 360数字安全-202009-202112_188 -> 360-cybersecurity-academy-university-collaborations.md
+## [2026-11-29] ingest | 360数字安全-202009-202112_189 -> mozi-botnet-attribution-360-netlab.md

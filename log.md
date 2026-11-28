@@ -2134,3 +2134,4 @@
 ## [2026-11-28] ingest | 360数字安全-202009-202112_155 -> isc-2021-xinchuang-security-summits.md
 ## [2026-11-28] ingest | 360数字安全-202009-202112_156 -> 360-city-security-group-three-brains.md
 ## [2026-11-28] ingest | 360数字安全-202009-202112_157 -> 360-cybersecurity-academy-university-collaborations.md, 360-cybersecurity-competition-platform.md
+## [2026-11-28] ingest | 360数字安全-202009-202112_158 -> network-product-vulnerability-management-regulations-2023.md, 360-bugcloud-vulnerability-response-platform.md

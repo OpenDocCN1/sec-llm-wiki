@@ -2146,3 +2146,4 @@
 ## [2026-11-28] ingest | 360数字安全-202009-202112_167 -> cybersecurity-monthly-report-wechat-archive.md, 360-digital-security-wechat-archive-202001-202009.md
 ## [2026-11-28] ingest | 360数字安全-202009-202112_168 -> 2021-revil-kaseya-vsa-supply-chain-attack.md, 360-security-awareness-ransomware.md, supply-chain-attack-fundamentals.md
 ## [2026-11-28] ingest | 360数字安全-202009-202112_169 -> 360-cncert-emergency-service-support-qualifications.md
+## [2026-11-28] ingest | 360数字安全-202009-202112_170 -> 360-vulcan-team-vulnerability-research.md, 360-local-security-brain.md

@@ -2122,3 +2122,4 @@
 ## [2026-11-28] ingest | 360数字安全-202009-202112_143 -> 360-new-generation-security-capability-framework.md, 360-city-security-group-three-brains.md
 ## [2026-11-28] ingest | 360数字安全-202009-202112_144 -> 360-gov-enterprise-ecological-partner-conference-2021.md, 360-security-brain-alliance.md, 360-new-generation-security-capability-framework.md
 ## [2026-11-28] ingest | 360数字安全-202009-202112_145 -> 360-gov-enterprise-ecological-partner-conference-2021.md, 360-security-brain-alliance.md, 360-new-generation-security-capability-framework.md
+## [2026-11-28] ingest | 360数字安全-202009-202112_146 -> 2021-cncert-security-capability-forum.md, 360-new-generation-security-capability-framework.md, critical-infrastructure-protection-regulations-interpretation.md

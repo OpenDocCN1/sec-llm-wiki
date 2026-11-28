@@ -2170,3 +2170,4 @@
 ## [2026-11-29] ingest | 360数字安全-202009-202112_191 -> 360-yixing-digital-government-security-operations-case.md
 ## [2026-11-29] ingest | 360数字安全-202009-202112_192 -> 360-security-awareness-ransomware.md, 360-new-generation-security-capability-framework.md, critical-infrastructure-cyber-attack-trends.md
 ## [2026-11-29] ingest | 360数字安全-202009-202112_193 -> 13th-information-security-senior-forum-rsa-2021-hotspot-seminar.md
+## [2026-11-29] ingest | 360数字安全-202009-202112_194 -> 360-public-security-anti-fraud-cooperation.md, 360-cybersecurity-academy-university-collaborations.md

@@ -2172,3 +2172,4 @@
 ## [2026-11-29] ingest | 360数字安全-202009-202112_193 -> 13th-information-security-senior-forum-rsa-2021-hotspot-seminar.md
 ## [2026-11-29] ingest | 360数字安全-202009-202112_194 -> 360-public-security-anti-fraud-cooperation.md, 360-cybersecurity-academy-university-collaborations.md
 ## [2026-11-29] ingest | 360数字安全-202009-202112_195 -> 360-city-security-group-three-brains.md
+## [2026-11-29] ingest | 360数字安全-202009-202112_196 -> 13th-information-security-senior-forum-rsa-2021-hotspot-seminar.md, defend-forward-threat-intelligence-sharing-strategy.md

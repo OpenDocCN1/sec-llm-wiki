@@ -2168,3 +2168,4 @@
 ## [2026-11-29] ingest | 360数字安全-202009-202112_189 -> mozi-botnet-attribution-360-netlab.md
 ## [2026-11-29] ingest | 360数字安全-202009-202112_190 -> 360-new-generation-security-capability-framework.md, ccf-computer-security-committee-zhou-hongyi-appointment.md, 13th-information-security-senior-forum-rsa-2021-hotspot-seminar.md
 ## [2026-11-29] ingest | 360数字安全-202009-202112_191 -> 360-yixing-digital-government-security-operations-case.md
+## [2026-11-29] ingest | 360数字安全-202009-202112_192 -> 360-security-awareness-ransomware.md, 360-new-generation-security-capability-framework.md, critical-infrastructure-cyber-attack-trends.md

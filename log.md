@@ -2126,3 +2126,4 @@
 ## [2026-11-28] ingest | 360数字安全-202009-202112_147 -> 360-tianyu-mobile-security-brand.md
 ## [2026-11-28] ingest | 360数字安全-202009-202112_148 -> 360-charity-foundation-wargaming-ppe-airlift-2020.md
 ## [2026-11-28] ingest | 360数字安全-202009-202112_149 -> 360-main-wechat-archive-2021.md, 360-security-brain-ai-cloud-threat-intelligence.md, 360-new-generation-security-capability-framework.md
+## [2026-11-28] ingest | 360数字安全-202009-202112_150 -> 360-secure-browser-xinchuang-edition.md

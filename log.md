@@ -2158,3 +2158,4 @@
 ## [2026-11-29] ingest | 360数字安全-202009-202112_179 -> 360-city-security-group-three-brains.md, 360-new-generation-security-capability-framework.md, 360-main-wechat-archive-2021.md
 ## [2026-11-29] ingest | 360数字安全-202009-202112_180 -> 360-cybersecurity-academy-university-collaborations.md
 ## [2026-11-29] ingest | 360数字安全-202009-202112_181 -> 360-city-security-group-three-brains.md
+## [2026-11-29] ingest | 360数字安全-202009-202112_182 -> 360-secure-browser-xinchuang-edition.md, 360-xinchuang-security-framework.md

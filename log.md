@@ -2141,3 +2141,4 @@
 ## [2026-11-28] ingest | 360数字安全-202009-202112_162 -> 360-gov-enterprise-ecological-partner-conference-2021.md, 360-new-generation-security-capability-framework.md, 360-hillstone-strategic-cooperation-isc2021.md
 ## [2026-11-28] ingest | 360数字安全-202009-202112_163 -> 360-local-security-brain.md, 360企业安全-wechat-archive-2021.md
 ## [2026-11-28] ingest | 360数字安全-202009-202112_164 -> 360-local-security-brain.md
+## [2026-11-28] ingest | 360数字安全-202009-202112_165 -> 360-new-generation-security-capability-framework.md, 360-main-wechat-archive-2021.md

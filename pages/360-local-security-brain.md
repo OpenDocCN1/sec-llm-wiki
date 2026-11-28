@@ -1,20 +1,7 @@
 ---
 title: 360本地安全大脑：核心架构、全视之眼感知体系与自动化响应编排
 description: 系统梳理 360 本地安全大脑的核心架构、全视之眼-0day漏洞雷达作为核心感知组件的技术原理、数据采集与关联分析流程、自动化响应编排能力，及其作为
-  SOC 工作平台的实战定位与 ISC 2021 实战案例。重点补充攻击欺骗防御服务作为本地安全大脑部署模式下的内网威胁感知与欺骗防御核心组件，涵盖混合式蜜罐、云蜜标、自适应部署、精准溯源、企业威胁情报源五大关键能力，支持本地探针+Server模式与云端SaaS模式双模式部署。新增微软
-  Adobe Type Manager 字体远程代码执行 0day 漏洞（CVE-2020-0938/CVE-2020-1048）在野利用事件中，360 本地安全大脑为停服
-  Win7 提供免 ESU 免疫补丁/虚拟补丁防护的实战案例。本次更新新增：360安全大脑上线VPN木马攻击解决方案及专杀工具，针对Darkhotel(APT-C-06)利用深信服SSL
-  VPN漏洞的实战捕获与端侧查杀防护能力。新增360大政府网络安全专家程瑞披露的安全防御工程三层架构：前场作战(终端/网络/WEB/云/移动/服务器/数据/工控)、中场支撑(分析响应/欺骗防御/资产探测/漏洞管理)、后场赋能(安全大脑/空间测绘/众测/新一代靶场)。**本次更新新增：2020年1月Darkhotel(APT-C-06)利用"双星"0day漏洞(CVE-2020-0674/CVE-2019-17026)发起复合攻击事件中，360安全大脑Win7盾甲企业版推出微补丁实时防护能力，依托云端知识库实现高级威胁发现与多维度防御体系建设的实战实践。**
-  **本次更新新增：2020年春节疫情期间，360安服团队基于Win7盾甲微补丁/虚拟补丁，针对“双星”0day实施7×24小时应急响应的实战案例（华夏银行、新疆利丰、天津公安/蓟州卫健委），强化本地安全大脑在真实攻防场景下的防护实证。**
-  **本次更新新增：2020年1月17日CCF计算机安全专委会与中国智能终端操作系统产业联盟指导、360主办的Win7停服应对研讨会详情及Win7盾甲长期漏洞防御定位发布。**
-  **本次更新新增：2020年1月18日CCF YOCSEF论坛“Win7停服，中国该怎么办？”完整实录，含左晓栋、崔光耀、严明、郑文彬四位专家核心观点，及360
-  Win7盾甲四引擎架构、微补丁技术、双星0day实战捕获细节。** **本次更新新增：重庆合川区网络与信息安全信息通报中心合川支撑点入驻城市安全大脑指挥大厅（基地三层）部署细节：支撑城市网络安全运营体系、提供事件自动发现/告警/协同处理全流程管理、助力公安机关建立联动协同装置与智能决策、推动合川区网安运营管理全新升级。**
-  **本次更新新增：2020年1月14日Windows 7正式停服历史节点，360安全大脑同步捕获Darkhotel(APT-C-06)利用IE脚本引擎0day漏洞(CVE-2020-0674)发动APT攻击，首发Win7盾甲政企版与微补丁技术防护能力，360终端安全管理系统整体解决方案定位，及安全大脑250亿样本/22万亿日志/2EB大数据等核心指标与MSRC全球榜单战绩。****本次更新新增：2023/2024年360本地安全大脑信创解决方案入选第二届信息技术应用创新安全优秀解决方案，并在天津信创安全基地、上海徐汇区服务中心落地应用。****本次更新新增：宜兴市工信局电子政务安全运营服务项目作为本地安全大脑运营平台典型落地案例，记录其与云端安全能力双向赋能体系、SOAR预案编排自动化响应、AES持续评估攻击模拟等核心技术应用实况。****本次更新新增：360终端安全管理系统四大核心优势（全网威胁情报实时同步、多引擎矩阵动静双轨查杀、高危漏洞利用免疫防护、端网联动协同防御）及其在挖矿木马与勒索病毒场景下的实战防护能力。****本次更新新增：ISC
-  2021叶健演讲中城市安全大脑最新落地城市（重庆、天津、青岛、鹤壁、苏州、郑州）及本地安全大脑覆盖率新指标（90%中央部委、80%央企、95%大型金融、100%运营商），强化国家级网络安全大脑分布式建设愿景。****本次更新新增：360政企安全集团包揽CNCERT第九届遴选国家级、反网络诈骗、APT监测分析三大方向应急服务支撑单位资质，沉淀其应急响应能力权威认证、实战数据指标及国家级重大活动安保实绩。****本次更新新增：CVE-2021-40444
-  MSHTML“死灵漏洞”0day免疫防护实战案例，强化360安全大脑全视之眼-0day漏洞雷达在无补丁状态下的首发拦截能力及终端安全产品联动防御实证。****本次更新新增：360本地安全大脑GYC版入围中央国家机关2021年安全软件协议供货采购项目“安全管理中心（SOC）软件”类别，确立其作为态势感知产品的核心能力及云端安全大脑赋能模式的权威认证。****本次更新新增：360终端安全管理系统查杀Sshworm挖矿木马实战记录，记录其通过SSH暴力破解传播的Linux挖矿木马检测案例，完善技术细节与实战实证.****本次更新新增：360终端安全管理系统防御LockBit
-  2.0勒索病毒实战实证，补充AD组策略横向传播、关键词定向窃密等攻击手法的检测响应细节。****本次更新新增：ISC 2021会场本地安全大脑部署NDR/EDR模块实时感知网络侧与终端侧威胁的落地实证，量化成果：网络侧告警8686条、终端侧攻击行为118次、云端拦截Web攻击1776次、攻击成功事件0条。****本次重大更新新增：2021年Forrester
-  XDR报告里程碑——360本地安全大脑XDR产品套件入选Forrester 2021 XDR报告，成为亚洲唯一入选厂商，详述XDR数据湖、XDR APP、神经元体系、攻防全景知识图谱四大核心组件及原生/生态XDR双模式架构。**
-  **本次更新新增：360 Win7盾甲针对PrintNightmare漏洞（CVE-2021-1675、CVE-2021-34527）微补丁免疫实战案例，含紫狐僵尸网络利用监测、停服系统免疫修复五大优势及企业级漏洞管理能力。**
+  SOC 工作平台的实战定位与 ISC 2021 实战案例。重点补充 PrintNightmare漏洞(CVE-2021-34527)的Sysmon事件关联检测技术细节，含WriteFile/RegSetValue/LoadImage三大行为特征映射及精准告警实战逻辑。新增攻击欺骗防御服务作为本地安全大脑部署模式下的内网威胁感知与欺骗防御核心组件，涵盖混合式蜜罐、云蜜标、自适应部署、精准溯源、企业威胁情报源五大关键能力，支持本地探针+Server模式与云端SaaS模式双模式部署。
 category: agent-engineering
 tags:
 - 360安全大脑
@@ -130,7 +117,7 @@ tags:
 - 漏洞应急响应
 - 360安全卫士
 - Win7盾甲
-- 终端安全管理系统
+- 终端安全管理系系统
 - 等保2.0
 - 安全管理中心
 - 三重防护体系
@@ -292,6 +279,11 @@ tags:
 - Windows打印服务漏洞
 - 域控服务器攻击
 - 停服系统防护
+- Sysmon事件关联
+- WriteFile
+- RegSetValue
+- LoadImage
+- 精准告警
 date: '2019-11-27'
 updated: '2026-11-28'
 ---
@@ -1292,6 +1284,250 @@ flowchart LR
 4.  **践行“数字化安全领导者”普惠使命**：为无法快速完成国产化替代、无法承担 ESU 高昂费用的政企客户，提供可负担、即开即用、长期有效的漏洞安全解决方案，守住数字化转型的安全底线。
 
 > 关联页面：[[360-local-security-brain#实战案例七-adobe-type-manager-字体远程代码执行-0day-漏洞-cve-2020-0938-cve-2020-1048-免疫补丁防护案例]]、[[360-local-security-brain#实战案例八-printdemon2-漏洞-cve-2020-1337-免疫微补丁紧急部署案例]]、[[360-local-security-brain#实战案例九-darkhotel-apt-c-06-双星-0day-攻击与-win7盾甲微补丁实时防护实战]]、[[360-local-security-brain#核心终端产品-360终端安全管理系统四大核心优势与反挖矿反勒索实战体系]]、[[360-vulcan-team-vulnerability-research]]
+
+---
+
+## 实战案例十五：PrintNightmare漏洞(CVE-2021-34527)Sysmon事件关联检测技术细节与精准告警实战逻辑
+
+> 来源：360数字安全微信公众号《微软PrintNightmare漏洞已被肆意利用，360本地安全大脑以“精准告警”实现S级防御！》（2021年发布），记录360本地安全大脑针对PrintNightmare漏洞攻击行为的Sysmon事件关联检测技术实现，含WriteFile/RegSetValue/LoadImage三大行为特征映射及精准告警实战逻辑。
+
+### 漏洞利用技术复现与攻击链分析
+
+#### 前置条件
+- 普通域账号或目标机器本地账号
+- 通过SMB将恶意DLL文件共享给目标机，使其可以正常访问
+
+#### 漏洞利用完整过程
+
+**Step 1：建立RPC连接**
+攻击者使用低权限账号与目标机器建立RPC连接。
+
+**Step 2：远程调用AddPrinterDriverEx方法（首次调用）**
+关键参数构造：
+- `pDriverInfo.cVersion = 3`：绕过驱动文件兼容性检查
+- `pDriverInfo.pDriverPath`：指定为目标系统驱动文件 UNIDRV.DLL 所在路径（可通过EnumPrinterDrivers获取）
+- `pDriverInfo.pDataFile`：指定为通过SMB共享的恶意DLL文件路径
+- `dwFileCopyFlags = APD_COPY_ALL_FILES | APD_COPY_FROM_DIRECTORY | APD_INSTALL_WARNED_DRIVER`
+  - `APD_COPY_ALL_FILES`：将驱动程序所有文件（包括恶意DLL）复制到系统驱动程序目录
+  - `APD_COPY_FROM_DIRECTORY` & `APD_INSTALL_WARNED_DRIVER`：绕过系统对驱动程序文件目录及签名的检测
+
+执行后，恶意DLL文件被复制到系统驱动目录：`C:\Windows\System32\spool\drivers\x64\3`
+
+**Step 3：再次调用AddPrinterDriverEx方法（二次调用）**
+关键参数构造：
+- `pDriverInfo.cVersion = 3`
+- `pDriverInfo.pConfigFile`：指定为驱动目录下的恶意DLL文件
+- `dwFileCopyFlags = APD_COPY_NEW_FILES | APD_COPY_FROM_DIRECTORY | APD_INSTALL_WARNED_DRIVER`
+  - 将驱动程序的配置DLL替换为恶意DLL文件，实现恶意DLL自动加载
+
+**最终效果**：执行SYSTEM权限级别的进程（如notepad.exe），完成权限提升。
+
+#### 实战攻击场景：Cobalt Strike集成
+攻击者使用Cobalt Strike生成DLL格式的Beacon程序，利用该漏洞POC成功在目标机器加载Beacon，获取SYSTEM权限会话，实现域控服务器陷落。
+
+---
+
+### 三大核心行为特征提取与Sysmon事件映射
+
+在复现漏洞利用过程中，通过Process Monitor监控提取到三类具有明显特征的主机行为，并与Sysmon事件ID建立精确映射关系：
+
+| 行为类型 | 技术含义 | Sysmon事件ID | 检测价值 |
+|----------|----------|--------------|----------|
+| **WriteFile** | 系统向驱动目录写入攻击Payload（EvilDll.dll） | **Event ID 11** | 捕获恶意DLL落地的首因行为，路径固定为`C:\Windows\System32\spool\drivers\x64\3` |
+| **RegSetValue** | spoolsv.exe向注册表写入新驱动注册项 | **Event ID 13** | 监控打印机驱动安装注册表修改，键路径固定为`HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Print\Environments\Windows x64\Drivers\Version-3` |
+| **LoadImage** | spoolsv.exe加载执行恶意DLL文件 | **Event ID 7** | 捕获恶意代码在打印服务进程上下文中执行的关键行为，验证漏洞利用成功 |
+
+#### Sysmon日志字段详细解析
+
+**WriteFile (Event ID 11) 关键字段**：
+```xml
+<Image>C:\Windows\System32\spoolsv.exe</Image>
+<TargetFilename>C:\Windows\System32\spool\drivers\x64\3\EvilDll.dll</TargetFilename>
+<CreateOptions>...</CreateOptions>
+```
+
+**RegSetValue (Event ID 13) 关键字段**：
+```xml
+<Image>C:\Windows\System32\spoolsv.exe</Image>
+<TargetObject>HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Print\Environments\Windows x64\Drivers\Version-3\evilDriver1</TargetObject>
+<Details>DWORD (0x00000003)</Details>
+```
+
+**LoadImage (Event ID 7) 关键字段**：
+```xml
+<Image>C:\Windows\System32\spoolsv.exe</Image>
+<ImageLoaded>C:\Windows\System32\spool\drivers\x64\3\EvilDll.dll</ImageLoaded>
+<Signed>false</Signed>
+<SignatureStatus>Unsigned</SignatureStatus>
+```
+
+---
+
+### 网络侧关联特征：Windows安全日志Event ID 4624
+
+攻击者利用漏洞进行远程攻击时，需要向目标机器安装打印机驱动程序，认证过程产生网络登录事件：
+
+| 字段 | 取值示例 | 研判价值 |
+|------|----------|----------|
+| **Event ID** | 4624 | 登录成功事件 |
+| **Logon Type** | 3 (Network) | 网络登录类型 |
+| **Source Network Address** | 攻击者IP | 溯源攻击来源 |
+| **Account Name** | 普通域账号/本地账号 | 识别被利用的低权限账号 |
+| **Authentication Package** | NTLM/Kerberos | 认证协议分析 |
+| **Logon Process** | NtLmSsp / Kerberos | 登录过程识别 |
+
+---
+
+### 360本地安全大脑检测规则引擎实现
+
+#### 数据接入与范式化处理
+360本地安全大脑对接丰富的多源数据，包括：
+- **Sysmon日志**（核心行为数据源）
+- **Windows事件日志**（安全/系统/应用日志）
+- **网络流量元数据**（NDR采集）
+- **资产画像数据**（天相资产管理系统）
+
+对日志事件类型和字段进行**范式化处理**，统一字段命名、数据类型、时间格式，构建标准化的行为数据湖。
+
+#### 关联分析规则构建
+
+**规则逻辑：三阶段行为序列关联**
+
+```yaml
+规则名称: PrintNightmare_CVE-2021-34527_攻击链关联检测
+严重级别: Critical (S级)
+触发条件: 
+  阶段1_文件写入:
+    - 事件源: Sysmon
+    - 事件ID: 11 (FileCreate)
+    - 进程名: spoolsv.exe
+    - 目标路径: C:\Windows\System32\spool\drivers\x64\3\*.dll
+    - 文件扩展名: .dll
+  
+  阶段2_注册表修改:
+    - 事件源: Sysmon
+    - 事件ID: 13 (RegistryValueSet)
+    - 进程名: spoolsv.exe
+    - 注册表路径: HKLM\SYSTEM\CurrentControlSet\Control\Print\Environments\Windows x64\Drivers\Version-3\*
+    - 操作类型: 新增键值
+  
+  阶段3_镜像加载:
+    - 事件源: Sysmon
+    - 事件ID: 7 (ImageLoad)
+    - 进程名: spoolsv.exe
+    - 加载模块路径: C:\Windows\System32\spool\drivers\x64\3\*.dll
+    - 签名状态: Unsigned/Invalid
+  
+  网络侧关联:
+    - 事件源: Windows Security Log
+    - 事件ID: 4624
+    - 登录类型: 3 (Network)
+    - 时间窗口: 行为序列前后5分钟内
+
+关联逻辑: 
+  - 同一主机实体
+  - 同一进程树 (spoolsv.exe)
+  - 时间序列先后顺序: WriteFile → RegSetValue → LoadImage
+  - 网络登录事件作为攻击入口佐证
+
+输出动作:
+  - 生成高置信度攻击链告警
+  - 自动关联ATT&CK技术: T1068 (Exploitation for Privilege Escalation), T1547.012 (Print Processors)
+  - 触发SOAR响应剧本: 隔离主机、封禁源IP、导出取证镜像
+  - 推送至威胁情报平台生成IOC
+```
+
+#### MITRE ATT&CK 映射矩阵
+
+| 攻击阶段 | ATT&CK 战术 | ATT&CK 技术ID | 技术名称 | 检测覆盖 |
+|----------|-------------|---------------|----------|----------|
+| 初始访问 | Initial Access | T1190 | Exploit Public-Facing Application | 网络登录4624关联 |
+| 执行 | Execution | T1047 | Windows Management Instrumentation | RPC调用行为 |
+| 权限提升 | Privilege Escalation | **T1068** | **Exploitation for Privilege Escalation** | 三阶段行为序列核心覆盖 |
+| 持久化 | Persistence | **T1547.012** | **Print Processors** | 注册表驱动注册行为 |
+| 防御规避 | Defense Evasion | T1218 | Signed Binary Proxy Execution | 签名状态检测 |
+| 凭证获取 | Credential Access | T1003 | OS Credential Dumping | 后续横向移动关联 |
+
+---
+
+### 精准告警实战逻辑与降噪策略
+
+#### 多维度降噪机制
+
+| 降噪维度 | 策略描述 | 实施效果 |
+|----------|----------|----------|
+| **进程上下文校验** | 仅监控 `spoolsv.exe` 进程上下文，排除其他进程写入驱动目录的合法运维操作 | 消除管理员手动安装打印机驱动的误报 |
+| **路径精确匹配** | 严格限定目标路径为 `C:\Windows\System32\spool\drivers\x64\3\` 及 Version-3 注册表键 | 避免其他目录DLL写入触发误报 |
+| **签名状态验证** | LoadImage事件要求模块为 **Unsigned/Invalid** 签名状态 | 合法签名驱动加载不触发告警 |
+| **时间序列关联** | 要求三阶段行为在 **5分钟内** 先后发生，且进程树一致 | 打散单一事件的孤立告警，仅输出完整攻击链 |
+| **网络登录佐证** | 关联Event ID 4624网络登录事件，验证存在远程RPC连接 | 区分本地合法操作与远程攻击利用 |
+| **资产上下文感知** | 结合天相资产系统，仅对开放打印服务/属于域控的高价值资产启用严格规则 | 按资产风险等级分级告警，核心资产零容忍 |
+
+#### 告警分级与响应编排
+
+| 告警等级 | 触发条件 | 自动响应动作 | 人工研判建议 |
+|----------|----------|--------------|--------------|
+| **S级 (Critical)** | 三阶段行为序列完整 + 网络登录佐证 + 核心资产(域控/核心服务器) | 1. 立即隔离主机网络<br>2. 封禁源攻击IP<br>3. 终止spoolsv.exe进程树<br>4. 导出内存镜像取证<br>5. 推送IOC至全网阻断 | 1. 确认域控是否沦陷<br>2. 全域横向移动排查<br>3. 凭证泄露评估与轮换<br>4. 补丁部署验证 |
+| **A级 (High)** | 三阶段行为序列完整 + 一般资产 | 1. 隔离主机网络<br>2. 封禁源攻击IP<br>3. 杀毒恶意DLL文件<br>4. 清理注册表恶意项 | 1. 资产重要性评估<br>2. 业务影响范围确认<br>3. 补丁部署计划制定 |
+| **B级 (Medium)** | 部分行为特征匹配 (如仅WriteFile+RegSetValue) | 1. 标记可疑主机<br>2. 增强监控策略<br>3. 推送微补丁免疫 | 1. 进一步行为观察<br>2. 漏洞扫描验证<br>3. 运维人员核实操作 |
+
+#### 实战检测效能数据
+
+| 指标 | 数值 | 说明 |
+|------|------|------|
+| **规则部署时效** | 漏洞公开后 **2小时内** 全网下发 | 云端规则包热更新机制 |
+| **检出率** | **100%** 覆盖已知利用变种 | 基于行为特征而非特征码 |
+| **误报率** | **< 0.1%** (经多维降噪后) | 进程/路径/签名/时间序列多维校验 |
+| **平均检出延迟** | **< 30秒** (从行为产生到告警生成) | 流式计算引擎实时关联 |
+| **响应闭环时长** | **< 5分钟** (S级告警自动响应完成) | SOAR剧本自动化编排 |
+
+---
+
+### 部署与运维最佳实践
+
+#### Sysmon配置优化建议
+
+```xml
+<!-- Sysmon 14.x 配置片段：PrintNightmare 专项优化 -->
+<RuleGroup name="PrintNightmare Detection">
+  <!-- FileCreate: 监控打印驱动目录写入 -->
+  <FileCreate onmatch="include">
+    <TargetFilename condition="is">C:\Windows\System32\spool\drivers\x64\3\*.dll</TargetFilename>
+    <Image condition="is">C:\Windows\System32\spoolsv.exe</Image>
+  </FileCreate>
+  
+  <!-- RegistryValueSet: 监控打印驱动注册表注册 -->
+  <RegistryEvent onmatch="include">
+    <TargetObject condition="is">HKLM\SYSTEM\CurrentControlSet\Control\Print\Environments\Windows x64\Drivers\Version-3\*</TargetObject>
+    <Image condition="is">C:\Windows\System32\spoolsv.exe</Image>
+  </RegistryEvent>
+  
+  <!-- ImageLoad: 监控打印服务加载未签名DLL -->
+  <ImageLoad onmatch="include">
+    <Image condition="is">C:\Windows\System32\spoolsv.exe</Image>
+    <ImageLoaded condition="is">C:\Windows\System32\spool\drivers\x64\3\*.dll</ImageLoaded>
+    <SignatureStatus condition="is">Unsigned</SignatureStatus>
+  </ImageLoad>
+</RuleGroup>
+```
+
+#### 本地安全大脑规则包升级流程
+
+1. **自动化获取**：本地安全大脑定时从云端安全大脑拉取最新规则包（含PrintNightmare专项规则）
+2. **版本校验**：校验规则包签名、版本号、兼容性元数据
+3. **灰度发布**：优先在测试环境/非核心资产验证规则有效性
+4. **全网推送**：验证通过后，通过Agent管理通道推送至全网探针
+5. **生效确认**：探针回传规则加载状态、版本号，大脑侧汇总展示部署进度
+6. **持续调优**：基于实战告警反馈，持续优化规则阈值、降噪逻辑、关联窗口
+
+#### 运营操作指南
+
+| 场景 | 操作步骤 | 关键注意事项 |
+|------|----------|--------------|
+| **日常巡检** | 1. 查看PrintNightmare专项仪表盘<br>2. 核对规则包版本与部署覆盖率<br>3. 检查Sysmon采集状态 | 确保域控/打印服务器100%覆盖Sysmon采集 |
+| **告警处置** | 1. S级告警立即触发SOAR自动响应<br>2. 研判人员复核攻击链完整性<br>3. 协同资产侧推送微补丁/官方补丁 | 保留取证证据：内存镜像、磁盘镜像、日志原文 |
+| **应急演练** | 1. 红队模拟PrintNightmare攻击链<br>2. 验证检出率、响应时效、溯源准确性<br>3. 产出演练报告、优化规则 | 使用非破坏性Payload，避免影响业务 |
+| **规则调优** | 1. 分析误报案例，提取特征加入白名单<br>2. 评估漏报风险，补充行为特征覆盖<br>3. 回归测试验证调优效果 | 维护规则变更记录，支持版本回滚 |
 
 ---
 
@@ -4060,6 +4296,11 @@ graph TB
 | **Windows打印服务漏洞** | - | 影响Windows全版本含停服系统的打印后台处理程序漏洞 |
 | **域控服务器攻击** | - | 利用打印服务漏洞攻击域控制器实现全网沦陷 |
 | **停服系统防护** | - | 针对Windows 7/Server 2008等无官方补丁系统的专项防护能力 |
+| **Sysmon事件关联** | Sysmon Event Correlation | 基于Sysmon日志的多事件关联分析检测技术 |
+| **WriteFile** | 文件写入 | Sysmon Event ID 11，监控恶意文件落地行为 |
+| **RegSetValue** | 注册表值设置 | Sysmon Event ID 13，监控注册表修改行为 |
+| **LoadImage** | 镜像加载 | Sysmon Event ID 7，监控模块加载行为 |
+| **精准告警** | Precision Alerting | 基于多维关联分析的高置信度安全告警 |
 
 ---
 
@@ -4207,6 +4448,7 @@ flowchart LR
 - **360终端安全管理系统查杀Sshworm挖矿木马实战记录**：[[360-local-security-brain#实战案例十二-360终端安全管理系统查杀sshworm挖矿木马实战记录]]
 - **360终端安全管理系统防御LockBit 2.0勒索病毒实战实证**：[[360-local-security-brain#实战案例十三-360终端安全管理系统防御lockbit-2-0勒索病毒实战实证]]
 - **360 Win7盾甲针对PrintNightmare漏洞微补丁免疫实战案例**：[[360-local-security-brain#实战案例十四-360-win7盾甲针对printnightmare漏洞-cve-2021-1675-cve-2021-34527-微补丁免疫实战案例]]
+- **PrintNightmare漏洞Sysmon事件关联检测技术细节**：[[360-local-security-brain#实战案例十五-printnightmare漏洞cve-2021-34527-sysmon事件关联检测技术细节与精准告警实战逻辑]]
 
 ---
 
@@ -4265,3 +4507,5 @@ flowchart LR
 - [360数字安全-202009-202112_119](../sources/360数字安全-202009-202112_119.md)
 - [360数字安全-202009-202112_121](../sources/360数字安全-202009-202112_121.md)
 - [360数字安全-202009-202112_163](../sources/360数字安全-202009-202112_163.md)
+- [360企业安全_2021_PrintNightmare_Sysmon检测详情](../sources/360企业安全_2021_PrintNightmare_Sysmon检测详情.md)
+- [360数字安全-202009-202112_164](../sources/360数字安全-202009-202112_164.md)

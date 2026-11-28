@@ -2136,3 +2136,4 @@
 ## [2026-11-28] ingest | 360数字安全-202009-202112_157 -> 360-cybersecurity-academy-university-collaborations.md, 360-cybersecurity-competition-platform.md
 ## [2026-11-28] ingest | 360数字安全-202009-202112_158 -> network-product-vulnerability-management-regulations-2023.md, 360-bugcloud-vulnerability-response-platform.md
 ## [2026-11-28] ingest | 360数字安全-202009-202112_159 -> 2021-tianfu-cup-anti-cybercrime-forum.md
+## [2026-11-28] ingest | 360数字安全-202009-202112_160 -> 360-xinchuang-security-framework.md, 360-new-generation-security-capability-framework.md, 360-national-industrial-info-security-dev-center-strategic-cooperation.md

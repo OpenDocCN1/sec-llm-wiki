@@ -2105,3 +2105,4 @@
 ## [2026-11-28] ingest | 360数字安全-202009-202112_126 -> 360-new-generation-security-capability-framework.md, 360-tianxiang-asset-threat-management.md, isc-2021-cyber-range-forum.md
 ## [2026-11-28] ingest | 360数字安全-202009-202112_127 -> 360-cybersecurity-academy-university-collaborations.md
 ## [2026-11-28] ingest | 360数字安全-202009-202112_128 -> 2021-tianfu-cup-anti-cybercrime-forum.md, 360-public-security-anti-fraud-cooperation.md
+## [2026-11-28] ingest | 360数字安全-202009-202112_129 -> isc-2021-ai-security-innovation-summit.md

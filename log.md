@@ -2148,3 +2148,4 @@
 ## [2026-11-28] ingest | 360数字安全-202009-202112_169 -> 360-cncert-emergency-service-support-qualifications.md
 ## [2026-11-28] ingest | 360数字安全-202009-202112_170 -> 360-vulcan-team-vulnerability-research.md, 360-local-security-brain.md
 ## [2026-11-28] ingest | 360数字安全-202009-202112_171 -> 2021-shanghai-cybersecurity-expo-360-digital-city-security.md, 360-new-generation-security-capability-framework.md, 360-city-security-group-three-brains.md
+## [2026-11-28] ingest | 360数字安全-202009-202112_172 -> 360-cybersecurity-academy-university-collaborations.md

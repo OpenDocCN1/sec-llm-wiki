@@ -2151,3 +2151,4 @@
 ## [2026-11-28] ingest | 360数字安全-202009-202112_172 -> 360-cybersecurity-academy-university-collaborations.md
 ## [2026-11-29] ingest | 360数字安全-202009-202112_173 -> 2021-shanghai-cybersecurity-expo-360-digital-city-security.md, 360-new-generation-security-capability-framework.md, 360-city-security-group-three-brains.md
 ## [2026-11-29] ingest | 360数字安全-202009-202112_174 -> 360-cybersecurity-competition-platform.md
+## [2026-11-29] ingest | 360数字安全-202009-202112_175 -> 2021-shanghai-cybersecurity-expo-360-digital-city-security.md, 360-new-generation-security-capability-framework.md

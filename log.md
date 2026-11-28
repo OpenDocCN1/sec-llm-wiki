@@ -2102,3 +2102,4 @@
 ## [2026-11-28] ingest | 360数字安全-202009-202112_123 -> 360-security-awareness-ransomware.md, wannaren-ransomware-analysis.md, anonymous-botnet-threat-profile.md
 ## [2026-11-28] ingest | 360数字安全-202009-202112_124 -> 360-alpha-lab-typhoon-mangkhut-android-root-exploit-chain.md, 360-ie-sandbox-privilege-escalation-cve-2021-1648.md
 ## [2026-11-28] ingest | 360数字安全-202009-202112_125 -> 360-cybersecurity-capability-maturity-model.md, 360-practical-driven-cybersecurity-methodology.md, 360-new-generation-security-capability-framework.md
+## [2026-11-28] ingest | 360数字安全-202009-202112_126 -> 360-new-generation-security-capability-framework.md, 360-tianxiang-asset-threat-management.md, isc-2021-cyber-range-forum.md

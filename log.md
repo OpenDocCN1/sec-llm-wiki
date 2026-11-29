@@ -2209,3 +2209,4 @@
 ## [2026-11-29] ingest | 360数字安全-202009-202112_230 -> 360-gov-enterprise-security-rebranding-2020.md, 360-city-security-group-three-brains.md, 360-local-security-brain.md
 ## [2026-11-29] ingest | 360数字安全-202009-202112_231 -> 360-new-generation-security-capability-framework.md, 360-enterprise-security-wechat-archive-2023.md
 ## [2026-11-29] ingest | 360数字安全-202009-202112_232 -> critical-infrastructure-cyber-attack-trends.md, 360-security-awareness-ransomware.md, 360-new-generation-security-capability-framework.md
+## [2026-11-29] ingest | 360数字安全-202009-202112_233 -> 360-digital-security-wechat-archive-202009-202112.md, 360-industrial-internet-security-brain.md

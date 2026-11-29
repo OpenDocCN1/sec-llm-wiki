@@ -2257,3 +2257,4 @@
 ## [2026-11-30] ingest | 360数字安全-202009-202112_278 -> 360-attack-defense-strategy-cyber-range.md, 360-local-security-brain.md, 360企业安全-wechat-archive-2023.md
 ## [2026-11-30] ingest | 360数字安全-202009-202112_279 -> 360-attack-defense-strategy-cyber-range.md, 360-enterprise-security-wechat-archive-2023.md
 ## [2026-11-30] ingest | 360数字安全-202009-202112_280 -> 360-enterprise-security-wechat-archive-2023.md
+## [2026-11-30] ingest | 360数字安全-202009-202112_281 -> 360-industrial-internet-security-brain.md

@@ -2258,3 +2258,4 @@
 ## [2026-11-30] ingest | 360数字安全-202009-202112_279 -> 360-attack-defense-strategy-cyber-range.md, 360-enterprise-security-wechat-archive-2023.md
 ## [2026-11-30] ingest | 360数字安全-202009-202112_280 -> 360-enterprise-security-wechat-archive-2023.md
 ## [2026-11-30] ingest | 360数字安全-202009-202112_281 -> 360-industrial-internet-security-brain.md
+## [2026-11-30] ingest | 360数字安全-202009-202112_282 -> 360-quake-wechat-archive-202011-202304.md, 360-quake-idc-2021-market-recognition.md

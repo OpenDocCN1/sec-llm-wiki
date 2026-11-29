@@ -2264,3 +2264,4 @@
 ## [2026-11-30] ingest | 360数字安全-202009-202112_285 -> isc-2021-two-sessions-digital-era-security-insight.md, 360-zhou-hongyi-two-sessions-white-hat-talent-proposals.md
 ## [2026-11-30] ingest | 360数字安全-202009-202112_286 -> 360-secure-browser-xinchuang-edition.md
 ## [2026-11-30] ingest | 360数字安全-202009-202112_287 -> 360-zhou-hongyi-two-sessions-white-hat-talent-proposals.md
+## [2026-11-30] ingest | 360数字安全-202009-202112_288 -> 360-city-security-group-three-brains.md, 360-new-generation-security-capability-framework.md, 360-digital-security-wechat-archive-202009-202112.md

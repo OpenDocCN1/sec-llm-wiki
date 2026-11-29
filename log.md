@@ -2213,3 +2213,4 @@
 ## [2026-11-29] ingest | 360数字安全-202009-202112_234 -> 360-digital-security-wechat-archive-202009-202112.md, 360-security-brain-ai-cloud-threat-intelligence.md, 360-local-security-brain.md
 ## [2026-11-29] ingest | 360数字安全-202009-202112_235 -> 360-alpha-lab-wideshears-qtee-widevine-blackhat-asia-2021.md
 ## [2026-11-29] ingest | 360数字安全-202009-202112_236 -> 360-industrial-internet-security-brain.md
+## [2026-11-29] ingest | 360数字安全-202009-202112_237 -> 360-cybersecurity-academy-university-collaborations.md, 360-xinchuang-security-framework.md

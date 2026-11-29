@@ -2248,3 +2248,4 @@
 ## [2026-11-30] ingest | 360数字安全-202009-202112_269 -> 360-digital-security-wechat-archive-202009-202112.md, 360-bugcloud-vulnerability-response-platform.md, 360-msrc-mvsr-rankings-2019-2021.md
 ## [2026-11-30] ingest | 360数字安全-202009-202112_270 -> 360-local-security-brain.md
 ## [2026-11-30] ingest | 360数字安全-202009-202112_271 -> 360-tianyi-netxin-security-alliance.md
+## [2026-11-30] ingest | 360数字安全-202009-202112_272 -> 360-local-security-brain.md

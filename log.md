@@ -2250,3 +2250,4 @@
 ## [2026-11-30] ingest | 360数字安全-202009-202112_271 -> 360-tianyi-netxin-security-alliance.md
 ## [2026-11-30] ingest | 360数字安全-202009-202112_272 -> 360-local-security-brain.md
 ## [2026-11-30] ingest | 360数字安全-202009-202112_273 -> 360-public-security-anti-fraud-cooperation.md
+## [2026-11-30] ingest | 360数字安全-202009-202112_274 -> 360-attack-deception-defense-service.md

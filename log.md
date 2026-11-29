@@ -2179,3 +2179,4 @@
 ## [2026-11-29] ingest | 360数字安全-202009-202112_200 -> 360-automotive-security-strategy.md, 360-shanghai-lingang-strategic-cooperation-2023.md
 ## [2026-11-29] ingest | 360数字安全-202009-202112_201 -> 360-xinchuang-security-framework.md, 360-yonyou-government-affairs-strategic-cooperation.md
 ## [2026-11-29] ingest | 360数字安全-202009-202112_202 -> 360-digital-security-wechat-archive-202009-202112.md, 360-industrial-internet-security-brain.md
+## [2026-11-29] ingest | 360数字安全-202009-202112_203 -> 360-digital-security-wechat-archive-202009-202112.md, mitre-shield-active-defense-framework-analysis.md, 360-practical-driven-cybersecurity-methodology.md

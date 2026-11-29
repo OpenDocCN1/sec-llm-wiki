@@ -2235,3 +2235,4 @@
 ## [2026-11-29] ingest | 360数字安全-202009-202112_256 -> 360-secure-browser-xinchuang-edition.md
 ## [2026-11-29] ingest | 360数字安全-202009-202112_257 -> 360-cybersecurity-academy-university-collaborations.md, 360-vulnerability-cloud-cappvd-support-unit.md
 ## [2026-11-30] ingest | 360数字安全-202009-202112_258 -> 360-city-security-group-three-brains.md, 360-new-generation-security-capability-framework.md
+## [2026-11-30] ingest | 360数字安全-202009-202112_259 -> 360-enterprise-security-wechat-archive-2021.md

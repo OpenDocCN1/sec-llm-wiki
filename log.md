@@ -2192,3 +2192,4 @@
 ## [2026-11-29] ingest | 360数字安全-202009-202112_213 -> 360-digital-security-wechat-archive-202009-202112.md, 13th-information-security-senior-forum-rsa-2021-hotspot-seminar.md, 360-new-generation-security-capability-framework.md
 ## [2026-11-29] ingest | 360数字安全-202009-202112_214 -> 360-cybersecurity-competition-platform.md, 360-cybersecurity-academy-university-collaborations.md
 ## [2026-11-29] ingest | 360数字安全-202009-202112_215 -> 360-automotive-security-strategy.md, 360-cybersecurity-competition-platform.md, fifth-world-intelligence-conference-2021-connected-vehicle-summit.md
+## [2026-11-29] ingest | 360数字安全-202009-202112_216 -> 360-connect-cloud-ecosystem-strategy.md

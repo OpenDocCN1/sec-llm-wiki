@@ -2243,3 +2243,4 @@
 ## [2026-11-30] ingest | 360数字安全-202009-202112_264 -> 360-attack-deception-defense-service.md
 ## [2026-11-30] ingest | 360数字安全-202009-202112_265 -> 360-public-security-anti-fraud-cooperation.md, 360-attack-defense-strategy-cyber-range.md
 ## [2026-11-30] ingest | 360数字安全-202009-202112_266 -> 360-endpoint-security-xinchuang-compatibility.md
+## [2026-11-30] ingest | 360数字安全-202009-202112_267 -> 360-xinchuang-security-framework.md, 360-endpoint-security-xinchuang-compatibility.md, 360-digital-security-wechat-archive-202009-202112.md

@@ -1,8 +1,8 @@
 ---
 title: 360 Quake 微信归档 202011-202304
 description: 360 Quake 网络空间测绘微信公众号 2020年11月至2023年4月期间发布文章的汇总索引页面，涵盖网络空间测绘、主动测绘技术、Cobalt
-  Strike 基础设施溯源、攻击面管理、威胁情报生产等核心技术内容，建立可交叉引用的结构化知识入口。
-category: ai-security
+  Strike 基础设施溯源、攻击面管理、威胁情报生产、IDC 市场洞察报告认可等核心技术内容，建立可交叉引用的结构化知识入口。
+category: agent-engineering
 tags:
 - 360 Quake
 - 网络空间测绘
@@ -13,12 +13,13 @@ tags:
 - 攻击面管理
 - 主动测绘
 - C2 溯源
+- IDC 报告
 - 2020年
 - 2021年
 - 2022年
 - 2023年
 date: 2020-11-01
-updated: '2026-11-19'
+updated: '2026-11-30'
 ---
 
 ## 归档说明
@@ -27,7 +28,7 @@ updated: '2026-11-19'
 
 > **公众号信息**：360 Quake 网络空间测绘 | 360 空间测绘  
 > **时间跨度**：2020-11 ~ 2023-04  
-> **核心专题**：网络空间测绘引擎迭代、Cobalt Strike/红队基础设施溯源、攻击面管理 (ASM)、HVV 实战能力、云 WAF 绕过与源站发现、供应链攻击资产测绘、蜜罐指纹识别、CDN 资产穿透、JARM TLS 指纹应用
+> **核心专题**：网络空间测绘引擎迭代、Cobalt Strike/红队基础设施溯源、攻击面管理 (ASM)、HVV 实战能力、云 WAF 绕过与源站发现、供应链攻击资产测绘、蜜罐指纹识别、CDN 资产穿透、JARM TLS 指纹应用、IDC 市场洞察认可
 
 ---
 
@@ -40,6 +41,7 @@ updated: '2026-11-19'
 | 2022-??-?? | 基于 360 Quake 的 CDN 资产发现与攻击面管理实战 | CDN 资产发现, 指纹识别, 域名解析回溯, Favicon 相似度, 一键排除 CDN | [[quake-cdn-asset-discovery-capabilities]] |
 | 2022-??-?? | 利用 360 Quake 绕过云 WAF 发现源站 IP 实战 | 云 WAF 绕过, 源站 IP, 证书关联, 历史解析记录, 实战案例 | [[quake-cloud-waf-bypass-techniques]] |
 | 2022-??-?? | SolarWinds 供应链攻击资产测绘与 WebShell 排查 | 供应链攻击, 资产测绘, WebShell 排查, 关联分析, 历史快照 | [[solarwinds-supply-chain-quake-asset-mapping]] |
+| 2021-??-?? | IDC最新报告：360QUAKE成为网络空间地图领域“技术参考” | IDC报告, 网络空间地图, 技术参考, VSCAN引擎, 威胁情报融合, 城市安全大脑 | [[#article-2021-idc-quake-recognition]] |
 | 2021-??-?? | 360 Quake 聚合分析功能升级与泛微 OA 实战案例 | 聚合分析, 泛微 OA, 漏洞关联, 可视化, 实战案例 | [[quake-aggregation-analysis-enhancement]] |
 | 2021-??-?? | 360 Quake 资产测绘定位 Jeecg-Boot 边缘资产渗透实战 | 资产测绘, Jeecg-Boot, 边缘资产, 渗透测试, 攻击面管理 | [[quake-asset-discovery-jeecgboot-pentest-case-study]] |
 | 2021-??-?? | 蜜罐指纹识别与 360 Quake 全网测绘：19 种蜜罐、36 万+ 服务画像 | 蜜罐指纹, SSH/MySQL/Telnet/Web 蜜罐, Cowrie/Kippo/HFish, 全网分布 | [[honeypot-fingerprinting-quake-scanning]] |
@@ -144,6 +146,53 @@ updated: '2026-11-19'
 
 ---
 
+### <a id="article-2021-idc-quake-recognition"></a> IDC最新报告：360QUAKE成为网络空间地图领域“技术参考”
+
+**发布时间**：2021 年（基于 IDC 2021 年《网络空间地图市场洞察》报告）  
+**原文链接**：http://mp.weixin.qq.com/s?__biz=MzA4MTg0MDQ4Nw==&mid=2247511315&idx=1&sn=b57eeced5f6d8e40da876ec7909ceeea&chksm=9f8c3d1ba8fbb40de9d48e1bb71f4eba17c9eccf18a9df005668b1dd8f6df04e312cab7f38f4&scene=126&sessionid=1681364549#rd
+
+#### 核心内容
+
+国际知名研究机构 **IDC** 发布 **2021 年《网络空间地图市场洞察》研究报告**，**360政企安全集团入选报告**，**360 QUAKE 网络空间测绘系统成为该领域的技术参考代表**。报告为党、政、军、企用户展示该市场未来发展前景，供数字化转型参考。
+
+#### IDC 评估的三大核心优势维度
+
+| 维度 | 核心能力描述 | 关键技术指标 |
+|------|-------------|-------------|
+| **资产识别技术创新** | 基于自研 **360 VSCAN 测绘引擎**，支持高级威胁持续性主动探测、图像资产机器学习、场景挖掘、OCR 分析，可定制请求/响应数据 | • 1200+ 种协议深度识别<br>• 全球 42 亿 IP 地址覆盖<br>• 30+ APT 组织特征分析 |
+| **资产元数据分析能力** | 支持全球资产/漏洞地图、多源地理信息库、全球地图框选识别资产；对接 **360安全大脑威胁情报**，具备关键基础设施目标识别与关联能力 | • 全球资产/漏洞地图<br>• 多源地理信息库融合<br>• 威胁情报深度对接<br>• 关键基础设施识别关联 |
+| **全球网络路由与实战落地** | 拥有全球网络路由链路数据，可绘制关键资产连接拓扑；与 **360安全大脑体系融合**，已在 **国内 10+ 城市** 提供城市产业安全大脑一体化解决方案 | • 全球网络路由/链路数据<br>• 关键资产连接拓扑绘制<br>• 10+ 城市安全大脑落地<br>• 安全大脑体系深度融合 |
+
+#### 权威认证与行业地位
+
+- **2020 年世界互联网大会「世界互联网领先科技成果」**：360 QUAKE 作为 360 新一代网络安全能力体系的核心基础设施获评，被权威认定为全球互联网领域最具价值科技成果
+- **IDC 中国助理研究总监王军民点评**：网络空间地图是数字世界的「导航软件」，攻防博弈的关键基石，加强建设对维护数字世界秩序至关重要
+- **国际权威第三方机构肯定**：入选 IDC 技术参考单位，标志着产品开发能力、差异化优势、服务开拓性与创新技术获国际认可
+
+#### 战略定位与生态融合
+
+360 QUAKE 定位于 **360新一代安全能力框架** 的核心基础设施层，支撑 **「三化六防」** 战法中的 **攻击面防御** 基础设施建设，与 [[360-security-brain-ai-cloud-threat-intelligence|360安全大脑威胁情报云]]、[[360-local-security-brain|本地安全大脑]]、[[360-city-security-group-three-brains|城市安全大脑]] 深度融合，形成「云-边-端」协同测绘与情报生产体系。
+
+#### 交叉引用与延伸阅读
+
+- **Quake 核心能力与方法论**：
+  - [[360-quake-city-asset-mapping-regulatory]] — 城市级资产测绘三层逻辑、13X 场景框架、挂图作战实践
+  - [[cyberspace-coordinate-system-map-based-operations]] — 网络空间坐标系、三层映射方法论、Hilbert 曲线可视化、公安挂图作战试点
+  - [[360-quake-jarm-tls-fingerprinting]] — JARM TLS 指纹集成与 Cobalt Strike/JDK 关联测试
+  - [[360-quake-search-syntax-usage-tips]] — 搜索语法实战技巧：Response 检索、中文分词、批量查询
+
+- **城市/行业级落地实证**：
+  - [[360-city-security-group-three-brains]] — 10+ 城市安全大脑落地（重庆、天津、青岛、贵阳、郑州等）、国家级网络安全产业基地建设
+  - [[360-new-generation-security-capability-framework]] — 新一代安全能力框架：三大安全能力、七大安全框架、二十大基础设施、云本协同双轮驱动
+  - [[360-digital-security-wechat-archive-202009-202112]] — 2020 世界互联网大会领先科技成果获奖实录、首都网络安全日亮相全景
+
+- **威胁情报融合与实战化应用**：
+  - [[360-security-brain-ai-cloud-threat-intelligence]] — 360安全大脑威胁情报云：2EB+ 大数据、四朵云架构、外交部引用反制北约指控里程碑
+  - [[360-quake-extended-threat-intelligence-application]] — 数字/物理/社会三空间映射框架、攻击面数据订阅服务、Conti/BazarLoader C2 批量发现
+  - [[360-quake-attacker-oriented-features]] — HVV 场景五大实战能力：资产收敛、漏洞感知、蜜罐识别、C2 溯源、供应链排查
+
+---
+
 ## 专题聚类导航
 
 ### 网络空间测绘引擎迭代
@@ -151,6 +200,7 @@ updated: '2026-11-19'
 - [[360-quake-v4.3.0-release-features]] — v4.3.0 收藏订阅、批量 IP、RDP 深度识别、CLI 工具
 - [[360-quake-naming-seismic-exploration-analogy]] — 命名溯源：地震勘探类比与「堵不如疏」方法论
 - [[360-quake-jarm-tls-fingerprinting]] — JARM TLS 指纹集成与 Cobalt Strike/JDK 关联测试
+- [[#article-2021-idc-quake-recognition]] — **IDC 2021 报告技术参考认可：VSCAN 引擎、全球资产覆盖、城市级落地实证**
 
 ### 攻击面管理 (ASM) 与资产测绘实战
 - [[360-quake-extended-threat-intelligence-application]] — 数字/物理/社会三空间映射框架、攻击面数据订阅服务
@@ -158,6 +208,8 @@ updated: '2026-11-19'
 - [[quake-github-pages-domain-takeover-detection]] — GitHub Pages 域名接管检测与复现
 - [[quake-financial-anti-phishing-case-study]] — 金融反钓鱼：工商银行仿冒站点早期捕获复盘
 - [[quake-intelligent-syntax-recommendation]] — V5.2 智能语法推荐：协议深度识别驱动自动化语法生成
+- [[360-quake-city-asset-mapping-regulatory]] — 城市级三层测绘逻辑、13X 场景框架、挂图作战公安试点
+- [[cyberspace-coordinate-system-map-based-operations]] — 网络空间坐标系构建方法论、多坐标系协同分析范式
 
 ### 红队基础设施溯源与威胁情报
 - [[cobalt-strike-beacon-staging-server-quake-scanning]] — Beacon Staging Server 扫描、Checksum8、配置解析、C2 关联分析
@@ -181,6 +233,7 @@ updated: '2026-11-19'
 
 - **2025-01-XX**：创建归档索引页面，整合 202011-202304 期间核心文章，建立专题聚类导航与交叉引用网络
 - **2026-11-19**：新增 2023 年 4 月文章《浅析 CobaltStrike Beacon Staging Server 扫描与配置解析》详细条目，完善 Cobalt Strike 溯源专题交叉引用
+- **2026-11-19**：新增 2021 年 IDC《网络空间地图市场洞察》报告认可文章《IDC最新报告：360QUAKE成为网络空间地图领域"技术参考"》详细条目，完善网络空间测绘引擎迭代专题与城市级落地实证交叉引用，更新分类为 agent-engineering，补充 IDC 报告、VSCAN 引擎、城市安全大脑等标签
 - 后续可补充：Quake 后续版本迭代功能、新增检索语法、新实战案例、蜜罐指纹库更新等
 
 ---
@@ -189,4 +242,4 @@ updated: '2026-11-19'
 
 ## 来源
 
-- [360安全应急响应中心-201408-202303_184](../sources/360安全应急响应中心-201408-202303_184.md)
+- [360数字安全-202009-202112_282](../sources/360数字安全-202009-202112_282.md)

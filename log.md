@@ -2196,3 +2196,4 @@
 ## [2026-11-29] ingest | 360数字安全-202009-202112_217 -> 360-digital-security-wechat-archive-202009-202112.md, rsac-2021-innovation-sandbox-analysis.md
 ## [2026-11-29] ingest | 360数字安全-202009-202112_218 -> fifth-world-intelligence-conference-2021-connected-vehicle-summit.md, 360-tianjin-xinchuang-security-base-project.md, 360-city-security-group-three-brains.md
 ## [2026-11-29] ingest | 360数字安全-202009-202112_219 -> fifth-world-intelligence-conference-2021-connected-vehicle-summit.md, 360-automotive-security-strategy.md
+## [2026-11-29] ingest | 360数字安全-202009-202112_220 -> 360-cybersecurity-competition-platform.md

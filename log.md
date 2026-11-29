@@ -2220,3 +2220,4 @@
 ## [2026-11-29] ingest | 360数字安全-202009-202112_241 -> 360-new-generation-security-capability-framework.md
 ## [2026-11-29] ingest | 360数字安全-202009-202112_242 -> 360-new-generation-security-capability-framework.md, 360-main-wechat-archive-2023.md, 360企业安全-wechat-archive-2023.md
 ## [2026-11-29] ingest | 360数字安全-202009-202112_243 -> 360-cybersecurity-academy-university-collaborations.md, isc-2021-cybersecurity-talent-summit.md
+## [2026-11-29] ingest | 360数字安全-202009-202112_244 -> 360-quake-city-asset-mapping-regulatory.md, cyberspace-coordinate-system-map-based-operations.md, 360-enterprise-security-wechat-archive-2023.md

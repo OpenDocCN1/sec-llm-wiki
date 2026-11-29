@@ -2183,3 +2183,4 @@
 ## [2026-11-29] ingest | 360数字安全-202009-202112_204 -> 360-rsac-2021-cybersecurity-talent-capability-whitepaper.md
 ## [2026-11-29] ingest | 360数字安全-202009-202112_205 -> 360-security-awareness-ransomware.md, 360-new-generation-security-capability-framework.md, 360-city-security-group-three-brains.md
 ## [2026-11-29] ingest | 360数字安全-202009-202112_206 -> 360-digital-security-wechat-archive-202009-202112.md, 360-security-awareness-ransomware.md
+## [2026-11-29] ingest | 360数字安全-202009-202112_207 -> 360-digital-security-wechat-archive-202009-202112.md, 360-local-security-brain.md, 360-practical-driven-cybersecurity-methodology.md

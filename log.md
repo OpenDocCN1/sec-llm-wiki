@@ -2233,3 +2233,4 @@
 ## [2026-11-29] ingest | 360数字安全-202009-202112_254 -> 360-tianyu-mobile-security-brand.md
 ## [2026-11-29] ingest | 360数字安全-202009-202112_255 -> 360-msrc-mvsr-rankings-2019-2021.md
 ## [2026-11-29] ingest | 360数字安全-202009-202112_256 -> 360-secure-browser-xinchuang-edition.md
+## [2026-11-29] ingest | 360数字安全-202009-202112_257 -> 360-cybersecurity-academy-university-collaborations.md, 360-vulnerability-cloud-cappvd-support-unit.md

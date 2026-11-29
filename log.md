@@ -2206,3 +2206,4 @@
 ## [2026-11-29] ingest | 360数字安全-202009-202112_227 -> defend-forward-threat-intelligence-sharing-strategy.md, 360-digital-security-wechat-archive-202009-202112.md
 ## [2026-11-29] ingest | 360数字安全-202009-202112_228 -> 360cert-2021-april-monthly-security-report.md, 360-cert-wechat-archive-201408-202303.md
 ## [2026-11-29] ingest | 360数字安全-202009-202112_229 -> 360-security-awareness-ransomware.md, 360-new-generation-security-capability-framework.md, critical-infrastructure-cyber-attack-trends.md
+## [2026-11-29] ingest | 360数字安全-202009-202112_230 -> 360-gov-enterprise-security-rebranding-2020.md, 360-city-security-group-three-brains.md, 360-local-security-brain.md

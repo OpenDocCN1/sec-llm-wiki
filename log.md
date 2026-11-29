@@ -2215,3 +2215,4 @@
 ## [2026-11-29] ingest | 360数字安全-202009-202112_236 -> 360-industrial-internet-security-brain.md
 ## [2026-11-29] ingest | 360数字安全-202009-202112_237 -> 360-cybersecurity-academy-university-collaborations.md, 360-xinchuang-security-framework.md
 ## [2026-11-29] ingest | 360数字安全-202009-202112_238 -> 360-main-wechat-archive-2023.md
+## [2026-11-29] ingest | 360数字安全-202009-202112_239 -> 360-main-wechat-archive-2023.md, 360-new-generation-security-capability-framework.md, 360-cybersecurity-capability-maturity-model.md

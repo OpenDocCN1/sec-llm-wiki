@@ -2225,3 +2225,4 @@
 ## [2026-11-29] ingest | 360数字安全-202009-202112_246 -> 360-new-generation-security-capability-framework.md, 360-digital-security-wechat-archive-202009-202112.md, 360-quake-city-asset-mapping-regulatory.md
 ## [2026-11-29] ingest | 360数字安全-202009-202112_247 -> 360-vulnerability-cloud-cappvd-support-unit.md, 360-new-generation-security-capability-framework.md
 ## [2026-11-29] ingest | 360数字安全-202009-202112_248 -> 360-src-billion-guardians-plan-2021.md
+## [2026-11-29] ingest | 360数字安全-202009-202112_249 -> 360-new-generation-security-capability-framework.md, 360-xinchuang-security-framework.md, 360-digital-security-wechat-archive-202009-202112.md

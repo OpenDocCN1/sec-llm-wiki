@@ -2238,3 +2238,4 @@
 ## [2026-11-30] ingest | 360数字安全-202009-202112_259 -> 360-enterprise-security-wechat-archive-2021.md
 ## [2026-11-30] ingest | 360数字安全-202009-202112_260 -> 360-cybersecurity-academy-university-collaborations.md, 360-digital-security-wechat-archive-202009-202112.md
 ## [2026-11-30] ingest | 360数字安全-202009-202112_261 -> 360-xinchuang-security-framework.md, 360-endpoint-security-xinchuang-compatibility.md
+## [2026-11-30] ingest | 360数字安全-202009-202112_262 -> 360-main-wechat-archive-2021.md, 360-new-generation-security-capability-framework.md, 360-local-security-brain.md

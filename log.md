@@ -2240,3 +2240,4 @@
 ## [2026-11-30] ingest | 360数字安全-202009-202112_261 -> 360-xinchuang-security-framework.md, 360-endpoint-security-xinchuang-compatibility.md
 ## [2026-11-30] ingest | 360数字安全-202009-202112_262 -> 360-main-wechat-archive-2021.md, 360-new-generation-security-capability-framework.md, 360-local-security-brain.md
 ## [2026-11-30] ingest | 360数字安全-202009-202112_263 -> 360-tianjin-xinchuang-security-base-project.md
+## [2026-11-30] ingest | 360数字安全-202009-202112_264 -> 360-attack-deception-defense-service.md

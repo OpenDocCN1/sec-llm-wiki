@@ -2252,3 +2252,4 @@
 ## [2026-11-30] ingest | 360数字安全-202009-202112_273 -> 360-public-security-anti-fraud-cooperation.md
 ## [2026-11-30] ingest | 360数字安全-202009-202112_274 -> 360-attack-deception-defense-service.md
 ## [2026-11-30] ingest | 360数字安全-202009-202112_275 -> 360-local-security-brain.md, 360-attack-defense-strategy-cyber-range.md
+## [2026-11-30] ingest | 360数字安全-202009-202112_276 -> 360-financial-security-solution.md, 360-bugcloud-vulnerability-response-platform.md

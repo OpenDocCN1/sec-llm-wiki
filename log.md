@@ -2211,3 +2211,4 @@
 ## [2026-11-29] ingest | 360数字安全-202009-202112_232 -> critical-infrastructure-cyber-attack-trends.md, 360-security-awareness-ransomware.md, 360-new-generation-security-capability-framework.md
 ## [2026-11-29] ingest | 360数字安全-202009-202112_233 -> 360-digital-security-wechat-archive-202009-202112.md, 360-industrial-internet-security-brain.md
 ## [2026-11-29] ingest | 360数字安全-202009-202112_234 -> 360-digital-security-wechat-archive-202009-202112.md, 360-security-brain-ai-cloud-threat-intelligence.md, 360-local-security-brain.md
+## [2026-11-29] ingest | 360数字安全-202009-202112_235 -> 360-alpha-lab-wideshears-qtee-widevine-blackhat-asia-2021.md

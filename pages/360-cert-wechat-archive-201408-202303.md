@@ -1,9 +1,9 @@
 ---
 title: 360安全应急响应中心微信公众号文章归档索引（2014年8月-2023年3月）
 description: 360安全应急响应中心（360-CERT）微信公众号2014年8月至2023年3月期间发布文章的归档索引页面，汇总安全通告、漏洞分析、威胁情报、应急响应实践等核心内容，建立可交叉引用的结构化知识入口。新增
-  2021年8月月报条目（漏洞统计55个、APT-C-09/54/48活动、LockFile等8大勒索新家族、移动隐私窃取地域分布）、ISC 2022 亿级流量元宇宙大会安全运营保障实战案例条目、2018年8月
-  ZipperDown 漏洞预警文章条目（含 ZipArchive 库软链接路径穿越技术细节、Nirvan Team 补丁提交记录及 PoC 链接）、2019年下半年
-  Buran 勒索病毒技术分析文章条目（含 RDP 爆破手动投毒、RSA+RC4 混合加密、注册表持久化、卷影删除、日志清理等完整攻击链分析）、2019年10月
+  2021年4月月报条目（漏洞统计30个含15个严重级、Exchange/Pulse Connect/Chrome/Win32K/GitLab重点漏洞、QLocker等10大勒索新家族、移动恶意软件地域分布）、2021年8月月报条目（漏洞统计55个、APT-C-09/54/48活动、LockFile等8大勒索新家族、移动隐私窃取地域分布）、ISC
+  2022 亿级流量元宇宙大会安全运营保障实战案例条目、2018年8月 ZipperDown 漏洞预警文章条目（含 ZipArchive 库软链接路径穿越技术细节、Nirvan
+  Team 补丁提交记录及 PoC 链接）、2019年下半年 Buran 勒索病毒技术分析文章条目（含 RDP 爆破手动投毒、RSA+RC4 混合加密、注册表持久化、卷影删除、日志清理等完整攻击链分析）、2019年10月
   360 CERT 研究员获苹果官方致谢因发现 iTunes 安装程序动态库劫持漏洞 (CVE-2019-8801)、2019年10月微软补丁日安全更新预警条目（涵盖
   59 个 CVE、脚本引擎/Excel/RDP 客户端远程代码执行漏洞等）、2020年7月 360 CERT 连续发布 Windows DNS Server 漏洞
   (CVE-2020-1350) 通告、PoC 分析及漏洞分析报告、360安全大脑检测拦截方案条目、**2020年7月 思科官方致谢 360-CERT 发现 Cisco
@@ -19,6 +19,7 @@ tags:
 - 应急响应
 - 安全运营
 - 月报
+- 2021年4月
 - 2021年8月
 - APT-C-09
 - APT-C-54
@@ -38,7 +39,18 @@ tags:
 - Phobos
 - Stop
 - Makop
+- QLocker
+- WhiteBlackGroup
+- Jormungand
+- Cring
+- Wintenzz
+- GEHENNALocker
+- RIP_Imao
+- Runsomware
+- Nocry
+- CryBaby
 - 移动隐私窃取
+- 移动恶意软件
 - 地域分布
 - ISC2022
 - 元宇宙安全
@@ -84,8 +96,34 @@ tags:
 - 思科致谢
 - 文件损坏漏洞
 - 符号链接
+- CVE-2021-22893
+- Pulse Connect Secure
+- CVE-2021-28310
+- Win32k
+- CVE-2021-22205
+- GitLab
+- Homebrew cask
+- 供应链投毒
+- CVE-2021-21982
+- VMware Carbon Black
+- CVE-2021-29200
+- CVE-2021-30128
+- Apache OFBiz
+- Cisco SD-WAN vManage
+- Exchange Server
+- Chrome漏洞
+- SeaLotus
+- 海莲花
+- APT34
+- REvil
+- Facebook数据泄露
+- PHP Composer
+- 紫狐僵尸网络
+- 驱动人生僵尸网络
+- 攻防演练
+- HVV
 date: '2014-08-01'
-updated: '2026-11-27'
+updated: '2026-11-29'
 ---
 
 ## 概述
@@ -121,6 +159,8 @@ updated: '2026-11-27'
 | 页面 | 核心主题 | 关联时间范围 |
 |---|---|---|
 | [[360-cert-2020-annual-vulnerability-report]] | 2020 年度安全漏洞年报深度解读：总览、等级分布、五大视角深度剖析（安全产品、序列化、协议级、浏览器、操作系统） | 2020 全年 |
+| [[360-cert-2021-april-monthly-security-report]] | 360CERT 2021年4月网络安全月报结构化沉淀：漏洞态势、安全事件、勒索病毒新增家族、移动恶意软件地域分布、重点漏洞复盘及APT攻击活动分析 | 2021-04 |
+| [[360-cert-2021-august-monthly-security-report]] | 结构化沉淀360CERT 2021年8月网络安全月报：55个漏洞分级分布、5大重点漏洞技术细节、213起安全事件行业分布、APT-C-09/APT-C-54/APT-C-48三组织最新攻击活动、8大新增勒索家族及Phobos/Stop/Makop三大主流家族占比、移动端隐私窃取Top3城市及针对性防御建议体系 | 2021-08 |
 | [[deep-protocol-analysis-automated-vulnerability-discovery]] | 360 Quake「深度协议特征分析」方法论：从资产测绘到自动化漏洞挖掘的流程规模化实践 | 2021-2022 |
 | [[http3-quic-protocol-security-analysis]] | HTTP/3 与 QUIC 协议栈演进、Alt-Svc 机制、基于 Quake 测绘的全球部署现状与 UDP 防火墙策略影响 | 2021-2022 |
 | [[quake-cobaltstrike-clone-site-phishing-detection]] | 利用 Quake 主动测绘识别 Cobalt Strike Clone Site 钓鱼站点：HTML 特征提取、搜索语法构建、全球分布统计 | 2022 |
@@ -133,6 +173,10 @@ updated: '2026-11-27'
 | [[buran-ransomware-technical-analysis]] | 详细记录 Buran 勒索病毒的技术分析：通过 RDP 爆破手动投毒、多参数启动行为（-start/-agent）、RSA+RC4 混合加密机制、注册表持久化、卷影删除、日志清理等完整攻击链 | 2019 下半年 |
 | [[360-digital-security-wechat-archive-202001-202009]] | 360数字安全微信公众号2020年1月至9月文章汇总，含 Windows DNS Server 漏洞 (CVE-2020-1350) 危机响应文章 | 2020-01 至 2020-09 |
 | [[360-local-security-brain]] | 360本地安全大脑核心架构、全视之眼-0day漏洞雷达、自动化响应编排能力及实战案例 | 持续更新 |
+| [[360-revil-kaseya-vsa-supply-chain-attack]] | 复盘2021年7月REvil勒索团伙利用Kaseya VSA三个0Day漏洞发动的全球最大供应链勒索攻击，超1000家企业受波及，索要7000万美元创纪录赎金 | 2021-07 |
+| [[supply-chain-attack-fundamentals]] | 系统梳理软件供应链攻击核心分类、攻击面与演进趋势，深度复现 Peviru/老豹组织感染型病毒污染编译工具链、npm 核心依赖 is-promise 版本更新导致全球构建失败、RubyGems 恶意拼写劫持包、npm 恶意包 1337qq-js 窃取敏感信息、俄罗斯 FSB 供应链渗透、Bitbucket 滥用分发恶意软件、物理供应链攻击、ThroughTek P2P SDK 漏洞、REvil Kaseya VSA 供应链勒索攻击等九大典型案例 | 跨年度 |
+| [[360-alpha-lab-chrome-vulnerability-hunting-blackhat2021]] | 记录360阿尔法实验室在Black Hat USA 2021大会上演示的Chrome漏洞挖掘方法论——基于漏洞模式匹配的高效挖掘技术，该方法在Chrome代码库中发现24个漏洞、获11个CVE编号 | 2021 |
+| [[360-ie-sandbox-privilege-escalation-cve-2021-1648]] | 记录360漏洞研究院发现的IE浏览器沙箱提权漏洞CVE-2021-1648技术细节，及其入围2021年Pwnie Awards「最佳提权漏洞」提名情况 | 2021 |
 
 > **注**：上表仅列出已结构化入库的关联页面。本归档索引的完整文章清单需进一步按年/月/专题展开，建议后续按「年度→月度→专题」三级目录逐步补全。
 
@@ -148,7 +192,7 @@ updated: '2026-11-27'
 - [ ] **2018年**：GDPR 生效合规解读、Spectre/Meltdown 侧信道漏洞、供应链攻击（Event-Stream、Drupalgeddon2）、IoT 僵尸网络演进、**ZipperDown 漏洞预警（5月盘古团队披露）、ZipArchive 库软链接路径穿越漏洞跟进分析（8月 Nirvan Team 披露 PoC 与补丁记录）**
 - [ ] **2019年**：BlueKeep (CVE-2019-0708) RDP 蠕虫预警、ThinkPHP/Struts2/Shiro 反序列化高频爆发、APT-C-35/APT-C-06 等组织画像、**Buran 勒索病毒通过 RDP 爆破手动投毒、RSA+RC4 混合加密技术分析、360安全大脑查杀能力跟进**、[[360-2019-ransomware-annual-review]] 发布、**360 CERT 高级安全研究员 Hou JingYI 发现 iTunes 安装程序动态库劫持漏洞 (CVE-2019-8801) 获苹果官方致谢**、**微软 2019 年 10 月补丁日安全更新预警（59 个 CVE、脚本引擎/Excel/RDP 客户端远程代码执行漏洞、Azure App Service/IIS 提权漏洞等）**
 - [ ] **2020年**：COVID-19 期间网络攻击激增、[[360-cert-2020-annual-vulnerability-report]] 发布、Exchange/VPN/零信任专题、红队基建对抗、**360 CERT 连续发布 Windows DNS Server 漏洞 (CVE-2020-1350) 通告、PoC 分析、漏洞分析报告及 360安全大脑检测拦截方案 (7月)、**思科官方致谢 360-CERT 发现 Cisco AnyConnect Mac 客户端卸载组件文件损坏漏洞 (CVE-2020-3432) (7月)、**英特尔官方致谢 360-CERT 发现并协助修复 OpenVINO 工具包特权升级漏洞 CVE-2020-12287 (8月)**
-- [ ] **2021年**：Log4j2 (CVE-2021-44228) 全网应急、ProxyLogon/ProxyShell Exchange 漏洞链、**8月月报：55个漏洞收录(22严重/18高危)、APT-C-09(摩诃草)美女图片诱饵攻击/APT-C-54(Gamaredon)/APT-C-48(猎天行动)活动披露、8大勒索新家族(LockFile/MBC/Karma等)、Phobos/Stop/Makop家族感染占比TOP3、移动隐私窃取地域分布(上海/泉州/深圳前三)、埃森哲Lockbit攻击/摩诃草/猎天行动等重点事件**、[[deep-protocol-analysis-automated-vulnerability-discovery]] 方法论落地、[[http3-quic-protocol-security-analysis]] 协议安全
+- [ ] **2021年**：Log4j2 (CVE-2021-44228) 全网应急、ProxyLogon/ProxyShell Exchange 漏洞链、**4月月报：30个漏洞收录(15严重/10高危/5中危)、Exchange Server蠕虫级RCE/Pulse Connect Secure RCE/Chrome RCE/Win32k提权/GitLab RCE/Homebrew cask供应链投毒/VMware Carbon Black/Oracle WebLogic/Apache OFBiz/Cisco SD-WAN vManage等重点漏洞、227起安全事件、10大勒索新家族(QLocker针对QNAS 5天勒索26万美元等)、Devos/Eking/Lockbit/Makop等家族关键词、移动恶意软件传播TOP3(广东/山东/江苏)、紫狐僵尸网络攻击骤降/驱动人生僵尸网络活跃、钓鱼邮件下降、Web/DB攻击因攻防演练显著上升、海莲花APT/APT34/REvil窃取苹果蓝图/Facebook 5.33亿数据泄露/安全研究人员被攻击/伊朗核电站/ macOS 0day/PHP Composer供应链风险等重点事件**、**8月月报：55个漏洞收录(22严重/18高危)、APT-C-09(摩诃草)美女图片诱饵攻击/APT-C-54(Gamaredon)/APT-C-48(猎天行动)活动披露、8大勒索新家族(LockFile/MBC/Karma等)、Phobos/Stop/Makop家族感染占比TOP3、移动隐私窃取地域分布(上海/泉州/深圳前三)、埃森哲Lockbit攻击/摩诃草/猎天行动等重点事件**、[[deep-protocol-analysis-automated-vulnerability-discovery]] 方法论落地、[[http3-quic-protocol-security-analysis]] 协议安全
 - [ ] **2022年**：Spring4Shell、Follina (CVE-2022-30190)、Confluence/Atlassian 系列漏洞、[[quake-cobaltstrike-clone-site-phishing-detection]] 主动测绘实战、数据安全法落地、**ISC 2022 亿级流量元宇宙大会安全运营保障实战 ([[isc2022-360soc-security-operations]]、[[isc2022-hackingclub-whitehat-summit]])**
 - [ ] **2023年**（1月-3月）：早期漏洞通告、年度威胁趋势预测、重保/护网（HVV）蓝队指引
 
@@ -166,6 +210,44 @@ updated: '2026-11-27'
 
 ## 重点历史文章条目（结构化沉淀示例）
 
+### 2021年4月
+- **360CERT网络安全四月月报 | Exchange蠕虫级漏洞/QLocker勒索针对QNAS/海莲花APT/紫狐僵尸网络骤降**  
+  - **发布时间**：2021-05 初（月报发布）  
+  - **核心内容**：360CERT《网络安全四月月报》多维度梳理2021年4月网络安全热点，涵盖安全漏洞分析、网络安全重大事件、恶意软件攻击态势、移动安全情况等四大板块。  
+  - **安全漏洞统计**：全月收录30个漏洞，其中严重15个、高危10个、中危5个。主要类型含代码执行、命令执行、特权提升、文件读取、XXE注入等。涉及组件主要为Exchange、Pulse Connect Secure、Chrome、Win32K、GitLab、Homebrew cask等。重点梳理10个重点漏洞事件：  
+    1. **Exchange Server多个蠕虫级远程命令执行漏洞**（ProxyLogon系列后续影响）  
+    2. **CVE-2021-22893 Pulse Connect Secure远程代码执行漏洞**  
+    3. **多个（两个）Chrome远程代码执行漏洞**  
+    4. **CVE-2021-28310：Win32k特权提升漏洞**  
+    5. **CVE-2021-22205：GitLab远程代码执行漏洞**  
+    6. **Homebrew cask恶意软件包投毒漏洞**（供应链投毒）  
+    7. **CVE-2021-21982: VMware Carbon Black Cloud Workload身份验证绕过漏洞**  
+    8. **Oracle Weblogic Server多个远程代码执行漏洞**  
+    9. **CVE-2021-29200/30128 Apache OFBiz远程代码执行漏洞**  
+    10. **Cisco SD-WAN vManage多个严重漏洞**  
+    给出五条安全建议：关注威胁情报建立漏洞管理流程、资产管理自查、安全产品规则更新与漏扫、周期性安全测试演习、员工安全培训。  
+  - **安全事件与APT活动**：收录227项安全事件，话题聚焦数据泄露、恶意程序、网络攻击。涉及组织：Microsoft、Google、Facebook、LinkedIn、Twitter、华为等。涉及行业：IT服务业、政府机关、制造业、教育、金融、交通运输等。重点披露9大重点事件：  
+    1. **针对性伪装攻击，终端信息安全的间谍--海莲花 APT (SeaLotus/APT-C-00等关联组织)**  
+    2. **伊朗组织 APT34 (OilRig) 使用更新后的武器库发起攻击活动**  
+    3. **Facebook采取行动阻止巴勒斯坦背景黑客的攻击行动**  
+    4. **REvil窃取苹果产品蓝图并向其勒索** ([[360-revil-kaseya-vsa-supply-chain-attack]] 关联背景)  
+    5. **Facebook 5.33亿用户数据泄漏**  
+    6. **针对安全研究人员的最新网络攻击**（Google TAG 披露北韩组织针对研究者）  
+    7. **伊朗核电站遭遇网络攻击**  
+    8. **黑客利用0day漏洞攻击MacOS操作系统**  
+    9. **PHP Composer漏洞可导致广泛的供应链攻击** ([[supply-chain-attack-fundamentals]] 关联视角)  
+  - **勒索病毒态势**：360反勒索服务累计接收上万求助。4月全球新增10个活跃勒索家族：**QLocker**(针对QNAS NAS设备，5天勒索26万美元)、WhiteBlackGroup、Jormungand、Cring、Wintenzz、GEHENNALocker、RIP_Imao、Runsomware、Nocry、CryBaby。家族关键词热度：Devos、Eking、Lockbit、Makop、Dragon、Solaso、Buran ([[buran-ransomware-technical-analysis]])、globeimposter-alpha666qqz、globeimposter-alpha865qqz、globeimposter。  
+  - **僵尸网络与攻击趋势**：  
+    - **紫狐僵尸网络** 大型挖矿僵尸网络攻击趋势在4月骤降，4月15日左右停止攻击。  
+    - **驱动人生僵尸网络** 本月有大动作。  
+    - **钓鱼邮件攻击** 趋势下降，主因银行木马活跃度下降。  
+    - **Web应用和数据库攻击** 数量显著上升，主因攻防演练（HVV）期间攻击队大量使用此类漏洞。  
+  - **移动恶意软件地域分布**：广东、山东、江苏占前三，印证人口集中、经济发达、移动设备多的省份恶意攻击更猖獗、存活比例更大。  
+  - **参考链接**：[原文微信文章](http://mp.weixin.qq.com/s?__biz=MzA4MTg0MDQ4Nw==&mid=2247515166&idx=5&sn=b1c7013523dde2d69b8e4a50fa12425b&chksm=9f8c2c16a8fba50089e349f0464351223d1f9cd739702b2551739dc11c96dce0a9ff42832e0d&scene=126&sessionid=1681364465#rd)  
+  - **PDF下载**：[【360CERT】网络安全四月月报.pdf](http://certdl.qihucdn.com/cert-public-file/【360CERT】网络安全四月月报.pdf)  
+  - **关联标签**：`月报` `2021年4月` `CVE-2021-22893` `Pulse Connect Secure` `CVE-2021-28310` `Win32k` `CVE-2021-22205` `GitLab` `Homebrew cask` `供应链投毒` `CVE-2021-21982` `VMware Carbon Black` `CVE-2021-29200` `CVE-2021-30128` `Apache OFBiz` `Cisco SD-WAN vManage` `Exchange Server` `Chrome漏洞` `SeaLotus` `海莲花` `APT34` `REvil` `Facebook数据泄露` `PHP Composer` `QLocker` `WhiteBlackGroup` `Jormungand` `Cring` `Wintenzz` `GEHENNALocker` `RIP_Imao` `Runsomware` `Nocry` `CryBaby` `Devos` `Eking` `Lockbit` `Makop` `Buran` `globeimposter` `移动恶意软件` `地域分布` `紫狐僵尸网络` `驱动人生僵尸网络` `攻防演练` `HVV` `360安全大脑` `威胁情报` `漏洞统计`  
+  - **交叉引用**：[[360-cert-2021-april-monthly-security-report]]（结构化详情页）、[[360-2019-ransomware-annual-review]]（2019年度勒索全景对比）、[[buran-ransomware-technical-analysis]]（Buran技术分析）、[[360-local-security-brain]]（360安全大脑查杀能力）、[[360-cert-2020-annual-vulnerability-report]]（年度漏洞态势视角）、[[supply-chain-attack-fundamentals]]（供应链攻击基础知识库）、[[360-revil-kaseya-vsa-supply-chain-attack]]（REvil团伙演进）、[[360-alpha-lab-chrome-vulnerability-hunting-blackhat2021]]（Chrome漏洞挖掘方法论）
+
 ### 2021年8月
 - **360CERT网络安全八月月报 | IT服务业和制造业成为网络安全事件“重灾区”**  
   - **发布时间**：2021-09 下旬（月报发布）  
@@ -180,7 +262,7 @@ updated: '2026-11-27'
   - **移动隐私窃取地域分布**：上海、泉州、深圳占前三，印证人口集中、经济发达、移动设备多的省份恶意行为更猖獗、存活比例更大。  
   - **参考链接**：[原文微信文章](http://mp.weixin.qq.com/s?__biz=MzA4MTg0MDQ4Nw==&mid=2247519944&idx=3&sn=438f26a73f9b6d060f5dfdbf56857744&chksm=9f8c1ec0a8fb97d656dff146f060f191ea95df6eb97d9d26cb6a5e990689f88bc516c97508b4&scene=126&sessionid=1681364457#rd)  
   - **关联标签**：`月报` `2021年8月` `APT-C-09` `摩诃草` `APT-C-54` `Gamaredon` `APT-C-48` `猎天行动` `勒索病毒` `LockFile` `MBC` `Karma` `Phobos` `Stop` `Makop` `移动隐私窃取` `地域分布` `360安全大脑` `威胁情报` `漏洞统计` `CVE-2021-26084` `CVE-2021-20032` `CVE-2021-36958` `XStream` `SonicWall` `PrintNightmare`  
-  - **交叉引用**：[[360-2019-ransomware-annual-review]]（2019年度勒索全景对比）、[[buran-ransomware-technical-analysis]]（Buran技术分析）、[[360-local-security-brain]]（360安全大脑查杀能力）、[[360-cert-2020-annual-vulnerability-report]]（年度漏洞态势视角）
+  - **交叉引用**：[[360-cert-2021-august-monthly-security-report]]（结构化详情页）、[[360-2019-ransomware-annual-review]]（2019年度勒索全景对比）、[[buran-ransomware-technical-analysis]]（Buran技术分析）、[[360-local-security-brain]]（360安全大脑查杀能力）、[[360-cert-2020-annual-vulnerability-report]]（年度漏洞态势视角）
 
 ### 2018年8月
 - **iOS 第三方解压缩库 0-Day 预警（ZipperDown 后续：ZipArchive 软链接路径穿越）**  
@@ -313,10 +395,10 @@ updated: '2026-11-27'
 
 ---
 
-> **最后更新**：2025-01（知识库结构化整理版本，新增 **2021年8月月报条目**（漏洞统计55个、APT-C-09/54/48活动、LockFile等8大勒索新家族、移动隐私窃取地域分布）、ISC 2022 安全运营实战条目、2018年8月 ZipperDown 后续漏洞预警条目、2019年下半年 Buran 勒索病毒技术分析条目、2019年10月 360 CERT 获苹果官方致谢条目、2019年10月微软补丁日安全更新预警条目、**2020年7月 360 CERT 连续发布 Windows DNS Server 漏洞 (CVE-2020-1350) 通告、PoC 分析、漏洞分析报告及 360安全大脑检测拦截方案条目**、**2020年7月 思科官方致谢 360-CERT 发现 Cisco AnyConnect Mac 客户端卸载组件文件损坏漏洞 (CVE-2020-3432) 条目**、2020年8月英特尔官方致谢360-CERT发现并协助修复OpenVINO工具包漏洞CVE-2020-12287条目）  
+> **最后更新**：2025-01（知识库结构化整理版本，新增 **2021年4月月报条目**（漏洞统计30个含15个严重级、Exchange/Pulse Connect/Chrome/Win32K/GitLab重点漏洞、QLocker等10大勒索新家族、移动恶意软件地域分布）、**2021年8月月报条目**（漏洞统计55个、APT-C-09/54/48活动、LockFile等8大勒索新家族、移动隐私窃取地域分布）、ISC 2022 安全运营实战条目、2018年8月 ZipperDown 后续漏洞预警条目、2019年下半年 Buran 勒索病毒技术分析条目、2019年10月 360 CERT 获苹果官方致谢条目、2019年10月微软补丁日安全更新预警条目、**2020年7月 360 CERT 连续发布 Windows DNS Server 漏洞 (CVE-2020-1350) 通告、PoC 分析、漏洞分析报告及 360安全大脑检测拦截方案条目**、**2020年7月 思科官方致谢 360-CERT 发现 Cisco AnyConnect Mac 客户端卸载组件文件损坏漏洞 (CVE-2020-3432) 条目**、2020年8月英特尔官方致谢360-CERT发现并协助修复OpenVINO工具包漏洞CVE-2020-12287条目）  
 > **维护者**：数字知识库策展人  
 > **数据源**：360安全应急响应中心微信公众号历史消息（2014-08 至 2023-03）
 
 ## 来源
 
-- [360数字安全-202009-202112_090](../sources/360数字安全-202009-202112_090.md)
+- [360数字安全-202009-202112_228](../sources/360数字安全-202009-202112_228.md)

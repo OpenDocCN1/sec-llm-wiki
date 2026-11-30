@@ -2269,3 +2269,4 @@
 ## [2026-11-30] ingest | 360数字安全-202009-202112_290 -> 2021-two-sessions-committee-channel-zhou-hongyi-digital-security.md, 360-new-generation-security-capability-framework.md, 360-city-security-group-three-brains.md
 ## [2026-11-30] ingest | 360数字安全-202009-202112_291 -> 360-suzhou-industrial-internet-security-research-institute.md
 ## [2026-11-30] ingest | 360数字安全-202009-202112_292 -> 360-automotive-security-strategy.md
+## [2026-11-30] ingest | 360数字安全-202009-202112_293 -> 360-secure-browser-xinchuang-edition.md

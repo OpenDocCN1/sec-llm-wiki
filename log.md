@@ -2270,3 +2270,4 @@
 ## [2026-11-30] ingest | 360数字安全-202009-202112_291 -> 360-suzhou-industrial-internet-security-research-institute.md
 ## [2026-11-30] ingest | 360数字安全-202009-202112_292 -> 360-automotive-security-strategy.md
 ## [2026-11-30] ingest | 360数字安全-202009-202112_293 -> 360-secure-browser-xinchuang-edition.md
+## [2026-11-30] ingest | 360数字安全-202009-202112_294 -> 360-city-security-group-three-brains.md, 360企业安全-wechat-archive-2023.md
